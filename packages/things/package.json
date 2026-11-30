@@ -1,0 +1,11 @@
+{
+  "name": "@futuremagic/things",
+  "version": "0.1.0",
+  "description": "Things with tags: one description per kind of object drives where it may stand (rooms dress themselves by rules), what people can do with it, and the words people use for it. Seeded, pure, runs in workers.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT"
+}

@@ -1,11 +1,17 @@
 /** A small made-up town for the tests: its predicates, its people, and a seeded run of days. */
 import { Rng, deriveSeed } from '@futuremagic/core';
-import { Community, type CommunityOptions, type Happening, type Schema } from '../src/index';
+import { Community, type CommunityOptions, type Happening, type Schema, rollTraits } from '../src/index';
 
 export const SCHEMA: Schema = {
   located_at: { roles: { subject: 'entity', place: 'entity' }, keyRoles: ['subject'], salience: 0.4, staleness: 120 },
-  seen_at: { roles: { creature: 'string', place: 'entity', count: 'number' }, keyRoles: ['place'], salience: 0.6, staleness: 720 },
-  captive_of: { roles: { captive: 'entity', captor: 'entity' }, keyRoles: ['captive'], salience: 1, staleness: Infinity },
+  seen_at: {
+    roles: { creature: 'string', place: 'entity', count: 'number' },
+    keyRoles: ['place'],
+    salience: 0.6,
+    staleness: 720,
+    appraisal: { threat: (a) => ({ troll: 0.9, ogre: 0.9, goblin: 0.5, wolf: 0.4, kobold: 0.3, dog: 0.1, wolves: 0.5 })[String(a.creature)] ?? 0.3 },
+  },
+  captive_of: { roles: { captive: 'entity', captor: 'entity' }, keyRoles: ['captive'], salience: 1, staleness: Infinity, patient: 'captive', appraisal: { valence: -1 } },
   stole_from: {
     roles: { thief: 'entity', victim: 'entity', thing: 'string' },
     keyRoles: ['thief', 'victim', 'thing'],
@@ -13,6 +19,7 @@ export const SCHEMA: Schema = {
     staleness: Infinity,
     patient: 'victim',
     judgement: { judged: 'thief', liking: -0.5, trust: -0.6 },
+    appraisal: { valence: -0.4 },
   },
   helped: {
     roles: { helper: 'entity', helped: 'entity' },
@@ -21,6 +28,7 @@ export const SCHEMA: Schema = {
     staleness: Infinity,
     patient: 'helped',
     judgement: { judged: 'helper', liking: 0.4, trust: 0.2, respect: 0.2 },
+    appraisal: { valence: 0.4 },
   },
   owes: { roles: { debtor: 'entity', creditor: 'entity', coins: 'number' }, keyRoles: ['debtor', 'creditor'], private: true, staleness: Infinity },
 };
@@ -30,13 +38,14 @@ export const CONFUSABLES = { troll: ['ogre'], ogre: ['troll'], wolf: ['wolves', 
 export const TOWN = ['smith', 'daughter', 'innkeeper', 'baker', 'miller', 'carter', 'guard', 'priest'];
 export const VILLAGE = ['headman', 'shepherd', 'widow'];
 export const PLACES = ['forge', 'inn', 'mill', 'ford', 'old_mill', 'pass', 'village'];
+const HAUNTS: Record<string, string[]> = { smith: ['forge'], daughter: ['forge'], innkeeper: ['inn'], miller: ['mill'], guard: ['pass'], headman: ['village'], shepherd: ['village'], widow: ['village'] };
 
 export function makeTown(seed: number, opts: Partial<CommunityOptions> = {}): Community {
   const c = new Community({ seed, schema: SCHEMA, confusables: CONFUSABLES, ...opts });
   const rng = new Rng(deriveSeed(seed, 'cast'));
   for (const id of [...TOWN, ...VILLAGE]) {
     const d = () => rng.range(0.2, 0.8);
-    c.addPerson({ id, dispositions: { credulity: d(), talkativeness: d(), discretion: d(), retention: d(), precision: d() } });
+    c.addPerson({ id, traits: rollTraits(seed, id), haunts: HAUNTS[id], dispositions: { credulity: d(), talkativeness: d(), discretion: d(), retention: d(), precision: d() } });
   }
   c.acquaint('smith', { other: 'daughter', ties: ['child'], liking: 0.8, trust: 0.7, familiarity: 1 }, 0);
   c.acquaint('daughter', { other: 'smith', ties: ['parent'], liking: 0.7, trust: 0.8, familiarity: 1 }, 0);

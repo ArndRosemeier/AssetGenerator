@@ -5,6 +5,8 @@
 import type { Atom, Schema } from './atoms';
 import type { Dispositions, MindConfig } from './config';
 import type { Trace } from './fade';
+import type { EmotionKind } from './affect';
+import type { Traits } from './traits';
 
 /** How a piece of evidence reached its holder. */
 export interface Source {
@@ -77,9 +79,32 @@ export interface Relation {
   lastMet: number | null;
 }
 
+/** A feeling about something that just happened, strong at first and fading in minutes to hours. */
+export interface Emotion {
+  kind: EmotionKind;
+  /** Whom it is about (angry at the thief, sorry for the smith), if anyone. */
+  toward?: string;
+  strength: Trace;
+}
+
+/**
+ * Mood in PAD space (Mehrabian's pleasure, arousal, dominance; ALMA's layer between emotions and personality),
+ * each -1..1, fading back to where this person's traits make it rest.
+ */
+export interface Mood {
+  pleasure: Trace;
+  arousal: Trace;
+  dominance: Trace;
+}
+
 export interface MindState {
   id: string;
+  traits: Traits;
   dispositions: Dispositions;
+  /** The places that are theirs (home, work): danger there frightens them as if it named them. */
+  haunts: string[];
+  mood: Mood;
+  emotions: Emotion[];
   /** The last id number handed out. */
   next: number;
   /** The time of the last event that changed this mind. */
@@ -89,6 +114,8 @@ export interface MindState {
   relations: Relation[];
   /** Happening-claims already judged, so a story heard twice is not held against someone twice. */
   judged: string[];
+  /** Happening-claims already felt, so a story heard twice does not frighten twice. */
+  felt: string[];
 }
 
 /** What every operation on a mind needs: the world's seed and the game's predicates and knobs. */

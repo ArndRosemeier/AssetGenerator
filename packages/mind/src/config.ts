@@ -55,6 +55,17 @@ export interface MindConfig {
   trustLoss: number;
   /** What was heard counts this much towards judging someone, against what was seen. */
   hearsayWeight: number;
+  /** Mood drifts back to where a person's traits make it rest with this half-life (6 h), longer for the anxious. */
+  moodHalfLife: number;
+  /** How far one emotion moves the mood: PAD of the emotion times its intensity times this. */
+  moodGain: number;
+  /** How far traits move the resting mood: Mehrabian's trait-to-mood weights times this. */
+  moodRest: number;
+  /** Below this an emotion is over; a person holds at most `emotionCapacity` at once, the faintest go. */
+  emotionBelow: number;
+  emotionCapacity: number;
+  /** How near a danger that names nobody they know and none of their places feels (a troll somewhere). */
+  distantThreat: number;
 }
 
 export const DEFAULT_CONFIG: MindConfig = {
@@ -86,11 +97,17 @@ export const DEFAULT_CONFIG: MindConfig = {
   trustGain: 0.05,
   trustLoss: 0.2,
   hearsayWeight: 0.5,
+  moodHalfLife: 360,
+  moodGain: 0.5,
+  moodRest: 0.5,
+  emotionBelow: 0.05,
+  emotionCapacity: 16,
+  distantThreat: 0.3,
 };
 
 /**
- * A person's dispositions, 0..1, 0.5 ordinary. Only the ones this package reads; personality as a whole
- * (traits that weight every choice, mood) is built on top in its own step.
+ * A person's dispositions, 0..1, 0.5 ordinary: the ones beliefs and talk read. They follow from a person's traits
+ * (`dispositionsFrom` in traits.ts) unless a game sets them by hand.
  */
 export interface Dispositions {
   /** Believes what they are told. */
