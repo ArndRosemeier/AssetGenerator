@@ -1151,11 +1151,13 @@ export function drawFixture(o: Out, f: InteriorFixture, H: number): void {
       part(-stump, stump, 0, y, stump, BuildingMat.Oak, DARK);
       part(-face * 0.8, face * 0.8, y, y + 0.05, Math.min(0.16, S / 2), BuildingMat.Slate, IRON);
       part(-face * 0.45, face * 0.45, y + 0.05, y + 0.13, 0.07, BuildingMat.Slate, IRON);
-      part(-face, face, y + 0.13, top, 0.09, BuildingMat.Slate, IRON);
+      part(-face, face, y + 0.13, top - 0.012, 0.09, BuildingMat.Slate, IRON);
+      // The face worn bright by the work (the rest stays dark iron, so the anvil reads from every side).
+      part(-face, face, top - 0.012, top, 0.09, BuildingMat.Slate, [168, 166, 160]);
       // The horn: three steps narrowing from the face's end.
       for (let i = 0; i < 3; i++) {
         const l0 = face + i * 0.06, k = 1 - (i + 1) * 0.25;
-        part(l0, l0 + 0.06, top - 0.1 * k - 0.02, top - 0.02, 0.08 * k, BuildingMat.Slate, IRON);
+        part(l0, l0 + 0.06, top - 0.1 * k - 0.02, top - 0.02, 0.08 * k, BuildingMat.Slate, [112, 110, 108]);
       }
       break;
     }
