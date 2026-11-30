@@ -40,6 +40,27 @@ export interface PredicateSpec {
   /** The role of the one it happens to, for judgements (the victim, the one helped). */
   patient?: string;
   judgement?: Judgement;
+  /** How learning of it feels (`affect.ts`): good or bad for whom it happens to, danger to those it names. */
+  appraisal?: Appraisal;
+}
+
+/** A number, or one worked out from the claim's args (a troll is worse news than a wolf). */
+export type ByArgs = number | ((args: Record<string, ArgValue>) => number);
+
+/**
+ * How it feels to learn a claim, after OCC's appraisal of events: `valence` -1..1 is how good or bad it is for its
+ * `patient` (or for everyone, if the predicate has none): a captive taken -1, a wedding 0.6. `threat` 0..1 is the
+ * danger to whoever it names or comes near (a troll at the pass 0.9, a fox 0.1). Praise and blame come from the
+ * predicate's `judgement`.
+ */
+export interface Appraisal {
+  valence?: ByArgs;
+  threat?: ByArgs;
+}
+
+export function byArgs(v: ByArgs | undefined, atom: Atom): number {
+  if (v === undefined) return 0;
+  return typeof v === 'number' ? v : v(atom.args);
 }
 
 export type Schema = Record<string, PredicateSpec>;

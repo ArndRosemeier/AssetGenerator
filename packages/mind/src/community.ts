@@ -11,7 +11,10 @@
  */
 import type { Atom, AtomQuery, Schema } from './atoms';
 import { entitiesOf, validateAtom } from './atoms';
-import { DEFAULT_CONFIG, type Dispositions, type MindConfig, ORDINARY } from './config';
+import { type AffectView, type EmotionKind, affectAt, emote, forgetEmotions, newMood } from './affect';
+import { DEFAULT_CONFIG, type Dispositions, type MindConfig } from './config';
+import { type Expression, expressionOf } from './expression';
+import { type Traits, dispositionsFrom, traitsOf } from './traits';
 import { converse, tell, type Telling } from './gossip';
 import { type Belief, alive, beliefs, forgetEvidence, learn } from './knowledge';
 import { type Cue, type Recollection, forgetEpisodes, recall, remember } from './memory';
@@ -57,7 +60,12 @@ export interface Meeting {
 
 export interface Person {
   id: string;
+  /** Who they are underneath (ordinary where not given); `rollTraits` makes seeded ones. */
+  traits?: Partial<Traits>;
+  /** By hand, over what the traits give. */
   dispositions?: Partial<Dispositions>;
+  /** Their places (home, work): danger there frightens them as if it named them. */
+  haunts?: string[];
   acquaintances?: Acquaintance[];
 }
 
@@ -73,8 +81,16 @@ export interface ChronicleState {
   meetings: { a: string; b: string; bystanders: string[]; time: number }[];
 }
 
+/** An emotion the game appraised itself (a blow in a fight, a fine meal, a soaking): traits and mood still scale it. */
+export interface Stirring {
+  kind: EmotionKind;
+  /** 0..1 before traits and mood. */
+  intensity: number;
+  toward?: string;
+}
+
 export interface CommunitySnapshot {
-  version: 1;
+  version: 2;
   time: number;
   minds: MindState[];
   chronicle: ChronicleState;
@@ -106,8 +122,19 @@ export class Community {
       for (const r of atomSpec.keyRoles) if (!(r in atomSpec.roles)) throw new Error(`mind: key role "${r}" is not a role`);
     }
     if (saved) {
-      if (saved.version !== 1) throw new Error(`mind: snapshot version ${saved.version}`);
-      for (const s of clone(saved.minds)) this.minds.set(s.id, new Mind(s));
+      const v = saved.version as number;
+      if (v !== 1 && v !== 2) throw new Error(`mind: snapshot version ${v}`);
+      for (const s of clone(saved.minds)) {
+        if (v === 1) {
+          // Before traits and feelings: an ordinary person, at rest.
+          s.traits = traitsOf();
+          s.haunts = [];
+          s.mood = newMood(this.ctx, s.traits, s.time);
+          s.emotions = [];
+          s.felt = [];
+        }
+        this.minds.set(s.id, new Mind(s));
+      }
     }
     this.chronicle = new Chronicle(saved ? clone(saved.chronicle) : undefined);
   }
@@ -124,15 +151,21 @@ export class Community {
 
   addPerson(p: Person, t = 0): void {
     if (this.minds.has(p.id)) throw new Error(`mind: "${p.id}" is already here`);
+    const traits = traitsOf(p.traits);
     const m = new Mind({
       id: p.id,
-      dispositions: { ...ORDINARY, ...p.dispositions },
+      traits,
+      dispositions: { ...dispositionsFrom(traits), ...p.dispositions },
+      haunts: (p.haunts ?? []).slice(),
+      mood: newMood(this.ctx, traits, t),
+      emotions: [],
       next: 0,
       time: t,
       evidence: [],
       episodes: [],
       relations: [],
       judged: [],
+      felt: [],
     });
     this.minds.set(p.id, m);
     for (const a of p.acquaintances ?? []) acquaint(this.ctx, m, a, t);
@@ -235,6 +268,26 @@ export class Community {
     impress(this.ctx, m, other, deltas, t);
   }
 
+  /** Something the game appraised itself stirs a feeling in `holder`. Returns how strongly it was felt. */
+  feel(holder: string, s: Stirring, t: number): number {
+    return emote(this.ctx, this.mind(holder), s.kind, s.intensity, t, s.toward);
+  }
+
+  traits(holder: string): Traits {
+    return { ...this.mind(holder).state.traits };
+  }
+
+  /** Mood and feelings at t. Pure. */
+  affect(holder: string, t: number): AffectView {
+    return affectAt(this.ctx, this.mind(holder), t);
+  }
+
+  /** How it shows at t: bearing, voice and the leanings that weight choices. Pure. */
+  expression(holder: string, t: number): Expression {
+    const m = this.mind(holder);
+    return expressionOf(m.state.traits, affectAt(this.ctx, m, t));
+  }
+
   beliefs(holder: string, q: AtomQuery | undefined, t: number): Belief[] {
     return beliefs(this.ctx, this.mind(holder), q, t);
   }
@@ -269,6 +322,7 @@ export class Community {
     for (const m of this.minds.values()) {
       forgetEvidence(this.ctx, m, t);
       forgetEpisodes(this.ctx, m, t);
+      forgetEmotions(this.ctx, m, t);
     }
   }
 
@@ -282,8 +336,9 @@ export class Community {
       const s = clone(m.state);
       s.evidence = s.evidence.filter((e) => traceAt(e.strength, t) >= f);
       s.episodes = s.episodes.filter((e) => traceAt(e.strength, t) >= f);
+      s.emotions = s.emotions.filter((e) => traceAt(e.strength, t) >= this.ctx.config.emotionBelow);
       return s;
     });
-    return { version: 1, time: t, minds, chronicle: clone(this.chronicle.state) };
+    return { version: 2, time: t, minds, chronicle: clone(this.chronicle.state) };
   }
 }

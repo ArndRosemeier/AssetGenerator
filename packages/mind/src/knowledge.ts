@@ -13,6 +13,7 @@
 import { deriveSeed, hashToFloat } from '@futuremagic/core';
 import { type Atom, type AtomQuery, cloneAtom, keyOf, matches, validateAtom, valueOf } from './atoms';
 import { halving, rehearse, trace, traceAt } from './fade';
+import { appraise } from './affect';
 import { credence, impress } from './relations';
 import type { Context, Evidence, Mind, Source } from './state';
 
@@ -115,8 +116,17 @@ export function learn(ctx: Context, mind: Mind, l: Learning, t: number): Evidenc
   mind.state.evidence.push(ev);
   mind.index(ev);
   if (ev.certainty === 'confirmed') settle(ctx, mind, ev, t);
-  judge(ctx, mind, ev, t);
+  const w = heldWeight(ctx, mind, ev, t);
+  judge(ctx, mind, ev, w, t);
+  appraise(ctx, mind, ev, w, t);
   return ev;
+}
+
+/** How much a piece just taken in counts for judging and feeling: as sure as it was seen, hearsay less, and only as far as the teller is believed. */
+function heldWeight(ctx: Context, mind: Mind, ev: Evidence, t: number): number {
+  return ev.certainty === 'confirmed'
+    ? ev.confidence
+    : ev.confidence * ctx.config.hearsayWeight * (ev.source.speaker ? credence(ctx, mind, ev.source.speaker, t) : 1);
 }
 
 /** Past capacity, the weakest memory goes: forgotten ones first, then the faintest and least salient. */
@@ -184,7 +194,7 @@ const JUDGED_KEPT = 1024;
  * round. Hearsay counts `hearsayWeight` of what was seen, and only as far as the teller is believed. One deed is
  * judged once, however many times it is heard.
  */
-function judge(ctx: Context, mind: Mind, ev: Evidence, t: number): void {
+function judge(ctx: Context, mind: Mind, ev: Evidence, w: number, t: number): void {
   const spec = ctx.schema[ev.atom.predicate];
   const j = spec.judgement;
   if (!j || ev.atom.polarity === false) return;
@@ -195,10 +205,6 @@ function judge(ctx: Context, mind: Mind, ev: Evidence, t: number): void {
   if (marks.includes(mark)) return;
   marks.push(mark);
   if (marks.length > JUDGED_KEPT) marks.splice(0, marks.length - JUDGED_KEPT);
-  const w =
-    ev.certainty === 'confirmed'
-      ? ev.confidence
-      : ev.confidence * ctx.config.hearsayWeight * (ev.source.speaker ? credence(ctx, mind, ev.source.speaker, t) : 1);
   const patient = spec.patient ? String(ev.atom.args[spec.patient]) : undefined;
   let forLiking = 1;
   let forOthers = 1;
