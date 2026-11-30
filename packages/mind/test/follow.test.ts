@@ -12,7 +12,7 @@ import { TOWN, VILLAGE, expand, makeTown, play, schedule } from './town';
 const SEED = 20261130;
 const DAYS = 6;
 const END = DAYS * 1440;
-const PINNED = 1904116197;
+const PINNED = 3383847555;
 
 function runNear(config = {}): Community {
   // Near tier: every few minutes everyone's beliefs, memories and relations are read, and forgetting is tidied.
@@ -21,7 +21,7 @@ function runNear(config = {}): Community {
   let i = 0;
   for (let t = 0; t <= END; t++) {
     while (i < events.length && events[i].t <= t) events[i++].run(c);
-    if (t % 15 === 0) for (const id of [...TOWN, ...VILLAGE]) c.beliefs(id, undefined, t), c.recall(id, { entities: ['smith'] }, t), c.relations(id, t);
+    if (t % 15 === 0) for (const id of [...TOWN, ...VILLAGE]) c.beliefs(id, undefined, t), c.recall(id, { entities: ['smith'] }, t), c.relations(id, t), c.affect(id, t), c.expression(id, t);
     if (t % 240 === 0) c.advance(t);
   }
   return c;

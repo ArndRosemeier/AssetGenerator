@@ -15,6 +15,7 @@ import { Rng, clamp, deriveSeed } from '@futuremagic/core';
 import { type Atom, cloneAtom, entitiesOf } from './atoms';
 import { halving } from './fade';
 import { type Belief, alive, confidenceAt, learn, rehearseEvidence, resolve, strengthAt } from './knowledge';
+import { moodAt } from './affect';
 import { familiarity, feeling } from './relations';
 import type { Context, Evidence, Mind } from './state';
 
@@ -139,7 +140,8 @@ export function tell(
 
 /**
  * A talk of `minutes` between two people: turns go to the more talkative more often (one with nothing to tell asks
- * instead); on each turn the speaker may pass on news, chosen among the best few with seeded variety.
+ * instead); on each turn the speaker may pass on news, more readily in a good mood, chosen among the best few with
+ * seeded variety.
  */
 export function converse(
   ctx: Context,
@@ -170,7 +172,8 @@ export function converse(
       0.5 * s.state.dispositions.talkativeness +
         0.3 * l.state.dispositions.inquisitiveness +
         0.35 * Math.max(0, feeling(ctx, s, l.id, 'liking', t)) +
-        0.2 * familiarity(s, l.id, t),
+        0.2 * familiarity(s, l.id, t) +
+        0.15 * moodAt(s, t).pleasure,
       0,
       0.95,
     );
