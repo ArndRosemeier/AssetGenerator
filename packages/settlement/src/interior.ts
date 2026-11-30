@@ -1141,10 +1141,24 @@ export function drawFixture(o: Out, f: InteriorFixture, H: number): void {
         if (toward === 'nb') o.quad([[f.a - 0.4, y0, b0 - m], [f.a + 0.4, y0, b0 - m], [f.a + 0.4, y1, b0 - m], [f.a - 0.4, y1, b0 - m]], [0, 0, -1], [[0, 0], [1, 0], [1, 1], [0, 1]], BuildingMat.Slate, [30, 24, 20]);
       }
       break;
-    case 'anvil':
-      o.box(f.a - 0.18, f.a + 0.18, 0, 0.55, f.b - 0.18, f.b + 0.18, BuildingMat.Oak, DARK);
-      o.box(a0, a1, 0.55, f.h, b0, b1, BuildingMat.Slate, IRON);
+    case 'anvil': {
+      // An iron anvil on an oak stump: a broad foot, a waist, the flat face along the long side and a horn stepping
+      // to a point at one end (a block of iron reads as a crate).
+      const along = f.w >= f.d, L = Math.max(f.w, f.d), S = Math.min(f.w, f.d), top = Math.max(0.7, f.h);
+      const part = (l0: number, l1: number, y0: number, y1: number, s: number, m: BuildingMat, c: RGB) =>
+        along ? o.box(f.a + l0, f.a + l1, y0, y1, f.b - s, f.b + s, m, c) : o.box(f.a - s, f.a + s, y0, y1, f.b + l0, f.b + l1, m, c);
+      const stump = Math.min(0.2, S / 2), face = L * 0.32, y = top - 0.24;
+      part(-stump, stump, 0, y, stump, BuildingMat.Oak, DARK);
+      part(-face * 0.8, face * 0.8, y, y + 0.05, Math.min(0.16, S / 2), BuildingMat.Slate, IRON);
+      part(-face * 0.45, face * 0.45, y + 0.05, y + 0.13, 0.07, BuildingMat.Slate, IRON);
+      part(-face, face, y + 0.13, top, 0.09, BuildingMat.Slate, IRON);
+      // The horn: three steps narrowing from the face's end.
+      for (let i = 0; i < 3; i++) {
+        const l0 = face + i * 0.06, k = 1 - (i + 1) * 0.25;
+        part(l0, l0 + 0.06, top - 0.1 * k - 0.02, top - 0.02, 0.08 * k, BuildingMat.Slate, IRON);
+      }
       break;
+    }
     case 'hatch':
       // (The lid drawn apart: interiorMesh draws the shaft instead, hatchShaft.)
       hatchLid(o, f);
