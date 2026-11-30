@@ -1,0 +1,11 @@
+{
+  "name": "@futuremagic/mind",
+  "version": "0.1.0",
+  "description": "What a person in a game world knows, remembers and feels about others: beliefs with sources, fading memory, relationships and word passed from person to person. Seeded, pure, runs in workers.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT"
+}
