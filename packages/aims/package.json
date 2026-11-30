@@ -1,0 +1,11 @@
+{
+  "name": "@futuremagic/aims",
+  "version": "0.1.0",
+  "description": "What a person in a game world sets out to do: needs, goals scored by utility, multi-step plans (HTN), a day at the places the world offers, and reactions that interrupt it and resume. Seeded, pure, runs in workers.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT"
+}

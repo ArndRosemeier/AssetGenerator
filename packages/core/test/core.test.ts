@@ -67,3 +67,19 @@ test('cellular results name the second nearest cell, and cellBorder is the exact
   const r3 = cellular3(4, 1.3, 2.7, -0.4);
   assert.ok(Math.abs(Math.hypot(r3.px2 - 1.3, r3.py2 - 2.7, r3.pz2 + 0.4) - r3.f2) < 1e-9);
 });
+
+test('exact powers and logarithms match Math to 1e-12 and pin their bits', async () => {
+  const { exactLog2, exactPow, exactExp, exactExp2 } = await import('../src/index');
+  for (let i = 1; i <= 2000; i++) {
+    const x = i * 0.0137;
+    assert.ok(Math.abs(exactLog2(x) - Math.log2(x)) <= 1e-12 * Math.max(1, Math.abs(Math.log2(x))), `log2 ${x}`);
+    assert.ok(Math.abs(exactPow(x, 1.7) - x ** 1.7) <= 1e-11 * x ** 1.7, `pow ${x}`);
+    assert.ok(Math.abs(exactExp(-x) - Math.exp(-x)) <= 1e-11 * Math.exp(-x), `exp ${x}`);
+  }
+  assert.equal(exactLog2(8), 3);
+  assert.equal(exactExp2(3), 8);
+  assert.equal(exactPow(0, 2), 0);
+  // Pinned: utility curves in saved games read these.
+  assert.equal(exactLog2(0.3), -1.736965594166206);
+  assert.equal(exactPow(0.5, 2.5), 0.17677669529700987);
+});

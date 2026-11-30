@@ -26,7 +26,7 @@ evidence when asked, and can be late, partial or wrong. That is what keeps a gua
 ## Same mind in every tier
 
 Everything that changes with time alone (fading, cooling, forgetting, a mood settling) is stored as a value at its last touch plus a
-half-life and read in closed form; `halving` (2^-x) uses only additions and multiplications, so it gives the same bits
+half-life and read in closed form; `halving` (2^-x, from `@futuremagic/core`) uses only additions and multiplications, so it gives the same bits
 in every engine. Reading never changes a mind. Every random draw is seeded by who, what and when, not by call order.
 So a person looked at every minute, one left alone and one saved and restored along the way end **identical**: the
 follow test (`test/follow.test.ts`) runs six days of a small town (traits, feelings and all) all three ways and compares the snapshots byte for
@@ -73,5 +73,6 @@ game hands beliefs to a conversation with `conversationFacts` and takes what was
 
 ## Not here yet
 
-Needs, goals and plans (which will multiply their considerations by `leanings`), inference from rules, lies told
-on purpose, traits that change over a life. Each comes in its own step of Adventron's plan, on top of this.
+Inference from rules, lies told
+on purpose, traits that change over a life. Each comes in its own step of Adventron's plan, on top of this. Needs, goals and plans, which multiply their
+considerations by `leanings`, are `@futuremagic/aims`.
