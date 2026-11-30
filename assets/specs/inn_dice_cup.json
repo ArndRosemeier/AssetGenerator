@@ -1,0 +1,313 @@
+{
+ "spec_version": 1,
+ "id": "inn_dice_cup",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "group": [
+     {
+      "lathe": {
+       "profile": [
+        [
+         0,
+         0
+        ],
+        [
+         0.032,
+         0.0
+        ],
+        [
+         0.034,
+         0.004
+        ],
+        [
+         0.036,
+         0.09
+        ],
+        [
+         0.038,
+         0.095
+        ],
+        [
+         0.034,
+         0.095
+        ],
+        [
+         0.032,
+         0.09
+        ],
+        [
+         0.03,
+         0.006
+        ],
+        [
+         0,
+         0.006
+        ]
+       ]
+      },
+      "slot": "cup",
+      "segments": 24
+     }
+    ],
+    "rotate": [
+     90,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0.05,
+     0.038
+    ]
+   },
+   {
+    "group": [
+     {
+      "box": {
+       "size": [
+        0.016,
+        0.016,
+        0.016
+       ]
+      },
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "slot": "bone",
+      "bevel": true
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        0.007600000000000001
+       ],
+       "radius": 0.0016
+      },
+      "slot": "pip",
+      "segments": 6
+     }
+    ],
+    "rotate": [
+     0,
+     0,
+     15
+    ],
+    "at": [
+     0.0,
+     -0.08,
+     0.008
+    ]
+   },
+   {
+    "group": [
+     {
+      "box": {
+       "size": [
+        0.016,
+        0.016,
+        0.016
+       ]
+      },
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "slot": "bone",
+      "bevel": true
+     },
+     {
+      "sphere": {
+       "centre": [
+        -0.004,
+        -0.004,
+        0.007600000000000001
+       ],
+       "radius": 0.0016
+      },
+      "slot": "pip",
+      "segments": 6
+     },
+     {
+      "sphere": {
+       "centre": [
+        0.004,
+        0.004,
+        0.007600000000000001
+       ],
+       "radius": 0.0016
+      },
+      "slot": "pip",
+      "segments": 6
+     }
+    ],
+    "rotate": [
+     0,
+     0,
+     -30
+    ],
+    "at": [
+     0.035,
+     -0.11,
+     0.008
+    ]
+   },
+   {
+    "group": [
+     {
+      "box": {
+       "size": [
+        0.016,
+        0.016,
+        0.016
+       ]
+      },
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "slot": "bone",
+      "bevel": true
+     },
+     {
+      "sphere": {
+       "centre": [
+        -0.004,
+        -0.004,
+        0.007600000000000001
+       ],
+       "radius": 0.0016
+      },
+      "slot": "pip",
+      "segments": 6
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        0.007600000000000001
+       ],
+       "radius": 0.0016
+      },
+      "slot": "pip",
+      "segments": 6
+     },
+     {
+      "sphere": {
+       "centre": [
+        0.004,
+        0.004,
+        0.007600000000000001
+       ],
+       "radius": 0.0016
+      },
+      "slot": "pip",
+      "segments": 6
+     }
+    ],
+    "rotate": [
+     0,
+     0,
+     40
+    ],
+    "at": [
+     -0.03,
+     -0.12,
+     0.008
+    ]
+   }
+  ],
+  "bevel": 0.0015
+ },
+ "materials": {
+  "cup": {
+   "base_color": [
+    0.13,
+    0.07,
+    0.035,
+    1
+   ],
+   "roughness": 0.62,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.07150000000000001,
+        0.038500000000000006,
+        0.019250000000000003
+       ],
+       "scale": 16,
+       "coverage": 0.4,
+       "contrast": 2.5,
+       "amount": 0.7
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.247,
+        0.133,
+        0.0665
+       ],
+       "radius": 0.005,
+       "breakup": 0.5,
+       "amount": 0.7,
+       "roughness": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "bone": {
+   "base_color": [
+    0.78,
+    0.72,
+    0.58,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "cavities": {
+       "color": [
+        0.4,
+        0.33,
+        0.22
+       ],
+       "radius": 0.003
+      }
+     }
+    ]
+   }
+  },
+  "pip": {
+   "base_color": [
+    0.03,
+    0.02,
+    0.015,
+    1
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.2
+ }
+}

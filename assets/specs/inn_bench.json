@@ -1,0 +1,536 @@
+{
+ "spec_version": 1,
+ "id": "inn_bench",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "sheet": {
+     "size": [
+      1.9,
+      0.3
+     ],
+     "thickness": 0.04999999999999999,
+     "divisions": [
+      38,
+      6
+     ]
+    },
+    "rotate": [
+     90,
+     0,
+     0
+    ],
+    "at": [
+     0.0,
+     0.0,
+     0.42500000000000004
+    ],
+    "slot": "seat"
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.72,
+      -0.06,
+      0.42000000000000004
+     ],
+     "b": [
+      -0.78,
+      -0.15,
+      0.0
+     ],
+     "radius": 0.024
+    },
+    "slot": "oak",
+    "segments": 8
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.72,
+      0.06,
+      0.42000000000000004
+     ],
+     "b": [
+      -0.78,
+      0.15,
+      0.0
+     ],
+     "radius": 0.024
+    },
+    "slot": "oak",
+    "segments": 8
+   },
+   {
+    "box": {
+     "lower": [
+      -0.77,
+      -0.1,
+      0.37
+     ],
+     "upper": [
+      -0.6699999999999999,
+      0.1,
+      0.4
+     ]
+    },
+    "slot": "oak_dark"
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.72,
+      -0.06,
+      0.448
+     ],
+     "b": [
+      -0.72,
+      -0.06,
+      0.4515
+     ],
+     "radius": 0.024
+    },
+    "slot": "endgrain",
+    "segments": 8
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.72,
+      0.06,
+      0.448
+     ],
+     "b": [
+      -0.72,
+      0.06,
+      0.4515
+     ],
+     "radius": 0.024
+    },
+    "slot": "endgrain",
+    "segments": 8
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.72,
+      -0.06,
+      0.42000000000000004
+     ],
+     "b": [
+      0.78,
+      -0.15,
+      0.0
+     ],
+     "radius": 0.024
+    },
+    "slot": "oak",
+    "segments": 8
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.72,
+      0.06,
+      0.42000000000000004
+     ],
+     "b": [
+      0.78,
+      0.15,
+      0.0
+     ],
+     "radius": 0.024
+    },
+    "slot": "oak",
+    "segments": 8
+   },
+   {
+    "box": {
+     "lower": [
+      0.6699999999999999,
+      -0.1,
+      0.37
+     ],
+     "upper": [
+      0.77,
+      0.1,
+      0.4
+     ]
+    },
+    "slot": "oak_dark"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.72,
+      -0.06,
+      0.448
+     ],
+     "b": [
+      0.72,
+      -0.06,
+      0.4515
+     ],
+     "radius": 0.024
+    },
+    "slot": "endgrain",
+    "segments": 8
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.72,
+      0.06,
+      0.448
+     ],
+     "b": [
+      0.72,
+      0.06,
+      0.4515
+     ],
+     "radius": 0.024
+    },
+    "slot": "endgrain",
+    "segments": 8
+   }
+  ],
+  "bevel": 0.003
+ },
+ "materials": {
+  "seat": {
+   "base_color": [
+    0.2,
+    0.12,
+    0.065,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.11,
+        0.065,
+        0.035
+       ],
+       "axis": "y",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 41
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.27,
+        0.17,
+        0.09
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 44
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.08,
+        0.05,
+        0.03
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        6,
+        1,
+        1
+       ],
+       "seed": 46
+      }
+     },
+     {
+      "spots": {
+       "color": [
+        0.05,
+        0.03,
+        0.015
+       ],
+       "size": 0.1,
+       "spacing": 0.17,
+       "density": 0.18,
+       "softness": 0.75,
+       "amount": 0.55,
+       "seed": 48,
+       "roughness": 0.45
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.06,
+        0.035,
+        0.02
+       ],
+       "scale": 9,
+       "coverage": 0.054,
+       "contrast": 3,
+       "amount": 0.5,
+       "seed": 50,
+       "roughness": 0.5
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.36,
+        0.25,
+        0.15
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 1.0,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "oak": {
+   "base_color": [
+    0.2,
+    0.12,
+    0.065,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.11,
+        0.065,
+        0.035
+       ],
+       "axis": "y",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 42
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.27,
+        0.17,
+        0.09
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 45
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.08,
+        0.05,
+        0.03
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        6,
+        1,
+        1
+       ],
+       "seed": 47
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.36,
+        0.25,
+        0.15
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 0.6,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "oak_dark": {
+   "base_color": [
+    0.14,
+    0.084,
+    0.0455,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.077,
+        0.0455,
+        0.0245
+       ],
+       "axis": "y",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 43
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.189,
+        0.119,
+        0.063
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 46
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.056,
+        0.035,
+        0.021
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        6,
+        1,
+        1
+       ],
+       "seed": 48
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.252,
+        0.175,
+        0.105
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 0.6,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "endgrain": {
+   "base_color": [
+    0.12,
+    0.072,
+    0.039,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.066,
+        0.039,
+        0.021
+       ],
+       "axis": "y",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 44
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.162,
+        0.102,
+        0.054
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 47
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.048,
+        0.03,
+        0.018
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        6,
+        1,
+        1
+       ],
+       "seed": 49
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.216,
+        0.15,
+        0.09
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 0.6,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 8000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.0
+ }
+}

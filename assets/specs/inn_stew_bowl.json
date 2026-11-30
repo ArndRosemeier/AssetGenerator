@@ -1,0 +1,408 @@
+{
+ "spec_version": 1,
+ "id": "inn_stew_bowl",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       0.04,
+       0.0
+      ],
+      [
+       0.045,
+       0.004
+      ],
+      [
+       0.07,
+       0.03
+      ],
+      [
+       0.082,
+       0.055
+      ],
+      [
+       0.084,
+       0.06
+      ],
+      [
+       0.078,
+       0.06
+      ],
+      [
+       0.076,
+       0.055
+      ],
+      [
+       0.064,
+       0.03
+      ],
+      [
+       0.039,
+       0.012
+      ],
+      [
+       0,
+       0.012
+      ]
+     ]
+    },
+    "slot": "bowl",
+    "segments": 36
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0,
+       0.04
+      ],
+      [
+       0.068,
+       0.04
+      ],
+      [
+       0.07,
+       0.042
+      ],
+      [
+       0,
+       0.043
+      ]
+     ]
+    },
+    "slot": "stew",
+    "segments": 32
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.02,
+      0.01,
+      0.042
+     ],
+     "radius": 0.009
+    },
+    "slot": "meat",
+    "segments": 8
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.025,
+      0.02,
+      0.042
+     ],
+     "radius": 0.008
+    },
+    "slot": "veg",
+    "segments": 8
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.0,
+      -0.03,
+      0.042
+     ],
+     "radius": 0.01
+    },
+    "slot": "meat",
+    "segments": 8
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.03,
+      -0.015,
+      0.042
+     ],
+     "radius": 0.007
+    },
+    "slot": "veg",
+    "segments": 8
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.035,
+      -0.02,
+      0.042
+     ],
+     "radius": 0.006
+    },
+    "slot": "veg",
+    "segments": 8
+   },
+   {
+    "group": [
+     {
+      "lathe": {
+       "profile": [
+        [
+         0,
+         0.0
+        ],
+        [
+         0.016,
+         0.004
+        ],
+        [
+         0.02,
+         0.01
+        ],
+        [
+         0,
+         0.007
+        ]
+       ]
+      },
+      "slot": "spoon",
+      "segments": 16,
+      "scale": [
+       1.4,
+       1,
+       1
+      ]
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.02,
+        0,
+        0.008
+       ],
+       "b": [
+        0.16,
+        0,
+        0.022
+       ],
+       "radius": 0.0045,
+       "radius_b": 0.006
+      },
+      "slot": "spoon",
+      "segments": 8
+     }
+    ],
+    "rotate": [
+     0,
+     -14,
+     30
+    ],
+    "at": [
+     0.01,
+     0.0,
+     0.04
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "bowl": {
+   "base_color": [
+    0.25,
+    0.15,
+    0.0813,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.1375,
+        0.0813,
+        0.0438
+       ],
+       "axis": "y",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 111
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.3375,
+        0.2125,
+        0.1125
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 114
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.1,
+        0.0625,
+        0.0375
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        6,
+        1,
+        1
+       ],
+       "seed": 116
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.45,
+        0.3125,
+        0.1875
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 0.7,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "stew": {
+   "base_color": [
+    0.2,
+    0.09,
+    0.03,
+    1
+   ],
+   "roughness": 0.25,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.32,
+        0.16,
+        0.05
+       ],
+       "scale": 40,
+       "coverage": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "veg": {
+   "base_color": [
+    0.55,
+    0.3,
+    0.06,
+    1
+   ],
+   "roughness": 0.4,
+   "metallic": 0.0
+  },
+  "meat": {
+   "base_color": [
+    0.23,
+    0.08,
+    0.04,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  "spoon": {
+   "base_color": [
+    0.26,
+    0.156,
+    0.0845,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.143,
+        0.0845,
+        0.0455
+       ],
+       "axis": "y",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 112
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.351,
+        0.221,
+        0.117
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 115
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.104,
+        0.065,
+        0.039
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        6,
+        1,
+        1
+       ],
+       "seed": 117
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.468,
+        0.325,
+        0.195
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 0.6,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 8000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.3
+ }
+}

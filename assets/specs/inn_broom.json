@@ -1,0 +1,235 @@
+{
+ "spec_version": 1,
+ "id": "inn_broom",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "group": [
+     {
+      "lathe": {
+       "profile": [
+        [
+         0,
+         0
+        ],
+        [
+         0.06,
+         0.0
+        ],
+        [
+         0.07,
+         0.08
+        ],
+        [
+         0.05,
+         0.25
+        ],
+        [
+         0.02,
+         0.32
+        ],
+        [
+         0.012,
+         0.34
+        ],
+        [
+         0,
+         0.34
+        ]
+       ]
+      },
+      "slot": "straw",
+      "segments": 24,
+      "scale": [
+       1.25,
+       0.6,
+       1
+      ]
+     },
+     {
+      "torus": {
+       "centre": [
+        0,
+        0,
+        0.27
+       ],
+       "radius": 0.03,
+       "thickness": 0.004,
+       "axis": "z"
+      },
+      "slot": "twine"
+     },
+     {
+      "torus": {
+       "centre": [
+        0,
+        0,
+        0.21
+       ],
+       "radius": 0.042,
+       "thickness": 0.004,
+       "axis": "z"
+      },
+      "slot": "twine"
+     },
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        0.3
+       ],
+       "b": [
+        0,
+        0,
+        1.35
+       ],
+       "radius": 0.014
+      },
+      "slot": "handle",
+      "segments": 12
+     }
+    ],
+    "rotate": [
+     -12,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "straw": {
+   "base_color": [
+    0.55,
+    0.42,
+    0.2,
+    1
+   ],
+   "roughness": 0.95,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.35,
+        0.25,
+        0.1
+       ],
+       "axis": "x",
+       "spacing": 0.006,
+       "warp": 0.5,
+       "sharpness": 3
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.2,
+        0.15,
+        0.08
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.1,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "twine": {
+   "base_color": [
+    0.3,
+    0.22,
+    0.12,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0
+  },
+  "handle": {
+   "base_color": [
+    0.24,
+    0.144,
+    0.078,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.132,
+        0.078,
+        0.042
+       ],
+       "axis": "x",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 121
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.324,
+        0.204,
+        0.108
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 124
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.096,
+        0.06,
+        0.036
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        1,
+        6,
+        1
+       ],
+       "seed": 126
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.432,
+        0.3,
+        0.18
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 1.0,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 1.5
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "place": [
+  {
+   "asset": "inn_floor_boards_worn",
+   "at": [
+    -2,
+    -2,
+    0.0
+   ]
+  },
+  {
+   "asset": "inn_floor_boards",
+   "at": [
+    -2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "asset": "inn_floor_boards",
+   "at": [
+    -2,
+    -4,
+    0.0
+   ]
+  },
+  {
+   "asset": "inn_floor_boards_worn",
+   "at": [
+    0,
+    -2,
+    0.0
+   ]
+  },
+  {
+   "asset": "inn_floor_boards",
+   "at": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "asset": "inn_floor_boards",
+   "at": [
+    0,
+    -4,
+    0.0
+   ]
+  },
+  {
+   "asset": "inn_bar_counter",
+   "at": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "asset": "inn_back_shelf",
+   "at": [
+    0,
+    1.35,
+    0.0
+   ]
+  },
+  {
+   "asset": "inn_keg_cradle",
+   "at": [
+    1.25,
+    0.75,
+    0
+   ],
+   "turn": 180
+  },
+  {
+   "asset": "inn_bar_stool",
+   "at": [
+    -1.0,
+    -0.68,
+    0
+   ],
+   "turn": 10
+  },
+  {
+   "asset": "inn_bar_stool",
+   "at": [
+    0.15,
+    -0.72,
+    0
+   ],
+   "turn": -25
+  },
+  {
+   "asset": "inn_bar_stool",
+   "at": [
+    1.05,
+    -0.62,
+    0
+   ],
+   "turn": 40
+  },
+  {
+   "asset": "inn_ledger",
+   "at": [
+    0.85,
+    0.08,
+    1.054
+   ],
+   "turn": -12
+  },
+  {
+   "asset": "inn_ale_mug_full",
+   "at": [
+    -0.55,
+    -0.12,
+    1.054
+   ]
+  },
+  {
+   "asset": "inn_ale_mug",
+   "at": [
+    -0.3,
+    -0.05,
+    1.054
+   ],
+   "turn": 130
+  },
+  {
+   "asset": "inn_tankard",
+   "at": [
+    0.2,
+    -0.16,
+    1.054
+   ],
+   "turn": 200
+  },
+  {
+   "asset": "inn_rag",
+   "at": [
+    -1.05,
+    0.08,
+    1.054
+   ],
+   "turn": 20
+  },
+  {
+   "asset": "inn_keys",
+   "at": [
+    1.28,
+    0.12,
+    1.054
+   ],
+   "turn": 35
+  },
+  {
+   "asset": "inn_coins",
+   "at": [
+    0.42,
+    0.06,
+    1.054
+   ],
+   "turn": -20
+  },
+  {
+   "asset": "inn_candlestick",
+   "at": [
+    1.35,
+    -0.12,
+    1.054
+   ]
+  },
+  {
+   "asset": "inn_tally_slate",
+   "at": [
+    -1.3,
+    0.12,
+    1.054
+   ],
+   "turn": 180
+  },
+  {
+   "asset": "inn_spill",
+   "at": [
+    -0.45,
+    -0.85,
+    0
+   ],
+   "turn": 15
+  },
+  {
+   "asset": "inn_trestle_table",
+   "at": [
+    0,
+    -2.7,
+    0
+   ]
+  },
+  {
+   "asset": "inn_bench",
+   "at": [
+    0,
+    -2.05,
+    0
+   ]
+  },
+  {
+   "asset": "inn_stool",
+   "at": [
+    0.7,
+    -3.3,
+    0
+   ],
+   "turn": 30
+  },
+  {
+   "asset": "inn_stool",
+   "at": [
+    -0.6,
+    -3.35,
+    0
+   ],
+   "turn": -20
+  },
+  {
+   "asset": "inn_trencher",
+   "at": [
+    -0.55,
+    -2.55,
+    0.764
+   ],
+   "turn": 10
+  },
+  {
+   "asset": "inn_stew_bowl",
+   "at": [
+    0.3,
+    -2.6,
+    0.764
+   ],
+   "turn": 70
+  },
+  {
+   "asset": "inn_jug",
+   "at": [
+    -0.05,
+    -2.85,
+    0.764
+   ]
+  },
+  {
+   "asset": "inn_wood_cup",
+   "at": [
+    0.55,
+    -2.8,
+    0.764
+   ]
+  },
+  {
+   "asset": "inn_dice_cup",
+   "at": [
+    0.8,
+    -2.55,
+    0.764
+   ],
+   "turn": -30
+  },
+  {
+   "asset": "inn_clay_pipe",
+   "at": [
+    -0.85,
+    -2.9,
+    0.764
+   ],
+   "turn": 60
+  },
+  {
+   "asset": "inn_bottle_wine",
+   "at": [
+    -0.25,
+    -3.0,
+    0.764
+   ]
+  },
+  {
+   "asset": "inn_candlestick",
+   "at": [
+    0.05,
+    -2.55,
+    0.764
+   ],
+   "turn": 90
+  },
+  {
+   "asset": "inn_cat_asleep",
+   "at": [
+    -1.5,
+    -1.6,
+    0
+   ],
+   "turn": 120
+  },
+  {
+   "asset": "inn_hat",
+   "at": [
+    -0.95,
+    -2.75,
+    0.764
+   ],
+   "turn": 30
+  }
+ ]
+}

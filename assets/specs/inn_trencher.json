@@ -1,0 +1,588 @@
+{
+ "spec_version": 1,
+ "id": "inn_trencher",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       0.11,
+       0
+      ],
+      [
+       0.12,
+       0.004
+      ],
+      [
+       0.122,
+       0.016
+      ],
+      [
+       0.116,
+       0.018
+      ],
+      [
+       0.1,
+       0.01
+      ],
+      [
+       0,
+       0.009
+      ]
+     ]
+    },
+    "slot": "plate",
+    "segments": 40
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.045
+      },
+      "slot": "crust",
+      "segments": 24
+     }
+    ],
+    "scale": [
+     1.0,
+     0.75,
+     0.6
+    ],
+    "at": [
+     -0.03,
+     0.02,
+     0.034
+    ]
+   },
+   {
+    "group": [
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        0
+       ],
+       "b": [
+        0.004,
+        0,
+        0
+       ],
+       "radius": 0.026
+      },
+      "slot": "crumb",
+      "segments": 20
+     }
+    ],
+    "scale": [
+     1,
+     0.75,
+     0.6
+    ],
+    "at": [
+     0.012,
+     0.02,
+     0.038
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.05,
+      -0.03,
+      0.0105
+     ],
+     "radius": 0.003
+    },
+    "slot": "crumb",
+    "segments": 6
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.06,
+      0.01,
+      0.0105
+     ],
+     "radius": 0.004
+    },
+    "slot": "crumb",
+    "segments": 6
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.03,
+      -0.06,
+      0.0105
+     ],
+     "radius": 0.005
+    },
+    "slot": "crumb",
+    "segments": 6
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.06,
+      -0.05,
+      0.0105
+     ],
+     "radius": 0.003
+    },
+    "slot": "crumb",
+    "segments": 6
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.07,
+      -0.05,
+      0.0105
+     ],
+     "radius": 0.004
+    },
+    "slot": "crumb",
+    "segments": 6
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.02,
+      0.07,
+      0.0105
+     ],
+     "radius": 0.005
+    },
+    "slot": "crumb",
+    "segments": 6
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.08,
+      0.04,
+      0.0105
+     ],
+     "radius": 0.003
+    },
+    "slot": "crumb",
+    "segments": 6
+   },
+   {
+    "extrude": {
+     "outline": [
+      [
+       0,
+       0
+      ],
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.0,
+       0.03
+      ]
+     ],
+     "height": 0.02
+    },
+    "slot": "cheese",
+    "at": [
+     0.02,
+     -0.05,
+     0.009
+    ]
+   },
+   {
+    "group": [
+     {
+      "extrude": {
+       "outline": [
+        [
+         0,
+         -0.007
+        ],
+        [
+         0.1,
+         -0.009
+        ],
+        [
+         0.12,
+         0.0
+        ],
+        [
+         0.1,
+         0.006
+        ],
+        [
+         0,
+         0.007
+        ]
+       ],
+       "height": 0.0018
+      },
+      "slot": "steel"
+     },
+     {
+      "cylinder": {
+       "a": [
+        -0.002,
+        0,
+        0.001
+       ],
+       "b": [
+        -0.085,
+        0,
+        0.001
+       ],
+       "radius": 0.008,
+       "radius_b": 0.0075
+      },
+      "slot": "handle",
+      "segments": 10
+     }
+    ],
+    "rotate": [
+     0,
+     -4,
+     25
+    ],
+    "at": [
+     0.04,
+     0.06,
+     0.019
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "plate": {
+   "base_color": [
+    0.24,
+    0.144,
+    0.078,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.132,
+        0.078,
+        0.042
+       ],
+       "axis": "y",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 101
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.324,
+        0.204,
+        0.108
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 104
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.096,
+        0.06,
+        0.036
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        6,
+        1,
+        1
+       ],
+       "seed": 106
+      }
+     },
+     {
+      "spots": {
+       "color": [
+        0.05,
+        0.03,
+        0.015
+       ],
+       "size": 0.1,
+       "spacing": 0.17,
+       "density": 0.48,
+       "softness": 0.75,
+       "amount": 0.55,
+       "seed": 108,
+       "roughness": 0.45
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.06,
+        0.035,
+        0.02
+       ],
+       "scale": 9,
+       "coverage": 0.144,
+       "contrast": 3,
+       "amount": 0.5,
+       "seed": 110,
+       "roughness": 0.5
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.432,
+        0.3,
+        0.18
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 0.8,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "crust": {
+   "base_color": [
+    0.4,
+    0.19,
+    0.06,
+    1
+   ],
+   "roughness": 0.8,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.22,
+        0.1,
+        0.03
+       ],
+       "scale": 40,
+       "coverage": 0.4
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.25,
+        0.11,
+        0.03
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 40
+      }
+     }
+    ]
+   }
+  },
+  "crumb": {
+   "base_color": [
+    0.72,
+    0.58,
+    0.36,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "spots": {
+       "color": [
+        0.55,
+        0.42,
+        0.24
+       ],
+       "size": 0.003,
+       "spacing": 0.005
+      }
+     }
+    ]
+   }
+  },
+  "cheese": {
+   "base_color": [
+    0.75,
+    0.55,
+    0.2,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "edges": {
+       "color": [
+        0.5,
+        0.3,
+        0.1
+       ],
+       "radius": 0.004
+      }
+     }
+    ]
+   }
+  },
+  "steel": {
+   "base_color": [
+    0.055,
+    0.05,
+    0.045,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.6,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.17,
+        0.075,
+        0.03
+       ],
+       "scale": 25,
+       "coverage": 0.2,
+       "contrast": 3,
+       "roughness": 0.95
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.24,
+        0.23,
+        0.21
+       ],
+       "radius": 0.004,
+       "breakup": 0.5,
+       "amount": 0.7,
+       "roughness": 0.35
+      }
+     }
+    ]
+   }
+  },
+  "handle": {
+   "base_color": [
+    0.12,
+    0.072,
+    0.039,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.066,
+        0.039,
+        0.021
+       ],
+       "axis": "y",
+       "spacing": 0.022,
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.55,
+       "seed": 102
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.162,
+        0.102,
+        0.054
+       ],
+       "scale": 5,
+       "coverage": 0.4,
+       "amount": 0.5,
+       "seed": 105
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.048,
+        0.03,
+        0.018
+       ],
+       "scale": 14,
+       "coverage": 0.25,
+       "contrast": 3,
+       "amount": 0.4,
+       "stretch": [
+        6,
+        1,
+        1
+       ],
+       "seed": 107
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.216,
+        0.15,
+        0.09
+       ],
+       "radius": 0.01,
+       "breakup": 0.55,
+       "amount": 0.6,
+       "roughness": 0.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 8000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.3
+ }
+}

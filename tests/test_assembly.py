@@ -109,6 +109,19 @@ class AssemblyTests(unittest.TestCase):
                 if volume is not None:
                     self.assertAlmostEqual(got / volume, 1.0, delta=tolerance + 1e-6)
 
+    def test_every_face_is_a_triangle_or_a_quad(self) -> None:
+        # Tangent frames (normal maps, patterned slots) are only computed on tris and quads: tube
+        # caps and extruded outlines (concave ones too) come in triangles.
+        nodes = [
+            {"tube": {"path": [[0, 0, 0], [0.1, 0, 0.1], [0.2, 0, 0]], "radius": 0.01}},
+            {"extrude": {"outline": [[0, 0], [0.1, 0], [0.1, 0.1], [0.05, 0.03], [0.02, 0.09], [0, 0.1]], "height": 0.01}},
+        ]
+        for node in nodes:
+            with self.subTest(shape=next(iter(node))):
+                ((shell, _, _, _),) = build_pieces([{**node, "slot": "iron"}], {}, "p")
+                self.assertGreater(_closed_outward(self, shell), 0)
+                self.assertLessEqual(max(len(f) for f in shell[1]), 4)
+
     def test_placing_repeating_and_mirroring(self) -> None:
         post = {"box": {"size": [0.02, 0.02, 0.3]}, "at": [0.1, 0, 0.15], "slot": "iron"}
         around = build_pieces([{**post, "repeat": {"around": 4, "start": 45}}], {}, "p")

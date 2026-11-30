@@ -1,0 +1,248 @@
+{
+ "spec_version": 1,
+ "id": "inn_ale_mug",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       0.036,
+       0.0
+      ],
+      [
+       0.04,
+       0.004
+      ],
+      [
+       0.041,
+       0.02
+      ],
+      [
+       0.043,
+       0.06
+      ],
+      [
+       0.042,
+       0.1
+      ],
+      [
+       0.04,
+       0.118
+      ],
+      [
+       0.041,
+       0.122
+      ],
+      [
+       0.035,
+       0.122
+      ],
+      [
+       0.034,
+       0.118
+      ],
+      [
+       0.036,
+       0.1
+      ],
+      [
+       0.037,
+       0.06
+      ],
+      [
+       0.035,
+       0.02
+      ],
+      [
+       0.034,
+       0.01
+      ],
+      [
+       0,
+       0.01
+      ]
+     ]
+    },
+    "slot": "glaze",
+    "segments": 32
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.04,
+       0,
+       0.095
+      ],
+      [
+       0.07,
+       0,
+       0.09
+      ],
+      [
+       0.075,
+       0,
+       0.055
+      ],
+      [
+       0.066,
+       0,
+       0.03
+      ],
+      [
+       0.041,
+       0,
+       0.026
+      ]
+     ],
+     "radius": 0.008
+    },
+    "slot": "glaze"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.088
+     ],
+     "radius": 0.0425,
+     "thickness": 0.0022,
+     "axis": "z"
+    },
+    "slot": "glaze",
+    "segments": 48
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.03
+     ],
+     "radius": 0.0415,
+     "thickness": 0.0018,
+     "axis": "z"
+    },
+    "slot": "glaze",
+    "segments": 48
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      0.0105
+     ],
+     "b": [
+      0,
+      0,
+      0.012
+     ],
+     "radius": 0.03
+    },
+    "slot": "dregs",
+    "segments": 20
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.034,
+       -0.01,
+       0.112
+      ],
+      [
+       0.035,
+       -0.006,
+       0.08
+      ],
+      [
+       0.036,
+       0.0,
+       0.05
+      ]
+     ],
+     "radius": 0.0016
+    },
+    "slot": "dregs"
+   }
+  ]
+ },
+ "materials": {
+  "glaze": {
+   "base_color": [
+    0.26,
+    0.15,
+    0.07,
+    1
+   ],
+   "roughness": 0.35,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.195,
+        0.11249999999999999,
+        0.052500000000000005
+       ],
+       "scale": 20,
+       "coverage": 0.4,
+       "amount": 0.6
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.55,
+        0.42,
+        0.28
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.03,
+       "breakup": 0.6,
+       "roughness": 0.85
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.364,
+        0.21,
+        0.098
+       ],
+       "radius": 0.003,
+       "amount": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "dregs": {
+   "base_color": [
+    0.12,
+    0.06,
+    0.02,
+    1
+   ],
+   "roughness": 0.2,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.2
+ }
+}
