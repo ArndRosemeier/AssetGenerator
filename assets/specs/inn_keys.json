@@ -1,0 +1,267 @@
+{
+ "spec_version": 1,
+ "id": "inn_keys",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.004
+     ],
+     "radius": 0.04,
+     "thickness": 0.004,
+     "axis": "z"
+    },
+    "slot": "iron",
+    "segments": 40
+   },
+   {
+    "group": [
+     {
+      "torus": {
+       "centre": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.014,
+       "thickness": 0.003,
+       "axis": "z"
+      },
+      "slot": "iron",
+      "segments": 24
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.014,
+        0,
+        0
+       ],
+       "b": [
+        0.104,
+        0,
+        0
+       ],
+       "radius": 0.0035
+      },
+      "slot": "iron",
+      "segments": 10
+     },
+     {
+      "box": {
+       "size": [
+        0.016,
+        0.018,
+        0.004
+       ]
+      },
+      "at": [
+       0.096,
+       -0.011,
+       0
+      ],
+      "slot": "iron"
+     },
+     {
+      "box": {
+       "size": [
+        0.004,
+        0.01,
+        0.004
+       ]
+      },
+      "at": [
+       0.08199999999999999,
+       -0.008,
+       0
+      ],
+      "slot": "iron"
+     }
+    ],
+    "rotate": [
+     0,
+     0,
+     -20
+    ],
+    "at": [
+     0.048864016280867235,
+     -0.017785047452934775,
+     0.0035
+    ]
+   },
+   {
+    "group": [
+     {
+      "torus": {
+       "centre": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.014,
+       "thickness": 0.003,
+       "axis": "z"
+      },
+      "slot": "iron",
+      "segments": 24
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.014,
+        0,
+        0
+       ],
+       "b": [
+        0.089,
+        0,
+        0
+       ],
+       "radius": 0.0035
+      },
+      "slot": "iron",
+      "segments": 10
+     },
+     {
+      "box": {
+       "size": [
+        0.016,
+        0.018,
+        0.004
+       ]
+      },
+      "at": [
+       0.08099999999999999,
+       -0.011,
+       0
+      ],
+      "slot": "iron"
+     }
+    ],
+    "rotate": [
+     0,
+     0,
+     15
+    ],
+    "at": [
+     0.050228142967031555,
+     0.01345859034533108,
+     0.0035
+    ]
+   },
+   {
+    "group": [
+     {
+      "torus": {
+       "centre": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.014,
+       "thickness": 0.003,
+       "axis": "z"
+      },
+      "slot": "iron",
+      "segments": 24
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.014,
+        0,
+        0
+       ],
+       "b": [
+        0.074,
+        0,
+        0
+       ],
+       "radius": 0.0035
+      },
+      "slot": "iron",
+      "segments": 10
+     },
+     {
+      "box": {
+       "size": [
+        0.016,
+        0.018,
+        0.004
+       ]
+      },
+      "at": [
+       0.066,
+       -0.011,
+       0
+      ],
+      "slot": "iron"
+     }
+    ],
+    "rotate": [
+     0,
+     0,
+     50
+    ],
+    "at": [
+     0.03342495570370005,
+     0.03983431104218686,
+     0.0035
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "iron": {
+   "base_color": [
+    0.055,
+    0.05,
+    0.045,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.6,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.17,
+        0.075,
+        0.03
+       ],
+       "scale": 25,
+       "coverage": 0.35,
+       "contrast": 3,
+       "roughness": 0.95
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.24,
+        0.23,
+        0.21
+       ],
+       "radius": 0.004,
+       "breakup": 0.5,
+       "amount": 0.7,
+       "roughness": 0.35
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.25
+ }
+}

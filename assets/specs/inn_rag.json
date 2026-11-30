@@ -1,0 +1,214 @@
+{
+ "spec_version": 1,
+ "id": "inn_rag",
+ "generator": "organic.sculpt",
+ "params": {
+  "shape": {
+   "above": {
+    "height": 0.0,
+    "shape": {
+     "displace": {
+      "amount": 0.002,
+      "scale": 22,
+      "seed": 4,
+      "octaves": 2,
+      "shape": {
+       "smooth_union": {
+        "k": 0.012,
+        "shapes": [
+         {
+          "rotate": {
+           "degrees": [
+            0,
+            0,
+            10
+           ],
+           "about": [
+            0.0,
+            0.0,
+            0.004
+           ],
+           "shape": {
+            "ellipsoid": {
+             "centre": [
+              0.0,
+              0.0,
+              0.004
+             ],
+             "radii": [
+              0.13,
+              0.09,
+              0.007
+             ]
+            }
+           }
+          }
+         },
+         {
+          "rotate": {
+           "degrees": [
+            0,
+            0,
+            -15
+           ],
+           "about": [
+            0.03,
+            -0.02,
+            0.012
+           ],
+           "shape": {
+            "ellipsoid": {
+             "centre": [
+              0.03,
+              -0.02,
+              0.012
+             ],
+             "radii": [
+              0.09,
+              0.06,
+              0.007
+             ]
+            }
+           }
+          }
+         },
+         {
+          "rotate": {
+           "degrees": [
+            0,
+            0,
+            40
+           ],
+           "about": [
+            -0.06,
+            0.03,
+            0.015
+           ],
+           "shape": {
+            "ellipsoid": {
+             "centre": [
+              -0.06,
+              0.03,
+              0.015
+             ],
+             "radii": [
+              0.05,
+              0.04,
+              0.008
+             ]
+            }
+           }
+          }
+         },
+         {
+          "sweep": {
+           "points": [
+            [
+             0.09,
+             0.04,
+             0.012
+            ],
+            [
+             0.14,
+             0.07,
+             0.014
+            ],
+            [
+             0.19,
+             0.08,
+             0.009
+            ]
+           ],
+           "radius": [
+            0.016,
+            0.012,
+            0.008
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "base_slot": "linen",
+  "max_triangles": 3000,
+  "detail": 6
+ },
+ "materials": {
+  "linen": {
+   "base_color": [
+    0.6,
+    0.55,
+    0.45,
+    1
+   ],
+   "roughness": 0.95,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.36,
+        0.33,
+        0.27
+       ],
+       "scale": 22,
+       "coverage": 0.45,
+       "amount": 0.6,
+       "seed": 5
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.8999999999999999,
+        0.8250000000000001,
+        0.675
+       ],
+       "scale": 6,
+       "coverage": 0.3,
+       "amount": 0.4,
+       "seed": 6
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.21,
+        0.1925,
+        0.1575
+       ],
+       "radius": 0.03,
+       "amount": 0.8
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.09,
+        0.07,
+        0.05
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.18,
+       "breakup": 0.6,
+       "amount": 0.55
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 3000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.4
+ }
+}

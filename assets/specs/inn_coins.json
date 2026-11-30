@@ -1,0 +1,328 @@
+{
+ "spec_version": 1,
+ "id": "inn_coins",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "cylinder": {
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.0,
+      0.002
+     ],
+     "radius": 0.0115
+    },
+    "slot": "copper",
+    "segments": 20
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.002,
+      0.001,
+      0.0022
+     ],
+     "b": [
+      0.002,
+      0.001,
+      0.004200000000000001
+     ],
+     "radius": 0.0115
+    },
+    "slot": "silver",
+    "segments": 20
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.0,
+      0.002,
+      0.0044
+     ],
+     "b": [
+      0.0,
+      0.002,
+      0.0064
+     ],
+     "radius": 0.0115
+    },
+    "slot": "silver",
+    "segments": 20
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.002,
+      0.0,
+      0.0066
+     ],
+     "b": [
+      0.002,
+      0.0,
+      0.0086
+     ],
+     "radius": 0.0115
+    },
+    "slot": "copper",
+    "segments": 20
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.0,
+      0.001,
+      0.0088
+     ],
+     "b": [
+      0.0,
+      0.001,
+      0.0108
+     ],
+     "radius": 0.0115
+    },
+    "slot": "silver",
+    "segments": 20
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.002,
+      0.002,
+      0.011000000000000001
+     ],
+     "b": [
+      0.002,
+      0.002,
+      0.013000000000000001
+     ],
+     "radius": 0.0115
+    },
+    "slot": "silver",
+    "segments": 20
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.04,
+      0.01,
+      0.0
+     ],
+     "b": [
+      0.04,
+      0.01,
+      0.002
+     ],
+     "radius": 0.0115
+    },
+    "slot": "copper",
+    "segments": 20
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.03,
+      -0.03,
+      0.0
+     ],
+     "b": [
+      0.03,
+      -0.03,
+      0.002
+     ],
+     "radius": 0.0115
+    },
+    "slot": "silver",
+    "segments": 20
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.035,
+      0.025,
+      0.0
+     ],
+     "b": [
+      -0.035,
+      0.025,
+      0.002
+     ],
+     "radius": 0.0115
+    },
+    "slot": "copper",
+    "segments": 20
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.04
+      },
+      "slot": "purse",
+      "segments": 20,
+      "scale": [
+       1,
+       0.9,
+       0.55
+      ]
+     },
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        0.012
+       ],
+       "b": [
+        0,
+        -0.02,
+        0.03
+       ],
+       "radius": 0.014,
+       "radius_b": 0.01
+      },
+      "slot": "purse",
+      "segments": 12
+     },
+     {
+      "torus": {
+       "centre": [
+        0,
+        -0.02,
+        0.03
+       ],
+       "radius": 0.011,
+       "thickness": 0.002,
+       "axis": "y"
+      },
+      "slot": "string"
+     }
+    ],
+    "at": [
+     -0.07,
+     -0.03,
+     0.022
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "silver": {
+   "base_color": [
+    0.5,
+    0.49,
+    0.46,
+    1
+   ],
+   "roughness": 0.35,
+   "metallic": 0.9,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.2,
+        0.18
+       ],
+       "scale": 200,
+       "coverage": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "copper": {
+   "base_color": [
+    0.45,
+    0.2,
+    0.09,
+    1
+   ],
+   "roughness": 0.4,
+   "metallic": 0.9,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.15,
+        0.2,
+        0.12
+       ],
+       "scale": 150,
+       "coverage": 0.3
+      }
+     }
+    ]
+   }
+  },
+  "purse": {
+   "base_color": [
+    0.24,
+    0.13,
+    0.06,
+    1
+   ],
+   "roughness": 0.62,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.132,
+        0.07150000000000001,
+        0.033
+       ],
+       "scale": 16,
+       "coverage": 0.4,
+       "contrast": 2.5,
+       "amount": 0.7
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.45599999999999996,
+        0.247,
+        0.11399999999999999
+       ],
+       "radius": 0.005,
+       "breakup": 0.5,
+       "amount": 0.7,
+       "roughness": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "string": {
+   "base_color": [
+    0.4,
+    0.33,
+    0.22,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.2
+ }
+}

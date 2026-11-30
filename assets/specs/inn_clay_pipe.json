@@ -1,0 +1,136 @@
+{
+ "spec_version": 1,
+ "id": "inn_clay_pipe",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       0.008,
+       0.0
+      ],
+      [
+       0.011,
+       0.012
+      ],
+      [
+       0.012,
+       0.03
+      ],
+      [
+       0.009,
+       0.03
+      ],
+      [
+       0.008,
+       0.012
+      ],
+      [
+       0,
+       0.01
+      ]
+     ]
+    },
+    "slot": "clay",
+    "segments": 16
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.006,
+       0,
+       0.008
+      ],
+      [
+       0.06,
+       0,
+       0.012
+      ],
+      [
+       0.14,
+       0,
+       0.006
+      ],
+      [
+       0.2,
+       0,
+       0.003
+      ]
+     ],
+     "radius": 0.0028
+    },
+    "slot": "clay"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      0.026
+     ],
+     "b": [
+      0,
+      0,
+      0.0262
+     ],
+     "radius": 0.0088
+    },
+    "slot": "ash",
+    "segments": 12
+   }
+  ]
+ },
+ "materials": {
+  "clay": {
+   "base_color": [
+    0.78,
+    0.74,
+    0.66,
+    1
+   ],
+   "roughness": 0.7,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "gradient": {
+       "color": [
+        0.25,
+        0.2,
+        0.15
+       ],
+       "axis": "z",
+       "from": 0.03,
+       "to": 0.0,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "ash": {
+   "base_color": [
+    0.12,
+    0.11,
+    0.1,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 3000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.25
+ }
+}

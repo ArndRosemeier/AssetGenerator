@@ -373,8 +373,14 @@ def _tube(points: list[Vec], r: float, n: int) -> Shell:
         for k in range(n):
             k1 = (k + 1) % n
             faces.append([j * n + k, j * n + k1, (j + 1) * n + k1, (j + 1) * n + k])
-    faces.append(list(reversed(range(n))))
-    faces.append([(m - 1) * n + k for k in range(n)])
+    # Caps as fans round a centre point: tris and quads only, so tangent frames (normal maps,
+    # patterned slots) can be computed on every face.
+    verts += [points[0], points[-1]]
+    c0, c1 = m * n, m * n + 1
+    for k in range(n):
+        k1 = (k + 1) % n
+        faces.append([c0, k1, k])
+        faces.append([c1, (m - 1) * n + k, (m - 1) * n + k1])
     return _outward(verts, faces)
 
 
