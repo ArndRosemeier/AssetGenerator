@@ -1,0 +1,11 @@
+{
+  "name": "@futuremagic/motion",
+  "version": "0.1.0",
+  "description": "Motion matching for game bodies: a database of clips, an exact pose search, inertialized transitions, spring-driven movement and foot locking. Engine-neutral, flat arrays, runs in workers.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT"
+}
