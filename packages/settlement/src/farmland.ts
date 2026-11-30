@@ -10,7 +10,7 @@
  */
 import { Noise, type Rng, deriveSeed, seatHeight } from '@futuremagic/core';
 import { difference, intersection, offset, shapeArea, shapesToPolys, strokePolylines } from './clip';
-import { closestOnPolyline, ensureCCW, minAreaRect, pointInPoly, polyBounds, polyCentroid, type Poly } from './geom2';
+import { closestOnPolyline, ensureCCW, minAreaRect, pointInPoly, polyBounds, polysMeet, polyCentroid, type Poly } from './geom2';
 import { edgeWet, polyWet } from './wet';
 import { organicCuts } from './streets';
 import { HOUSE_SCALE, makeBuilding, rect, tooSteep, type FixtureKind, type TownBuilding, type TownSite, type TownStreet } from './town';
@@ -392,13 +392,14 @@ const at = (l: FarmLay, u: number, v: number): [number, number] => [l.ox + l.ux 
 function farmFits(l: FarmLay, input: FarmlandInput, town: Poly[], inEdge: (x: number, z: number) => boolean, others: Poly[]): boolean {
   const f = l.footprint, fb = polyBounds(f);
   // The cheap checks first: the ground is slow to ask.
-  for (const p of others) if (intersection([f], [p]).length) return false;
+  // (Overlap tests, not clipping: clipping each try was most of the time a town took to plan.)
+  for (const p of others) if (polysMeet(f, p)) return false;
   // Not a corner in the town, and no street through the farm (its own road runs along the front, farther
   // off than this): every street so far, the edge track and the other farms' paths too.
-  if (intersection([f], town).length) return false;
+  if (town.some((p) => polysMeet(f, p))) return false;
   for (const st of input.streets) {
-    const w = streetStrokes(st), by = near(w.polys, w.bounds, fb);
-    if (by.length && intersection([f], by).length) return false;
+    const w = streetStrokes(st);
+    if (near(w.polys, w.bounds, fb).some((p) => polysMeet(f, p))) return false;
   }
   if (edgeWet(f, input.wet)) return false;
   const [x0, z0, x1, z1] = fb;

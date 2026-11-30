@@ -123,6 +123,23 @@ export function segIntersect(
 }
 
 /**
+ * Do two simple polygons overlap (an edge of one crosses the other's, or one holds a corner of the other)? The
+ * quick answer to "does clipping them leave anything", for polygons that do not merely touch.
+ */
+export function polysMeet(a: Poly, b: Poly): boolean {
+  const ab = polyBounds(a), bb = polyBounds(b);
+  if (ab[0] > bb[2] || ab[2] < bb[0] || ab[1] > bb[3] || ab[3] < bb[1]) return false;
+  if (pointInPoly(b, a[0], a[1]) || pointInPoly(a, b[0], b[1])) return true;
+  const n = a.length, m = b.length;
+  for (let i = 0; i < n; i += 2) {
+    const ax = a[i], az = a[i + 1], bx = a[(i + 2) % n], bz = a[(i + 3) % n];
+    if (Math.max(ax, bx) < bb[0] || Math.min(ax, bx) > bb[2] || Math.max(az, bz) < bb[1] || Math.min(az, bz) > bb[3]) continue;
+    for (let j = 0; j < m; j += 2) if (segIntersect(ax, az, bx, bz, b[j], b[j + 1], b[(j + 2) % m], b[(j + 3) % m])) return true;
+  }
+  return false;
+}
+
+/**
  * Split a simple polygon by the infinite line through (ox,oz) with direction
  * (dx,dz). Returns the pieces (each CCW) and the chords (segments of the line
  * inside the polygon) as [x0,z0,x1,z1].
