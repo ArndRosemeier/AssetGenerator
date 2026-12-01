@@ -45,6 +45,8 @@ export interface CarryOptions {
   from: string;
   /** At most this many beliefs, the ones that matter most to them first. Default 24. */
   most?: number;
+  /** Which claims are worth taking elsewhere (news of people and the land, not where the spoons are kept). Default: all. */
+  keep?: (atom: Atom) => boolean;
 }
 
 /** A clone of plain data. */
@@ -63,7 +65,7 @@ export function packCarried(
 ): CarriedWord {
   const out: { piece: CarriedPiece; score: number; key: string }[] = [];
   for (const ev of mind.state.evidence) {
-    if (!alive(ctx, ev, t) || ctx.schema[ev.atom.predicate]?.private) continue;
+    if (!alive(ctx, ev, t) || ctx.schema[ev.atom.predicate]?.private || (opts.keep && !opts.keep(ev.atom))) continue;
     const confidence = confidenceAt(ctx, ev, t);
     if (confidence < ctx.config.shareBelow) continue;
     const entry = happening(ev.origin.happening);

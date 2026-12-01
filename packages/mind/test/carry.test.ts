@@ -52,6 +52,9 @@ test('nothing private goes along; arrivals are saved and still vouch for what ca
   town.record({ id: 'd', time: 0, atoms: [{ predicate: 'owes', args: { debtor: 'carter', creditor: 'smith', coins: 5 } }] });
   town.witness('carter', 'd');
   assert.equal(town.carried('carter', 10, { from: 'town' }).pieces.length, 0);
+  town.record({ id: 'w', time: 0, atoms: [{ predicate: 'located_at', args: { subject: 'smith', place: 'forge' } }] });
+  town.witness('carter', 'w');
+  assert.equal(town.carried('carter', 10, { from: 'town', keep: (a) => a.predicate !== 'located_at' }).pieces.length, 0, 'only what is worth taking');
   town.record({ id: 'g', time: 0, atoms: [{ predicate: 'located_at', args: { subject: 'goblins', place: 'ford' } }] });
   town.witness('smith', 'g');
   town.meet({ a: 'smith', b: 'carter', time: 20, minutes: 60 });
