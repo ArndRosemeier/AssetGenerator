@@ -21,8 +21,8 @@ const STONE: RGB = [206, 198, 184];
 const RUBBLE: RGB = [170, 160, 146];
 const SOOT: RGB = [92, 84, 78];
 const IRON: RGB = [70, 72, 78];
-/** Worked iron that must read as iron in daylight (an anvil, a tub's bands): IRON on slate draws nearly black. */
-const FORGED: RGB = [150, 152, 160];
+/** Worked iron that must read as iron in daylight (an anvil, a tub's hoops), on plaster's even grain: IRON on slate draws nearly black. */
+const FORGED: RGB = [112, 116, 126];
 const WATER: RGB = [52, 74, 84];
 const EARTH: RGB = [110, 86, 62];
 const LEAVES: RGB = [96, 138, 72];
@@ -220,15 +220,15 @@ function draw(o: Out, f: Fixture, r: Rng, detail: boolean): void {
     case 'anvil':
       // An oak stump, and on it the iron: foot, waist, face and the horn across (the smith stands at −a).
       prism(o, 0, 0, 0.23, 0, 0.5, sides, BuildingMat.Oak, TIMBER);
-      o.box(-0.12, 0.12, 0.5, 0.6, -0.2, 0.2, BuildingMat.Slate, FORGED);
-      o.box(-0.07, 0.07, 0.6, 0.68, -0.13, 0.13, BuildingMat.Slate, FORGED);
-      o.box(-0.13, 0.13, 0.68, 0.8, -0.3, 0.26, BuildingMat.Slate, FORGED);
-      if (detail) o.box(-0.07, 0.07, 0.71, 0.79, 0.26, 0.44, BuildingMat.Slate, FORGED); // the horn
+      o.box(-0.12, 0.12, 0.5, 0.6, -0.2, 0.2, BuildingMat.Plaster, FORGED);
+      o.box(-0.07, 0.07, 0.6, 0.68, -0.13, 0.13, BuildingMat.Plaster, FORGED);
+      o.box(-0.13, 0.13, 0.68, 0.8, -0.3, 0.26, BuildingMat.Plaster, FORGED);
+      if (detail) o.box(-0.07, 0.07, 0.71, 0.79, 0.26, 0.44, BuildingMat.Plaster, FORGED); // the horn
       break;
     case 'quench':
       // A tub of staves, bound with iron, full of water.
       o.box(-0.25, 0.25, 0, 0.55, -0.45, 0.45, BuildingMat.Oak, TIMBER);
-      if (detail) for (const y of [0.08, 0.44]) o.box(-0.26, 0.26, y, y + 0.05, -0.46, 0.46, BuildingMat.Slate, FORGED);
+      if (detail) for (const y of [0.08, 0.44]) o.box(-0.26, 0.26, y, y + 0.05, -0.46, 0.46, BuildingMat.Plaster, FORGED);
       o.quad([[-0.2, 0.5, -0.4], [0.2, 0.5, -0.4], [0.2, 0.5, 0.4], [-0.2, 0.5, 0.4]], [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]], BuildingMat.Slate, WATER);
       break;
     case 'oven': {

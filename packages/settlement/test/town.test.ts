@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { townWall, intersection, planTown, pointInPoly, shapeArea, strokePolylines, shapesToPolys, type SettlementSize, type TownSite, wallBlocks, wallMesh, gateLeaves, sizeRules, SETTLEMENT_SIZES, SIZE_SCALE, tooSteep, riseUnder } from '../src/index';
+import { townWall, intersection, planTown, pointInPoly, shapeArea, strokePolylines, shapesToPolys, type SettlementSize, type TownSite, wallBlocks, wallMesh, gateLeaves, sizeRules, SETTLEMENT_SIZES, SIZE_SCALE, tooSteep, riseUnder, houseShape } from '../src/index';
 
 /** Gently rolling ground, a river along z = 140 to the south-east of the market. */
 const site = (seed: number, river = false): TownSite => ({
@@ -306,6 +306,12 @@ test('settlement: a smithy is of stone, its forge and anvil out before it, the s
       assert.ok(before(forge) > 0.5 && before(anvil) > before(forge) + 1.4, `seed ${seed} smithy ${b.id}: forge ${before(forge).toFixed(2)} m out, anvil ${before(anvil).toFixed(2)}`);
       // The anvil's user looks out (its yaw is the door's), the forge's looks at the wall.
       assert.ok(Math.abs(Math.cos(anvil.yaw - out) - 1) < 1e-9 && Math.abs(Math.cos(forge.yaw - out) + 1) < 1e-9);
+      // The forge's hood and flue stand before no window and no door.
+      const fa = (forge.x - b.cx) * Math.cos(b.angle) + (forge.z - b.cz) * Math.sin(b.angle);
+      for (const st of houseShape(b).storeys) if (st.y0 < 2.7) for (const w of st.walls) if (w.id === 0) for (const q of w.opens) {
+        const da = Math.sign(w.a1 - w.a0), lo = Math.min(w.a0 + da * q.s0, w.a0 + da * q.s1), hi = Math.max(w.a0 + da * q.s0, w.a0 + da * q.s1);
+        assert.ok(fa + 0.6 <= lo || fa - 0.6 >= hi, `seed ${seed} smithy ${b.id}: forge at ${fa.toFixed(2)} before an opening ${lo.toFixed(2)}..${hi.toFixed(2)}`);
+      }
     }
   }
 });

@@ -16,6 +16,7 @@ import { perimeterLots, type Lot, type LotRules } from './lots';
 import { organicCuts } from './streets';
 import { townWall, type TownWall, type WallRules } from './walls';
 import { fixtureClear } from './fixtures';
+import { houseShape } from './building';
 import { planHarbour, type HarbourPlan, type HarbourSite } from './harbour';
 import { edgeWets, polyWet, wetNear } from './wet';
 import { farmlandReach, planFarmland, type Farm, type Field, type Paddock, type TownProp } from './farmland';
@@ -309,6 +310,9 @@ export interface TownPlan {
   harbour?: HarbourPlan;
 }
 
+/** A yard forge's half width along the wall and its flue's top (m): fixtures.ts draws it so. */
+const FORGE_HALF = 0.6, FORGE_TOP = 2.7;
+
 /** A smithy is built of stone against its forge's fire, under a roof that does not catch (no thatch). */
 function forgeHouse(b: TownBuilding | undefined): void {
   if (!b) return;
@@ -542,7 +546,7 @@ export function planTown(site: TownSite): TownPlan {
   for (const b of buildings) {
     const [dx, dz, yaw] = b.door;
     const ux = Math.cos(b.angle), uz = Math.sin(b.angle);
-    const side = fr.chance(0.5) ? 1 : -1;
+    let side = fr.chance(0.5) ? 1 : -1;
     const backX = b.cx + b.vx * (b.hv + 1.2), backZ = b.cz + b.vz * (b.hv + 1.2);
     switch (b.kind) {
       case 'temple':
@@ -553,7 +557,15 @@ export function planTown(site: TownSite): TownPlan {
         const ox = -b.vx, oz = -b.vz;
         const at = (u: number, o: number): [number, number] => [b.cx - b.vx * (b.hv + o) + ux * u * side, b.cz - b.vz * (b.hv + o) + uz * u * side];
         // (Where the street passes close before the front, the anvil comes in nearer the forge.)
-        const u = Math.min(2.4, Math.max(1.9, b.hu - 0.8));
+        // Along the front where no window or door is behind the forge's hood and flue (it stood over a window),
+        // on the side the roll gave, else the other; else out past the corner.
+        const front = houseShape(b).storeys.filter((st) => st.y0 < FORGE_TOP).flatMap((st) => st.walls.filter((w) => w.id === 0).flatMap((w) => {
+          const len = Math.hypot(w.a1 - w.a0, w.b1 - w.b0), da = (w.a1 - w.a0) / len;
+          return w.opens.map((q) => [Math.min(w.a0 + da * q.s0, w.a0 + da * q.s1), Math.max(w.a0 + da * q.s0, w.a0 + da * q.s1)] as const);
+        }));
+        const free = (a: number) => !front.some(([a0, a1]) => a + FORGE_HALF > a0 - 0.1 && a - FORGE_HALF < a1 + 0.1);
+        let u = b.hu + 1.1;
+        found: for (const s of [side, -side]) for (let k = 1.9; k <= b.hu - FORGE_HALF + 1e-6; k += 0.1) if (free(s * k)) { u = k; side = s; break found; }
         let room = 0.75;
         while (room < 3.1 && !streets.some((st) => !st.closed && distToLine(st.pts, ...at(u, room + 0.1)) < st.width / 2 + 0.2)) room += 0.1;
         fix('forge', ...at(u, 0.75), yaw + Math.PI, b.id);
