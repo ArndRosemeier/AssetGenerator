@@ -1,0 +1,14 @@
+{
+  "name": "@futuremagic/body",
+  "version": "0.1.0",
+  "description": "What a game person's body is and does, as data: looks generated from a seed and who they are (sex, age, trade, build) out of a game's wardrobe, a shared library of acts and the clips they play, and things held in the hand (grip, hand, model) and where they lie at their work. Engine-neutral, pure, runs in workers.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@futuremagic/core": "*"
+  },
+  "license": "MIT"
+}
