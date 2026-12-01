@@ -10,6 +10,7 @@
     "test": "node --import tsx --test \"packages/*/test/*.test.ts\"",
     "test:gpu": "node tools/gpu-page.mjs packages/volume/test/gpu",
     "test:gpu:instances": "node tools/gpu-page.mjs packages/instances/test/gpu",
+    "test:gpu:ragdoll": "node tools/gpu-page.mjs packages/ragdoll/test/gpu",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "bench:draw": "node tools/gpu-page.mjs packages/stage/test/bench --novsync"
   },

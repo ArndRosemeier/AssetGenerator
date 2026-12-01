@@ -1,0 +1,13 @@
+{
+  "name": "@futuremagic/ragdoll",
+  "version": "0.1.0",
+  "description": "Physics-driven bodies: an XPBD rigid-body solver over flat arrays (CPU, and a WebGPU backend tested to agree), joints with limits and motors pulling towards the animated pose, and a nervous system that keeps balance when struck, staggers and catches itself, and shields the head when falling. Engine-neutral; ./three reads and writes a three.js skeleton.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./gpu": "./src/gpu.ts",
+    "./three": "./src/three.ts"
+  },
+  "license": "MIT"
+}
