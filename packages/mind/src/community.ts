@@ -21,6 +21,7 @@ import { type Cue, type Recollection, forgetEpisodes, recall, remember } from '.
 import { type Acquaintance, type AxisName, type RelationView, acquaint, impress, met, viewRelation } from './relations';
 import { type Context, type Evidence, Mind, type MindState } from './state';
 import { traceAt } from './fade';
+import { type CarriedWord, type CarryOptions, packCarried, takeCarried } from './carry';
 
 /** Something that happened, in the ground truth. */
 export interface Happening {
@@ -84,6 +85,8 @@ export interface CommunityOptions {
 export interface ChronicleState {
   happenings: { happening: Happening; perceived: { holder: string; time: number; sense: 'sight' | 'hearing' }[] }[];
   meetings: { a: string; b: string; bystanders: string[]; time: number }[];
+  /** People who came from another community with what they believed there (`arrive`), and when. */
+  arrivals?: { holder: string; from: string; time: number }[];
   /**
    * The log is whole from this time on (`chronicleKeep`): older meetings, and older happenings nobody holds anything
    * of, were let go. None: whole from the start.
@@ -271,6 +274,38 @@ export class Community {
     return tell(this.ctx, s, this.mind(listener), ev, t, bystanders.map((id) => this.mind(id)));
   }
 
+  /**
+   * What `holder` takes with them as they leave for another community at t (src/carry.ts): their beliefs worth
+   * speaking of, with the happenings they come from. Plain data; `arrive` there gives it to their mind.
+   */
+  carried(holder: string, t: number, opts: CarryOptions): CarriedWord {
+    return packCarried(this.ctx, this.mind(holder), t, (id) => this.chronicle.byId.get(id), opts);
+  }
+
+  /**
+   * `w.holder`, one of this community too, comes here at t with what they carried (`carried` in the community they
+   * left). The happenings it goes back to join this chronicle as the ground truth logged them, and the arrival is
+   * logged, so the audit traces every belief they bring. Returns the evidence they took in.
+   */
+  arrive(w: CarriedWord, t: number): Evidence[] {
+    if (t < w.time) throw new Error(`mind: ${w.holder} arrived at ${t}, before leaving at ${w.time}`);
+    const m = this.mind(w.holder);
+    m.stamp(t);
+    for (const p of w.pieces) {
+      let entry = this.chronicle.byId.get(p.happening.id);
+      if (!entry) {
+        for (const a of p.happening.atoms) validateAtom(this.ctx.schema, a);
+        entry = { happening: clone(p.happening), perceived: [] };
+        this.chronicle.state.happenings.push(entry);
+        this.chronicle.byId.set(p.happening.id, entry);
+      }
+      const witness = p.origin.witness;
+      if (!entry.perceived.some((x) => x.holder === witness && x.time <= p.seen.time)) entry.perceived.push({ holder: witness, time: p.seen.time, sense: p.seen.sense });
+    }
+    (this.chronicle.state.arrivals ??= []).push({ holder: w.holder, from: w.from, time: t });
+    return takeCarried(this.ctx, m, w, t);
+  }
+
   /** An impression the game appraised itself (a gift, an insult, a fair price): deltas on liking, trust, respect. */
   impress(holder: string, other: string, deltas: Partial<Record<AxisName, number>>, t: number): void {
     const m = this.mind(holder);
@@ -341,6 +376,7 @@ export class Community {
     if (kept === this.chronicle.state) return;
     this.chronicle.state.happenings = kept.happenings;
     this.chronicle.state.meetings = kept.meetings;
+    if (kept.arrivals) this.chronicle.state.arrivals = kept.arrivals;
     this.chronicle.state.since = kept.since;
     this.chronicle.byId.clear();
     for (const h of kept.happenings) this.chronicle.byId.set(h.happening.id, h);
@@ -362,6 +398,7 @@ export class Community {
     return {
       happenings: c.happenings.filter((h) => h.happening.time >= from || h.happening.lasting || held.has(h.happening.id)),
       meetings: c.meetings.filter((m) => m.time >= from),
+      ...(c.arrivals ? { arrivals: c.arrivals.filter((a) => a.time >= from) } : {}),
       since: from,
     };
   }

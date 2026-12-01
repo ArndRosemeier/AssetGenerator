@@ -38,6 +38,13 @@ export function audit(c: Community): AuditReport {
     return best;
   };
 
+  /** When each person came here from another community, carrying what they believed there (`arrive`). */
+  const arrived = new Map<string, number[]>();
+  for (const a of c.chronicle.state.arrivals ?? []) {
+    let l = arrived.get(a.holder);
+    if (!l) arrived.set(a.holder, (l = []));
+    l.push(a.time);
+  }
   const since = c.chronicle.state.since ?? -Infinity;
   const report: AuditReport = { problems: [], checked: 0, firstHand: 0, told: 0, changed: 0 };
   const fail = (s: string) => report.problems.push(s);
@@ -76,17 +83,28 @@ export function audit(c: Community): AuditReport {
       report.told++;
       if (!exact) report.changed++;
       if (ev.source.speaker !== ev.via[ev.via.length - 2]) fail(`${at}: told by ${ev.source.speaker}, but the chain says ${ev.via[ev.via.length - 2]}`);
-      let t = seenAt;
-      for (let i = 0; i + 1 < ev.via.length; i++) {
-        const met = firstMeeting(ev.via[i], ev.via[i + 1], t);
-        // (Before the chronicle's kept past, the meeting may have been let go: taken on trust there.)
-        if (t < since && (met === Infinity || met > ev.learnedAt)) continue;
-        t = met;
-        if (t === Infinity || t > ev.learnedAt) {
-          fail(`${at}: ${ev.via[i]} never met ${ev.via[i + 1]} to tell them, after learning it, by ${ev.learnedAt}`);
-          break;
+      // The chain must hold by meetings here, in time; or, where one of it came here from elsewhere carrying it
+      // (`arrive`), from their arrival on: the part before was vouched for where they came from.
+      const broken = (from: number, t0: number): string | null => {
+        let t = t0;
+        for (let i = from; i + 1 < ev.via.length; i++) {
+          const met = firstMeeting(ev.via[i], ev.via[i + 1], t);
+          // (Before the chronicle's kept past, the meeting may have been let go: taken on trust there.)
+          if (t < since && (met === Infinity || met > ev.learnedAt)) continue;
+          t = met;
+          if (t === Infinity || t > ev.learnedAt) return `${at}: ${ev.via[i]} never met ${ev.via[i + 1]} to tell them, after learning it, by ${ev.learnedAt}`;
+        }
+        return null;
+      };
+      const whole = broken(0, seenAt);
+      if (whole === null) continue;
+      let carried = false;
+      for (let i = ev.via.length - 1; i >= 0 && !carried; i--) {
+        for (const came of arrived.get(ev.via[i]) ?? []) {
+          if (came >= seenAt && came <= ev.learnedAt && broken(i, came) === null) { carried = true; break; }
         }
       }
+      if (!carried) fail(whole);
     }
   }
   return report;
