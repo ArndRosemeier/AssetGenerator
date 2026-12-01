@@ -32,6 +32,8 @@ test('harbour: a town by the sea gets a quay standing in the water, piers out to
     assert.ok(front('harbourmaster').length === 1 && front('harbourmaster')[0] < by, 'the harbour master by the quay');
     if (size === 'town') assert.ok(front('warehouse').length >= 1, 'a warehouse');
     assert.ok(front('innkeeper').some((d) => d < by), 'the tavern on the quay');
+    // A door onto the quay is walked up to from its paving: no flight sunk below it.
+    for (const b of t.buildings) if (distToPoly(h.quay, b.door[0], b.door[1]) < 0.5) assert.ok((b.doorGroundY ?? b.groundY) >= h.quayY, `building ${b.id}: its steps start under the quay`);
     const kinds = new Set(t.fixtures.map((f) => f.kind));
     for (const k of ['crane', 'cargo']) assert.ok(kinds.has(k as never), `seed ${seed}: no ${k}`);
     const crane = t.fixtures.find((f) => f.kind === 'crane')!;

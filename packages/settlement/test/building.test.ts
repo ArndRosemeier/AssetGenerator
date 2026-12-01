@@ -58,6 +58,12 @@ test('building entrance: steps climb evenly from the ground to the door, the tem
     else assert.equal(posts.length, 0);
   }
   assert.ok(stepped > 0, 'some buildings stand high enough for steps');
+  // A door a hand's breadth or two up gets a step: none for a sill one steps over.
+  const b = plan.buildings.find((x) => x.kind !== 'temple' && x.trade !== 'ruler')!;
+  const at = (rise: number) => buildingEntrance({ ...b, doorGroundY: b.floorY - rise }).floors.length;
+  assert.equal(at(0.1), 0);
+  assert.equal(at(0.21), 1);
+  assert.equal(at(0.4), 2);
 });
 
 test('front doors read as doors from the street: paint on the plain layer, bare wood lifted onto the oak', () => {

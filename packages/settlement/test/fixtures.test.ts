@@ -126,3 +126,19 @@ test('fixtures: no box of a fixture hangs in the air, and stacked cargo rests fu
     assert.deepEqual(looseBoxes(fixtureBoxes(f, true)), [], `${f.kind} ${f.id}: nothing hangs with no support under it`);
   }
 });
+
+test('fixtures: a bench by a door keeps clear of the steps before it', () => {
+  let benches = 0;
+  for (const seed of [1, 2, 3]) {
+    const t = planTown(site(seed));
+    for (const f of t.fixtures) {
+      const b = t.buildings[f.building];
+      if (f.kind !== 'bench' || !b) continue;
+      benches++;
+      // (Across the door's front, u: the bench reaches 0.9 m either side of its middle.)
+      const du = Math.abs((f.x - b.cx) * Math.cos(b.angle) + (f.z - b.cz) * Math.sin(b.angle));
+      for (const s of buildingEntrance(b).floors) if (s.top < 0) assert.ok(du - 0.9 > s.u1 + 0.1, `seed ${seed}: the bench by ${b.kind} ${b.id} against its steps`);
+    }
+  }
+  assert.ok(benches > 0);
+});
