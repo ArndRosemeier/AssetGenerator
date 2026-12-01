@@ -23,6 +23,12 @@ export interface FootLockOptions {
   halflife?: number;
   /** The ground's height at a point; feet keep their height above it (default: flat at the body's height). */
   ground?: (x: number, z: number) => number;
+  /**
+   * The most the hips are lowered for a held foot (m, default no limit). A foot that would need more is let go: the
+   * body has gone on from it (hurrying after where it should be), and a lower step reaches lower ground anyway; held,
+   * the hips sank into a crouch at every step.
+   */
+  maxDrop?: number;
 }
 
 /** Where the body is drawn: its place on the ground (x, y, z) and facing. */
@@ -101,7 +107,7 @@ export class FootLock {
 
   constructor(skeleton: Skeleton, legs: readonly Leg[], options: FootLockOptions = {}) {
     this.skeleton = skeleton;
-    this.options = { unlockRadius: 0.2, halflife: 0.1, ...options };
+    this.options = { unlockRadius: 0.2, halflife: 0.1, maxDrop: Infinity, ...options };
     const length = (b: number) => Math.hypot(skeleton.offsets[b * 3], skeleton.offsets[b * 3 + 1], skeleton.offsets[b * 3 + 2]);
     this.legs = legs.map((l) => {
       const hip = boneIndex(skeleton, l.hip), knee = boneIndex(skeleton, l.knee), foot = boneIndex(skeleton, l.foot);
@@ -164,19 +170,30 @@ export class FootLock {
         for (let i = 0; i < 3; i++) { l.offset[i] = l.last[i] - anim[i]; l.offsetVelocity[i] = 0; }
       }
       const t = targets.subarray(k * 3, k * 3 + 3);
+      // How far the hips must come down for this leg to reach t (body frame); and t into the body's frame.
+      const lower = () => {
+        const dx = t[0] - place.x, dz = t[2] - place.z;
+        t[0] = c * dx - s * dz; t[1] -= place.y; t[2] = s * dx + c * dz;
+        const h = l.hip * 3, hx = t[0] - wp[h], hz = t[2] - wp[h + 2], across = hx * hx + hz * hz;
+        return across < l.reach * l.reach ? wp[h + 1] - t[1] - Math.sqrt(l.reach * l.reach - across) : 0;
+      };
+      let legNeed = 0;
       if (l.locked) {
         t[0] = l.lock[0]; t[1] = floor(l.lock[0], l.lock[2]) + wp[f + 1]; t[2] = l.lock[2];
         for (let i = 0; i < 3; i++) { l.offset[i] = t[i] - anim[i]; l.offsetVelocity[i] = 0; }
-      } else {
-        for (let i = 0; i < 3; i++) { decaySpring(l.offset, l.offsetVelocity, i, options.halflife, dt); t[i] = anim[i] + l.offset[i]; }
+        l.last.set(t);
+        legNeed = lower();
+        // Held, it would pull the hips down too far: let go from where it is.
+        if (legNeed > options.maxDrop) { l.locked = false; l.offsetVelocity.fill(0); }
       }
-      l.last.set(t); l.hasLast = true;
-      // Into the body's frame.
-      const dx = t[0] - place.x, dz = t[2] - place.z;
-      t[0] = c * dx - s * dz; t[1] -= place.y; t[2] = s * dx + c * dz;
-      // How far the hips must come down for this leg to reach.
-      const h = l.hip * 3, hx = t[0] - wp[h], hz = t[2] - wp[h + 2], across = hx * hx + hz * hz;
-      if (across < l.reach * l.reach) need = Math.max(need, wp[h + 1] - t[1] - Math.sqrt(l.reach * l.reach - across));
+      if (!l.locked) {
+        for (let i = 0; i < 3; i++) { decaySpring(l.offset, l.offsetVelocity, i, options.halflife, dt); t[i] = anim[i] + l.offset[i]; }
+        l.last.set(t);
+        // (A foot let go is in the air, coming back to the motion's step: the hips are not lowered for it.)
+        lower(); legNeed = 0;
+      }
+      l.hasLast = true;
+      need = Math.max(need, legNeed);
     });
     // Lower the hips (quickly down, gently back up).
     const goal = Math.max(0, need);
