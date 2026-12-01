@@ -23,7 +23,7 @@ import { type Habits, dayOf, habit, hourOf } from './day';
 import { type Domain, type Step, type TaskCall, plan, stillHolds } from './htn';
 import { type NeedSpec, type NeedState, needAt, ratesFor, retouch, setNeed } from './needs';
 import {
-  type Beliefs, type Consideration, type Opportunity, type Scored, type Situation, type Value, type Weighing,
+  type Beliefs, type Concern, type Consideration, type Opportunity, type Scored, type Situation, type Value, type Weighing,
   byScore, considerAll, leaningsFactor, pick, urgencyOf, variation,
 } from './utility';
 
@@ -58,6 +58,20 @@ export interface AimSpec extends Weighing {
   retry?: number;
   /** How many times it is replanned after failed steps before it is given up. Default 3. */
   replans?: number;
+}
+
+/**
+ * A goal a kind of concern may give rise to: one way of coping with it (go after her, ask for help, stand by a
+ * friend). Weighed like an aim, once for each concern of its kind the person has (`World.concerns`), with the concern
+ * in the situation (`inputs.concern`), so the same trouble moves different natures to different goals and the same
+ * nature differently as the trouble grows or eases. Formed and dropped as their beliefs change: nothing is scripted
+ * per person. Its plan is `task` with the concern's args (and `concern`: its key).
+ */
+export interface GoalSpec extends Omit<AimSpec, 'task'> {
+  /** The kind of concern it answers. */
+  on: string;
+  /** The domain's task that carries it out, called with the concern's args. */
+  task: string;
 }
 
 /** One way to respond to a happening. Without `activity` and `reconsider` it is carrying on as before. */
@@ -104,6 +118,8 @@ export interface PersonSpec {
   /** Their habits by activity id, added to that activity's considerations. */
   habits?: Habits;
   aims?: readonly AimSpec[];
+  /** Goals formed from their concerns as they arise (`World.concerns`). */
+  goals?: readonly GoalSpec[];
   reactions?: readonly ReactionSpec[];
   /** Bonus for going on with what they are doing: 0.3 means 30% more. Default 0.3. */
   inertia?: number;
@@ -128,6 +144,11 @@ export interface World {
   walk(from: string, to: string, t: number): number;
   /** What the world offers this person now (from what they know of, e.g. `things`' `chances`). */
   opportunities(id: string, t: number): readonly Opportunity[];
+  /**
+   * What troubles them now, from what they believe (someone dear taken, a friend asking for help). Asked at event
+   * times only, and only of people with `goals`.
+   */
+  concerns?(id: string, t: number): readonly Concern[];
   /** What they believe (a world-state for plans and considerations). */
   beliefs?(id: string, t: number): Beliefs;
   /** The weather where they are: `{ rain: 0.8 }`. */
@@ -181,6 +202,9 @@ export interface Held {
 
 export interface PlanState {
   aim: string;
+  /** For a goal formed from a concern: the goal's id (the aim is `goal:concern`) and the task it was planned from. */
+  goal?: string;
+  task?: TaskCall;
   steps: Step[];
   index: number;
   methods: string[];
@@ -599,9 +623,33 @@ export class Person {
     };
   }
 
+  /**
+   * Every aim they could take up at t: their standing aims, and a goal for each concern of theirs that one of their
+   * goals answers (`goal:key`), with its task and concern.
+   */
+  private aimsAt(t: number): { id: string; spec: AimSpec | GoalSpec; goal?: string; task: TaskCall; concern: Concern | null }[] {
+    const out: { id: string; spec: AimSpec | GoalSpec; goal?: string; task: TaskCall; concern: Concern | null }[] = [];
+    for (const a of this.spec.aims ?? []) out.push({ id: a.id, spec: a, task: a.task, concern: null });
+    const goals = this.spec.goals ?? [];
+    if (goals.length === 0 || !this.world.concerns) return out;
+    const concerns = [...this.world.concerns(this.id, t)].sort((a, b) => (a.kind < b.kind ? -1 : a.kind > b.kind ? 1 : a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+    for (const c of concerns) {
+      for (const g of goals) {
+        if (g.on !== c.kind) continue;
+        out.push({ id: `${g.id}:${c.key}`, spec: g, goal: g.id, task: { task: g.task, args: { ...(c.args ?? {}), concern: c.key } }, concern: c });
+      }
+    }
+    return out;
+  }
+
+  /** The spec of the aim or goal a plan carries out. */
+  private specOf(p: PlanState): AimSpec | GoalSpec | undefined {
+    return p.goal !== undefined ? this.spec.goals?.find((g) => g.id === p.goal) : this.spec.aims?.find((a) => a.id === p.aim);
+  }
+
   private situation(
     t: number, ctx: ReturnType<Person['context']>, opportunity: Opportunity | null, walk: number,
-    doing: Situation['doing'], reaction: Situation['reaction'],
+    doing: Situation['doing'], reaction: Situation['reaction'], concern: Concern | null = null,
   ): Situation {
     const needs = this.state.needs;
     const specs = this.spec.needs;
@@ -612,7 +660,7 @@ export class Person {
       belief: (k) => ctx.beliefs[k],
       weather: (k) => ctx.weather[k] ?? 0,
       leaning: (k) => ctx.leanings[k] ?? 1,
-      opportunity, walk, doing, reaction,
+      opportunity, walk, doing, reaction, concern,
     };
   }
 
@@ -645,21 +693,21 @@ export class Person {
       const vary = variation(this.seed, this.id, t, key, this.spec.spread ?? 0.05);
       out.push({ key, kind: 'activity', activity: opp.activity, place: opp.place, opportunity: opp, walk, parts, base, weight, leanings, lawful, inertia, variation: vary, score: base * weight * leanings * lawful * inertia * vary });
     }
-    for (const aim of this.spec.aims ?? []) {
-      const key = `aim:${aim.id}`;
-      if (exclude.has(key) || (s.cooldown[aim.id] ?? -Infinity) > t) continue;
-      const going = s.plan?.aim === aim.id ? s.plan : null;
+    for (const { id, spec: aim, concern } of this.aimsAt(t)) {
+      const key = `aim:${id}`;
+      if (exclude.has(key) || (s.cooldown[id] ?? -Infinity) > t) continue;
+      const going = s.plan?.aim === id ? s.plan : null;
       const step = going?.steps[going.index];
       const place = step && step.kind === 'do' ? step.place : here;
       const walk = place === here ? 0 : this.world.walk(here, place, t);
-      const sit = this.situation(t, ctx, null, walk, doingNow, null);
+      const sit = this.situation(t, ctx, null, walk, doingNow, null, concern);
       const parts: Scored['parts'] = [];
       const base = considerAll(going ? (aim.going ?? aim.considerations) : aim.considerations, sit, parts);
       const weight = aim.weight ?? 1;
       const leanings = leaningsFactor(aim.leans, sit.leaning);
       const inertia = going ? 1 + (aim.commitment ?? 0.6) : 1;
       const vary = variation(this.seed, this.id, t, key, this.spec.spread ?? 0.05);
-      out.push({ key, kind: 'aim', activity: step && step.kind === 'do' ? step.activity : aim.id, place, aim: aim.id, opportunity: null, walk, parts, base, weight, leanings, lawful: 1, inertia, variation: vary, score: base * weight * leanings * inertia * vary });
+      out.push({ key, kind: 'aim', activity: step && step.kind === 'do' ? step.activity : id, place, aim: id, opportunity: null, walk, parts, base, weight, leanings, lawful: 1, inertia, variation: vary, score: base * weight * leanings * inertia * vary });
     }
     return out.sort(byScore);
   }
@@ -679,10 +727,11 @@ export class Person {
       }
       if (!chosen) break;
       if (chosen.kind === 'aim') {
-        const aim = this.spec.aims!.find((a) => a.id === chosen.aim)!;
+        const it = this.aimsAt(t).find((a) => a.id === chosen.aim)!;
+        const aim = { ...it.spec, id: it.id };
         if (!s.plan || s.plan.aim !== aim.id) {
           if (s.plan) this.note({ t, what: 'dropped', aim: s.plan.aim });
-          const p = this.world.domain ? plan(this.world.domain, aim.task, this.context(t).beliefs) : null;
+          const p = this.world.domain ? plan(this.world.domain, it.task, this.context(t).beliefs) : null;
           if (!p) {
             this.note({ t, what: 'cannot', aim: aim.id });
             s.cooldown[aim.id] = t + (aim.retry ?? 240);
@@ -690,7 +739,7 @@ export class Person {
             exclude.add(chosen.key);
             continue;
           }
-          s.plan = { aim: aim.id, steps: p.steps, index: 0, methods: p.methods, replans: 0, began: t };
+          s.plan = { aim: aim.id, steps: p.steps, index: 0, methods: p.methods, replans: 0, began: t, ...(it.goal !== undefined ? { goal: it.goal, task: it.task } : {}) };
           this.note({ t, what: 'plan', aim: aim.id });
         }
         const step = this.readyStep(t);
@@ -761,12 +810,13 @@ export class Person {
 
   private achieved(t: number): void {
     const s = this.state;
-    const aim = this.spec.aims!.find((a) => a.id === s.plan!.aim)!;
-    this.note({ t, what: 'achieved', aim: aim.id });
+    const aim = this.specOf(s.plan!);
+    this.note({ t, what: 'achieved', aim: s.plan!.aim });
     s.plan = null;
-    for (const k of Object.keys(aim.relieves ?? {}).sort()) {
+    const relieves = aim?.relieves ?? {};
+    for (const k of Object.keys(relieves).sort()) {
       const n = s.needs[k];
-      if (n) setNeed(n, t, needAt(n, t) - aim.relieves![k]);
+      if (n) setNeed(n, t, needAt(n, t) - relieves[k]);
     }
   }
 
@@ -775,11 +825,12 @@ export class Person {
     const s = this.state;
     const p = s.plan;
     if (!p) return false;
-    const aim = this.spec.aims!.find((a) => a.id === p.aim)!;
-    const fresh = ++p.replans <= (aim.replans ?? 3) && this.world.domain ? plan(this.world.domain, aim.task, this.context(t).beliefs) : null;
+    const aim = this.specOf(p);
+    const task = p.task ?? (aim && 'task' in aim ? (aim as AimSpec).task : undefined);
+    const fresh = aim && task !== undefined && ++p.replans <= (aim.replans ?? 3) && this.world.domain ? plan(this.world.domain, task, this.context(t).beliefs) : null;
     if (!fresh) {
       this.note({ t, what: 'gave up', aim: p.aim });
-      s.cooldown[p.aim] = t + (aim.retry ?? 240);
+      s.cooldown[p.aim] = t + (aim?.retry ?? 240);
       s.plan = null;
       return false;
     }
