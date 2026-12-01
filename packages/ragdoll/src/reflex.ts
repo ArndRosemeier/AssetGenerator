@@ -38,6 +38,8 @@ const TIP_OVER = 0.95;
 /** Handing the body back to the animation takes this long (s). */
 const SETTLE = 0.3;
 /** A fallen body is down when it has been this slow (m/s) for DOWN_AFTER s, and still (asleep) when slower than SLEEP for SLEEP_AFTER s. */
+/** The fastest the body's centre is carried by a blow (m/s): no one is thrown faster than they can stumble. */
+const MAX_SWAY_SPEED = 2.5;
 const DOWN_SPEED = 0.35, DOWN_AFTER = 0.35, DOWN_BY = 2.5, SLEEP_SPEED = 0.06, SLEEP_AFTER = 0.8;
 
 /** Motor compliance for a joint at this tone (0..1; 0 is off). */
@@ -325,10 +327,13 @@ export class Ragdoll {
     for (const c of [0, 2] as const) { ov[c] += this.pending[c] * give; this.pending[c] *= 1 - give; }
     const cp: Vec3 = [o[0] + ov[0] / w, 0, o[2] + ov[2] / w];
     // Stepping back into its stance it shifts its weight as it goes (held over the feet, the moving one where it has got to).
-    const held = this.returning || (this.step ? this.step.back : this.outside(add(cp, animMid))[0] <= 0);
+    // (One the game keeps on their feet who has stepped as often as a body can catches itself at the last: it is
+    // held over its feet, so the pendulum never runs away with it.)
+    const spent = this.keepFeet && this.steps >= MAX_STEPS;
+    const held = spent || this.returning || (this.step ? this.step.back : this.outside(add(cp, animMid))[0] <= 0);
     for (const c of [0, 2] as const) {
       const acc = held ? -w * w * (o[c] - p.mid[c]) - 2 * w * ov[c] : w * w * (o[c] - p.under[c]);
-      ov[c] += acc * dt;
+      ov[c] = Math.max(-MAX_SWAY_SPEED, Math.min(MAX_SWAY_SPEED, ov[c] + acc * dt));
       o[c] += ov[c] * dt;
     }
     // The pose it reaches for: the animation's carried by the sway, each leg reaching for where its foot stands or is
