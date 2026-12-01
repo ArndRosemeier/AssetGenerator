@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AISLE_NARROW, BUILDING_MAT_COUNT, buildingMesh, doorLeaves, HATCH_RAILS_UP, HATCH_SHAFT, hatchLadderTopMesh, hatchLidMesh, hatchSides, signPlace, chimneyStack, roofAt, houseShape, INSIDE_LIGHT, interiorBlocked, interiorMesh, interiorSolids, planInterior, planTown, reachable, roomPath, storeyAt, WALL_THICK } from '../src/index';
+import { AISLE_NARROW, BUILDING_MAT_COUNT, buildingMesh, doorLeaves, HATCH_RAILS_UP, HATCH_SHAFT, hatchLadderTopMesh, hatchLidMesh, hatchSides, signPlace, chimneyStack, roofAt, houseShape, INSIDE_LIGHT, INSIDE_LEVELS, interiorBlocked, lightInside, interiorMesh, interiorSolids, planInterior, planTown, reachable, roomPath, storeyAt, WALL_THICK } from '../src/index';
 
 const towns = [3, 4, 5, 6, 7, 8].map((seed) => planTown({ seed, x: 500, z: 200, height: () => 20 }));
 const town = { buildings: towns.flatMap((t) => t.buildings) };
@@ -431,4 +431,17 @@ test('interior: every street door clears a 2.1 m hero with a hand to spare (the 
     }
   }
   assert.deepEqual(low, []);
+});
+
+test('interior: a game\'s own furniture inside is lit as the room is, more by the door than in the back corner', () => {
+  const b = town.buildings.find((x) => x.kind === 'inn')!;
+  const p = planInterior(b), S = p.storeys[0];
+  // Two upward faces at table height: one a step in from the door, one in a back corner.
+  const at = (a: number, bb: number): [number, number] => [b.cx + a * Math.cos(b.angle) + bb * b.vx, b.cz + a * Math.sin(b.angle) + bb * b.vz];
+  const [x0, z0] = at(0, S.b0 + 0.8), [x1, z1] = at(S.a1 - 0.3, S.b1 - 0.3), y = b.floorY + S.y + 0.75;
+  const m = { position: new Float32Array([x0, y, z0, x1, y, z1]), normal: new Float32Array([0, 1, 0, 0, 1, 0]), uv: new Float32Array(4), mat: new Uint8Array([3, 3]), tint: new Uint8Array(6), index: new Uint32Array(0) };
+  lightInside(m, b, p, 0, [0, 0, 0]);
+  const level = (i: number) => Math.floor(m.mat[i] / INSIDE_LIGHT);
+  for (const i of [0, 1]) { assert.equal(m.mat[i] % INSIDE_LIGHT, 3, 'the material kept'); assert.ok(level(i) >= 1 && level(i) <= INSIDE_LEVELS); }
+  assert.ok(level(0) > level(1), `by the door ${level(0)}, in the corner ${level(1)}`);
 });
