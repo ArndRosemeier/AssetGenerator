@@ -113,31 +113,20 @@ export function pack(value: unknown): Uint8Array {
   const w = new Writer();
   const strings = new Map<string, number>();
   const shapes = new Map<string, number>();
-  const str = (s: string) => {
-    const i = strings.get(s);
-    if (i !== undefined) {
-      w.byte(Tag.StrRef);
-      w.uint(i);
-      return;
-    }
-    strings.set(s, strings.size);
-    w.byte(Tag.Str);
-    w.text(s);
+  /** Writes `name` by number if met before (`ref`), else as new (`tag`, then `first`) and numbers it. */
+  const named = (table: Map<string, number>, name: string, ref: Tag, tag: Tag, first: () => void) => {
+    const i = table.get(name);
+    w.byte(i === undefined ? tag : ref);
+    if (i !== undefined) return w.uint(i);
+    table.set(name, table.size);
+    first();
   };
-  const shape = (keys: readonly string[]) => {
-    const name = keys.join('\u0000');
-    const id = shapes.get(name);
-    if (id !== undefined) {
-      w.byte(Tag.ShapeRef);
-      w.uint(id);
-      return;
-    }
-    shapes.set(name, shapes.size);
-    w.byte(Tag.Shape);
+  const str = (s: string) => named(strings, s, Tag.StrRef, Tag.Str, () => w.text(s));
+  const shape = (keys: readonly string[]) => named(shapes, keys.join('\u0000'), Tag.ShapeRef, Tag.Shape, () => {
     w.uint(keys.length);
     for (const k of keys) str(k);
-  };
-  const put = (v: unknown): void => {
+  });
+  const write = (v: unknown): void => {
     if (v === null || v === undefined) return w.byte(Tag.Null);
     switch (typeof v) {
       case 'boolean':
@@ -159,26 +148,26 @@ export function pack(value: unknown): Uint8Array {
             w.byte(Tag.Table);
             shape(keys);
             w.uint(v.length);
-            for (const k of keys) put(v.map((o: Record<string, unknown>) => o[k]));
+            for (const k of keys) write(v.map((o: Record<string, unknown>) => o[k]));
             return;
           }
           w.byte(Tag.Arr);
           w.uint(v.length);
-          for (const x of v) put(x);
+          for (const x of v) write(x);
           return;
         }
         const o = v as Record<string, unknown>;
-        if (typeof (o as { toJSON?: unknown }).toJSON === 'function') return put((o as { toJSON(): unknown }).toJSON());
+        if (typeof (o as { toJSON?: unknown }).toJSON === 'function') return write((o as { toJSON(): unknown }).toJSON());
         const keys = keysOf(o);
         shape(keys);
-        for (const k of keys) put(o[k]);
+        for (const k of keys) write(o[k]);
         return;
       }
       default:
         return w.byte(Tag.Null);
     }
   };
-  put(value);
+  write(value);
   return w.bytes();
 }
 
