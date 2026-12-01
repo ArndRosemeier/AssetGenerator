@@ -323,6 +323,8 @@ export interface TownPlan {
 
 /** A yard forge's half width along the wall and its flue's top (m): fixtures.ts draws it so. */
 const FORGE_HALF = 0.6, FORGE_TOP = 2.7;
+/** The quench tub keeps this far along the front from the door's middle (m): clear of the steps up to it. */
+const QUENCH_DOOR = 1.8;
 
 /** A smithy is built of stone against its forge's fire, under a roof that does not catch (no thatch). */
 function forgeHouse(b: TownBuilding | undefined): void {
@@ -601,7 +603,8 @@ export function planTown(site: TownSite): TownPlan {
         const forgeOut = forge?.kind === 'forge' && forge.building === b.id ? (forge.x - b.cx) * ox + (forge.z - b.cz) * oz - b.hv : 0.75;
         const o = Math.max(forgeOut + 1.45, Math.min(2.6, room - 0.4));
         fix('anvil', ...at(u, o), yaw, b.id);
-        fix('quench', ...at(u - 1.1, o - 0.5), yaw, b.id);
+        // (On the side away from the door when the other would stand beside its steps.)
+        fix('quench', ...at(u - 1.1 < QUENCH_DOOR ? u + 1.1 : u - 1.1, o - 0.5), yaw, b.id);
         fix('woodpile', backX, backZ, yaw, b.id);
         break;
       }
@@ -834,14 +837,14 @@ function houseOn(lot: Lot, li: number, id: number, dist: (x: number, z: number) 
   return null;
 }
 
-/** How many plain houses a growing building may take the place of. */
-const GROW_TAKES = 4;
+/** How many plain houses a growing building may take the place of, and how much higher its floor may come (m). */
+const GROW_TAKES = 4, GROW_RISE = 0.25;
 
 /**
  * Grow `b` to `f` times its width and depth, or as near it as there is room: its front (the door's wall) stays on its
  * street, it grows back into its plot and along the street (evenly, else to the side with room). Never over the
  * outline, into `keepOut` (streets, the market, walled grounds), water, or a building other than a plain house; at
- * most GROW_TAKES of those give way. Returns the houses it took the place of (the caller drops them).
+ * most GROW_TAKES of those give way; nor up a slope that would lift its floor more than GROW_RISE. Returns the houses it took the place of (the caller drops them).
  */
 export function growBuilding(b: TownBuilding, f: number, buildings: readonly TownBuilding[], outline: Poly, keepOut: Shape[], site: TownSite, wet: (x: number, z: number) => boolean): TownBuilding[] {
   const ux = Math.cos(b.angle), uz = Math.sin(b.angle);
@@ -853,6 +856,8 @@ export function growBuilding(b: TownBuilding, f: number, buildings: readonly Tow
     if (intersection([poly], [outline]).reduce((s, x) => s + shapeArea(x), 0) < area * 0.995) return null;
     if (intersection([poly], shapesToPolys(keepOut)).some((x) => shapeArea(x) > 0.05)) return null;
     if (polyWet(poly, wet) || tooSteep(poly, site.height)) return null;
+    // Not up a slope: its floor stays near where it was (else its steps grow out into its yard work and the street).
+    if (groundUnder(poly, site.height).hi + 0.15 > b.floorY + GROW_RISE) return null;
     const gone: TownBuilding[] = [];
     for (const o of buildings) {
       if (o === b || Math.hypot(o.cx - cx, o.cz - cz) > hu + hv + o.hu + o.hv + 1) continue;
