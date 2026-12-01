@@ -141,6 +141,11 @@ export interface World {
   start?(id: string, doing: Doing, t: number): boolean;
   /** They finished it, or stopped (`things`' `finish`, or a release). */
   end?(id: string, doing: Doing, t: number, how: 'done' | 'stopped'): void;
+  /**
+   * Where someone walking `doing`'s way stands at `t`, as a place of the world's own (a spot on the road), so that a
+   * walk cut short (a stranger speaks to them) stops where they are. Missing (or undefined): whichever end is nearer.
+   */
+  stopAt?(id: string, doing: Doing, t: number): string | undefined;
 }
 
 /** What a person is doing: walking to `place` until `arrive`, then doing `activity` until `end`. Plain data. */
@@ -824,6 +829,8 @@ export class Person {
   private standing(t: number): string {
     const d = this.state.doing;
     if (!d || d.arrived) return d ? d.place : this.state.place;
+    const on = t < d.arrive ? this.world.stopAt?.(this.id, d, t) : undefined;
+    if (on !== undefined) return on;
     const span = d.arrive - d.began;
     return span > 0 && (t - d.began) / span >= 0.5 ? d.place : d.from;
   }

@@ -123,3 +123,30 @@ test('what is lower than what he is doing is only noticed: a greeting on the way
   assert.equal(p.now().aim, 'fetch_ore');
   assert.ok(p.state.log.some((e) => e.what === 'notice' && e.reaction === 'g'));
 });
+
+test('a walk cut short stops where they are when the world can name that spot, and they walk on from there after', () => {
+  // A world that names a spot on the way (`road:<from>><to>@<share>`), and walks from it by the rest of the way.
+  class Roads extends Smithy {
+    override walk(from: string, to: string): number {
+      const m = /^road:(\w+)>(\w+)@([\d.]+)$/.exec(from);
+      return m ? (m[2] === to ? (1 - Number(m[3])) * super.walk(m[1], to) : super.walk(m[2], to) + (1 - Number(m[3])) * super.walk(m[1], m[2])) : super.walk(from, to);
+    }
+    stopAt(_id: string, d: { from: string; place: string; began: number; arrive: number }, t: number): string {
+      return `road:${d.from}>${d.place}@${((t - d.began) / (d.arrive - d.began)).toFixed(2)}`;
+    }
+  }
+  const world = new Roads(1, { ore: 40, leanings: { brannoc: { sociability: 2 } } });
+  const p = new Person(smithSpec({ memory: 400 }), world, { seed: 1 });
+  let t = H(1, 5);
+  for (; t < H(2, 0) && !(p.now().walking && p.now().progress > 0.05 && p.now().progress < 0.4 && p.now().until - t > 3); t += 0.25) p.advance(t);
+  const going = p.now();
+  assert.ok(going.walking, 'he walks somewhere that day');
+  p.notice({ id: 'g', kind: 'greeting', t, data: { who: 'stranger' } });
+  p.advance(t + 0.5);
+  const v = p.now();
+  assert.equal(v.activity, 'greet');
+  assert.match(v.place, new RegExp(`^road:${going.from}>${going.place}@`), `stopped on the way, not at an end: ${v.place}`);
+  assert.equal(v.walking, false);
+  p.advance(t + 6);
+  assert.equal(p.now().place, going.place, 'and on to where he was going');
+});
