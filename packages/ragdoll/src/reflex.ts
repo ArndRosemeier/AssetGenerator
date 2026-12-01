@@ -33,6 +33,8 @@ const FEET = [SEG.foot_l, SEG.foot_r] as const;
 const UPPER = ['pelvis', 'belly', 'chest', 'head', 'upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r'].map((n) => SEG[n]);
 /** Steps the body may take to catch itself before it gives up and falls. */
 const MAX_STEPS = 4;
+/** How far (in legs) a body kept on its feet may be carried from where its animation stands. */
+const TETHER = 0.7;
 /** The trunk tipped further than this from upright cannot be caught (radians). */
 const TIP_OVER = 0.95;
 /** Handing the body back to the animation takes this long (s). */
@@ -334,6 +336,9 @@ export class Ragdoll {
     const give = Math.min(1, dt / 0.12);
     for (const c of [0, 2] as const) { ov[c] += this.pending[c] * give; this.pending[c] *= 1 - give; }
     const cp: Vec3 = [o[0] + ov[0] / w, 0, o[2] + ov[2] / w];
+    // One the game keeps on their feet never strays far from where the animation has them (blow upon blow would
+    // otherwise carry them off, the clips standing still): that far, the animation takes them back.
+    if (this.keepFeet && Math.hypot(o[0], o[2]) > TETHER * this.template.leg) { this.enter('settle'); return; }
     // Stepping back into its stance it shifts its weight as it goes (held over the feet, the moving one where it has got to).
     // (One the game keeps on their feet who has stepped as often as a body can catches itself at the last: it is
     // held over its feet, so the pendulum never runs away with it.)

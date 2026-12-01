@@ -62,3 +62,16 @@ test('kept on their feet, however hard the blow, the body never runs away and co
   assert.ok(far < 3, `stays within a few steps (${far.toFixed(2)} m)`);
   assert.equal(r.mode, 'still');
 });
+
+test('kept on their feet, blow upon blow never carries the body off: it stays near its stance and comes back', () => {
+  const r = body(A['fight stance']);
+  let far = 0, low = 9;
+  for (let i = 0; i < 6; i++) {
+    r.hit('chest', [0, 0, -0.7 * r.template.mass], undefined, { keepFeet: true });
+    run(r, A['fight stance'], 1, () => { const p = r.at(SEG.pelvis); far = Math.max(far, Math.hypot(p[0], p[2])); low = Math.min(low, p[1] - GROUND); });
+  }
+  run(r, A['fight stance'], 4);
+  assert.ok(far < 0.9 * r.template.leg, `stays near its stance (${far.toFixed(2)} m)`);
+  assert.ok(low > 0.5 * r.template.leg, `never sinks to its knees (${low.toFixed(2)} m)`);
+  assert.equal(r.mode, 'still');
+});
