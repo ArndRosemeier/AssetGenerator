@@ -226,6 +226,8 @@ export interface TownBuilding {
   groundY: number;
   /** The ground before the door, where its steps start (`groundY` when not given). */
   doorGroundY?: number;
+  /** A paved landing this deep (m) before the door, at `doorGroundY`: over the strip between the wall and the quay. */
+  doorLanding?: number;
   /** Shares a side wall with a neighbour. */
   attached: boolean;
   /** Where one stands outside the door: x, z, and the yaw facing out of the house. */
@@ -493,6 +495,17 @@ export function planTown(site: TownSite): TownPlan {
     take(b, 'workshop', crafts.shift()!);
   }
 
+  // A door that opens onto the quay is walked up to from its paving, not from the strand under it: a landing at the
+  // paving's height reaches over to it from the wall, and its steps (if any) start there.
+  if (harbour) for (const b of buildings) {
+    if (!pointInPoly(harbour.quay, b.door[0], b.door[1]) && distToPoly(harbour.quay, b.door[0], b.door[1]) >= QUAY_DOOR) continue;
+    if (harbour.quayY <= (b.doorGroundY ?? b.groundY)) continue;
+    let d = 0;
+    while (d < 3 && !pointInPoly(harbour.quay, b.cx - b.vx * (b.hv + d), b.cz - b.vz * (b.hv + d))) d += 0.05;
+    b.doorGroundY = harbour.quayY;
+    b.doorLanding = d + 0.1;
+  }
+
   // 8. The fixtures.
   const fr = rng.fork('fixtures');
   if (harbour) harbourFixtures(harbour, fix, fr, buildings);
@@ -548,7 +561,8 @@ export function planTown(site: TownSite): TownPlan {
         fix('workbench', dx + ux * 1.8 * side, dz + uz * 1.8 * side, yaw + Math.PI, b.id);
         break;
       default:
-        if (fr.chance(0.35)) fix('bench', dx + ux * 1.5 * side, dz + uz * 1.5 * side, yaw, b.id);
+        // (Clear of the steps before the door: they are 0.7 m either side of its middle, the bench 0.9.)
+        if (fr.chance(0.35)) fix('bench', dx + ux * 2 * side, dz + uz * 2 * side, yaw, b.id);
     }
     if (b.kind === 'temple' || b.household === 0) continue;
     // The back: a woodpile against the wall, and where there is room a garden, a washing line, hens.
@@ -933,6 +947,8 @@ const FIXTURE_REACH = 1.8;
 
 /** A house this near the quay (its door, m) fronts it: the harbour's trades take such houses. */
 const QUAY_FRONT = 6;
+/** A door this near the quay (m, its doorstep) opens onto its paving. */
+const QUAY_DOOR = 0.5;
 /** Where none fronts it, the harbour's trades take the nearest houses within this of the quay (m). */
 const QUAY_NEAR = 30;
 

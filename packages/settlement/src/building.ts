@@ -389,6 +389,8 @@ export interface Entrance {
 
 /** A flight's steps: each rises at most this much (m), and is this deep (m): a stair one walks up, not climbs. */
 export const STEP_RISE = 0.18, STEP_TREAD = 0.3;
+/** A door up to this much above the ground before it (m) is stepped up to; higher, it gets a step. */
+const STEP_LEAST = 0.12;
 
 /**
  * Steps from the ground before the door (`doorGroundY`) up to `top`, in front of `front` (v), `half` wide each side
@@ -396,8 +398,9 @@ export const STEP_RISE = 0.18, STEP_TREAD = 0.3;
  */
 function stepsUp(b: TownBuilding, front: number, top: number, half: number): EntranceBox[] {
   const rise = top + b.floorY - (b.doorGroundY ?? b.groundY);
-  if (rise <= 0.3) return [];
-  const risers = Math.ceil(rise / STEP_RISE), n = risers - 1, h = rise / risers, out: EntranceBox[] = [];
+  if (rise <= STEP_LEAST) return [];
+  // (One step at the least: a sill too high to step over unseen is halved by one.)
+  const risers = Math.max(2, Math.ceil(rise / STEP_RISE)), n = risers - 1, h = rise / risers, out: EntranceBox[] = [];
   // The lowest and outermost first; each one a tread deep and a step higher.
   for (let i = 0; i < n; i++) out.push({ u0: -half, u1: half, v0: front - STEP_TREAD * (n - i), v1: front, top: top - h * (n - i), mat: BuildingMat.Ashlar });
   return out;
@@ -417,7 +420,9 @@ export function buildingEntrance(b: TownBuilding): Entrance {
     const landing: EntranceBox = { u0: -3.2, u1: 3.2, v0: -b.hv - 2.4, v1: -b.hv - 0.06, top: 0, mat: BuildingMat.Ashlar };
     return { floors: [landing, ...stepsUp(b, -b.hv - 2.4, 0, 3.2)], posts: rulerTowers(b).map((t) => ({ u0: t.a - TOWER_HALF, u1: t.a + TOWER_HALF, v0: t.b - TOWER_HALF, v1: t.b + TOWER_HALF, top: t.top, mat: BuildingMat.Ashlar })) };
   }
-  return { floors: stepsUp(b, -b.hv - 0.06, 0, 0.7), posts: [] };
+  // (Before a door onto the quay, a landing at the paving's height over to it from the wall.)
+  const landing: EntranceBox[] = b.doorLanding ? [{ u0: -0.9, u1: 0.9, v0: -b.hv - b.doorLanding, v1: -b.hv - 0.06, top: (b.doorGroundY ?? b.groundY) - b.floorY, mat: BuildingMat.Ashlar }] : [];
+  return { floors: [...landing, ...stepsUp(b, -b.hv - 0.06, 0, 0.7)], posts: [] };
 }
 
 /** The temple porch's measures: half width, front and back (v), the columns' top and where they stand (u). */
