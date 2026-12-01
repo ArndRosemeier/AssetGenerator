@@ -119,8 +119,8 @@ test('fixtures: no box of a fixture hangs in the air, and stacked cargo rests fu
       assert.deepEqual(looseBoxes(o, true), [], `cargo ${seed} (detail ${detail}): every crate rests fully on the ground or the crate below`);
     }
   }
-  // Pieces drawn with parts held up by something that is not a box (a well's roof on its posts, a stack of logs, a washline, an anvil on its block) are not scanned yet.
-  const HELD = new Set<FixtureKind>(['well', 'woodpile', 'chopblock', 'washline', 'anvil', 'hayrack', 'nets', 'field', 'paddock']);
+  // Pieces drawn with parts held up by something that is not a box (a well's roof on its posts, a stack of logs, a washline, an anvil on its stump, a tub's hoops round it) are not scanned yet.
+  const HELD = new Set<FixtureKind>(['well', 'woodpile', 'chopblock', 'washline', 'anvil', 'quench', 'hayrack', 'nets', 'field', 'paddock']);
   const harbour = ['cargo', 'fishstall'].map((kind, i) => ({ id: 50 + i, kind, x: 0, z: 0, yaw: 0 }) as Fixture);
   for (const f of [...t.fixtures.filter((x) => !HELD.has(x.kind)), ...harbour]) {
     assert.deepEqual(looseBoxes(fixtureBoxes(f, true)), [], `${f.kind} ${f.id}: nothing hangs with no support under it`);
