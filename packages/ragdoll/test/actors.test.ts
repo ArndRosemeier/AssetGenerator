@@ -53,3 +53,12 @@ test('a real skeleton falls dead, limp, and comes to rest', () => {
   assert.equal(r.mode, 'down');
   assert.equal(r.awake, false);
 });
+
+test('kept on their feet, however hard the blow, the body never runs away and comes back to its stance', () => {
+  const r = body(A.idle);
+  r.hit('chest', [0, 0, -150], undefined, { keepFeet: true });
+  let far = 0;
+  run(r, A.idle, 10, () => { const p = r.at(SEG.pelvis); far = Math.max(far, Math.hypot(p[0], p[2])); });
+  assert.ok(far < 3, `stays within a few steps (${far.toFixed(2)} m)`);
+  assert.equal(r.mode, 'still');
+});
