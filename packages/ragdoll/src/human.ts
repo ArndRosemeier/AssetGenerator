@@ -64,6 +64,14 @@ export const BONES: readonly string[] = [...new Set(SEGMENTS.flatMap((s) => [s.b
  * about y, swing about z. For the knee and elbow z is the hinge and positive bends it; for the spine, neck and hip z is
  * the body's left (positive leans forward at the spine and neck, swings the thigh back at the hip).
  */
+/** A joint's turn split as the solver limits it: the twist about x, then the swing's y and z (radians). */
+export function swingTwist(q: Quat): [number, number, number] {
+  const tw = 2 * Math.atan2(q[0], q[3]);
+  const sw = mul(q, [-Math.sin(tw / 2), 0, 0, Math.cos(tw / 2)]);
+  const s = sw[3] < 0 ? -1 : 1;
+  return [Math.atan2(Math.sin(tw), Math.cos(tw)), 2 * Math.asin(Math.max(-1, Math.min(1, s * sw[1]))), 2 * Math.asin(Math.max(-1, Math.min(1, s * sw[2])))];
+}
+
 const RANGES: Record<JointKind, { twist: [number, number]; y: [number, number]; z: [number, number] }> = {
   spine: { twist: [-0.35, 0.35], y: [-0.3, 0.3], z: [-0.35, 0.6] },
   neck: { twist: [-0.9, 0.9], y: [-0.5, 0.5], z: [-0.6, 0.8] },
@@ -207,19 +215,37 @@ export function humanTemplate(bind: Pose, mass?: number): HumanTemplate {
     const pole = normalize([sideX * 0.6, -1, 0.3]);
     const off = (v: Vec3) => normalize(sub(v, scale(line, dot(v, line))));
     const e = off(elbow1), p = off(pole);
-    const R = mul(axisAngle(line, Math.atan2(dot(cross(e, p), line), dot(e, p))), R1);
+    // Of the turns about that line, the one nearest the elbow's pole that the shoulder can take (a skeleton bound
+    // with its arms out would otherwise roll the arm half round to get there, past what a shoulder turns).
+    const toPole = Math.atan2(dot(cross(e, p), line), dot(e, p)), lim = RANGES.shoulder;
+    const shoulderAt = (roll: number): Quat => {
+      const qu = mul(mul(axisAngle(line, roll), R1), bodyQ[ua]);
+      return mul(conj(mul(bodyQ[SEG.chest], joints[js].frameA)), mul(qu, joints[js].frameB));
+    };
+    let roll = toPole, worst = Infinity;
+    for (let n = 0; n < 72; n++) {
+      const r = toPole + (n * Math.PI) / 36, [tw, sy, sz] = swingTwist(shoulderAt(r));
+      const off = Math.abs(Math.atan2(Math.sin(r - toPole), Math.cos(r - toPole)));
+      const over = Math.max(0, Math.abs(tw) - lim.twist[1] * 0.8) + Math.max(0, Math.abs(sy) - lim.y[1] * 0.8) + Math.max(0, Math.abs(sz) - lim.z[1] * 0.8);
+      const cost = over * 10 + off;
+      if (cost < worst) { worst = cost; roll = r; }
+    }
+    const R = mul(axisAngle(line, roll), R1);
     const qu = mul(R, bodyQ[ua]), qf = mul(R, mul(H, bodyQ[fa]));
-    const shoulder = mul(conj(mul(bodyQ[SEG.chest], joints[js].frameA)), mul(qu, joints[js].frameB));
+    const shoulder = shoulderAt(roll);
     const elbowQ = mul(conj(mul(qu, joints[je].frameA)), mul(qf, joints[je].frameB));
     return [shoulder, elbowQ] as [Quat, Quat];
   }) as unknown as [[Quat, Quat], [Quat, Quat]];
   return { segments, joints, stature, mass: total, leg, guard };
 }
 
+/** How fast a body's turning dies away by itself (1/s), standing. */
+export const SPIN = 2;
+
 /** A world holding one person's body (bodies in segment order, joints in template order), at rest in the bind pose. */
 export function humanWorld(t: HumanTemplate): World {
   const w = new World(t.segments.length, t.joints.length);
-  for (const s of t.segments) w.addBody({ mass: s.mass, radius: s.radius, half: s.half, damping: 0.2, spinDamping: 2 });
+  for (const s of t.segments) w.addBody({ mass: s.mass, radius: s.radius, half: s.half, damping: 0.2, spinDamping: SPIN });
   for (const j of t.joints) {
     const r = RANGES[j.kind];
     w.addJoint({ a: j.a, b: j.b, onA: j.onA, onB: j.onB, frameA: j.frameA, frameB: j.frameB, twist: r.twist, swingY: r.y, swingZ: r.z });

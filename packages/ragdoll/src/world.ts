@@ -76,10 +76,15 @@ export interface BodySpec {
 }
 
 /** A capsule's inverse inertia about its own axes (y the long one), as a cylinder with half-sphere ends. */
+/** The least turning inertia about a capsule's length, as a share of that across it. */
+const MIN_ALONG = 0.25;
+
 export function capsuleInvInertia(mass: number, r: number, half: number): [number, number, number] {
   const len = 2 * half + r;
-  const along = 0.5 * mass * r * r;
   const across = (mass * (3 * r * r + len * len)) / 12;
+  // (Thin limbs' turn about their length raised to a share of the rest: nearly nothing to turn makes the joints'
+  // angular corrections spin them, the solver's usual remedy.)
+  const along = Math.max(0.5 * mass * r * r, MIN_ALONG * across);
   return [1 / across, 1 / along, 1 / across];
 }
 
