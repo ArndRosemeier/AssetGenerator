@@ -123,6 +123,11 @@ export interface PersonSpec {
   reactions?: readonly ReactionSpec[];
   /** Bonus for going on with what they are doing: 0.3 means 30% more. Default 0.3. */
   inertia?: number;
+  /**
+   * Bonus for taking up again what a response broke off (a word on the way, a greeting): 1 means twice the weight. A
+   * few words in the street do not change one's mind about where one was going. Default 1.
+   */
+  resumed?: number;
   /** Seeded variation of every score, either way. Default 0.05. */
   spread?: number;
   /** How close to the best a choice may be and still be picked (The Sims' top few). Default 0.1. */
@@ -672,7 +677,11 @@ export class Person {
     const prev = held?.doing ?? s.doing;
     const doingNow = prev ? { activity: prev.activity, place: prev.place, outdoors: prev.outdoors, aim: prev.aim } : null;
     const out: Scored[] = [];
-    const inertiaOf = (key: string, own?: number) => (key === lastKey ? 1 + (own ?? this.spec.inertia ?? 0.3) : 1);
+    const inertiaOf = (key: string, own?: number) => {
+      if (key !== lastKey) return 1;
+      const going = own ?? this.spec.inertia ?? 0.3;
+      return 1 + (held ? Math.max(going, this.spec.resumed ?? 1) : going);
+    };
     const opps = [...this.world.opportunities(this.id, t)];
     if (held && held.doing.source === 'day' && !opps.some((o) => `${o.activity}@${o.place}` === held.doing.key)) opps.push(held.doing.opportunity);
     const seen = new Set<string>();
