@@ -113,3 +113,15 @@ test('a game that moves the person takes the drift, and the body does not walk b
   assert.equal(r.mode, 'still');
   assert.ok(Math.abs(r.at(SEG.pelvis)[2] - (z + 0.0)) < 0.1, 'stands where the game put it');
 });
+
+test('settled while reeling, it is the animation\'s again within a moment', () => {
+  const r = body();
+  r.hit('chest', [0, 0, -45], undefined, { keepFeet: true });
+  run(r, 0.3);
+  r.settle();
+  run(r, 0.6);
+  assert.equal(r.mode, 'still');
+  r.fall();
+  r.settle();
+  assert.equal(r.mode, 'fall', 'a falling body is not stood up by it');
+});

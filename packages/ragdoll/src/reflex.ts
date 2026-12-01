@@ -184,6 +184,14 @@ export class Ragdoll {
     return this.mode === 'reel' && !this.step && this.stillFor > 0;
   }
 
+  /**
+   * Hands a reeling body back to the animation over a moment, wherever it has got to (the person walks on or turns
+   * away: the animation goes elsewhere and the feet must go with it). Nothing for a fallen one.
+   */
+  settle(): void {
+    if (this.mode === 'reel') this.enter('settle');
+  }
+
   /** Lets go at once: the animation's again (a body taken away, a scene cut). */
   release(): void {
     this.enter('still');
