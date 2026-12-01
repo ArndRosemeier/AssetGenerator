@@ -79,3 +79,24 @@ test('unwrite puts the clips’ pose back, so a mixer that skips a frame is not 
   assert.ok(chest.quaternion.angleTo(before) < 1e-9);
   assert.ok(p.bones.get('pelvis')!.position.distanceTo(hips) < 1e-9);
 });
+
+test('the body is the size the person is drawn, though reshaped since bound', () => {
+  const p = person(0, 0);
+  for (const b of p.bones.values()) b.position.multiplyScalar(0.7);
+  const b = new BodyOnSkeleton(p.mesh, p.world);
+  assert.ok(Math.abs(b.body.template.stature - 0.7 * 1.76) < 0.08, `stature ${b.body.template.stature}`);
+});
+
+test('the animation is read afresh, not the body’s pose of last frame held in bones between those it reads', () => {
+  const p = person(0, 0);
+  const b = new BodyOnSkeleton(p.mesh, p.world);
+  p.clip(); b.pose(1 / 60); b.update(1 / 60, 0);
+  b.body.hit('chest', [0, 0, -60], undefined, { keepFeet: true });
+  for (let i = 0; i < 20; i++) { b.unwrite(); p.clip(); b.pose(1 / 60); b.update(1 / 60, 0); b.write(); p.world.updateMatrixWorld(true); }
+  b.unwrite(); p.clip(); b.pose(1 / 60);
+  // The chest as the clip has it, whatever the body did (its parent, spine_02, was drawn bent last frame).
+  p.world.updateMatrixWorld(true);
+  const want = p.bones.get('spine_03')!.getWorldQuaternion(new Quaternion());
+  const anim = (b as unknown as { anim: { q: number[] }[] }).anim[2].q;
+  assert.ok(want.angleTo(new Quaternion(anim[0], anim[1], anim[2], anim[3])) < 1e-4);
+});
