@@ -1,0 +1,55 @@
+/**
+ * On a real person's skeleton: the bones of an Actors human (bound with arms out and legs apart) and two of its
+ * clips held still (idle: one foot ahead of the other; fight stance: wide), in test/actors.json.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Ragdoll, SEG, humanTemplate, len, sub, type Pose } from '../src/index';
+
+const A = JSON.parse(readFileSync(new URL('./actors.json', import.meta.url), 'utf8')) as Record<'bind' | 'idle' | 'fight stance', Pose>;
+const DT = 1 / 60;
+const GROUND = Math.min(A.bind.ball_l.p[1], A.bind.foot_l.p[1]) - 0.03;
+
+function body(pose: Pose): Ragdoll {
+  const r = new Ragdoll(humanTemplate(A.bind));
+  r.pose(pose, DT);
+  r.update(DT, GROUND);
+  return r;
+}
+function run(r: Ragdoll, pose: Pose, secs: number, each?: () => void): void {
+  for (let t = 0; t < secs; t += DT) { r.pose(pose, DT); r.update(DT, GROUND); each?.(); }
+}
+
+for (const clip of ['idle', 'fight stance'] as const) {
+  test(`${clip}: struck, it steps, catches itself and is the animation's again within 4 s`, () => {
+    const r = body(A[clip]);
+    r.hit('chest', [0, 0, -45], undefined, { keepFeet: true });
+    let low = 9;
+    run(r, A[clip], 4, () => { low = Math.min(low, r.at(SEG.pelvis)[1] - GROUND); });
+    assert.equal(r.mode, 'still');
+    assert.ok(low > 0.5 * r.template.leg, `the hips never sink far (${low.toFixed(2)} m over the ground)`);
+  });
+}
+
+test('a real skeleton falls guarding its head, lies and comes to rest', () => {
+  const r = body(A['fight stance']);
+  r.fall(false);
+  let near = 9;
+  run(r, A['fight stance'], 1.2, () => {
+    const head = r.at(SEG.head);
+    near = Math.min(near, Math.max(len(sub(r.at(SEG.lowerarm_l), head)), len(sub(r.at(SEG.lowerarm_r), head))));
+  });
+  assert.ok(near < 0.35, `both forearms come up by the head (${near.toFixed(2)} m)`);
+  run(r, A['fight stance'], 5);
+  assert.equal(r.mode, 'down');
+  assert.equal(r.awake, false, 'still, it sleeps');
+});
+
+test('a real skeleton falls dead, limp, and comes to rest', () => {
+  const r = body(A.idle);
+  r.fall(true);
+  run(r, A.idle, 6);
+  assert.equal(r.mode, 'down');
+  assert.equal(r.awake, false);
+});

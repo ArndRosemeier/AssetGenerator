@@ -15,9 +15,9 @@
  * Pure and deterministic: the same blows on the same poses give the same body.
  */
 import { stepCpu } from './cpu';
-import { type BonePose, type HumanTemplate, type JointKind, type JointT, type Pose, SEG, STRENGTH, humanWorld } from './human';
+import { type BonePose, type HumanTemplate, type JointKind, type JointT, type Pose, SEG, SPIN, STRENGTH, humanWorld } from './human';
 import { type Quat, type Vec3, add, angleBetween, axisAngle, basis, conj, cross, dot, len, lerp3, mul, normalize, rot, scale, slerp, sub } from './maths';
-import { OFF, P_INVM, P_LDAMP, PROPS, S_Q, S_V, S_W, STATE, World } from './world';
+import { OFF, P_ADAMP, P_INVM, P_LDAMP, PROPS, S_Q, S_V, S_W, STATE, World } from './world';
 
 /** What the body is doing. */
 export type Mode = 'still' | 'reel' | 'settle' | 'fall' | 'down' | 'rise';
@@ -27,7 +27,7 @@ export type Ground = number | ((x: number, z: number) => number);
 
 const G = 9.81;
 /** The reflex's strengths (compliances of its pins; damping of the hips' sway while reeling, 1/s). */
-export const TUNE = { pelvisPos: 4e-4, pelvisTurn: 3e-3, footPos: 1e-5, swingPos: 2e-4, footTurn: 1e-3, sway: 1 };
+export const TUNE = { pelvisPos: 4e-4, pelvisTurn: 3e-3, footPos: 1e-5, swingPos: 2e-4, footTurn: 1e-3, sway: 1, fallSpin: 3, lieSpin: 8 };
 const FEET = [SEG.foot_l, SEG.foot_r] as const;
 /** The bodies above the legs (they move with the hips). */
 const UPPER = ['pelvis', 'belly', 'chest', 'head', 'upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r'].map((n) => SEG[n]);
@@ -38,7 +38,7 @@ const TIP_OVER = 0.95;
 /** Handing the body back to the animation takes this long (s). */
 const SETTLE = 0.3;
 /** A fallen body is down when it has been this slow (m/s) for DOWN_AFTER s, and still (asleep) when slower than SLEEP for SLEEP_AFTER s. */
-const DOWN_SPEED = 0.35, DOWN_AFTER = 0.35, SLEEP_SPEED = 0.06, SLEEP_AFTER = 0.8;
+const DOWN_SPEED = 0.35, DOWN_AFTER = 0.35, DOWN_BY = 2.5, SLEEP_SPEED = 0.06, SLEEP_AFTER = 0.8;
 
 /** Motor compliance for a joint at this tone (0..1; 0 is off). */
 export function motorCompliance(kind: JointKind, tone: number): number {
@@ -67,6 +67,9 @@ export interface HitOptions {
 export class Ragdoll {
   readonly world: World;
   mode: Mode = 'still';
+  /** Each body's place and turn when last watched (watchStill), and whether they are known yet. */
+  private readonly was: Float64Array;
+  private watched = false;
   /** How much of the drawn body is the physics' (0: the animation's). */
   weight = 0;
   /** Steps taken to catch the last blow. */
@@ -108,6 +111,7 @@ export class Ragdoll {
 
   constructor(readonly template: HumanTemplate) {
     this.world = humanWorld(template);
+    this.was = new Float64Array(this.world.bodies * 7);
     this.k = template.stature / 1.75;
     const joint = (b: number) => template.joints.find((j) => j.b === b)!;
     this.legs = ([['thigh_l', 'calf_l', 'foot_l'], ['thigh_r', 'calf_r', 'foot_r']] as const).map(([th, ca, fo]) => {
@@ -245,9 +249,14 @@ export class Ragdoll {
 
   private enter(m: Mode): void {
     this.mode = m;
-    for (let i = 0; i < this.world.bodies; i++) this.world.props[i * PROPS + P_LDAMP] = m === 'reel' || m === 'settle' ? TUNE.sway : 0.2;
+    for (let i = 0; i < this.world.bodies; i++) {
+      this.world.props[i * PROPS + P_LDAMP] = m === 'reel' || m === 'settle' ? TUNE.sway : 0.2;
+      // Lying, limbs come to rest (a capsule would otherwise roll and spin on the ground for ever).
+      this.world.props[i * PROPS + P_ADAMP] = m === 'down' ? TUNE.lieSpin : m === 'fall' ? TUNE.fallSpin : SPIN;
+    }
     this.t = 0;
     this.slowFor = 0;
+    this.watched = false;
     if (m === 'still') { this.step = null; this.keepFeet = false; this.asleep = false; }
     if (m === 'fall') { this.step = null; this.asleep = false; for (let i = 0; i < this.world.bodies; i++) this.world.pin(i, null, null, OFF, OFF); }
     if (m === 'rise') this.asleep = true;
@@ -372,10 +381,11 @@ export class Ragdoll {
       return;
     }
     // Caught: once still, step back to where the animation stands, then hand the body back.
-    const still = Math.hypot(ov[0], ov[2]) < 0.08 && this.sinceStep > 0.2;
+    const still = this.returning ? this.sinceStep > 0.15 : Math.hypot(ov[0], ov[2]) < 0.08 && this.sinceStep > 0.2;
     this.stillFor = still ? this.stillFor + dt : 0;
     // A moment standing where it was caught (the game may take the drift then) before it steps back.
-    if (this.stillFor < 0.2) return;
+    // (Once stepping back, the next step follows as soon as the last is down and the body over it.)
+    if (this.stillFor < (this.returning ? 0.05 : 0.2)) return;
     this.steps = 0;
     let worst: 0 | 1 | null = null, far = 0.08 * this.k;
     for (const f of [0, 1] as const) {
@@ -384,7 +394,9 @@ export class Ragdoll {
     }
     if (worst !== null) {
       this.returning = true;
-      const to = this.within(this.planted[worst === 0 ? 1 : 0], a.x[FEET[worst]], reach * 0.6);
+      // (As far from the other foot as the animation stands: a wide or staggered stance is the animation's own.)
+      const other = worst === 0 ? 1 : 0, wide = Math.hypot(a.x[FEET[0]][0] - a.x[FEET[1]][0], a.x[FEET[0]][2] - a.x[FEET[1]][2]);
+      const to = this.within(this.planted[other], a.x[FEET[worst]], Math.max(reach * 0.6, wide + 0.02 * this.k));
       this.startStep(worst, this.within(this.planted[worst], to, 0.55 * this.k), true);
       return;
     }
@@ -415,7 +427,8 @@ export class Ragdoll {
   private falling(): void {
     // Legs give, the back curls, the chin tucks; a living one's hands come up to the sides of the head.
     this.driveFall(this.dead ? (this.t < 0.15 ? 0.3 : 0.08) : Math.min(1, 0.25 + this.t / 0.25), !this.dead);
-    if (this.t > 0.6 && this.slowFor > DOWN_AFTER) this.enter('down');
+    // (Down once it has come to rest, or after a while whatever still rolls: lying, every limb comes to rest.)
+    if (this.t > 0.6 && (this.slowFor > DOWN_AFTER || this.t > DOWN_BY)) this.enter('down');
   }
 
   private lying(): void {
@@ -548,11 +561,21 @@ export class Ragdoll {
   }
 
   private watchStill(dt: number): void {
-    const w = this.world, s = w.state;
+    // How fast it moves over the frame (not the solver's velocities: a limb pressed against its limits and the ground
+    // trembles within a frame and is still across it).
+    const w = this.world, s = w.state, was = this.was;
     let fastest = 0;
-    for (let i = 0; i < w.bodies; i++) fastest = Math.max(fastest, len([s[i * STATE + S_V], s[i * STATE + S_V + 1], s[i * STATE + S_V + 2]]) + 0.1 * len([s[i * STATE + S_W], s[i * STATE + S_W + 1], s[i * STATE + S_W + 2]]));
+    for (let i = 0; i < w.bodies; i++) {
+      const o = i * STATE, p = i * 7;
+      const moved = Math.hypot(s[o] - was[p], s[o + 1] - was[p + 1], s[o + 2] - was[p + 2]);
+      const d = Math.abs(s[o + S_Q] * was[p + 3] + s[o + S_Q + 1] * was[p + 4] + s[o + S_Q + 2] * was[p + 5] + s[o + S_Q + 3] * was[p + 6]);
+      fastest = Math.max(fastest, (moved + 0.1 * 2 * Math.acos(Math.min(1, d))) / dt);
+      for (let k = 0; k < 3; k++) was[p + k] = s[o + k];
+      for (let k = 0; k < 4; k++) was[p + 3 + k] = s[o + S_Q + k];
+    }
     const lim = this.mode === 'down' ? SLEEP_SPEED : DOWN_SPEED;
-    this.slowFor = fastest < lim ? this.slowFor + dt : 0;
+    this.slowFor = fastest < lim && this.watched ? this.slowFor + dt : 0;
+    this.watched = true;
     if (this.mode === 'down' && this.slowFor > SLEEP_AFTER) this.asleep = true;
   }
 }
