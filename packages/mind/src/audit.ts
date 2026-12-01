@@ -38,6 +38,13 @@ export function audit(c: Community): AuditReport {
     return best;
   };
 
+  /** When each person came here from another community, carrying what they believed there (`arrive`). */
+  const arrived = new Map<string, number[]>();
+  for (const a of c.chronicle.state.arrivals ?? []) {
+    let l = arrived.get(a.holder);
+    if (!l) arrived.set(a.holder, (l = []));
+    l.push(a.time);
+  }
   const since = c.chronicle.state.since ?? -Infinity;
   const report: AuditReport = { problems: [], checked: 0, firstHand: 0, told: 0, changed: 0 };
   const fail = (s: string) => report.problems.push(s);
@@ -76,8 +83,14 @@ export function audit(c: Community): AuditReport {
       report.told++;
       if (!exact) report.changed++;
       if (ev.source.speaker !== ev.via[ev.via.length - 2]) fail(`${at}: told by ${ev.source.speaker}, but the chain says ${ev.via[ev.via.length - 2]}`);
-      let t = seenAt;
-      for (let i = 0; i + 1 < ev.via.length; i++) {
+      // Brought here by one of the chain from elsewhere: the chain up to them was vouched for there; from their
+      // arrival on it must hold here.
+      let t = seenAt, from = 0;
+      for (let i = ev.via.length - 1; i >= 0; i--) {
+        const came = (arrived.get(ev.via[i]) ?? []).filter((x) => x >= seenAt && x <= ev.learnedAt);
+        if (came.length) { from = i; t = Math.min(...came); break; }
+      }
+      for (let i = from; i + 1 < ev.via.length; i++) {
         const met = firstMeeting(ev.via[i], ev.via[i + 1], t);
         // (Before the chronicle's kept past, the meeting may have been let go: taken on trust there.)
         if (t < since && (met === Infinity || met > ev.learnedAt)) continue;

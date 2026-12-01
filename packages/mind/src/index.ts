@@ -10,5 +10,6 @@ export * from './knowledge';
 export * from './memory';
 export * from './gossip';
 export * from './community';
+export * from './carry';
 export * from './audit';
 export * from './bridge';
