@@ -14,7 +14,7 @@ import { offerSpots } from './kinds';
 import { place } from './dress';
 import { toWorld } from './geometry';
 import { tagsMatch } from './tags';
-import type { Thing, Things } from './things';
+import { sortById, type Thing, type Things } from './things';
 
 /** Whoever wants to use something: a person's id, what they are (trade, kin), the groups they belong to. */
 export interface User {
@@ -78,6 +78,11 @@ export function offerable(user: User, thing: Thing, offer: Offer): boolean {
   return true;
 }
 
+/** Does something with these tags stand on `thing` (an offer's `whenOn`)? */
+export function bears(things: Things, thing: Thing, tags: Offer['whenOn']): boolean {
+  return tags === undefined || things.find({ on: thing.id, tags }).length > 0;
+}
+
 /** Where a spot of a thing is in the world, and the way its user faces. */
 export function spotPose(thing: Thing, kind: Kind, offer: Offer, spot: number): { x: number; z: number; yaw: number; posture: Posture } {
   const s = offerSpots(kind, offer)[spot];
@@ -95,7 +100,7 @@ export function chances(things: Things, user: User, q: OfferQuery): Chance[] {
     const kind = things.kindOf(thing);
     kind.offers.forEach((offer, oi) => {
       if (q.activity !== undefined && offer.activity !== q.activity) return;
-      if (!offerable(user, thing, offer)) return;
+      if (!offerable(user, thing, offer) || !bears(things, thing, offer.whenOn)) return;
       const lawful = mayUse(user, thing, offer);
       if (!lawful && !q.trespass) return;
       const relief = Object.entries(offer.satisfies ?? {}).reduce((sum, [need, amount]) => sum + (user.needs?.[need] ?? 0) * amount, 0);
@@ -126,7 +131,7 @@ export function begin(things: Things, user: User, c: Chance, t: number): boolean
   const thing = things.get(c.thing);
   const kind = things.kindOf(thing);
   const offer = kind.offers[c.offer];
-  if (!offer || !offerable(user, thing, offer)) return false;
+  if (!offer || !offerable(user, thing, offer) || !bears(things, thing, offer.whenOn)) return false;
   return things.reserve(c.thing, spotIndex(c.offer, c.spot), user.id, t + c.minutes, t);
 }
 
@@ -135,12 +140,15 @@ export interface Done {
   set: Record<string, string | number>;
   /** What the use left behind (a mug on the table), if anything. */
   left: string | null;
+  /** What it took away (`clears`: the mugs off the table; `removes`: the thing itself), by id. */
+  gone: string[];
 }
 
 /**
  * Finish a use: the thing takes on the offer's state, the spot is freed and the use may leave something behind,
  * placed by its kind's own rules on this thing or the nearest fitting one, near where the user was. Seeded by
- * world seed, thing, user and time, so the same day leaves the same mugs.
+ * world seed, thing, user and time, so the same day leaves the same mugs. A use that clears takes away what stands
+ * on the thing (`clears`), or the thing itself (`removes`); then it leaves nothing.
  */
 export function finish(things: Things, user: User, c: Chance, t: number, seed: number): Done {
   const thing = things.get(c.thing);
@@ -149,6 +157,17 @@ export function finish(things: Things, user: User, c: Chance, t: number, seed: n
   const set = { ...(offer.sets ?? {}) };
   things.setState(thing.id, set);
   things.release(thing.id, spotIndex(c.offer, c.spot), user.id);
+  const gone: string[] = [];
+  const take = (id: string) => {
+    for (const on of things.find({ on: id })) take(on.id);
+    things.remove(id);
+    gone.push(id);
+  };
+  if (offer.clears !== undefined) for (const on of sortById(things.find({ on: thing.id, tags: offer.clears }))) take(on.id);
+  if (offer.removes) {
+    take(thing.id);
+    return { set, left: null, gone };
+  }
   let left: string | null = null;
   const r = offer.leaves;
   const s = deriveSeed(seed, 'leaves', thing.id, user.id, t);
@@ -164,7 +183,7 @@ export function finish(things: Things, user: User, c: Chance, t: number, seed: n
       }
     }
   }
-  return { set, left };
+  return { set, left, gone };
 }
 
 function dist(t: Thing, c: Chance): number {

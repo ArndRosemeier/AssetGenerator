@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { User } from '../src/index';
 import { begin, chances, dress, finish } from '../src/index';
-import { SMITHY, TAPROOM, world } from './inn';
+import { KINDS, SMITHY, TAPROOM, world } from './inn';
 
 function town() {
   const w = world();
@@ -87,4 +87,36 @@ test('a drink at the bar leaves a mug behind, on a table or the bar near the dri
     return JSON.stringify(w.snapshot());
   };
   assert.equal(run(), run());
+});
+
+test('clearing a table takes away the mugs on it, and is offered only while there are some', () => {
+  const kinds = [...KINDS.filter((k) => k.id !== 'table'), {
+    id: 'table', extends: 'furniture', size: { w: 1.2, d: 0.8, h: 0.75 }, surfaces: [{ height: 0.75 }],
+    place: { stand: 'floor' as const, front: 0 },
+    offers: [{ activity: 'clear the table', by: 'staff', whenOn: 'mug', clears: 'mug', minutes: 2, open: true }], words: { noun: 'table' },
+  }, {
+    id: 'puddle', size: { w: 0.5, d: 0.3, h: 0.001 }, solid: false, place: { layer: 3, stand: 'floor' as const },
+    offers: [{ activity: 'mop', by: 'staff', removes: true, minutes: 3, open: true }], words: { noun: 'puddle' },
+  }];
+  const w = world(kinds);
+  dress(w, 'taproom', [{ kind: 'table', count: 2 }, { kind: 'mug', count: 3, per: 'table' }, { kind: 'puddle' }], { seed: 4 });
+  const pot: User = { id: 'aldo', tags: ['staff'], x: 5, z: 4, needs: {} };
+  const [t0, t1] = w.find({ tags: 'table' });
+  const mugs = () => w.find({ tags: 'mug' }).length;
+  assert.equal(mugs(), 6);
+  const c = chances(w, pot, { t: 0, among: [t0.id], activity: 'clear the table' })[0];
+  assert.ok(c, 'mugs on it: clear it');
+  assert.ok(begin(w, pot, c, 0));
+  const done = finish(w, pot, c, 2, 1);
+  assert.equal(done.gone.length, 3);
+  assert.equal(mugs(), 3);
+  assert.equal(w.find({ on: t0.id }).length, 0);
+  assert.deepEqual(chances(w, pot, { t: 2, among: [t0.id], activity: 'clear the table' }), [], 'nothing left to clear');
+  assert.equal(chances(w, pot, { t: 2, among: [t1.id], activity: 'clear the table' }).length, 1, 'the other still has its mugs');
+  assert.deepEqual(chances(w, { ...pot, tags: [] }, { t: 2, among: [t1.id], activity: 'clear the table' }), [], 'only for the staff');
+  const puddle = w.find({}).find((t) => t.kind === 'puddle')!;
+  const m = chances(w, pot, { t: 2, among: [puddle.id], activity: 'mop' })[0];
+  assert.ok(begin(w, pot, m, 2));
+  assert.deepEqual(finish(w, pot, m, 5, 1).gone, [puddle.id]);
+  assert.ok(!w.has(puddle.id));
 });

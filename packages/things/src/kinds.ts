@@ -65,6 +65,12 @@ export interface Offer {
   /** State after use (`lit: 1` after lighting it). */
   sets?: Record<string, Value>;
   leaves?: Residue;
+  /** Offered only while something with these tags stands on it (a table with mugs on it to clear). */
+  whenOn?: TagQuery;
+  /** Finishing takes away what stands on it with these tags, and whatever stands on those (the mugs cleared off a table). */
+  clears?: TagQuery;
+  /** Finishing takes the thing itself away (a puddle mopped up, a notice taken down). */
+  removes?: boolean;
   /** Anyone may do it whoever owns the thing (a bench in the inn's taproom). Otherwise it is the owner's. */
   open?: boolean;
 }

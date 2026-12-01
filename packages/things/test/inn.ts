@@ -145,8 +145,8 @@ export const SMITHY: DressItem[] = [
   { kind: 'barrel' },
 ];
 
-export function world(): Things {
-  const w = new Things(catalogue());
+export function world(kinds: readonly KindSpec[] = KINDS): Things {
+  const w = new Things(new Catalogue([...kinds]));
   w.addArea(taproom());
   w.addArea(smithy());
   return w;
