@@ -1012,6 +1012,15 @@ export function hatchLidMesh(plan: InteriorPlan, b: TownBuilding, origin: [numbe
   return m;
 }
 
+/**
+ * Writes each vertex's daylight level (INSIDE_LIGHT) into a game's own mesh standing inside building `b` on storey
+ * `storey` of its `plan` (the furniture it draws itself), as the plan's own inside faces have it: lit alike. `origin`
+ * as the mesh's (its positions are relative to it); its `mat` must hold the bare material.
+ */
+export function lightInside(m: BuildingMesh, b: TownBuilding, plan: InteriorPlan, storey: number, origin: [number, number, number]): void {
+  daylight(m, b, origin, plan.storeys[storey], houseShape(b).storeys[storey], storey === 0);
+}
+
 /** Writes each vertex's daylight level (INSIDE_LIGHT) from the storey's openings. */
 function daylight(m: BuildingMesh, b: TownBuilding, origin: [number, number, number], st: InteriorStorey, sh: HouseShape['storeys'][number], doorOpen: boolean): void {
   const ux = Math.cos(b.angle), uz = Math.sin(b.angle);
