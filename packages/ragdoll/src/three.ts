@@ -8,7 +8,8 @@
  *
  * Each frame, after the clips have posed the bones and the person is placed: `pose(dt)`, then `update(dt, ground)`,
  * then `write()`. The clips must pose every bone the body turns afresh each frame (as a mixer does), or the body's
- * pose of the last frame is read back as the animation's.
+ * pose of the last frame is read back as the animation's; where they may not (a mixer that skips frames far off),
+ * call `unwrite()` before the clips play: the bones go back to the clips' pose of the last frame.
  */
 import { Matrix4, Quaternion, Vector3, type Bone, type Object3D, type SkinnedMesh } from 'three';
 import { BONES, SEGMENTS, humanTemplate, type Pose } from './human';
@@ -23,6 +24,10 @@ export class BodyOnSkeleton {
   private readonly anchor: Vec3 = [0, 0, 0];
   /** The animated pose as read (each segment's bone, in the frame's space less the anchor). */
   private readonly anim: { p: Vec3; q: Quat }[] = SEGMENTS.map(() => ({ p: [0, 0, 0], q: [0, 0, 0, 1] }));
+  /** The bones as the clips had them before `write` (their local turns, and the hips' place): `unwrite` puts them back. */
+  private readonly kept = SEGMENTS.map(() => new Quaternion());
+  private readonly keptHips = new Vector3();
+  private written = false;
 
   /** `mesh`: the person's skinned mesh (its skeleton's bind pose makes the body); `frame`: the world's space. */
   constructor(mesh: SkinnedMesh, private readonly frame: Object3D, mass?: number) {
@@ -78,6 +83,9 @@ export class BodyOnSkeleton {
     const w = this.body.weight;
     if (w <= 0) return;
     this.frame.updateWorldMatrix(true, false);
+    SEGMENTS.forEach((s, i) => this.kept[i].copy(this.bones.get(s.bone)!.quaternion));
+    this.keptHips.copy(this.bones.get(SEGMENTS[0].bone)!.position);
+    this.written = true;
     for (let i = 0; i < SEGMENTS.length; i++) {
       const s = SEGMENTS[i], b = this.bones.get(s.bone)!, parent = b.parent;
       if (!parent) continue;
@@ -99,5 +107,15 @@ export class BodyOnSkeleton {
       }
       b.updateMatrix();
     }
+  }
+
+  /** The bones back as the clips posed them before the last `write` (nothing if it wrote nothing). */
+  unwrite(): void {
+    if (!this.written) return;
+    this.written = false;
+    SEGMENTS.forEach((s, i) => { const b = this.bones.get(s.bone)!; b.quaternion.copy(this.kept[i]); b.updateMatrix(); });
+    const h = this.bones.get(SEGMENTS[0].bone)!;
+    h.position.copy(this.keptHips);
+    h.updateMatrix();
   }
 }

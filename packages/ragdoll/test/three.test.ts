@@ -67,3 +67,15 @@ test('struck, the bones follow the body: the chest bends back from the blow, the
   assert.ok(hips.distanceTo(new Vector3(phys[0], phys[1], phys[2]).add(new Vector3(3, 0, 4))) < 0.3);
   assert.ok(drawn.z < 4 - 0.02, `the hips are pushed back (${drawn.z.toFixed(3)})`);
 });
+
+test('unwrite puts the clips’ pose back, so a mixer that skips a frame is not read back as the body', () => {
+  const p = person(0, 0);
+  const b = new BodyOnSkeleton(p.mesh, p.world);
+  b.pose(1 / 60); b.update(1 / 60, 0);
+  b.body.hit('chest', [0, 0, -40]);
+  p.clip(); b.pose(1 / 60); b.update(1 / 60, 0);
+  const chest = p.bones.get('spine_03')!, before = chest.quaternion.clone(), hips = p.bones.get('pelvis')!.position.clone();
+  for (let i = 0; i < 8; i++) { b.pose(1 / 60); b.update(1 / 60, 0); b.write(); b.unwrite(); }
+  assert.ok(chest.quaternion.angleTo(before) < 1e-9);
+  assert.ok(p.bones.get('pelvis')!.position.distanceTo(hips) < 1e-9);
+});

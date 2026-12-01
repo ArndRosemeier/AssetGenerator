@@ -29,6 +29,6 @@ body.body.rise(1.2);    // back to the animation over 1.2 s (play a get-up clip)
 body.body.takeDrift();  // how far the steps carried them; move the person by it once caught
 ```
 
-Clips must pose every bone afresh each frame (a mixer does), or the body's last pose is read back as the animation.
+Clips must pose every bone afresh each frame (a mixer does), or the body's last pose is read back as the animation; where a mixer may skip frames (far detail levels), call `unwrite()` before it runs.
 
 Costs: about 0.3 ms per reeling person on the CPU; `still` and asleep bodies cost nothing.
