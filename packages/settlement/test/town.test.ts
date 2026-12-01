@@ -292,3 +292,20 @@ test('settlement: no building climbs a cliff or a steep hillside; the town stops
     for (let i = 0; i < town.outline.length; i += 2) assert.ok(cliff(town.outline[i], town.outline[i + 1]) < 50, `${size} ${seed}: the edge climbs to ${cliff(town.outline[i], town.outline[i + 1]).toFixed(0)} m`);
   }
 });
+
+test('settlement: a smithy is of stone, its forge and anvil out before it, the smith between them looking at the street', () => {
+  for (const seed of [1, 2, 3]) {
+    const town = planTown(site(seed));
+    for (const b of town.buildings.filter((x) => x.kind === 'smithy')) {
+      assert.equal(b.wall, 'stone');
+      assert.notEqual(b.cover, 'thatch');
+      const own = (k: string) => town.fixtures.find((f) => f.building === b.id && f.kind === k)!;
+      const forge = own('forge'), anvil = own('anvil'), out = b.door[2];
+      // In front of the front wall (how far out along the door's facing), not inside the house.
+      const before = (f: { x: number; z: number }) => (f.x - b.cx) * Math.cos(out) + (f.z - b.cz) * Math.sin(out) - b.hv;
+      assert.ok(before(forge) > 0.5 && before(anvil) > before(forge) + 1.4, `seed ${seed} smithy ${b.id}: forge ${before(forge).toFixed(2)} m out, anvil ${before(anvil).toFixed(2)}`);
+      // The anvil's user looks out (its yaw is the door's), the forge's looks at the wall.
+      assert.ok(Math.abs(Math.cos(anvil.yaw - out) - 1) < 1e-9 && Math.abs(Math.cos(forge.yaw - out) + 1) < 1e-9);
+    }
+  }
+});
