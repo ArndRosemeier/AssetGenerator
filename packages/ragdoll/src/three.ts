@@ -35,14 +35,32 @@ export class BodyOnSkeleton {
     for (const b of sk.bones) this.bones.set(b.name, b);
     mesh.updateWorldMatrix(true, false);
     frame.updateWorldMatrix(true, false);
-    // The bind pose in the frame's space: frame⁻¹ · mesh · bindMatrix⁻¹ · boneInverse⁻¹.
+    // The bind pose in the frame's space: its turns are frame⁻¹ · mesh · bindMatrix⁻¹ · boneInverse⁻¹; its places are
+    // laid out from there by the bones' own offsets as they are now (a body reshaped since it was bound, a person grown
+    // or made smaller, keeps its bind turns but not its bind lengths, and the body must be the size it is drawn).
     const toFrame = new Matrix4().copy(frame.matrixWorld).invert().multiply(mesh.matrixWorld).multiply(mesh.bindMatrixInverse);
+    const toFrameNow = new Matrix4().copy(frame.matrixWorld).invert();
+    const turn = new Map<Bone, Quaternion>(), at = new Map<Bone, Vector3>();
+    const place = (b: Bone): void => {
+      if (at.has(b)) return;
+      const i = sk.bones.indexOf(b);
+      M.copy(sk.boneInverses[i]).invert().premultiply(toFrame).decompose(P, Q, S);
+      turn.set(b, Q.clone());
+      const parent = b.parent as Bone | null;
+      if (!parent || sk.bones.indexOf(parent) < 0) { at.set(b, P.clone()); return; }
+      place(parent);
+      // The offset from the parent, in the parent's bind turn, at the parent's scale in the frame now.
+      parent.updateWorldMatrix(true, false);
+      M2.multiplyMatrices(toFrameNow, parent.matrixWorld).decompose(P, Q2, S);
+      at.set(b, b.position.clone().multiply(S).applyQuaternion(turn.get(parent)!).add(at.get(parent)!));
+    };
     const bind: Record<string, { p: Vec3; q: Quat }> = {};
     for (const name of BONES) {
-      const i = sk.bones.findIndex((b) => b.name === name);
-      if (i < 0) throw new Error(`ragdoll: the skeleton has no bone ${name}`);
-      M.copy(sk.boneInverses[i]).invert().premultiply(toFrame).decompose(P, Q, S);
-      bind[name] = { p: [P.x, P.y, P.z], q: [Q.x, Q.y, Q.z, Q.w] };
+      const b = this.bones.get(name);
+      if (!b || sk.bones.indexOf(b) < 0) throw new Error(`ragdoll: the skeleton has no bone ${name}`);
+      place(b);
+      const p = at.get(b)!, q = turn.get(b)!;
+      bind[name] = { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] };
     }
     this.body = new Ragdoll(humanTemplate(bind, mass));
   }
@@ -52,11 +70,12 @@ export class BodyOnSkeleton {
     this.frame.updateWorldMatrix(true, false);
     M2.copy(this.frame.matrixWorld).invert();
     const out: Record<string, { p: Vec3; q: Quat }> = {};
-    let first = true;
+    // Every bone's world matrix afresh (a bone between two the body reads, the spine's middle or a collarbone, still
+    // holds last frame's, which is the body's own pose: read back, the body would chase itself).
+    const hips = this.bones.get(SEGMENTS[0].bone)!;
+    (hips.parent ?? hips).updateWorldMatrix(true, true);
     for (const s of SEGMENTS) {
       const b = this.bones.get(s.bone)!;
-      b.updateWorldMatrix(first, false);
-      first = false;
       M.multiplyMatrices(M2, b.matrixWorld).decompose(P, Q, S);
       // Still: the anchor follows the person (the hips), so the numbers stay small wherever they are.
       if (s.name === 'pelvis' && this.body.mode === 'still') { this.anchor[0] = P.x; this.anchor[1] = 0; this.anchor[2] = P.z; }
