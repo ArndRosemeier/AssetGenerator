@@ -137,6 +137,24 @@ calls `reconsider(t)`: the aim no longer scores, the plan is dropped and he goes
 considerations replace its own while it is under way (setting out for ore wants an early hour, coming back with it
 does not); `commitment` keeps a plan once begun unless something is clearly better.
 
+### Goals from concerns
+
+Standing aims suit what every day may bring (ore running low). Troubles do not come on a schedule: someone dear is
+taken, a friend asks for help. The game reports what troubles a person now, from what they believe, as **concerns**
+(`World.concerns(id, t)`: a kind, a key, args for a plan, a `stake` of how much it matters to them, and data such as
+`asked` or `persuaded`). A person's `goals` are ways of coping with a kind of concern (`on: 'taken'`): go after her,
+ask for help, stand by a friend. Each concern of that kind gives each such goal a candidate, `goal:key`, weighed with
+the others and with the day, the concern in the situation (`inputs.concern()` its stake, `inputs.concern('asked')`
+its data), and carried out as a plan of `task` with the concern's args (and `concern`, its key).
+
+This is appraisal and coping (Lazarus & Folkman: problem-focused coping, acting oneself or seeking help, against
+letting it be) and goals as felt discrepancies (Carver & Scheier), chosen by utility over the person's nature: the
+same news sends a bold man after her and a cautious one to the inn to ask for help, and once he has asked, his day
+goes on while he waits. A goal lives only while its concern does: freed, the concern is gone and the plan is
+dropped at the next decision; talked out of it, the game says `persuaded` and calls `reconsider(t)`. Nothing is
+written for one person or one story; `test/goals.test.ts` checks both natures, the plan, being talked out of it,
+and the follow test (every minute, once, saved and restored: the same bytes).
+
 ### Reactions
 
 `notice({ id, kind, t, until?, lasting?, place?, data? })`: over at once (a greeting, news), over at `until` (rain
@@ -154,7 +172,7 @@ the cloud container (`test/bench.test.ts` prints it). Between decisions a person
 
 ## Not here yet
 
-Several people in one activity together (a talk, a shared meal as one interaction rather than two at one table),
+Several people in one goal together (a party), several people in one activity together (a talk, a shared meal as one interaction rather than two at one table),
 aims that a person passes to another (asking someone to go for them), plans that run steps side by side, learning
 from what worked (a utility that shifts with experience), and need curves that differ by person beyond habits and
 leanings. Each comes when Adventron's plan needs it.

@@ -43,6 +43,26 @@ export interface Opportunity {
   data?: Readonly<Record<string, Value>>;
 }
 
+/**
+ * Something a person believes has gone wrong that bears on them: someone dear taken, a thing of theirs lost, a friend
+ * who asked them for help. The game reads it from their beliefs, at event times, and gives it a `stake`: how much it
+ * matters to them (whom it touches and how dear they are). A concern is not a plan and not a goal; it is what goals
+ * form from (`GoalSpec.on`), as in appraisal theory a goal-relevant event calls for coping (Lazarus & Folkman) and
+ * a gap between how things are and how one wants them sets a goal going (Carver & Scheier). Plain data.
+ */
+export interface Concern {
+  /** What kind of trouble (`taken`, `asked`): goals name the kinds they answer. */
+  kind: string;
+  /** Which one, unique within its kind (`wenna`): a goal formed from it is `goal:key`. */
+  key: string;
+  /** Handed to the goal's task (who, where): its plan reads them. */
+  args?: Readonly<Record<string, Value>>;
+  /** How much it matters to them, 0..1. */
+  stake: number;
+  /** Anything else its goals weigh (`asked: true`, `threat: 0.55`), read with `inputs.concern(key)`. */
+  data?: Readonly<Record<string, Value>>;
+}
+
 /** What a consideration may read when a person weighs a candidate. */
 export interface Situation {
   readonly id: string;
@@ -65,6 +85,8 @@ export interface Situation {
   readonly doing: { readonly activity: string; readonly place: string; readonly outdoors: boolean; readonly aim?: string } | null;
   /** The happening being reacted to, when weighing a response. */
   readonly reaction: { readonly kind: string; readonly place?: string; readonly data?: Readonly<Record<string, Value>> } | null;
+  /** The concern a goal being weighed answers (null or missing otherwise). */
+  readonly concern?: Concern | null;
 }
 
 /** One axis of a decision: an input through a curve. */
@@ -113,6 +135,17 @@ export const inputs = {
   reaction: (key: string) => (s: Situation) => {
     const v = s.reaction?.data?.[key];
     return typeof v === 'number' ? v : v ? 1 : 0;
+  },
+  /**
+   * The concern a goal answers: its stake (no key), or a value in its data (true 1, false or missing 0, a number as
+   * it is). 0 when not weighing a goal.
+   */
+  concern: (key?: string) => (s: Situation) => {
+    const c = s.concern;
+    if (!c) return 0;
+    if (key === undefined) return c.stake;
+    const v = c.data?.[key];
+    return typeof v === 'number' ? v : v === true ? 1 : v === undefined || v === null || v === false ? 0 : 1;
   },
   /** 1 if the opportunity is theirs to take. */
   lawful: () => (s: Situation) => (s.opportunity?.lawful === false ? 0 : 1),
