@@ -17,7 +17,7 @@
 import { stepCpu } from './cpu';
 import { type BonePose, type HumanTemplate, type JointKind, type JointT, type Pose, SEG, SPIN, STRENGTH, humanWorld } from './human';
 import { type Quat, type Vec3, add, angleBetween, axisAngle, basis, conj, cross, dot, len, lerp3, mul, normalize, rot, scale, slerp, sub } from './maths';
-import { OFF, P_ADAMP, P_INVM, P_LDAMP, PROPS, S_Q, S_V, S_W, STATE, World } from './world';
+import { OFF, P_ADAMP, P_INVM, P_LDAMP, PROPS, S_Q, S_V, STATE, World } from './world';
 
 /** What the body is doing. */
 export type Mode = 'still' | 'reel' | 'settle' | 'fall' | 'down' | 'rise';
