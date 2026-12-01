@@ -387,13 +387,19 @@ export interface Entrance {
   posts: EntranceBox[];
 }
 
-/** Steps from the ground up to `top`, in front of `front` (v), `half` wide each side of the middle. */
+/** A flight's steps: each rises at most this much (m), and is this deep (m): a stair one walks up, not climbs. */
+export const STEP_RISE = 0.18, STEP_TREAD = 0.3;
+
+/**
+ * Steps from the ground before the door (`doorGroundY`) up to `top`, in front of `front` (v), `half` wide each side
+ * of the middle: as many as it takes for none to rise more than STEP_RISE, the last one up being the floor's edge.
+ */
 function stepsUp(b: TownBuilding, front: number, top: number, half: number): EntranceBox[] {
-  const rise = top + b.floorY - b.groundY;
+  const rise = top + b.floorY - (b.doorGroundY ?? b.groundY);
   if (rise <= 0.3) return [];
-  const n = Math.min(5, Math.ceil(rise / 0.2)), h = rise / (n + 1), out: EntranceBox[] = [];
-  // The lowest and outermost first; each one 0.32 m deep and a step higher.
-  for (let i = 0; i < n; i++) out.push({ u0: -half, u1: half, v0: front - 0.32 * (n - i), v1: front, top: top - h * (n - i), mat: BuildingMat.Ashlar });
+  const risers = Math.ceil(rise / STEP_RISE), n = risers - 1, h = rise / risers, out: EntranceBox[] = [];
+  // The lowest and outermost first; each one a tread deep and a step higher.
+  for (let i = 0; i < n; i++) out.push({ u0: -half, u1: half, v0: front - STEP_TREAD * (n - i), v1: front, top: top - h * (n - i), mat: BuildingMat.Ashlar });
   return out;
 }
 

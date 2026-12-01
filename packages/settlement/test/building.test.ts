@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILDING_MAT_COUNT, BuildingMat, buildingEntrance, buildingMesh, doorFace, houseShape, planTown } from '../src/index';
+import { BUILDING_MAT_COUNT, BuildingMat, STEP_RISE, STEP_TREAD, buildingEntrance, buildingMesh, doorFace, houseShape, planTown } from '../src/index';
 
 const town = planTown({ seed: 3, x: 500, z: 200, height: (x, z) => 20 + 3 * Math.sin(x / 60) + 2 * Math.cos(z / 45) });
 
@@ -46,12 +46,14 @@ test('building entrance: steps climb evenly from the ground to the door, the tem
     const { floors, posts } = buildingEntrance(b);
     const top = b.kind === 'temple' ? 0.25 : 0;
     const steps = floors.filter((f) => f.top < top);
-    let below = b.groundY - b.floorY;
-    for (const f of steps) {
-      assert.ok(f.top - below > 0 && f.top - below <= 0.31, `${b.kind} ${b.id}: a step of ${(f.top - below).toFixed(2)} m`);
+    // From the ground before the door, each step no higher than STEP_RISE and a tread deep.
+    let below = (b.doorGroundY ?? b.groundY) - b.floorY;
+    for (const [i, f] of steps.entries()) {
+      assert.ok(f.top - below > 0 && f.top - below <= STEP_RISE + 1e-9, `${b.kind} ${b.id}: a step of ${(f.top - below).toFixed(2)} m`);
+      if (i > 0) assert.ok(Math.abs(f.v0 - steps[i - 1].v0 - STEP_TREAD) < 1e-9, `${b.kind} ${b.id}: a tread of ${(f.v0 - steps[i - 1].v0).toFixed(2)} m`);
       below = f.top;
     }
-    if (steps.length) { stepped++; assert.ok(top - below <= 0.31, `${b.kind} ${b.id}: the last step to the door`); }
+    if (steps.length) { stepped++; assert.ok(top - below <= STEP_RISE + 1e-9, `${b.kind} ${b.id}: the last step to the door`); }
     if (b.kind === 'temple') assert.ok(posts.length >= 2 && floors.some((f) => f.top === 0.25), 'the porch and its columns');
     else assert.equal(posts.length, 0);
   }
