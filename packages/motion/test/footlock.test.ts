@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FootLock, MotionMatcher, type MoveGoal, cpuSearch, createMover, forward, moverGoal, stepMover } from '../src/index';
+import { FootLock, type FootLockOptions, MotionMatcher, type MoveGoal, cpuSearch, createMover, forward, moverGoal, stepMover } from '../src/index';
 import { LEGS, SKELETON, bone, testDatabase } from './rig';
 
 const DT = 1 / 60;
@@ -9,13 +9,13 @@ const DT = 1 / 60;
  * Walks a body whose game position wobbles sideways (the pull towards it makes the drawn body drift under its feet),
  * with or without foot locking; returns per frame each foot's world position and whether the data has it planted.
  */
-function walk(lock: boolean, ground?: (x: number, z: number) => number, wish: (t: number) => MoveGoal = (t) => ({ vx: 0.5 * Math.sin(t * 2.3), vz: 1.2, yaw: 0 })) {
+function walk(lock: boolean, ground?: (x: number, z: number) => number, wish: (t: number) => MoveGoal = (t) => ({ vx: 0.5 * Math.sin(t * 2.3), vz: 1.2, yaw: 0 }), options: FootLockOptions = {}) {
   const db = testDatabase(), mm = new MotionMatcher(db, cpuSearch(db)), mover = createMover();
-  const locker = new FootLock(SKELETON, LEGS, { ground });
+  const locker = new FootLock(SKELETON, LEGS, { ground, ...options });
   mm.place(0, 0, 0);
   const nb = db.bones, wr = new Float64Array(nb * 4), wp = new Float64Array(nb * 3);
   const feet = [bone('foot_l'), bone('foot_r')];
-  const out: { pos: number[][]; planted: boolean[]; locked: boolean[] }[] = [];
+  const out: { pos: number[][]; planted: boolean[]; locked: boolean[]; lowered: number }[] = [];
   for (let t = 0; t < 6; t += DT) {
     const g = wish(t);
     stepMover(mover, g, DT);
@@ -27,7 +27,7 @@ function walk(lock: boolean, ground?: (x: number, z: number) => number, wish: (t
     const c = Math.cos(mm.yaw), s = Math.sin(mm.yaw);
     out.push({
       pos: feet.map((f) => [mm.x + c * wp[f * 3] + s * wp[f * 3 + 2], y + wp[f * 3 + 1], mm.z - s * wp[f * 3] + c * wp[f * 3 + 2]]),
-      planted, locked: [locker.locked(0), locker.locked(1)],
+      planted, locked: [locker.locked(0), locker.locked(1)], lowered: locker.lowered(),
     });
   }
   return out;
@@ -84,4 +84,18 @@ test('feet stand on sloping ground at their own height above it', () => {
   });
   assert.ok(held > 300, `held feet: ${held}`);
   assert.ok(worst < 0.003, `an ankle is off its height above the slope by ${worst}`);
+});
+
+test('the hips sink no further than maxDrop: a foot that would need more is let go', () => {
+  // A body pulled hard sideways gets far from its held feet: held to the end, they drag the hips down into a crouch.
+  const wish = (t: number): MoveGoal => ({ vx: 1.6 * Math.sin(t * 2.3), vz: 1.2, yaw: 0 });
+  const deep = Math.max(...walk(true, undefined, wish, { unlockRadius: 0.5 }).map((f) => f.lowered));
+  const capped = walk(true, undefined, wish, { unlockRadius: 0.5, maxDrop: 0.02 });
+  const most = Math.max(...capped.map((f) => f.lowered));
+  assert.ok(deep > 0.04, `without a limit the hips sink (${deep} m)`);
+  assert.ok(most <= 0.02 + 1e-9, `with one they sink at most 0.02 m: ${most}`);
+  // Most planted frames are still held.
+  let planted = 0, locked = 0;
+  for (const f of capped) for (let k = 0; k < 2; k++) { planted += +f.planted[k]; locked += +(f.planted[k] && f.locked[k]); }
+  assert.ok(locked / planted > 0.5, `held ${locked} of ${planted}`);
 });
