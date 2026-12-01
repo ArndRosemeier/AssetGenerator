@@ -224,6 +224,8 @@ export interface TownBuilding {
   floorY: number;
   /** Lowest ground under the footprint (the plinth goes down to it). */
   groundY: number;
+  /** The ground before the door, where its steps start (`groundY` when not given). */
+  doorGroundY?: number;
   /** Shares a side wall with a neighbour. */
   attached: boolean;
   /** Where one stands outside the door: x, z, and the yaw facing out of the house. */
@@ -769,7 +771,7 @@ export function makeBuilding(id: number, kind: BuildingKind, cx: number, cz: num
     // Round the market the gables face the street; in the rest of the town the eaves often do.
     ridgeAlongU: core ? r.chance(0.25) : r.chance(0.6),
     cover, pitch: cover === 'thatch' ? r.range(1.1, 1.4) : r.range(0.8, 1.15),
-    floorY: hi + 0.15, groundY: lo, attached,
+    floorY: hi + 0.15, groundY: lo, doorGroundY: site.height(cx - vx * (hv + 0.9), cz - vz * (hv + 0.9)), attached,
     door: [cx - vx * (hv + 0.9), cz - vz * (hv + 0.9), Math.atan2(-vz, -vx)],
     household: edge ? r.int(2, 5) : r.int(2, 6),
     seed: deriveSeed(site.seed, 'building', li),
