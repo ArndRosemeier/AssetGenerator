@@ -68,3 +68,15 @@ test('nothing private goes along; arrivals are saved and still vouch for what ca
   const again = new Community({ seed: 101, schema: SCHEMA, confusables: CONFUSABLES }, snap);
   assert.deepEqual(audit(again).problems, []);
 });
+
+test('what a traveller told at home before ever leaving is still traced by the meetings there', () => {
+  const { town, village } = two();
+  village.record({ id: 'v', time: 0, atoms: [{ predicate: 'located_at', args: { subject: 'goblins', place: 'ford' } }] });
+  village.witness('headman', 'v');
+  village.meet({ a: 'headman', b: 'carter', time: 10, minutes: 60 });
+  village.meet({ a: 'carter', b: 'widow', time: 20, minutes: 60 });
+  // Off to town and back, then the widow is asked again: her belief came before he ever went.
+  village.arrive(town.carried('carter', 30, { from: 'town' }), 40);
+  assert.ok(village.belief('widow', { predicate: 'located_at' }, 50));
+  assert.deepEqual(audit(village).problems, []);
+});
