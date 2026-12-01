@@ -471,7 +471,12 @@ export function planTown(site: TownSite): TownPlan {
   const hall = S.hall && take(homes().filter((b) => nearMarket(b) < 8).sort((a, b) => b.hu * b.hv - a.hu * a.hv)[0] ?? homes().sort((a, b) => nearMarket(a) - nearMarket(b))[0], 'hall', 'reeve');
   if (hall) { hall.floors = 2; hall.wall = 'timber'; hall.household = 2; }
   if (S.bakery) take(homes().filter((b) => dist(b.cx, b.cz) < 0.5).sort((a, b) => nearMarket(a) - nearMarket(b))[1], 'bakery', 'baker');
-  if (S.smithy) take(homes().filter((b) => onRoad(b) < 6 && dist(b.cx, b.cz) > 0.45).sort((a, b) => dist(b.cx, b.cz) - dist(a.cx, a.cz))[0], 'smithy', 'smith');
+  // A town that has a smith always has the smithy: on a road out if a house stands there, else the house nearest a
+  // road, farthest out.
+  if (S.smithy) {
+    const out = (a: TownBuilding, b: TownBuilding) => dist(b.cx, b.cz) - dist(a.cx, a.cz);
+    take(homes().filter((b) => onRoad(b) < 6 && dist(b.cx, b.cz) > 0.45).sort(out)[0] ?? homes().sort((a, b) => Math.round(onRoad(a) / 6) - Math.round(onRoad(b) / 6) || out(a, b))[0], 'smithy', 'smith');
+  }
   // A capital has more of each, spread over the town: the next, apart from those there are.
   const apart = (kind: BuildingKind, m: number) => (b: TownBuilding) => buildings.every((o) => o.kind !== kind || Math.hypot(o.cx - b.cx, o.cz - b.cz) >= m);
   for (let i = 1; i < (S.inns ?? 1); i++) {
