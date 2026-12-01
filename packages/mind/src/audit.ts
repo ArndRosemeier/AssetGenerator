@@ -38,6 +38,7 @@ export function audit(c: Community): AuditReport {
     return best;
   };
 
+  const since = c.chronicle.state.since ?? -Infinity;
   const report: AuditReport = { problems: [], checked: 0, firstHand: 0, told: 0, changed: 0 };
   const fail = (s: string) => report.problems.push(s);
   for (const mind of c.minds.values()) {
@@ -77,7 +78,10 @@ export function audit(c: Community): AuditReport {
       if (ev.source.speaker !== ev.via[ev.via.length - 2]) fail(`${at}: told by ${ev.source.speaker}, but the chain says ${ev.via[ev.via.length - 2]}`);
       let t = seenAt;
       for (let i = 0; i + 1 < ev.via.length; i++) {
-        t = firstMeeting(ev.via[i], ev.via[i + 1], t);
+        const met = firstMeeting(ev.via[i], ev.via[i + 1], t);
+        // (Before the chronicle's kept past, the meeting may have been let go: taken on trust there.)
+        if (t < since && (met === Infinity || met > ev.learnedAt)) continue;
+        t = met;
         if (t === Infinity || t > ev.learnedAt) {
           fail(`${at}: ${ev.via[i]} never met ${ev.via[i + 1]} to tell them, after learning it, by ${ev.learnedAt}`);
           break;

@@ -34,6 +34,11 @@ export interface Happening {
   place?: string;
   /** How much it matters, 0..1; otherwise the most salient of its predicates. */
   salience?: number;
+  /**
+   * It can still be come upon long after (a notice on a board, a grave): the chronicle keeps it past
+   * `chronicleKeep`, so a later `witness` finds it. Others older than that go once nobody holds anything of them.
+   */
+  lasting?: boolean;
 }
 
 /** How one person perceived a happening. The game's senses decide; the community records. */
@@ -79,6 +84,11 @@ export interface CommunityOptions {
 export interface ChronicleState {
   happenings: { happening: Happening; perceived: { holder: string; time: number; sense: 'sight' | 'hearing' }[] }[];
   meetings: { a: string; b: string; bystanders: string[]; time: number }[];
+  /**
+   * The log is whole from this time on (`chronicleKeep`): older meetings, and older happenings nobody holds anything
+   * of, were let go. None: whole from the start.
+   */
+  since?: number;
 }
 
 /** An emotion the game appraised itself (a blow in a fight, a fine meal, a soaking): traits and mood still scale it. */
@@ -317,28 +327,61 @@ export class Community {
     return this.mind(holder).state.relations.map((r) => viewRelation(r, t));
   }
 
-  /** Let go of what everyone has forgotten by t. Nothing anyone can read changes; it only frees memory. */
+  /**
+   * Let go of what everyone has forgotten by t, and of the chronicle's past beyond `chronicleKeep`. Nothing anyone
+   * can read changes; it only frees memory.
+   */
   advance(t: number): void {
     for (const m of this.minds.values()) {
       forgetEvidence(this.ctx, m, t);
       forgetEpisodes(this.ctx, m, t);
       forgetEmotions(this.ctx, m, t);
     }
+    const kept = this.keptChronicle(t, [...this.minds.values()].map((m) => m.state));
+    if (kept === this.chronicle.state) return;
+    this.chronicle.state.happenings = kept.happenings;
+    this.chronicle.state.meetings = kept.meetings;
+    this.chronicle.state.since = kept.since;
+    this.chronicle.byId.clear();
+    for (const h of kept.happenings) this.chronicle.byId.set(h.happening.id, h);
+  }
+
+  /**
+   * The chronicle as kept at t (the same however often it was trimmed before): meetings of the last
+   * `chronicleKeep` minutes, and happenings of then or that someone still holds evidence or a memory of. The
+   * state itself when nothing goes.
+   */
+  private keptChronicle(t: number, minds: readonly MindState[]): ChronicleState {
+    const c = this.chronicle.state, from = t - this.ctx.config.chronicleKeep;
+    if (from <= 0 || !(from > (c.since ?? -Infinity))) return c;
+    const held = new Set<string>();
+    for (const m of minds) {
+      for (const e of m.evidence) held.add(e.origin.happening);
+      for (const e of m.episodes) held.add(e.happening);
+    }
+    return {
+      happenings: c.happenings.filter((h) => h.happening.time >= from || h.happening.lasting || held.has(h.happening.id)),
+      meetings: c.meetings.filter((m) => m.time >= from),
+      since: from,
+    };
   }
 
   /**
    * Everything, as plain data, as it reads at t: what is forgotten by then is left out, so two communities that
-   * lived the same events give the same snapshot however they were stepped.
+   * lived the same events give the same snapshot however they were stepped. `share`: the snapshot shares its
+   * records with the living minds (no copy, much quicker for a large town), so it must be used up (written, packed)
+   * before the community moves on.
    */
-  snapshot(t: number): CommunitySnapshot {
+  snapshot(t: number, opts: { share?: boolean } = {}): CommunitySnapshot {
     const f = this.ctx.config.forgetBelow;
     const minds = [...this.minds.values()].map((m) => {
-      const s = clone(m.state);
+      const s = opts.share ? { ...m.state } : clone(m.state);
       s.evidence = s.evidence.filter((e) => traceAt(e.strength, t) >= f);
       s.episodes = s.episodes.filter((e) => traceAt(e.strength, t) >= f);
       s.emotions = s.emotions.filter((e) => traceAt(e.strength, t) >= this.ctx.config.emotionBelow);
       return s;
     });
-    return { version: 2, time: t, minds, chronicle: clone(this.chronicle.state) };
+    const chronicle = this.keptChronicle(t, minds);
+    return { version: 2, time: t, minds, chronicle: opts.share ? { ...chronicle } : clone(chronicle) };
   }
 }

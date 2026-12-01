@@ -66,6 +66,11 @@ export interface MindConfig {
   emotionCapacity: number;
   /** How near a danger that names nobody they know and none of their places feels (a troll somewhere). */
   distantThreat: number;
+  /**
+   * How long the chronicle (the ground truth's log, for the audit) keeps who met whom, and happenings nobody holds
+   * anything of any more, minutes (3 days). Older ones are let go, so a long game's saves do not grow without end.
+   */
+  chronicleKeep: number;
 }
 
 export const DEFAULT_CONFIG: MindConfig = {
@@ -103,6 +108,7 @@ export const DEFAULT_CONFIG: MindConfig = {
   emotionBelow: 0.05,
   emotionCapacity: 16,
   distantThreat: 0.3,
+  chronicleKeep: 3 * 1440,
 };
 
 /**
