@@ -12,7 +12,8 @@ import { TOWN, VILLAGE, expand, makeTown, play, schedule } from './town';
 const SEED = 20261130;
 const DAYS = 6;
 const END = DAYS * 1440;
-const PINNED = 3383847555;
+// (Changed 2026-12-01 on purpose: the chronicle lets go of meetings older than chronicleKeep.)
+const PINNED = 1990289418;
 
 function runNear(config = {}): Community {
   // Near tier: every few minutes everyone's beliefs, memories and relations are read, and forgetting is tidied.
@@ -124,4 +125,30 @@ test('news reaches the far village late, and sometimes wrong (the plan\'s check 
   assert.ok(villageKnew > 0 && townKnew > villageKnew, `town ${townKnew}, village ${villageKnew}`);
   assert.ok(villageLate / villageKnew > 2 * (townLate / townKnew), `town ${townLate / townKnew} min, village ${villageLate / villageKnew} min`);
   assert.ok(villageWrong > 0 && villageWrong < villageKnew / 2, `wrong: town ${townWrong}/${townKnew}, village ${villageWrong}/${villageKnew}`);
+});
+
+test('the chronicle keeps only its last days of meetings, and happenings someone still holds or that last', () => {
+  const c = runFar();
+  const keep = c.ctx.config.chronicleKeep, s = c.snapshot(END);
+  assert.equal(s.chronicle.since, END - keep);
+  assert.ok(s.chronicle.meetings.length > 0 && s.chronicle.meetings.every((m) => m.time >= END - keep));
+  const held = new Set(s.minds.flatMap((m) => [...m.evidence.map((e) => e.origin.happening), ...m.episodes.map((e) => e.happening)]));
+  assert.ok(s.chronicle.happenings.every((h) => h.happening.time >= END - keep || held.has(h.happening.id)));
+  // Trimmed live (advance), the same as trimmed in the snapshot.
+  c.advance(END);
+  assert.equal(JSON.stringify(c.snapshot(END)), JSON.stringify(s));
+  // A shared snapshot reads the same as a copied one.
+  assert.equal(JSON.stringify(c.snapshot(END, { share: true })), JSON.stringify(s));
+});
+
+test('a lasting happening (a notice on a board) can still be come upon long after', () => {
+  const c = makeTown(SEED);
+  const [a, b] = TOWN;
+  c.record({ id: 'board', time: 10, atoms: [{ predicate: 'located_at', args: { subject: a, place: 'mill' } }], lasting: true });
+  c.record({ id: 'passing', time: 10, atoms: [{ predicate: 'located_at', args: { subject: b, place: 'mill' } }] });
+  const later = 10 + 2 * c.ctx.config.chronicleKeep;
+  c.advance(later);
+  assert.ok(c.chronicle.byId.has('board') && !c.chronicle.byId.has('passing'));
+  c.witness(b, 'board', { time: later });
+  assert.deepEqual(audit(c).problems, []);
 });
