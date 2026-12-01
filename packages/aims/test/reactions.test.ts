@@ -4,7 +4,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Person, type PersonSpec } from '../src/index';
+import { Person, type Decision, type PersonSpec } from '../src/index';
 import { type Options, Smithy, smithSpec } from './smithy';
 
 const H = (day: number, hour: number) => day * 1440 + hour * 60;
@@ -86,18 +86,18 @@ test('a greeting: the sociable stop for a word, the reserved nod and work on', (
 });
 
 test('a word on the way does not change his mind: after a greeting he goes on to the same place, whatever the seed', () => {
-  const sociable = { leanings: { brannoc: { sociability: 1.8 } } };
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
-    const { p } = smith(sociable, seed);
+    let was = '';
+    let held: number | undefined;
+    // Taken up again, what he was doing weighs twice (`resumed`), not only the 30% of going on with something.
+    const onDecision = (d: Decision) => { if (d.why === 'resume') held = d.options.find((o) => o.key === was)?.inertia; };
+    const p = new Person(smithSpec({ memory: 400 }), new Smithy(seed, { ore: 40, leanings: { brannoc: { sociability: 1.8 } } }), { seed, onDecision });
     const t = H(1, 9.5);
     p.advance(t);
-    const was = `${p.now().activity}@${p.now().place}`;
+    was = `${p.now().activity}@${p.now().place}`;
     p.notice({ id: 'g', kind: 'greeting', t, data: { who: 'neighbour' } });
     p.advance(t + 1);
     assert.equal(p.now().activity, 'greet', `seed ${seed}`);
-    // Taken up again, what he was doing weighs twice (`resumed`), not only the 30% of going on with something.
-    let held: number | undefined;
-    p.onDecision = (d) => { if (d.why === 'resume') held = d.options.find((o) => o.key === `${was}`)?.inertia; };
     p.advance(t + 4);
     assert.equal(`${p.now().activity}@${p.now().place}`, was, `seed ${seed}: back to what he was doing`);
     assert.equal(held, 2, `seed ${seed}`);
