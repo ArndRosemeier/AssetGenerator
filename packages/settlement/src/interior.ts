@@ -674,6 +674,8 @@ const SOOT: RGB = [150, 140, 128];
  */
 const TIMBER: RGB = [255, 240, 225];
 const DARK: RGB = [180, 160, 145];
+/** A window pane seen from inside: pale, a little green, as old glass is. */
+const PANE: RGB = [208, 220, 214];
 const LIGHT_WOOD: RGB = [255, 250, 245];
 const IRON: RGB = [70, 70, 74];
 const STEEL: RGB = [150, 152, 158];
@@ -820,6 +822,9 @@ function innerWall(o: Out, a0: number, b0: number, a1: number, b1: number, opens
     o.quad([Q(q.s0, q.t1, 0), Q(q.s1, q.t1, 0), Q(q.s1, q.t1, d), Q(q.s0, q.t1, d)], [0, -1, 0], [[q.s0, 0], [q.s1, 0], [q.s1, d], [q.s0, d]], m, c);
     // A sill board under a window.
     if (!q.door) o.quad([Q(q.s0, q.t0, 0), Q(q.s1, q.t0, 0), Q(q.s1, q.t0, d), Q(q.s0, q.t0, d)], [0, 1, 0], [[q.s0, 0], [q.s1, 0], [q.s1, d], [q.s0, d]], BuildingMat.Oak, TIMBER);
+    // The pane seen from the room (the outside's faces only the street): without it a window was a hole onto the
+    // street, as bright as the room's eye made it at night. A game lights it with the day outside.
+    if (!q.door) o.quad([Q(q.s0, q.t0, d), Q(q.s1, q.t0, d), Q(q.s1, q.t1, d), Q(q.s0, q.t1, d)], N, [[q.s0, q.t0], [q.s1, q.t0], [q.s1, q.t1], [q.s0, q.t1]], BuildingMat.Glass, PANE);
   }
 }
 

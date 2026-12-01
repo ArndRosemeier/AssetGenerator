@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AISLE_NARROW, BUILDING_MAT_COUNT, buildingMesh, doorLeaves, HATCH_RAILS_UP, HATCH_SHAFT, hatchLadderTopMesh, hatchLidMesh, hatchSides, signPlace, chimneyStack, roofAt, houseShape, INSIDE_LIGHT, INSIDE_LEVELS, interiorBlocked, lightInside, interiorMesh, interiorSolids, planInterior, planTown, reachable, roomPath, storeyAt, WALL_THICK } from '../src/index';
+import { AISLE_NARROW, BUILDING_MAT_COUNT, BuildingMat, buildingMesh, doorLeaves, HATCH_RAILS_UP, HATCH_SHAFT, hatchLadderTopMesh, hatchLidMesh, hatchSides, signPlace, chimneyStack, roofAt, houseShape, INSIDE_LIGHT, INSIDE_LEVELS, interiorBlocked, lightInside, interiorMesh, interiorSolids, planInterior, planTown, reachable, roomPath, storeyAt, WALL_THICK } from '../src/index';
 
 const towns = [3, 4, 5, 6, 7, 8].map((seed) => planTown({ seed, x: 500, z: 200, height: () => 20 }));
 const town = { buildings: towns.flatMap((t) => t.buildings) };
@@ -102,6 +102,8 @@ test('interior mesh: sound buffers, inside the building, the windows open, dayli
         const len = Math.hypot(w.a1 - w.a0, w.b1 - w.b0), da = (w.a1 - w.a0) / len, db = (w.b1 - w.b0) / len, s = (q.s0 + q.s1) / 2, t = st.y0 + (q.t0 + q.t1) / 2;
         const pa = w.a0 + da * s, pb = w.b0 + db * s;
         for (let i = 0; i < m.index.length; i += 3) {
+          // (The window's own pane, seen from the room, is the window.)
+          if (m.mat[m.index[i]] % INSIDE_LIGHT === BuildingMat.Glass) continue;
           const [A, B, C] = tri(i);
           // Hits the segment from 0.5 m inside to the outer face, at the opening's middle?
           if (segHits([pa - db * 0.5, t, pb + da * 0.5], [pa, t, pb], A, B, C)) assert.fail(`${b.kind} #${b.id}: something inside covers a ${q.door ? 'door' : 'window'}`);
