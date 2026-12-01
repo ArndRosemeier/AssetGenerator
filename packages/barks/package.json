@@ -1,0 +1,11 @@
+{
+  "name": "@futuremagic/barks",
+  "version": "0.1.0",
+  "description": "What a person says on their own, picked by rules from what they believe, feel and do (dynamic dialogue after Valve's response rules): the most specific matching rule wins, lines are not said again too soon. Seeded, pure, runs in workers.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT"
+}
