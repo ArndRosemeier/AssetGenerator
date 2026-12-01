@@ -120,3 +120,20 @@ test('a transition is inertialized: the pose right after a jump is the pose righ
   for (let j = 0; j < a.length / 3; j++) worst = Math.max(worst, Math.hypot(b[j * 3] - a[j * 3], b[j * 3 + 1] - a[j * 3 + 1], b[j * 3 + 2] - a[j * 3 + 2]));
   assert.ok(worst < 0.1, `at the jump: ${worst}`);
 });
+
+test('a steady walk goes on with what it plays: no jumping between near twins (the continuing bias)', () => {
+  const steady = (options: { stay?: number; stayMargin?: number }) => {
+    const db = testDatabase(), mm = new MotionMatcher(db, cpuSearch(db), options), mover = createMover();
+    mm.place(0, 0, 0);
+    let at2 = 0;
+    for (let t = 0; t < 8; t += DT) {
+      const goal = { vx: 0, vz: 1.4, yaw: 0 };
+      stepMover(mover, goal, DT);
+      mm.update(DT, moverGoal(mover, goal));
+      if (t < 2) at2 = mm.jumps;
+    }
+    return mm.jumps - at2;
+  };
+  const biased = steady({}), free = steady({ stay: 1, stayMargin: 0 });
+  assert.ok(biased <= 2 && biased <= free, `jumps in 6 s of a steady walk: ${biased} (unbiased ${free})`);
+});

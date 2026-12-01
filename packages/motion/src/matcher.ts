@@ -9,7 +9,7 @@ import { angleDiff, damp } from '@futuremagic/core';
 import type { Database } from './database';
 import { samplePose } from './database';
 import { Inertializer, type MotionState } from './inertialize';
-import { frameCost, type PoseSearch } from './search';
+import type { PoseSearch } from './search';
 import { type Pose, createPose } from './skeleton';
 
 /** What a body wants, frame by frame. */
@@ -23,6 +23,11 @@ export interface MatchGoal {
   require?: number;
   /** No frames with any of these tag bits. */
   exclude?: number;
+  /**
+   * Whether going on with what plays is favoured (`stay`; default true). A body that must still make a small step
+   * onto a spot passes false: favoured, the stance it stands in would win over the step.
+   */
+  steady?: boolean;
 }
 
 export interface MatcherOptions {
@@ -32,6 +37,13 @@ export interface MatcherOptions {
   halflife?: number;
   /** Search at once when the wanted future moves this far from the last one searched for (normalized feature distance², default 0.5). */
   replan?: number;
+  /**
+   * Going on with what plays is favoured: another frame is jumped to only if it costs less than this share of going on
+   * (default 0.8), or `stayMargin` less where that is less to ask (normalized feature distance², default 0.15: a body
+   * well off what it should do takes any clearly better frame).
+   */
+  stay?: number;
+  stayMargin?: number;
   /** Pull towards the game's place: half-life (s, default 0.2). */
   followHalflife?: number;
   /** ... no faster than this share of the body's own speed plus `followMin` m/s, so a body at rest does not glide (default 0.5). */
@@ -72,7 +84,7 @@ export class MotionMatcher {
     this.db = db;
     this.search = search;
     this.options = {
-      searchInterval: 0.1, halflife: 0.1, replan: 0.5,
+      searchInterval: 0.1, halflife: 0.1, replan: 0.5, stay: 0.8, stayMargin: 0.15,
       followHalflife: 0.2, followRatio: 0.5, followMin: 0.05, followMaxDistance: 0.3, followMaxAngle: 0.5,
       ...options,
     };
@@ -113,7 +125,7 @@ export class MotionMatcher {
   }
   /** Steps the body by dt seconds towards what `goal` wants. */
   update(dt: number, goal: MatchGoal): void {
-    const db = this.db, o = this.options;
+    const o = this.options;
     this.buildQuery(goal);
     this.sinceSearch += dt;
     let replan = this.sinceSearch >= o.searchInterval || this.atEnd || this.pickFirst;
@@ -124,7 +136,13 @@ export class MotionMatcher {
     }
     if (replan) {
       const first = this.pickFirst;
-      const bound = first || this.atEnd ? Infinity : frameCost(db, this.query, this.frame);
+      // Going on is favoured (as Unreal's pose search does, its ContinuingPoseCostBias): a frame elsewhere must be
+      // better by a clear margin, not by the noise of a stride's own sway, or a steady walk jumps between near twins (its
+      // mirror image half a stride on) every few tenths of a second and every jump is smeared by an inertialization.
+      // (Going on is measured where play is, `phase` of the way to the next frame, as the query's pose is: against the
+      // frame alone, going on would cost a frame's change of pose, which in a quick foot is more than a jump elsewhere.)
+      const cur = first || this.atEnd ? Infinity : this.goingOn();
+      const bound = cur === Infinity || goal.steady === false ? cur : cur - Math.min(cur * (1 - o.stay), o.stayMargin);
       const found = this.search.find({ features: this.query, current: first ? -1 : this.frame, bound, require: goal.require, exclude: goal.exclude });
       if (found.frame >= 0) this.jump(found.frame, !first);
       this.lastQuery.set(this.query);
@@ -144,6 +162,14 @@ export class MotionMatcher {
   speed(): number {
     const t = this.db.travel, f = this.frame * 3, off = this.inertia.travelOffset;
     return Math.hypot(t[f] + off[0], t[f + 2] + off[2]);
+  }
+
+  /** What going on with what plays costs: the query against the features where play is (between two frames). */
+  private goingOn(): number {
+    const db = this.db, size = db.size, a = this.frame * size, nb = db.next[this.frame], b = (nb < 0 ? this.frame : nb) * size, u = this.phase;
+    let c = 0;
+    for (let d = 0; d < size; d++) { const e = this.query[d] - (db.features[a + d] * (1 - u) + db.features[b + d] * u); c += e * e; }
+    return c;
   }
 
   /** The features of the pose playing, and the wanted future relative to the drawn body. */
