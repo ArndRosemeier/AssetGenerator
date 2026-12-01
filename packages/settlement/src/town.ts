@@ -174,6 +174,17 @@ export interface TownSite {
   farmland?: boolean;
   /** A town by the sea: the shore near it (harbour.ts). It gets a quay, piers and the harbour's trades. */
   harbour?: HarbourSite;
+  /**
+   * Kinds of building drawn bigger than the house their plot gave them, by this much (width and depth; 2: twice as
+   * wide and deep): the ones a game opens to walk in (an inn's taproom wants floor for a crowd, a camera room to
+   * stand). Each keeps its front and grows back into its plot and along its street, as far as it can: never into a
+   * street, the market, water or a trade's house; plain houses in its way give way to it (`growBuilding`).
+   */
+  grow?: Partial<Record<BuildingKind, number>>;
+  /** The widest and deepest (m) a grown kind may become, whatever its factor (a big plot's inn stays an inn). */
+  growMost?: Partial<Record<BuildingKind, number>>;
+  /** Storey height (m) of a grown kind's rooms, if higher than its house's (a hall's ceiling). */
+  growHeight?: Partial<Record<BuildingKind, number>>;
 }
 
 /** 'track': the town's edge; 'path': a farm track out in the fields. */
@@ -312,6 +323,8 @@ export interface TownPlan {
 
 /** A yard forge's half width along the wall and its flue's top (m): fixtures.ts draws it so. */
 const FORGE_HALF = 0.6, FORGE_TOP = 2.7;
+/** The quench tub keeps this far along the front from the door's middle (m): clear of the steps up to it. */
+const QUENCH_DOOR = 1.8;
 
 /** A smithy is built of stone against its forge's fire, under a roof that does not catch (no thatch). */
 function forgeHouse(b: TownBuilding | undefined): void {
@@ -511,6 +524,22 @@ export function planTown(site: TownSite): TownPlan {
     take(b, 'workshop', crafts.shift()!);
   }
 
+  // 7b. The kinds a game walks into grow (TownSite.grow): plain houses in their way give way to them.
+  if (site.grow) {
+    const keepOut = union([...shapesToPolys(open), ...shapesToPolys(cut), ...(templeGrounds ? [templeGrounds.outer] : []), ...(seatGrounds ? [seatGrounds.outer] : [])]);
+    for (const b of [...buildings]) {
+      const f = site.grow[b.kind];
+      if (!f || f <= 1) continue;
+      const most = site.growMost?.[b.kind] ?? Infinity;
+      const gone = growBuilding(b, Math.max(1, Math.min(f, most / (2 * b.hu), most / (2 * b.hv))), buildings, outline, keepOut, site, wet);
+      for (const g of gone) buildings.splice(buildings.indexOf(g), 1);
+      const h = site.growHeight?.[b.kind];
+      if (h && h > b.floorH) b.floorH = h;
+    }
+    // Ids are places in the list.
+    buildings.forEach((b, i) => { b.id = i; });
+  }
+
   // A door that opens onto the quay is walked up to from its paving, not from the strand under it: a landing at the
   // paving's height reaches over to it from the wall, and its steps (if any) start there.
   if (harbour) for (const b of buildings) {
@@ -574,7 +603,8 @@ export function planTown(site: TownSite): TownPlan {
         const forgeOut = forge?.kind === 'forge' && forge.building === b.id ? (forge.x - b.cx) * ox + (forge.z - b.cz) * oz - b.hv : 0.75;
         const o = Math.max(forgeOut + 1.45, Math.min(2.6, room - 0.4));
         fix('anvil', ...at(u, o), yaw, b.id);
-        fix('quench', ...at(u - 1.1, o - 0.5), yaw, b.id);
+        // (On the side away from the door when the other would stand beside its steps.)
+        fix('quench', ...at(u - 1.1 < QUENCH_DOOR ? u + 1.1 : u - 1.1, o - 0.5), yaw, b.id);
         fix('woodpile', backX, backZ, yaw, b.id);
         break;
       }
@@ -805,6 +835,63 @@ function houseOn(lot: Lot, li: number, id: number, dist: (x: number, z: number) 
     if (tries % 2 === 0) dep *= 0.85; else w *= 0.88;
   }
   return null;
+}
+
+/** How many plain houses a growing building may take the place of, and how much higher its floor may come (m). */
+const GROW_TAKES = 4, GROW_RISE = 0.25;
+
+/**
+ * Grow `b` to `f` times its width and depth, or as near it as there is room: its front (the door's wall) stays on its
+ * street, it grows back into its plot and along the street (evenly, else to the side with room). Never over the
+ * outline, into `keepOut` (streets, the market, walled grounds), water, or a building other than a plain house; at
+ * most GROW_TAKES of those give way; nor up a slope that would lift its floor more than GROW_RISE. Returns the houses it took the place of (the caller drops them).
+ */
+export function growBuilding(b: TownBuilding, f: number, buildings: readonly TownBuilding[], outline: Poly, keepOut: Shape[], site: TownSite, wet: (x: number, z: number) => boolean): TownBuilding[] {
+  const ux = Math.cos(b.angle), uz = Math.sin(b.angle);
+  const fx = b.cx - b.vx * b.hv, fz = b.cz - b.vz * b.hv;
+  const fit = (hu: number, hv: number, shift: number): { poly: Poly; cx: number; cz: number; gone: TownBuilding[] } | null => {
+    const cx = fx + ux * shift + b.vx * hv, cz = fz + uz * shift + b.vz * hv;
+    const poly = ensureCCW(rect(cx - ux * hu - b.vx * hv, cz - uz * hu - b.vz * hv, ux, uz, b.vx, b.vz, hu * 2, hv * 2));
+    const area = hu * hv * 4;
+    if (intersection([poly], [outline]).reduce((s, x) => s + shapeArea(x), 0) < area * 0.995) return null;
+    if (intersection([poly], shapesToPolys(keepOut)).some((x) => shapeArea(x) > 0.05)) return null;
+    if (polyWet(poly, wet) || tooSteep(poly, site.height)) return null;
+    // Not up a slope: its floor stays near where it was (else its steps grow out into its yard work and the street).
+    if (groundUnder(poly, site.height).hi + 0.15 > b.floorY + GROW_RISE) return null;
+    const gone: TownBuilding[] = [];
+    for (const o of buildings) {
+      if (o === b || Math.hypot(o.cx - cx, o.cz - cz) > hu + hv + o.hu + o.hv + 1) continue;
+      // (A hair's gap: an attached neighbour shares the old side wall.)
+      if (!intersection([poly], [o.poly]).some((x) => shapeArea(x) > 0.05)) continue;
+      if (o.kind !== 'house' && o.kind !== 'cottage') return null;
+      gone.push(o);
+    }
+    return gone.length <= GROW_TAKES ? { poly, cx, cz, gone } : null;
+  };
+  // The biggest that fits: a twentieth of the way at a time, the width first given up last (the room's floor).
+  for (let k = 20; k > 0; k--) {
+    const s = 1 + ((f - 1) * k) / 20;
+    for (const [su, sv] of [[s, s], [s, 1 + (s - 1) * 0.6], [1 + (s - 1) * 0.6, s]] as const) {
+      const hu = b.hu * su, hv = b.hv * sv, spare = hu - b.hu;
+      for (const shift of [0, spare, -spare]) {
+        const got = fit(hu, hv, shift);
+        if (!got) continue;
+        const { lo, hi } = groundUnder(got.poly, site.height);
+        const dx = got.cx - b.vx * (hv + 0.9), dz = got.cz - b.vz * (hv + 0.9);
+        Object.assign(b, { cx: got.cx, cz: got.cz, hu, hv, poly: got.poly, floorY: hi + 0.15, groundY: lo, doorGroundY: site.height(dx, dz), door: [dx, dz, b.door[2]] });
+        b.attached = buildings.some((o) => o !== b && !got.gone.includes(o) && Math.hypot(o.cx - b.cx, o.cz - b.cz) < hu + hv + o.hu + o.hv && polysTouch(o.poly, got.poly));
+        return got.gone;
+      }
+    }
+  }
+  return [];
+}
+
+/** Do two footprints touch (within 0.2 m) anywhere? */
+function polysTouch(a: Poly, b: Poly): boolean {
+  for (let i = 0; i < a.length; i += 2) if (distToPoly(b, a[i], a[i + 1]) < 0.2) return true;
+  for (let i = 0; i < b.length; i += 2) if (distToPoly(a, b[i], b[i + 1]) < 0.2) return true;
+  return false;
 }
 
 /** A building on a rectangle (u along its front, v away from the door), its look rolled from `r`. */

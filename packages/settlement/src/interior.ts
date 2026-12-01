@@ -210,12 +210,30 @@ export function reachable(p: InteriorPlan, storey = 0): (a: number, b: number) =
  * null when no free floor joins them.
  */
 export function roomPath(p: InteriorPlan, from: readonly [number, number], to: readonly [number, number], storey = 0, r = 0.3, reach = 1.2): number[] | null {
+  // (A plan never changes: the same way asked again is the one found before.)
+  let ways = WAYS.get(p);
+  if (!ways) WAYS.set(p, (ways = new Map()));
+  const key = `${from[0]},${from[1]}|${to[0]},${to[1]}|${storey}|${r}|${reach}`;
+  let way = ways.get(key);
+  if (way === undefined) ways.set(key, (way = findRoomPath(p, from, to, storey, r, reach)));
+  return way && way.slice();
+}
+
+/** The ways found across each plan's rooms (roomPath), by their ends, storey, body and reach. */
+const WAYS = new WeakMap<InteriorPlan, Map<string, number[] | null>>();
+
+function findRoomPath(p: InteriorPlan, from: readonly [number, number], to: readonly [number, number], storey: number, r: number, reach: number): number[] | null {
   const st = p.storeys[storey], s = 0.2;
   // A little room out past the doorway on the ground floor (one walks in and out through it).
   const a0 = st.a0, b0 = st.b0 - (storey === 0 ? 0.6 : 0);
   const na = Math.ceil((st.a1 - a0) / s), nb = Math.ceil((st.b1 - b0) / s);
   const at = (i: number, j: number): [number, number] => [a0 + (i + 0.5) * s, b0 + (j + 0.5) * s];
-  const known = new Int8Array(na * nb);
+  // (What is free is the same for every way across the room: kept with the plan, per storey and body.)
+  let grids = FREE_GRIDS.get(p);
+  if (!grids) FREE_GRIDS.set(p, (grids = new Map()));
+  const gk = `${storey}|${r}`;
+  let known = grids.get(gk);
+  if (!known || known.length !== na * nb) grids.set(gk, (known = new Int8Array(na * nb)));
   const free = (i: number, j: number): boolean => {
     const k = j * na + i;
     if (!known[k]) { const [a, b] = at(i, j); known[k] = interiorBlocked(p, a, b, r, storey, true) ? -1 : 1; }
@@ -242,7 +260,7 @@ export function roomPath(p: InteriorPlan, from: readonly [number, number], to: r
     best = Infinity;
     for (let h = 0; h < q.length; h++) {
       const c = q[h], i = c % na, j = (c - i) / na;
-      const [a, b] = at(i, j), d = Math.hypot(a - to[0], b - to[1]);
+      const d = Math.hypot(a0 + (i + 0.5) * s - to[0], b0 + (j + 0.5) * s - to[1]);
       if (d < best) { best = d; end = c; }
       if (d < s * 0.75) break;
       for (const [di, dj] of NEIGHBOURS) {
@@ -276,6 +294,9 @@ export function roomPath(p: InteriorPlan, from: readonly [number, number], to: r
   out.push(to[0], to[1]);
   return out;
 }
+
+/** The free floor's grids found so far (roomPath), per plan, by storey and body: a plan never changes. */
+const FREE_GRIDS = new WeakMap<InteriorPlan, Map<string, Int8Array>>();
 
 /** How much wider than the body a pulled-straight leg of a room path keeps clear (m). */
 const SIGHT_SLACK = 0.03;
@@ -1224,9 +1245,18 @@ export function interiorBlocked(plan: InteriorPlan, a: number, b: number, r: num
   const inDoor = storey === 0 && Math.abs(a) < plan.doorW - r * 0.5 && b < s.b0 + r;
   if (!inDoor && (a < s.a0 + r || a > s.a1 - r || b < s.b0 + r)) return true;
   if (b > s.b1 - r) return true;
-  for (const f of plan.fixtures) {
-    if (f.storey !== storey || f.kind === 'hatch' || (!stand && (f.kind === 'stair' || f.kind === 'well'))) continue;
-    if (Math.abs(a - f.a) < f.w / 2 + r && Math.abs(b - f.b) < f.d / 2 + r) return true;
+  // (The storey's blocks as flat numbers, kept with the plan: middle and half extents.)
+  let per = BLOCKS.get(plan);
+  if (!per) BLOCKS.set(plan, (per = new Map()));
+  const key = storey * 2 + (stand ? 1 : 0);
+  let q = per.get(key);
+  if (!q) {
+    const fs = plan.fixtures.filter((f) => f.storey === storey && f.kind !== 'hatch' && (stand || (f.kind !== 'stair' && f.kind !== 'well')));
+    per.set(key, (q = new Float64Array(fs.flatMap((f) => [f.a, f.b, f.w / 2, f.d / 2]))));
   }
+  for (let i = 0; i < q.length; i += 4) if (Math.abs(a - q[i]) < q[i + 2] + r && Math.abs(b - q[i + 1]) < q[i + 3] + r) return true;
   return false;
 }
+
+/** Each plan's blocks per storey (and with or without the stairs), for interiorBlocked: a plan never changes. */
+const BLOCKS = new WeakMap<InteriorPlan, Map<number, Float64Array>>();

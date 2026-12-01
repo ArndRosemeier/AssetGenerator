@@ -315,3 +315,29 @@ test('settlement: a smithy is of stone, its forge and anvil out before it, the s
     }
   }
 });
+
+test('settlement: a grown inn and smithy keep their fronts, stand on their own ground, and plain houses give way to them', () => {
+  for (const seed of [1, 2, 3]) {
+    const plain = planTown(site(seed));
+    const grown = planTown({ ...site(seed), grow: { inn: 2, smithy: 1.4 }, growMost: { inn: 20 }, growHeight: { inn: 3.4 } });
+    for (const kind of ['inn', 'smithy'] as const) {
+      const a = plain.buildings.find((b) => b.kind === kind)!, b = grown.buildings.find((x) => x.kind === kind)!;
+      // Bigger, never past the most, and its front where it was (the door's wall on the same street).
+      assert.ok(b.hu * b.hv > a.hu * a.hv * 1.2, `seed ${seed} ${kind}: ${(4 * a.hu * a.hv).toFixed(0)} -> ${(4 * b.hu * b.hv).toFixed(0)} m²`);
+      if (kind === 'inn') assert.ok(2 * b.hu <= 20.01 && 2 * b.hv <= 20.01 && b.floorH === 3.4);
+      const front = (x: typeof a) => [x.cx - x.vx * x.hv, x.cz - x.vz * x.hv];
+      const [fa, fb] = [front(a), front(b)];
+      assert.ok(Math.abs((fb[0] - fa[0]) * a.vx + (fb[1] - fa[1]) * a.vz) < 1e-6, `seed ${seed} ${kind}: its front moved off the street`);
+    }
+    // No two buildings in one another, ids their places in the list, every fixture's building there.
+    grown.buildings.forEach((b, i) => assert.equal(b.id, i));
+    for (const b of grown.buildings) for (const o of grown.buildings) if (o.id < b.id && Math.hypot(o.cx - b.cx, o.cz - b.cz) < 40) {
+      assert.ok(!intersection([b.poly], [o.poly]).some((x) => shapeArea(x) > 0.05), `seed ${seed}: ${b.kind} #${b.id} in ${o.kind} #${o.id}`);
+    }
+    for (const f of grown.fixtures) assert.ok(f.building < grown.buildings.length);
+    // Nothing grows into a street.
+    const inn = grown.buildings.find((x) => x.kind === 'inn')!;
+    const streets = shapesToPolys(strokePolylines(grown.streets.filter((s) => s.kind !== 'path').map((s) => s.pts), 1.5, 'round', 'round'));
+    assert.ok(!intersection([inn.poly], streets).some((x) => shapeArea(x) > 0.05), `seed ${seed}: the inn stands in a street`);
+  }
+});
