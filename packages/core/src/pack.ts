@@ -5,7 +5,8 @@
  *
  * Each string is written once and named by number after that; each object's set of keys (its shape) likewise, so a
  * record is only its values. Whole numbers are variable-length integers, other numbers eight bytes. As in JSON, a
- * key whose value is `undefined` is left out, and `undefined` in an array reads back as `null`.
+ * key whose value is `undefined` is left out, and `undefined` in an array reads back as `null`. Unlike JSON, a
+ * Uint8Array goes in as its bytes and comes back as one (something packed on its own can be kept inside).
  */
 
 const enum Tag {
@@ -29,6 +30,8 @@ const enum Tag {
    * count, then each key's values as one array (itself maybe a table). Like values lie together, for the compressor.
    */
   Table = 10,
+  /** Bytes (a Uint8Array), as they are: varint length, then the bytes. Read back as a Uint8Array. */
+  Bytes = 11,
 }
 
 /** Whole numbers this size or less go as varints (beyond, float64 holds them exactly anyway). */
@@ -72,7 +75,11 @@ class Writer {
   }
 
   text(s: string): void {
-    const b = this.enc.encode(s);
+    this.raw(this.enc.encode(s));
+  }
+
+  /** Bytes, after their length. */
+  raw(b: Uint8Array): void {
     this.uint(b.length);
     this.room(b.length);
     this.buf.set(b, this.n);
@@ -113,31 +120,20 @@ export function pack(value: unknown): Uint8Array {
   const w = new Writer();
   const strings = new Map<string, number>();
   const shapes = new Map<string, number>();
-  const str = (s: string) => {
-    const i = strings.get(s);
-    if (i !== undefined) {
-      w.byte(Tag.StrRef);
-      w.uint(i);
-      return;
-    }
-    strings.set(s, strings.size);
-    w.byte(Tag.Str);
-    w.text(s);
+  /** Writes `name` by number if met before (`ref`), else as new (`tag`, then `first`) and numbers it. */
+  const named = (table: Map<string, number>, name: string, ref: Tag, tag: Tag, first: () => void) => {
+    const i = table.get(name);
+    w.byte(i === undefined ? tag : ref);
+    if (i !== undefined) return w.uint(i);
+    table.set(name, table.size);
+    first();
   };
-  const shape = (keys: readonly string[]) => {
-    const name = keys.join('\u0000');
-    const id = shapes.get(name);
-    if (id !== undefined) {
-      w.byte(Tag.ShapeRef);
-      w.uint(id);
-      return;
-    }
-    shapes.set(name, shapes.size);
-    w.byte(Tag.Shape);
+  const str = (s: string) => named(strings, s, Tag.StrRef, Tag.Str, () => w.text(s));
+  const shape = (keys: readonly string[]) => named(shapes, keys.join('\u0000'), Tag.ShapeRef, Tag.Shape, () => {
     w.uint(keys.length);
     for (const k of keys) str(k);
-  };
-  const put = (v: unknown): void => {
+  });
+  const write = (v: unknown): void => {
     if (v === null || v === undefined) return w.byte(Tag.Null);
     switch (typeof v) {
       case 'boolean':
@@ -153,32 +149,36 @@ export function pack(value: unknown): Uint8Array {
       case 'string':
         return str(v);
       case 'object': {
+        if (v instanceof Uint8Array) {
+          w.byte(Tag.Bytes);
+          return w.raw(v);
+        }
         if (Array.isArray(v)) {
           const keys = v.length > 1 ? tableKeys(v) : null;
           if (keys) {
             w.byte(Tag.Table);
             shape(keys);
             w.uint(v.length);
-            for (const k of keys) put(v.map((o: Record<string, unknown>) => o[k]));
+            for (const k of keys) write(v.map((o: Record<string, unknown>) => o[k]));
             return;
           }
           w.byte(Tag.Arr);
           w.uint(v.length);
-          for (const x of v) put(x);
+          for (const x of v) write(x);
           return;
         }
         const o = v as Record<string, unknown>;
-        if (typeof (o as { toJSON?: unknown }).toJSON === 'function') return put((o as { toJSON(): unknown }).toJSON());
+        if (typeof (o as { toJSON?: unknown }).toJSON === 'function') return write((o as { toJSON(): unknown }).toJSON());
         const keys = keysOf(o);
         shape(keys);
-        for (const k of keys) put(o[k]);
+        for (const k of keys) write(o[k]);
         return;
       }
       default:
         return w.byte(Tag.Null);
     }
   };
-  put(value);
+  write(value);
   return w.bytes();
 }
 
@@ -259,6 +259,12 @@ export function unpack(bytes: Uint8Array): unknown {
       case Tag.Shape:
       case Tag.ShapeRef:
         return object(shape());
+      case Tag.Bytes: {
+        n++;
+        const len = uint();
+        if (n + len > bytes.length) throw new Error('unpack: the bytes end too soon');
+        return bytes.slice(n, (n += len));
+      }
       case Tag.Table: {
         n++;
         const keys = shape(), len = uint();
