@@ -57,3 +57,11 @@ test('broken bytes are refused, not misread', () => {
   assert.throws(() => unpack(new Uint8Array([...bytes, 0])));
   assert.throws(() => unpack(new Uint8Array([99])));
 });
+
+test('bytes go in as they are and come back as bytes, also something packed on its own', () => {
+  const inner = pack({ town: 'a', people: [1, 2, 3] });
+  const back = unpack(pack({ v: 1, towns: { a: inner, empty: new Uint8Array(0) } })) as { towns: { a: Uint8Array; empty: Uint8Array } };
+  assert.ok(back.towns.a instanceof Uint8Array);
+  assert.deepEqual(unpack(back.towns.a), { town: 'a', people: [1, 2, 3] });
+  assert.equal(back.towns.empty.length, 0);
+});

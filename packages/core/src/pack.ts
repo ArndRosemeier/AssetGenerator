@@ -5,7 +5,8 @@
  *
  * Each string is written once and named by number after that; each object's set of keys (its shape) likewise, so a
  * record is only its values. Whole numbers are variable-length integers, other numbers eight bytes. As in JSON, a
- * key whose value is `undefined` is left out, and `undefined` in an array reads back as `null`.
+ * key whose value is `undefined` is left out, and `undefined` in an array reads back as `null`. Unlike JSON, a
+ * Uint8Array goes in as its bytes and comes back as one (something packed on its own can be kept inside).
  */
 
 const enum Tag {
@@ -29,6 +30,8 @@ const enum Tag {
    * count, then each key's values as one array (itself maybe a table). Like values lie together, for the compressor.
    */
   Table = 10,
+  /** Bytes (a Uint8Array), as they are: varint length, then the bytes. Read back as a Uint8Array. */
+  Bytes = 11,
 }
 
 /** Whole numbers this size or less go as varints (beyond, float64 holds them exactly anyway). */
@@ -72,7 +75,11 @@ class Writer {
   }
 
   text(s: string): void {
-    const b = this.enc.encode(s);
+    this.raw(this.enc.encode(s));
+  }
+
+  /** Bytes, after their length. */
+  raw(b: Uint8Array): void {
     this.uint(b.length);
     this.room(b.length);
     this.buf.set(b, this.n);
@@ -142,6 +149,10 @@ export function pack(value: unknown): Uint8Array {
       case 'string':
         return str(v);
       case 'object': {
+        if (v instanceof Uint8Array) {
+          w.byte(Tag.Bytes);
+          return w.raw(v);
+        }
         if (Array.isArray(v)) {
           const keys = v.length > 1 ? tableKeys(v) : null;
           if (keys) {
@@ -248,6 +259,12 @@ export function unpack(bytes: Uint8Array): unknown {
       case Tag.Shape:
       case Tag.ShapeRef:
         return object(shape());
+      case Tag.Bytes: {
+        n++;
+        const len = uint();
+        if (n + len > bytes.length) throw new Error('unpack: the bytes end too soon');
+        return bytes.slice(n, (n += len));
+      }
       case Tag.Table: {
         n++;
         const keys = shape(), len = uint();
