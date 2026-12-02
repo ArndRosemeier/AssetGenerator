@@ -13,9 +13,9 @@ from typing import Protocol
 import numpy as np
 
 from assetkit import Asset
-from assetkit.asset import pattern_of
-from assetkit.texbake import SlotLook
-from assetview.paint import PatternPaint, TexturePaint, glb_textures
+from assetkit.asset import pattern_of, textures_of
+from assetkit.texbake import SlotLook, from_srgb
+from assetview.paint import PatternPaint, TexturePaint, decode_png, glb_textures
 from blender.lib.glb import Glb
 
 
@@ -90,6 +90,8 @@ def from_asset(asset: Asset) -> ViewModel:
     alphas: list[float] = []
     shapes: list[object] = []
     crease: list[float] = []
+    corner_uvs: list[tuple[tuple[float, float], ...]] = []
+    images: list[bytes | None] = []
     for part in asset.parts:
         mesh = part.mesh
         offset = len(points)
@@ -104,9 +106,13 @@ def from_asset(asset: Asset) -> ViewModel:
             origins.append(part.pattern_origin)
             alphas.append(float(getattr(material, "alpha", 1.0)))
             shapes.append(part.shape)
+            own = textures_of(material)
+            images.append(None if own is None else own.color)
+        uvs = mesh.uvs or ((0.0, 0.0),) * len(mesh.vertices)
         for face, slot in zip(mesh.faces, mesh.face_slots, strict=True):
             n = len(face)
             for k in range(1, n - 1):
+                corner_uvs.append((uvs[face[0]], uvs[face[k]], uvs[face[k + 1]]))
                 tris.append((offset + face[0], offset + face[k], offset + face[k + 1]))
                 real.append((k == 1, True, k == n - 2))
                 tri_slot.append(slot_base + slot)
@@ -114,9 +120,20 @@ def from_asset(asset: Asset) -> ViewModel:
     welded, remap = _weld(np.asarray(points, dtype=np.float64))
     triangles = remap[np.asarray(tris, dtype=np.int64)]
     slot_of = np.asarray(tri_slot, dtype=np.int64)
-    paint = None
-    if any(look.pattern is not None for look in looks) or any(s is not None for s in shapes):
+    paint: Paint | None = None
+    note = ""
+    if any(image is not None for image in images):
+        # A source mesh's own maps, sampled as a shipped file's are.
+        textures = [None if image is None else from_srgb(decode_png(image)) for image in images]
+        uv = np.asarray(corner_uvs, dtype=np.float64)
+        paint = TexturePaint(uv, slot_of, textures, np.asarray(colors, dtype=np.float64))
+        for s, texture in enumerate(textures):
+            if texture is not None:
+                colors[s] = tuple(np.asarray(colors[s]) * _mean_on(texture, uv[slot_of == s]))
+        note = ", textures sampled"
+    elif any(look.pattern is not None for look in looks) or any(s is not None for s in shapes):
         paint = PatternPaint(welded, triangles, slot_of, looks, origins, shapes)
+        note = ", patterns evaluated"
     return ViewModel(
         positions=welded,
         triangles=triangles,
@@ -124,7 +141,7 @@ def from_asset(asset: Asset) -> ViewModel:
         slots=slots,
         slot_colors=np.asarray(colors, dtype=np.float64),
         real_edges=np.asarray(real, dtype=bool),
-        source="kit asset (before bevel and unwrap)" + (", patterns evaluated" if paint else ""),
+        source="kit asset (before bevel and unwrap)" + note,
         paint=paint,
         slot_alpha=np.asarray(alphas, dtype=np.float64),
         crease=np.asarray(crease, dtype=np.float64),

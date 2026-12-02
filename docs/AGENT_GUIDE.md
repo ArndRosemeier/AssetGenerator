@@ -326,7 +326,9 @@ without feedback.
 
 Out of scope for the current pipeline:
 
-- AI mesh APIs (Meshy, Tripo, etc.)
+- AI mesh APIs as a live step of `generate`. A generated model enters once, through
+  `tools/fal3d.py`, as a committed source mesh that `mesh.source` rigs and animates
+  ("Generated source meshes" in ASSETKIT.md)
 - Engine-specific packaging (Godot `.tres`, Unity prefabs, …)
 - Blender MCP / live GUI bridge
 

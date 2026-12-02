@@ -1,0 +1,87 @@
+"""`mesh.source`: a generated model read without Blender, placed in the kit's frame and rigged."""
+
+from __future__ import annotations
+
+import importlib
+import sys
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - CI installs numpy
+    np = None  # type: ignore[assignment]
+
+from assetkit import Asset, Textures  # noqa: E402
+from assetkit.asset import textures_of  # noqa: E402
+from blender.lib.spec import load_spec  # noqa: E402
+
+SPEC = REPO_ROOT / "assets" / "specs" / "creature_murkwatcher.json"
+PNG = b"\x89PNG\r\n\x1a\n"
+
+
+@unittest.skipIf(np is None, "needs numpy")
+class MeshSourceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.spec = load_spec(SPEC)
+        cls.asset = importlib.import_module("blender.generators.mesh_source").build(cls.spec)
+
+    def test_placed_in_the_kit_frame(self) -> None:
+        asset: Asset = self.asset
+        (x0, y0, z0), (x1, y1, z1) = asset.parts[0].mesh.bounds()
+        self.assertAlmostEqual(z0, 0.0, places=9)
+        self.assertAlmostEqual(z1, self.spec.params["height"], places=6)
+        self.assertAlmostEqual(x0 + x1, 0.0, places=9)
+        self.assertAlmostEqual(y0 + y1, 0.0, places=9)
+
+    def test_keeps_its_uvs_and_textures(self) -> None:
+        part = self.asset.parts[0]
+        self.assertEqual(len(part.mesh.uvs), len(part.mesh.vertices))
+        uv = np.asarray(part.mesh.uvs)
+        self.assertTrue(((uv >= 0.0) & (uv <= 1.0)).all())
+        textures = textures_of(part.materials[part.mesh.slots[0]])
+        self.assertIsInstance(textures, Textures)
+        for image in (textures.color, textures.metallic_roughness, textures.normal):
+            self.assertTrue(image is not None and image.startswith(PNG))
+
+    def test_seams_move_as_one(self) -> None:
+        """glTF splits vertices along UV seams; both copies must get the same weights, or the
+        seam opens as the body moves."""
+        part = self.asset.parts[0]
+        points = np.round(np.asarray(part.mesh.vertices) / 1e-6).astype(np.int64)
+        _, inverse, counts = np.unique(points, axis=0, return_inverse=True, return_counts=True)
+        inverse = inverse.reshape(-1)
+        seen: dict[int, tuple] = {}
+        split = 0
+        for v, key in enumerate(inverse):
+            if counts[key] < 2:
+                continue
+            split += 1
+            here = (part.skin.indices[v], part.skin.weights[v])
+            self.assertEqual(seen.setdefault(int(key), here), here)
+        self.assertGreater(split, 0, "the source has no seams to test")
+
+    def test_rig_and_clips(self) -> None:
+        asset = self.asset
+        self.assertEqual(len(asset.parts[0].skin.indices), len(asset.parts[0].mesh.vertices))
+        self.assertEqual(
+            [c.name for c in asset.clips], ["Idle", "Drift", "Lunge", "Recoil", "Death"]
+        )
+        self.assertIn("feeler_upper.R", asset.skeleton)
+
+    def test_missing_source_names_the_tool(self) -> None:
+        from dataclasses import replace
+
+        from blender.lib.spec import SpecError
+
+        params = dict(self.spec.params, source="assets/sources/nowhere/mesh.glb")
+        with self.assertRaisesRegex(SpecError, "tools/fal3d.py"):
+            importlib.import_module("blender.generators.mesh_source").build(replace(self.spec, params=params))
+
+
+if __name__ == "__main__":
+    unittest.main()

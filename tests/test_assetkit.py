@@ -20,7 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 BLENDER_MODULES = ("bpy", "bmesh", "mathutils")
-NEEDS_NUMPY = {"organic.sculpt"}  # distance-function meshing: built here only where numpy is
+NEEDS_NUMPY = {"organic.sculpt", "mesh.source"}  # numpy: meshing, skinning; built here only where numpy is
 
 try:
     import numpy  # noqa: F401
@@ -179,12 +179,18 @@ class KitGeneratorTests(unittest.TestCase):
                 asset = module.build(spec)
                 self.assertIsInstance(asset, Asset)
                 triangles = 0
+                # A generated source mesh (`mesh.source`) is a scan of a picture: open along its
+                # UV seams and thin strands, as its maker built it. Its spec says so
+                # (qa.require_manifold false); every other kit asset is closed.
+                closed = spec.generator != "mesh.source"
                 for part in asset.parts:
                     mesh: Mesh = part.mesh
-                    self.assertEqual(_open_edges(list(mesh.vertices), mesh.faces), 0, part.name)
+                    if not closed:
+                        self.assertFalse(spec.qa.require_manifold, f"{spec.asset_id}: a source mesh is open")
+                    self.assertEqual(_open_edges(list(mesh.vertices), mesh.faces) if closed else 0, 0, part.name)
                     # Every closed shell faces out on its own: one inside-out shell hides in a
                     # positive total (the shovel blade did) but renders hollow in any engine.
-                    for shell in _shells(mesh.faces):
+                    for shell in _shells(mesh.faces) if closed else []:
                         volume = _signed_volume(mesh.vertices, [mesh.faces[i] for i in shell])
                         self.assertGreater(
                             volume, 0.0, f"{part.name}: inside-out shell of {len(shell)} faces"

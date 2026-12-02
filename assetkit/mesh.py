@@ -26,6 +26,13 @@ class Mesh:
     face_slots: tuple[int, ...]
     slots: tuple[str, ...]
     point_attributes: Mapping[str, tuple[float, ...]] = field(default_factory=dict)
+    #: Texture coordinates per vertex (glTF convention: v runs down the image), for a mesh that
+    #: comes with its own textures (`mesh.source`); None for a mesh the backend unwraps itself.
+    uvs: tuple[tuple[float, float], ...] | None = None
+
+    def __post_init__(self) -> None:
+        if self.uvs is not None and len(self.uvs) != len(self.vertices):
+            raise ValueError(f"{len(self.uvs)} UVs for {len(self.vertices)} vertices")
 
     def bounds(self) -> tuple[Vec, Vec]:
         xs, ys, zs = zip(*self.vertices, strict=True)
@@ -36,7 +43,7 @@ class Mesh:
         (x0, y0, z0), (x1, y1, _) = self.bounds()
         dx, dy = (x0 + x1) / 2, (y0 + y1) / 2
         moved = tuple((x - dx, y - dy, z - z0) for x, y, z in self.vertices)
-        return Mesh(moved, self.faces, self.face_slots, self.slots, self.point_attributes)
+        return Mesh(moved, self.faces, self.face_slots, self.slots, self.point_attributes, self.uvs)
 
     def triangle_count(self) -> int:
         return sum(len(face) - 2 for face in self.faces)
