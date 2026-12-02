@@ -195,9 +195,9 @@ def _realize_part(part: Part, textures: TextureSpec) -> bpy.types.Object:
         raise RuntimeError(f"Part '{part.name}': Blender had to repair the mesh, so the kit mesh was invalid")
     for slot in source.slots:
         material = make_material(slot, part.materials[slot])
-        textures = textures_of(part.materials[slot])
-        if textures is not None:
-            _wire_textures(material, textures, f"{part.name}_{slot}")
+        own = textures_of(part.materials[slot])
+        if own is not None:
+            _wire_textures(material, own, f"{part.name}_{slot}")
         mesh.materials.append(material)
 
     obj = bpy.data.objects.new(part.name, mesh)
