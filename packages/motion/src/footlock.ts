@@ -19,6 +19,11 @@ export interface Leg {
 export interface FootLockOptions {
   /** Let go when the body has moved this far from a planted foot (m, default 0.2). */
   unlockRadius?: number;
+  /**
+   * Let go sooner when the body has moved this far from a planted foot sideways (m, across the way the body faces;
+   * default `unlockRadius`): a foot held well out to the side reads as a lunge, one trailing behind as a long step.
+   */
+  unlockAcross?: number;
   /** How quickly a released foot returns to the animation (s, default 0.1). */
   halflife?: number;
   /** The ground's height at a point; feet keep their height above it (default: flat at the body's height). */
@@ -94,7 +99,7 @@ export function twoBoneIk(
 export class FootLock {
   readonly skeleton: Skeleton;
   private readonly legs: LegState[];
-  private readonly options: Required<Omit<FootLockOptions, 'ground'>> & { ground?: FootLockOptions['ground'] };
+  private readonly options: Required<Omit<FootLockOptions, 'ground' | 'unlockAcross'>> & { ground?: FootLockOptions['ground']; unlockAcross?: number };
   private readonly wr: Float64Array;
   private readonly wp: Float64Array;
   /** How far the hips are lowered so legs reach feet on lower ground, and its rate. */
@@ -164,7 +169,9 @@ export class FootLock {
         l.locked = true;
         l.lock.set(l.hasLast ? l.last : anim);
       }
-      if (l.locked && (!down || Math.hypot(l.lock[0] - anim[0], l.lock[2] - anim[2]) > options.unlockRadius)) {
+      // (Across: along the body's right, x in its frame.)
+      const ox = l.lock[0] - anim[0], oz = l.lock[2] - anim[2], across = Math.abs(c * ox - s * oz);
+      if (l.locked && (!down || Math.hypot(ox, oz) > options.unlockRadius || across > (options.unlockAcross ?? options.unlockRadius))) {
         l.locked = false;
         // Let go from where the foot is now, the gap fading out.
         for (let i = 0; i < 3; i++) { l.offset[i] = l.last[i] - anim[i]; l.offsetVelocity[i] = 0; }
