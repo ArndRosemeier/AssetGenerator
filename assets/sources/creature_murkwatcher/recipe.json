@@ -1,0 +1,33 @@
+{
+  "about": "The Murkwatcher: our own floating many-eyed horror (not a D&D beholder). Made by tools/fal3d.py; mesh.glb is committed because a model comes out different each time.",
+  "concept": {
+    "model": "fal-ai/flux/schnell",
+    "args": {
+      "prompt": "Fantasy creature concept, full body, a floating cave monster called a Murkwatcher: a tall teardrop-shaped body of grey-green barnacled hide, many small glowing amber eyes scattered in clusters across its whole body like lanterns, no single big central eye, a long jellyfish-like skirt of drooping ragged translucent tendrils hanging beneath it, two thin bony arm-like feelers, a vertical slit mouth lined with soft hooks low on its body, hovering above the ground, three-quarter view, whole creature in frame, centered, plain pure white background, even studio lighting, painted game asset style",
+      "image_size": "portrait_4_3",
+      "num_images": 4,
+      "seed": 21
+    },
+    "pick": 2
+  },
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 12000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-02",
+    "cost_usd": {
+      "concept": 0.012,
+      "mesh": 0.525
+    },
+    "triangles_raw": 497410
+  }
+}

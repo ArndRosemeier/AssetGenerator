@@ -402,6 +402,35 @@ Limits worth knowing:
   where they meet, the bone between them takes over. Then each joint's blend is spread over
   a few vertices.
 
+## Generated source meshes: `mesh.source`
+
+Some forms come faster from a picture than from a sculpt: a monster with a skirt of a hundred
+tendrils. `tools/fal3d.py <id>` makes one with fal.ai from `assets/sources/<id>/recipe.json`: a
+concept picture (`concept.jpg`), a 3D model of it (Hunyuan3D, Trellis, ...), then reduced to
+game size in Blender (`blender/entrypoints/reduce_source.py`: collapse decimation that keeps the
+UV seams, maps scaled down, PNG). The result, `mesh.glb`, is committed: a model comes out
+different every time, so it is a source like a scan, not a product. The raw model stays in
+`raw/` (git-ignored). The key comes from `FAL_KEY`; the recipe's `made` notes what each call cost.
+
+The `mesh.source` generator reads that file without Blender, scales it to `height`, turns it by
+`turn` degrees to face -Y, settles it, keeps its UVs and its maps (colour, metallic-roughness,
+normal; the spec's material multiplies them, so white, roughness 1 and metallic 1 keep them), and
+rigs it as a sculpt is rigged: `parts` are rough shapes (capsules, ellipsoids, cylinders, any
+sculpt node) that say where each bone's flesh lies, `rig` places the bones and carries the parts,
+and the kit derives the weights from them. The weights are bound on the welded surface, so
+vertices split along a UV seam move as one. The clips, `look` flags and `generate` checks are the
+sculpt's. `creature_murkwatcher` is the example: six bones (body, a three-bone skirt, two feelers)
+and Idle, Drift, Lunge, Recoil, Death.
+
+What a generated model brings with it:
+- It is open (thin strands, UV seams), so its spec sets `qa.require_manifold: false`, and `look`
+  reports open edges and many parts: expected.
+- Parts the model fused (a feeler lying along the tendrils) cannot move apart without tearing.
+  Let one bone carry both, or keep that joint's turns small; `look` says where it tears.
+- One model, one material: the reduction joins the meshes, and `mesh.source` reads one primitive.
+- No `lods` yet: the source has one size. Reduce again (`--reduce`, a smaller `max_triangles`)
+  for a lighter asset.
+
 ## Materials: recipes baked to textures
 
 A material in a spec can carry a `pattern`: layers painted over its base colour and roughness,

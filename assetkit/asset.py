@@ -39,6 +39,21 @@ def pattern_of(material: Material) -> object | None:
 
 
 @dataclass(frozen=True)
+class Textures:
+    """Images a material brings along (a generated source mesh's maps), as PNG files' bytes,
+    laid out by the mesh's own `uvs`. glTF's convention: metallic in blue, roughness in green."""
+
+    color: bytes
+    metallic_roughness: bytes | None = None
+    normal: bytes | None = None
+
+
+def textures_of(material: Material) -> Textures | None:
+    """The material's own images (a `Textures`), or None: a plain or patterned material."""
+    return getattr(material, "textures", None)
+
+
+@dataclass(frozen=True)
 class Bevel:
     """Bevel edges sharper than `angle_deg`, applied to the mesh (QA measures the result). With
     `only`, just the edges whose two vertices have that point attribute at 0.5 or more (a
@@ -102,7 +117,12 @@ class Part:
         patterned = [s for s in self.mesh.slots if pattern_of(self.materials[s]) is not None]
         if self.shape is not None and not patterned:
             patterned = ["(its exact shape)"]
-        if patterned and not any(isinstance(step, Unwrap) for step in self.finish):
+        textured = [s for s in self.mesh.slots if textures_of(self.materials[s]) is not None]
+        if textured and self.mesh.uvs is None:
+            raise ValueError(f"Part '{self.name}': slot(s) {textured} bring textures, so the mesh needs its uvs")
+        if textured and any(isinstance(step, Unwrap) for step in self.finish):
+            raise ValueError(f"Part '{self.name}': an Unwrap would lose the UVs its textures are laid out on")
+        if patterned and self.mesh.uvs is None and not any(isinstance(step, Unwrap) for step in self.finish):
             raise ValueError(
                 f"Part '{self.name}': slot(s) {patterned} have a pattern, which needs an Unwrap step"
             )

@@ -22,7 +22,7 @@ from __future__ import annotations
 from typing import Final
 
 from assetkit import noise, shells
-from assetkit.asset import Asset, Bevel, Material, Part, ShadeFlat, ShadeSmooth, Step, Unwrap
+from assetkit.asset import Asset, Bevel, Material, Part, ShadeFlat, ShadeSmooth, Step, Textures, Unwrap
 from assetkit.mesh import Mesh, MeshBuilder
 
 API_VERSION: Final[int] = 1
@@ -38,6 +38,7 @@ __all__ = [
     "ShadeFlat",
     "ShadeSmooth",
     "Step",
+    "Textures",
     "Unwrap",
     "noise",
     "shells",

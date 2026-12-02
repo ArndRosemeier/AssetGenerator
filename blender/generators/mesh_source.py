@@ -1,0 +1,214 @@
+"""A generated source mesh (an AI image-to-3D model), scaled, settled and rigged by the kit.
+
+Some forms are faster to get from a picture than to sculpt: a monster with a skirt of a hundred
+tendrils. `tools/fal3d.py` makes such a model from a recipe (a concept picture, then a 3D model
+of it, reduced to game size) and commits it as `assets/sources/<id>/mesh.glb` with its textures.
+This generator reads that file without Blender, turns it into the kit's frame and size, and
+rigs it the way `organic.sculpt` rigs a sculpt: the spec places the bones and says which rough
+shapes (`parts`: capsules, spheres, any sculpt node) each bone carries, and the kit derives the
+skin weights from the distance to those shapes, so the weights do not depend on whatever the
+model's maker guessed.
+
+    "params": {
+      "source": "assets/sources/creature_murkwatcher/mesh.glb",
+      "slot": "hide",
+      "height": 1.2,
+      "parts": {"body": {"ellipsoid": {...}}, "tendril_a": {"capsule": {...}}},
+      "rig": {"bones": {...}, "carry": {...}, "clips": {...}}
+    }
+
+`height` (metres) scales the model; `turn` (degrees about Z) turns it to face front (-Y); the
+footprint is centred on the origin and the lowest point put on z = 0, and `parts` and `rig` are
+written in that final frame. The slot's material in the spec multiplies the textures (white,
+roughness and metallic 1 keep them as they are). Optional `smooth` (default true).
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from assetkit import Asset, Mesh, Part, ShadeFlat, ShadeSmooth, Textures
+from assetkit.rigspec import RigError, build_rig
+from assetkit.sculpt import SculptError, build_shape
+from assetkit.skinning import bind
+from assetkit.rig import Skin
+from blender.lib.glb import Glb
+from blender.lib.spec import (
+    AssetSpec,
+    SpecError,
+    as_bool,
+    as_float,
+    as_mapping,
+    as_str,
+    positive_float,
+    reject_unknown,
+    require_key,
+    require_materials,
+)
+
+MATERIAL_SLOTS: tuple[str, ...] = ()  # from the spec: `slot`
+
+_KEYS = ("source", "slot", "height", "turn", "smooth", "parts", "rig")
+WELD = 1e-6  # metres: glTF splits vertices along UV seams; the skin treats them as one
+
+
+@dataclass(frozen=True)
+class SourceMaterial:
+    """The spec's material values over the source's own images."""
+
+    base_color: tuple[float, float, float, float]
+    roughness: float
+    metallic: float
+    textures: Textures
+
+
+@dataclass(frozen=True)
+class Source:
+    vertices: np.ndarray  # (V, 3), kit frame: Z up, front -Y
+    triangles: np.ndarray  # (T, 3)
+    uvs: np.ndarray  # (V, 2), glTF convention
+    textures: Textures
+
+
+def build(spec: AssetSpec) -> Asset:
+    raw = spec.params
+    reject_unknown(raw, _KEYS, "params")
+    slot = as_str(require_key(raw, "slot", "params"), "params.slot")
+    require_materials(spec.materials, (slot,), spec.generator)
+    root = spec.source_path.resolve().parents[2]
+    path = root / as_str(require_key(raw, "source", "params"), "params.source")
+    if not path.is_file():
+        raise SpecError(f"params.source: no file {path}; make it with `python tools/fal3d.py {spec.asset_id}`")
+    source = read_source(path)
+
+    height = positive_float(require_key(raw, "height", "params"), "params.height")
+    turn = math.radians(as_float(raw.get("turn", 0.0), "params.turn"))
+    points = _placed(source.vertices, height, turn)
+    if len(source.triangles) > spec.qa.max_triangles:
+        raise SpecError(
+            f"params.source: {len(source.triangles)} triangles, over qa.max_triangles "
+            f"{spec.qa.max_triangles}; reduce it again with tools/fal3d.py --reduce"
+        )
+
+    mesh = Mesh(
+        vertices=tuple(map(tuple, points.tolist())),
+        faces=tuple(map(tuple, source.triangles.tolist())),
+        face_slots=(0,) * len(source.triangles),
+        slots=(slot,),
+        uvs=tuple(map(tuple, source.uvs.tolist())),
+    )
+    m = spec.materials[slot]
+    materials = {slot: SourceMaterial(m.base_color, m.roughness, m.metallic, source.textures)}
+    finish = (ShadeSmooth(),) if as_bool(raw.get("smooth", True), "params.smooth") else (ShadeFlat(),)
+    if "rig" not in raw:
+        return Asset((Part(spec.asset_id, mesh, materials, finish),))
+
+    parts = dict(as_mapping(raw.get("parts", {}), "params.parts"))
+    try:
+        rig = build_rig(
+            raw["rig"],
+            parts,
+            lambda name: build_shape({"ref": name}, parts, f"params.rig (part '{name}')"),
+            height,
+            (0.0, 0.0, 0.0),
+            "params.rig",
+        )
+        skin = _skin(points, source.triangles, rig)
+    except (RigError, SculptError, ValueError) as exc:
+        raise SpecError(str(exc)) from exc
+    part = Part(spec.asset_id, mesh, materials, finish, skin=skin)
+    return Asset((part,), skeleton=rig.skeleton, clips=rig.clips)
+
+
+def _placed(vertices: np.ndarray, height: float, turn: float) -> np.ndarray:
+    """Scaled to `height`, turned about Z, footprint centred on the origin, lowest point on z = 0."""
+    lower, upper = vertices.min(axis=0), vertices.max(axis=0)
+    span = upper[2] - lower[2]
+    if span <= 0:
+        raise SpecError("params.source: the model has no height")
+    points = vertices * (height / span)
+    c, s = math.cos(turn), math.sin(turn)
+    points = points @ np.array([[c, s, 0.0], [-s, c, 0.0], [0.0, 0.0, 1.0]])
+    lower, upper = points.min(axis=0), points.max(axis=0)
+    return points - np.array([(lower[0] + upper[0]) / 2, (lower[1] + upper[1]) / 2, lower[2]])
+
+
+def _skin(points: np.ndarray, triangles: np.ndarray, rig: object) -> Skin:
+    """The kit's weights, bound on the welded surface (vertices split along UV seams move as one)."""
+    keys = np.round(points / WELD).astype(np.int64)
+    _, first, inverse = np.unique(keys, axis=0, return_index=True, return_inverse=True)
+    inverse = inverse.reshape(-1)
+    welded = bind(
+        points[first],
+        rig.carriers,  # type: ignore[attr-defined]
+        rig.softness,  # type: ignore[attr-defined]
+        rig.default_softness,  # type: ignore[attr-defined]
+        parents={b.name: b.parent for b in rig.skeleton.bones},  # type: ignore[attr-defined]
+        faces=inverse[triangles],
+    )
+    return Skin(
+        welded.bones,
+        tuple(welded.indices[i] for i in inverse),
+        tuple(welded.weights[i] for i in inverse),
+    )
+
+
+def read_source(path: Path) -> Source:
+    """The first mesh of a .glb (its node's transform applied) in the kit's frame, with the
+    images of its first material. Standard library and numpy only."""
+    glb = Glb(path)
+    doc = glb.doc
+    node = next((n for n in doc.get("nodes", []) if "mesh" in n), None)
+    if node is None:
+        raise SpecError(f"{path.name} holds no mesh")
+    primitives = doc["meshes"][node["mesh"]]["primitives"]
+    if len(primitives) != 1:
+        raise SpecError(f"{path.name}: expected one primitive (one material), found {len(primitives)}")
+    primitive = primitives[0]
+    attributes = primitive["attributes"]
+    if "TEXCOORD_0" not in attributes:
+        raise SpecError(f"{path.name}: the mesh has no UVs")
+    local = np.asarray(glb.values(attributes["POSITION"]), dtype=np.float64)
+    world = local @ _node_matrix(node)[:3, :3].T + _node_matrix(node)[:3, 3]
+    vertices = np.stack([world[:, 0], -world[:, 2], world[:, 1]], axis=1)  # glTF Y up, front +Z
+    triangles = np.asarray([i[0] for i in glb.values(primitive["indices"])], dtype=np.int64).reshape(-1, 3)
+    uvs = np.asarray(glb.values(attributes["TEXCOORD_0"]), dtype=np.float64)
+    material = doc["materials"][primitive.get("material", 0)]
+    pbr = material.get("pbrMetallicRoughness", {})
+
+    def image(ref: dict | None) -> bytes | None:
+        if ref is None:
+            return None
+        picture = doc["images"][doc["textures"][ref["index"]]["source"]]
+        if picture.get("mimeType", "image/png") != "image/png":
+            raise SpecError(f"{path.name}: image '{picture.get('name')}' is {picture.get('mimeType')}, not PNG")
+        view = doc["bufferViews"][picture["bufferView"]]
+        start = view.get("byteOffset", 0)
+        return bytes(glb.binary[start : start + view["byteLength"]])
+
+    color = image(pbr.get("baseColorTexture"))
+    if color is None:
+        raise SpecError(f"{path.name}: the material has no colour texture")
+    textures = Textures(color, image(pbr.get("metallicRoughnessTexture")), image(material.get("normalTexture")))
+    return Source(vertices, triangles, uvs, textures)
+
+
+def _node_matrix(node: dict) -> np.ndarray:
+    if "matrix" in node:
+        return np.asarray(node["matrix"], dtype=np.float64).reshape(4, 4).T
+    x, y, z, w = node.get("rotation", [0.0, 0.0, 0.0, 1.0])
+    rotation = np.array(
+        [
+            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+        ]
+    )
+    matrix = np.eye(4)
+    matrix[:3, :3] = rotation * np.asarray(node.get("scale", [1.0, 1.0, 1.0]))[None, :]
+    matrix[:3, 3] = node.get("translation", [0.0, 0.0, 0.0])
+    return matrix

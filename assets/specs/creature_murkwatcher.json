@@ -1,0 +1,493 @@
+{
+  "spec_version": 1,
+  "id": "creature_murkwatcher",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_murkwatcher/mesh.glb",
+    "slot": "hide",
+    "height": 1.4,
+    "parts": {
+      "body": {
+        "ellipsoid": {
+          "centre": [
+            0,
+            0,
+            1.05
+          ],
+          "radii": [
+            0.21,
+            0.21,
+            0.36
+          ]
+        }
+      },
+      "skirt_top": {
+        "cylinder": {
+          "a": [
+            0,
+            0,
+            0.78
+          ],
+          "b": [
+            0,
+            0,
+            0.52
+          ],
+          "radius": 0.15
+        }
+      },
+      "skirt_mid": {
+        "cylinder": {
+          "a": [
+            0,
+            0,
+            0.52
+          ],
+          "b": [
+            0,
+            0,
+            0.26
+          ],
+          "radius": 0.15
+        }
+      },
+      "skirt_end": {
+        "cylinder": {
+          "a": [
+            0,
+            0,
+            0.26
+          ],
+          "b": [
+            0,
+            0,
+            0.0
+          ],
+          "radius": 0.14
+        }
+      },
+      "feeler_upper": {
+        "capsule": {
+          "a": [
+            0.21,
+            0.0,
+            0.76
+          ],
+          "b": [
+            0.29,
+            -0.16,
+            0.55
+          ],
+          "radius": 0.04
+        }
+      }
+    },
+    "rig": {
+      "bones": {
+        "body": {
+          "head": [
+            0,
+            0,
+            0.8
+          ],
+          "tail": [
+            0,
+            0,
+            1.38
+          ]
+        },
+        "skirt1": {
+          "parent": "body",
+          "head": [
+            0,
+            0,
+            0.78
+          ],
+          "tail": [
+            0,
+            0,
+            0.52
+          ]
+        },
+        "skirt2": {
+          "parent": "skirt1",
+          "head": [
+            0,
+            0,
+            0.52
+          ],
+          "tail": [
+            0,
+            0,
+            0.26
+          ]
+        },
+        "skirt3": {
+          "parent": "skirt2",
+          "head": [
+            0,
+            0,
+            0.26
+          ],
+          "tail": [
+            0,
+            0,
+            0.0
+          ]
+        },
+        "feeler_upper.L": {
+          "parent": "skirt1",
+          "from": "feeler_upper"
+        }
+      },
+      "carry": {
+        "body": [
+          "body"
+        ],
+        "skirt1": [
+          "skirt_top"
+        ],
+        "skirt2": [
+          "skirt_mid"
+        ],
+        "skirt3": [
+          "skirt_end"
+        ]
+      },
+      "softness": {
+        "default": 0.015,
+        "body": 0.05,
+        "skirt1": 0.03,
+        "feeler_upper.L": 0.02,
+        "skirt2": 0.02,
+        "skirt3": 0.015
+      },
+      "clips": {
+        "Idle": {
+          "seconds": 3.0,
+          "loop": true,
+          "motions": [
+            {
+              "move": {
+                "z": 0.03,
+                "wave": "bounce",
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "body",
+                "yaw": 4,
+                "cycles": 1,
+                "phase": 0.25
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2",
+                  "skirt3"
+                ],
+                "pitch": 4,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.3
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2",
+                  "skirt3"
+                ],
+                "roll": 3,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.3
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler_upper.*",
+                "roll": 6,
+                "cycles": 1
+              }
+            }
+          ]
+        },
+        "Drift": {
+          "seconds": 2.0,
+          "loop": true,
+          "motions": [
+            {
+              "turn": {
+                "bone": "body",
+                "pitch": 6,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "skirt1",
+                "pitch": -8,
+                "wave": "constant"
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2",
+                  "skirt3"
+                ],
+                "pitch": 7,
+                "cycles": 2,
+                "lag": 0.18,
+                "grow": 1.5
+              }
+            },
+            {
+              "move": {
+                "z": 0.025,
+                "wave": "bounce",
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler_upper.*",
+                "pitch": -6,
+                "wave": "constant"
+              }
+            }
+          ]
+        },
+        "Lunge": {
+          "seconds": 1.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.35,
+                    "turns": {
+                      "body": {
+                        "pitch": -12
+                      },
+                      "skirt1": {
+                        "pitch": 10
+                      },
+                      "feeler_upper.L": {
+                        "roll": -8
+                      },
+                      "feeler_upper.R": {
+                        "roll": -8
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.08,
+                      0.04
+                    ]
+                  },
+                  {
+                    "t": 0.55,
+                    "turns": {
+                      "body": {
+                        "pitch": 16
+                      },
+                      "skirt1": {
+                        "pitch": -6
+                      },
+                      "skirt2": {
+                        "pitch": -6
+                      },
+                      "feeler_upper.L": {
+                        "pitch": 8,
+                        "roll": 5
+                      },
+                      "feeler_upper.R": {
+                        "pitch": 8,
+                        "roll": 5
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.28,
+                      0.02
+                    ]
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Recoil": {
+          "seconds": 0.8,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.2,
+                    "turns": {
+                      "body": {
+                        "pitch": -20,
+                        "roll": 6
+                      },
+                      "skirt1": {
+                        "pitch": 14
+                      },
+                      "skirt2": {
+                        "pitch": 10
+                      },
+                      "feeler_upper.L": {
+                        "roll": 8
+                      },
+                      "feeler_upper.R": {
+                        "roll": 8
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.14,
+                      0.05
+                    ]
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Death": {
+          "seconds": 2.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.25,
+                    "turns": {
+                      "body": {
+                        "pitch": -10,
+                        "roll": 8
+                      },
+                      "feeler_upper.L": {
+                        "roll": 8
+                      },
+                      "feeler_upper.R": {
+                        "roll": 8
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.04,
+                      0.06
+                    ]
+                  },
+                  {
+                    "t": 0.75,
+                    "turns": {
+                      "body": {
+                        "pitch": 80,
+                        "roll": 10
+                      },
+                      "skirt1": {
+                        "pitch": -10
+                      },
+                      "skirt2": {
+                        "pitch": -10
+                      },
+                      "skirt3": {
+                        "pitch": -10
+                      },
+                      "feeler_upper.L": {
+                        "roll": 8
+                      },
+                      "feeler_upper.R": {
+                        "roll": 8
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.1,
+                      -0.185
+                    ]
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "body": {
+                        "pitch": 84,
+                        "roll": 10
+                      },
+                      "skirt1": {
+                        "pitch": -12
+                      },
+                      "skirt2": {
+                        "pitch": -10
+                      },
+                      "skirt3": {
+                        "pitch": -10
+                      },
+                      "feeler_upper.L": {
+                        "roll": 8
+                      },
+                      "feeler_upper.R": {
+                        "roll": 8
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.12,
+                      -0.232
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 12000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.5
+  }
+}

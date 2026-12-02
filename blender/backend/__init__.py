@@ -23,7 +23,7 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 from assetkit import Asset, Bevel, Part, ShadeFlat, ShadeSmooth, Unwrap
-from assetkit.asset import pattern_of
+from assetkit.asset import Textures, pattern_of, textures_of
 from assetkit.rig import Clip, Motion, Skeleton, Skin
 from blender.backend import compat
 from blender.lib.scene import activate, apply_bevel, make_material, shade_flat, unwrap
@@ -188,11 +188,17 @@ def _realize_part(part: Part, textures: TextureSpec) -> bpy.types.Object:
     for name, values in source.point_attributes.items():
         attribute = mesh.attributes.new(name, "FLOAT", "POINT")
         attribute.data.foreach_set("value", values)
+    if source.uvs is not None:
+        _uv_layer(mesh, source.uvs)
     mesh.update()
     if mesh.validate(verbose=False):
         raise RuntimeError(f"Part '{part.name}': Blender had to repair the mesh, so the kit mesh was invalid")
     for slot in source.slots:
-        mesh.materials.append(make_material(slot, part.materials[slot]))
+        material = make_material(slot, part.materials[slot])
+        textures = textures_of(part.materials[slot])
+        if textures is not None:
+            _wire_textures(material, textures, f"{part.name}_{slot}")
+        mesh.materials.append(material)
 
     obj = bpy.data.objects.new(part.name, mesh)
     bpy.data.scenes[0].collection.objects.link(obj)
@@ -204,6 +210,81 @@ def _realize_part(part: Part, textures: TextureSpec) -> bpy.types.Object:
     if part.shape is not None or any(pattern_of(part.materials[slot]) is not None for slot in source.slots):
         _paint(obj, part, textures)
     return obj
+
+
+def _uv_layer(mesh: bpy.types.Mesh, uvs: tuple[tuple[float, float], ...]) -> None:
+    """The mesh's own texture coordinates, one per vertex, onto every face corner. The kit holds
+    them as glTF does (v down the image); Blender's v runs up."""
+    import numpy as np
+
+    layer = mesh.uv_layers.new(name="UVMap")
+    corners = np.empty(len(mesh.loops), dtype=np.int64)
+    mesh.loops.foreach_get("vertex_index", corners)
+    per_vertex = np.asarray(uvs, dtype=np.float64)
+    loop_uv = per_vertex[corners]
+    loop_uv[:, 1] = 1.0 - loop_uv[:, 1]
+    layer.data.foreach_set("uv", loop_uv.ravel())
+
+
+def _wire_textures(material: bpy.types.Material, textures: Textures, name: str) -> None:
+    """A material's own images into its Principled BSDF the way the glTF exporter reads them back:
+    colour times the base colour factor, roughness from green and metallic from blue, and a
+    tangent-space normal map."""
+    nodes, links = material.node_tree.nodes, material.node_tree.links
+    principled = next(node for node in nodes if node.type == "BSDF_PRINCIPLED")
+    x, y = principled.location.x, principled.location.y
+
+    def texture(data: bytes, suffix: str, colorspace: str, at: tuple[float, float]) -> bpy.types.Node:
+        node = nodes.new(type="ShaderNodeTexImage")
+        node.image = _png_image(f"{name}_{suffix}", data, colorspace)
+        node.location = at
+        return node
+
+    color = texture(textures.color, "color", "sRGB", (x - 700, y + 300))
+    tint = principled.inputs["Base Color"].default_value[:]
+    if any(abs(c - 1.0) > 1e-6 for c in tint[:3]):
+        mix = nodes.new(type="ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        mix.inputs[7].default_value = tint
+        mix.location = (x - 300, y + 300)
+        links.new(color.outputs["Color"], mix.inputs[6])
+        links.new(mix.outputs[2], principled.inputs["Base Color"])
+    else:
+        links.new(color.outputs["Color"], principled.inputs["Base Color"])
+    if textures.metallic_roughness is not None:
+        mr = texture(textures.metallic_roughness, "metallic_roughness", "Non-Color", (x - 700, y))
+        split = nodes.new(type="ShaderNodeSeparateColor")
+        split.location = (x - 300, y)
+        links.new(mr.outputs["Color"], split.inputs["Color"])
+        links.new(split.outputs["Green"], principled.inputs["Roughness"])
+        links.new(split.outputs["Blue"], principled.inputs["Metallic"])
+    if textures.normal is not None:
+        normal = texture(textures.normal, "normal", "Non-Color", (x - 700, y - 300))
+        mapping = nodes.new(type="ShaderNodeNormalMap")
+        mapping.space = "TANGENT"
+        mapping.location = (x - 300, y - 300)
+        links.new(normal.outputs["Color"], mapping.inputs["Color"])
+        links.new(mapping.outputs["Normal"], principled.inputs["Normal"])
+
+
+def _png_image(name: str, data: bytes, colorspace: str) -> bpy.types.Image:
+    """A packed image from a PNG file's bytes."""
+    import os
+    import tempfile
+
+    handle, path = tempfile.mkstemp(suffix=".png")
+    try:
+        with os.fdopen(handle, "wb") as file:
+            file.write(data)
+        image = bpy.data.images.load(path)
+        image.name = name
+        image.colorspace_settings.name = colorspace
+        image.pack()
+    finally:
+        os.unlink(path)
+    return image
 
 
 def _triangulate_ngons(mesh: bpy.types.Mesh) -> None:
