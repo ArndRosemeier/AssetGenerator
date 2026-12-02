@@ -341,3 +341,20 @@ test('settlement: a grown inn and smithy keep their fronts, stand on their own g
     assert.ok(!intersection([inn.poly], streets).some((x) => shapeArea(x) > 0.05), `seed ${seed}: the inn stands in a street`);
   }
 });
+
+test('settlement: the ground never comes up through a floor, not between the corners of a big building either', () => {
+  // Short humps (a few metres across) that a building's corners and middle can miss.
+  const humpy = (seed: number): TownSite => ({ ...site(seed), height: (x, z) => 40 + 3 * Math.sin(x / 60) + 0.6 * Math.sin(x / 2.3) * Math.cos(z / 2.9) });
+  for (const seed of [1, 2]) {
+    const town = planTown({ ...humpy(seed), grow: { inn: 2, smithy: 1.4 }, growMost: { inn: 20 }, growHeight: { inn: 3.4 } });
+    for (const b of town.buildings.filter((x) => x.kind !== 'barn' && x.kind !== 'stable')) {
+      let worst = -Infinity;
+      for (let i = 0; i <= 40; i++) for (let j = 0; j <= 40; j++) {
+        const u = (i / 40 - 0.5) * 2 * b.hu, v = (j / 40 - 0.5) * 2 * b.hv;
+        const x = b.cx + Math.cos(b.angle) * u + b.vx * v, z = b.cz + Math.sin(b.angle) * u + b.vz * v;
+        worst = Math.max(worst, humpy(seed).height(x, z) - b.floorY);
+      }
+      assert.ok(worst < -0.05, `seed ${seed}: ${b.kind} #${b.id} (${(2 * b.hu).toFixed(1)} x ${(2 * b.hv).toFixed(1)} m): ground ${worst.toFixed(2)} m over its floor`);
+    }
+  }
+});

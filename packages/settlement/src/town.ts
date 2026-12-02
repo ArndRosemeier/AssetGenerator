@@ -1055,14 +1055,25 @@ export function tooSteep(poly: Poly, height: (x: number, z: number) => number): 
   return riseUnder(poly, height) > steepFor(poly);
 }
 
+/** How far apart (m) the ground under a footprint is read (`groundUnder`): finer than the drawn ground's grid. */
+const UNDER_STEP = 1;
+
+/**
+ * The lowest and highest ground under a footprint (m): its corners, along its sides and over its inside every
+ * UNDER_STEP, so a hump between the corners of a big building (a grown inn) does not come up through its floor.
+ */
 function groundUnder(poly: Poly, height: (x: number, z: number) => number): { lo: number; hi: number } {
   let lo = Infinity, hi = -Infinity;
-  const [cx, cz] = polyCentroid(poly);
-  for (let i = 0; i <= poly.length; i += 2) {
-    const x = i < poly.length ? poly[i] : cx, z = i < poly.length ? poly[i + 1] : cz;
-    const h = height(x, z);
-    lo = Math.min(lo, h); hi = Math.max(hi, h);
+  const at = (x: number, z: number) => { const h = height(x, z); if (h < lo) lo = h; if (h > hi) hi = h; };
+  const n = poly.length >> 1;
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const ax = poly[i * 2], az = poly[i * 2 + 1], j = (i + 1) % n, bx = poly[j * 2], bz = poly[j * 2 + 1];
+    const k = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / UNDER_STEP));
+    for (let t = 0; t < k; t++) at(ax + ((bx - ax) * t) / k, az + ((bz - az) * t) / k);
+    x0 = Math.min(x0, ax); x1 = Math.max(x1, ax); z0 = Math.min(z0, az); z1 = Math.max(z1, az);
   }
+  for (let x = x0 + UNDER_STEP / 2; x < x1; x += UNDER_STEP) for (let z = z0 + UNDER_STEP / 2; z < z1; z += UNDER_STEP) if (pointInPoly(poly, x, z)) at(x, z);
   return { lo, hi };
 }
 
