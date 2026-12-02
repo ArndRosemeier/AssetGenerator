@@ -99,3 +99,18 @@ test('the hips sink no further than maxDrop: a foot that would need more is let 
   for (const f of capped) for (let k = 0; k < 2; k++) { planted += +f.planted[k]; locked += +(f.planted[k] && f.locked[k]); }
   assert.ok(locked / planted > 0.5, `held ${locked} of ${planted}`);
 });
+
+test('a foot held out to the side further than unlockAcross is let go', () => {
+  // Pulled sideways, held feet end up out to the side of where the step has them: a lunge, unless let go sooner.
+  const wish = (t: number): MoveGoal => ({ vx: 1.2 * Math.sin(t * 2.3), vz: 1.2, yaw: 0 });
+  const across = (frames: ReturnType<typeof walk>) => {
+    const free = walk(false, undefined, wish);
+    let worst = 0;
+    frames.forEach((f, i) => { for (let k = 0; k < 2; k++) if (f.locked[k]) worst = Math.max(worst, Math.abs(f.pos[k][0] - free[i].pos[k][0])); });
+    return worst;
+  };
+  const wide = across(walk(true, undefined, wish, { unlockRadius: 0.5 }));
+  const kept = across(walk(true, undefined, wish, { unlockRadius: 0.5, unlockAcross: 0.05 }));
+  assert.ok(wide > 0.06, `without it a held foot goes out to the side (${wide} m)`);
+  assert.ok(kept <= 0.05 + 1e-6, `with it, at most 0.05 m: ${kept}`);
+});
