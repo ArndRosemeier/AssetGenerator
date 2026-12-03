@@ -1198,9 +1198,21 @@ export function unpackTile(a: Float64Array, cells: number): PackedTile {
 const shared = new Map<string, HydroTile>();
 const SHARED_TILES = 48;
 const worldKeys = new WeakMap<Skeleton, string>();
+/** Outlines without a key, each its own (their worlds share no tiles). */
+const outlineIds = new WeakMap<object, number>();
+let nextOutline = 0;
 const worldKey = (sk: Skeleton): string => {
   let k = worldKeys.get(sk);
-  if (k === undefined) worldKeys.set(sk, (k = `${sk.seed}|${JSON.stringify(sk.shape)}`));
+  if (k === undefined) {
+    const o = sk.outline;
+    let coast = '';
+    if (o?.key !== undefined) coast = o.key;
+    else if (o) {
+      if (!outlineIds.has(o)) outlineIds.set(o, nextOutline++);
+      coast = `unkeyed ${outlineIds.get(o)}`;
+    }
+    worldKeys.set(sk, (k = `${sk.seed}|${JSON.stringify(sk.shape)}${o ? `|${coast}` : ''}`));
+  }
   return k;
 };
 /** Tiles another thread traced (`adoptTiles`), packed, by the same keys as `shared`: taken when first asked for. */

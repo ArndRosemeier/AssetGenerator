@@ -34,6 +34,21 @@ test('land: pinned heights (a change here changes every world built from a seed)
   }
 });
 
+test('outline: a world with a drawn coast never takes the water traced for another of the same seed', () => {
+  // The noise world traces its rivers first; a river of it lies far out in the drawn world's sea.
+  const land = wild();
+  let river: [number, number] | null = null;
+  for (let k = 0; k < 900 && !river; k++) {
+    const x = -90_000 + (k % 30) * 1_500, z = 20_000 + Math.floor(k / 30) * 1_000;
+    if (land.hydro.riverEdge(x, z, 300, false) < 300) river = [x, z];
+  }
+  assert.ok(river, 'a river of the noise world');
+  const drawn = new Land(seed, TEMPERATE, { hydro: SMALL, brooks: null, outline: drawnOutline(seed, peninsula(seed)) });
+  const [x, z] = river;
+  assert.ok(drawn.height(x, z) < -100, 'out in the drawn world\'s sea');
+  assert.equal(drawn.hydro.riverEdge(x, z, 300, false), Infinity, `the drawn world has the noise world's river at (${x}, ${z})`);
+});
+
 test('outline: a drawn island is land inside its line and sea outside, its shore where it was drawn', () => {
   const sq: [number, number][] = [[-5_000, -5_000], [5_000, -5_000], [5_000, 5_000], [-5_000, 5_000]];
   const outline = drawnOutline(3, { land: [{ polygon: sq }], wander: 0, reach: 4_000 });
