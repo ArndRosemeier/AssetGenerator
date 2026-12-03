@@ -1,0 +1,11 @@
+{
+  "name": "@futuremagic/land",
+  "version": "0.1.0",
+  "description": "Natural land as pure functions of position: continents and seas or a coastline a game draws (a peninsula, an island), mountain ranges, climate and biomes, kinds of country (mesas, downs, badlands), islands, rivers, lakes and brooks traced over drainage tiles, landforms, volcanoes, and the land's height with all of them. Pure, runs in workers. From MasterWorld.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT"
+}
