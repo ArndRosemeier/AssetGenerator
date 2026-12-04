@@ -13,6 +13,11 @@ import { Noise, clamp, deriveSeed, hash2i, hashToFloat, smax, smoothstep } from 
 export type Point = readonly [x: number, z: number];
 
 export interface Outline {
+  /**
+   * What the outline is, as text: two outlines with the same key draw the same coast. Traced water is shared between
+   * worlds of the same seed, shape and outline key (hydro.ts); an outline without one shares with no other world.
+   */
+  readonly key?: string;
   /** The continent field at (x, z): -1 deep sea … 0 the coast … 1 deep inland. Smooth: the shore is read off its slope. */
   continent(x: number, z: number): number;
   /** Where mountains rise, 0..1, given what the noise would raise there (`natural`); the noise's alone if absent. */
@@ -76,6 +81,7 @@ export function drawnOutline(seed: number, coast: DrawnCoast): Outline {
   const warp = new Noise(deriveSeed(seed, 'land', 'outline'));
   const ridges = coast.ridges ?? [];
   return {
+    key: `drawn|${seed}|${JSON.stringify(coast)}`,
     continent(x, z) {
       // The line wanders: bays and points over a few kilometres, smaller ones over a few hundred metres.
       const wx = x + wander * (warp.fbm2(x / 4_000, z / 4_000, 3) + 0.35 * warp.fbm2(x / 900 + 7.3, z / 900 - 2.1, 2));
