@@ -24,7 +24,8 @@ function nearest(t: Texture): void {
 
 /**
  * Every picture the looks read, as layers of one 2D array texture (sRGB bytes, `size` × `size`, repeating), by
- * number (`Look.albedo`). A layer is painted (`add`), or drawn from an image (`addImage`; in a browser).
+ * number (`Look.albedo`). A layer is painted (`add`), or kept (`reserve`) and drawn from an image once it has
+ * loaded (`draw`; in a browser).
  */
 export class AlbedoArray {
   texture: DataArrayTexture;
@@ -52,20 +53,25 @@ export class AlbedoArray {
     return layer;
   }
 
+  /** A layer kept for a picture still to come (`draw`): clear (alpha 0) until then. */
+  reserve(name: string): number {
+    return this.add(name, new Uint8Array(this.size * this.size * 4));
+  }
+
   /**
-   * A layer drawn from a loaded image, scaled to the layer's size. `alpha`: only its alpha is kept (white colour),
-   * for cards whose colour comes from elsewhere (hair, tinted per instance).
+   * Draws a loaded image into `layer`, scaled to the layer's size (in a browser). `alpha`: only its alpha is kept
+   * (white colour), for cards whose colour comes from elsewhere (hair, tinted per instance).
    */
-  addImage(name: string, image: CanvasImageSource & { width: number; height: number }, alpha = false): number {
-    const existing = this.byName.get(name);
-    if (existing !== undefined) return existing;
-    if (!image.width || !image.height) throw new Error(`albedo layer "${name}": the image is not loaded`);
+  draw(layer: number, image: CanvasImageSource & { width: number; height: number }, alpha = false): void {
+    if (!image.width || !image.height) throw new Error(`albedo layer ${layer}: the image is not loaded`);
     const canvas = new OffscreenCanvas(this.size, this.size), ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('albedo: no 2D canvas to draw an image into a layer');
     ctx.drawImage(image, 0, 0, this.size, this.size);
     const pixels = new Uint8Array(ctx.getImageData(0, 0, this.size, this.size).data.buffer);
     if (alpha) for (let i = 0; i < pixels.length; i += 4) pixels[i] = pixels[i + 1] = pixels[i + 2] = 255;
-    return this.add(name, pixels);
+    this.data.set(pixels, layer * pixels.length);
+    this.texture.addLayerUpdate(layer);
+    this.texture.needsUpdate = true;
   }
 
   /** A layer's number by its name. */
