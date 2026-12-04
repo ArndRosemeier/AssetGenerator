@@ -141,6 +141,11 @@ export interface LandShape<B extends LandBiome = LandBiome, K extends LandKind =
   readonly landforms?: readonly LandformDef[];
   /** The kinds of country, each stretch of 5-20 km one of them; all open country if absent. */
   readonly kinds?: readonly K[];
+  /**
+   * How far apart the stretches of the kinds of country lie, metres (default 11 km: stretches 5-20 km across). A
+   * small world wants them smaller, to hold a mix; their borders and wandering scale with them.
+   */
+  readonly kindCell?: number;
   /** Islands out at sea; none if absent. */
   readonly islands?: IslandsDef;
 }
