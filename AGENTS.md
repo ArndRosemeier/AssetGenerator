@@ -34,6 +34,8 @@ animation, materials, the inspection sheet).
 | A form from a picture (an AI image-to-3D model): monsters too fiddly to sculpt | `tools/fal3d.py` makes `assets/sources/<id>/mesh.glb`; a `mesh.source` spec scales, rigs and animates it | "Generated source meshes" in ASSETKIT.md, `creature_murkwatcher.json` |
 | Ship's boats: clinker hulls from their lines | a `prop.boat` spec: hull curves, strakes, thwarts; oars as pieces | "Ship's boats", `prop_boat_cutter.json` |
 | Walls, floors, fences: tiles that fit together | `prop.assembly` with `settle: false`, patterns with a `period` (`bricks`), and a kit `assets/kits/<name>.json` | "Tiles that fit together", "Kits", `tile_brick_wall.json`, `brick_wall_run.json` |
+| A verdict on how good it looks, from an agent that did not build it | a brief `assets/reviews/<id>.json` with a reference image (OpenRouter skill), then `ag.py review <id>` and two fresh subagents; `--snapshot`/`--against` for a blind before/after | [`docs/REVIEW.md`](docs/REVIEW.md), `assets/reviews/prop_crypt_lantern.json` |
+| Fewer triangles where nobody looks | `ag.py cull <id>` measures the faces no view shows, with a proof picture (opt-in, changes nothing) | "Faces nobody can see" in [`docs/REVIEW.md`](docs/REVIEW.md) |
 
 ## Rules
 

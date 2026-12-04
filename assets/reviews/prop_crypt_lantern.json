@@ -1,0 +1,38 @@
+{
+  "feel": "An old iron lantern that hangs or stands in a crypt: about 40 cm tall, a glass chamber in a cage of riveted iron straps, a candle inside. Seen at a few metres in dim light and up close when picked up. Stylised-realistic game art: rust and wear where hands and damp would put them, forged weight in the iron.",
+  "reference": [
+    "assets/reviews/prop_crypt_lantern/reference.webp"
+  ],
+  "reference_note": "The reference shows the intended look and level of finish, not a design to copy.",
+  "criteria": [
+    {
+      "name": "silhouette",
+      "question": "Does the outline read as the thing at a glance, with believable proportions?"
+    },
+    {
+      "name": "form",
+      "question": "Do the parts have weight, thickness and sensible joins, or do they look thin, pasted on or floating?"
+    },
+    {
+      "name": "material",
+      "question": "Do the surfaces read as their materials (wood, iron, stone, cloth), with wear where use and weather would put it?"
+    },
+    {
+      "name": "detail",
+      "question": "Is the detail where the eye goes, at a level that matches the reference, without noise or clutter?"
+    },
+    {
+      "name": "finish",
+      "question": "Taken as a whole, how close is it to the reference's level of finish?"
+    }
+  ],
+  "pass": {
+    "judges": 2,
+    "overall": 7,
+    "criterion": 6
+  },
+  "reference_source": {
+    "model": "meta/muse-image (OpenRouter, 2026-12-04)",
+    "prompt": "Product shot of a single 3D game prop: an old iron crypt lantern, about 40 cm tall, a cylindrical glass chamber held by vertical iron straps and two horizontal bands, a conical riveted iron cap with a short chimney and a forged hanging ring, a round riveted base, a thick white candle inside. Rusted, pitted dark iron with orange rust in patches and worn bare edges, slightly grimy glass. Three-quarter view from slightly above, whole object in frame, plain neutral grey background, soft even studio light, high-quality stylised-realistic game art, no text, no logos."
+  }
+}

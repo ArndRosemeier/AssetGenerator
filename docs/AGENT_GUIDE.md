@@ -126,6 +126,8 @@ pins and prefers the managed 4.5.12 LTS under `tools/blender-bin/` for reproduci
 | `python tools/ag.py preview <id>` | Re-render after a generate that skipped previews |
 | `python tools/ag.py validate <id>` | Re-check the shipped `.glb` against its spec |
 | `python tools/ag.py look <id>` | Nine-view inspection sheet + measurements (kit assets without Blender; others from their `.glb`) |
+| `python tools/ag.py review <id>` | A round for fresh judges against the brief's reference image, or `--against <snapshot>` blind (docs/REVIEW.md) |
+| `python tools/ag.py cull <id> [--upper]` | Count the faces nobody can see, with a before/after proof picture (changes nothing) |
 | `python tools/ag.py specs` / `generators` | Discover what exists |
 | `... --json` | Machine-readable report |
 | `python tools/cave_profile.py <id>` | Read floor/ceiling heights out of a shipped cave `.glb`: flat rows mean flat rock |

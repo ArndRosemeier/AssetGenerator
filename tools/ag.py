@@ -6,6 +6,7 @@
     python tools/ag.py preview crate_small
     python tools/ag.py validate crate_small
     python tools/ag.py look crate_small
+    python tools/ag.py review crate_small
 
 For a fresh clone (bootstrap Blender + rebuild everything):
 
@@ -36,7 +37,7 @@ from tools.blenderctl import (
     require_blender,
     run_entrypoint,
 )
-from tools.prereqs import collect_prereqs, format_prereqs, failed_errors
+from tools.prereqs import collect_prereqs, failed_errors, format_prereqs
 
 REPO_ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 SPEC_DIR: Final[Path] = REPO_ROOT / "assets" / "specs"
@@ -305,6 +306,69 @@ def cmd_pack(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_review(args: argparse.Namespace) -> int:
+    """A round for a fresh reviewer (docs/REVIEW.md): pictures, references and a filled-in prompt."""
+    from tools import review
+
+    asset_id = load_and_check_spec(args.spec).asset_id
+    try:
+        if args.init:
+            print(f"-> brief: {review.init_brief(asset_id)} (fill in the feel, add the reference image)")
+            return 0
+        if args.snapshot:
+            folder = review.snapshot(asset_id, args.snapshot, OUT_DIR, args.glb, args.size)
+            print(f"-> snapshot: {folder}")
+            return 0
+        result = review.make_round(asset_id, OUT_DIR, args.against, args.glb, args.size)
+    except review.ReviewError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(result, indent=2))
+        return 0
+    rule = result["pass"]
+    print(f"round {result['round']}: {len(result['files'])} files in {result['folder']}")
+    print(f"-> prompt: {result['prompt']}")
+    print(
+        f"Start {rule.get('judges', 2)} fresh subagents, each with the prompt as it stands and nothing else "
+        "(no spec, no build notes, no earlier rounds)."
+    )
+    if result["key"]:
+        print(f"The key (which side is now) is {result['key']}: read it after the judges answer.")
+    return 0
+
+
+def cmd_cull(args: argparse.Namespace) -> int:
+    """How many faces nobody can see, and the proof picture (assetview/cull.py). Changes nothing."""
+    import importlib
+
+    from assetview import from_asset, from_glb, write_png
+    from assetview.cull import proof, seen_faces
+    from blender.lib.registry import KIT_GENERATORS
+
+    spec = load_and_check_spec(args.spec)
+    if spec.generator in KIT_GENERATORS and not args.glb:
+        model = from_asset(importlib.import_module(resolve_generator_module(spec.generator)).build(spec))
+    else:
+        glb = OUT_DIR / spec.glb_name
+        if not glb.is_file():
+            raise SpecError(
+                f"{glb} does not exist yet: run `python tools/ag.py generate {spec.asset_id}` first"
+            )
+        model = from_glb(glb)
+    keep = seen_faces(model, count=args.directions, upper_only=args.upper)
+    image, differ = proof(model, keep)
+    out = OUT_DIR / "look" / f"{spec.asset_id}_cull.png"
+    write_png(out, image)
+    unseen = int((~keep).sum())
+    print(
+        f"{spec.asset_id}: {unseen} of {len(keep)} triangles never seen ({unseen / max(len(keep), 1):.0%})"
+        f"{' from above the ground' if args.upper else ''}; the views differ in {differ} pixels"
+    )
+    print(f"-> proof (whole above, culled below): {out}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ag", description="Blender Asset Lab")
     parser.add_argument("--json", action="store_true", help="print the raw JSON report")
@@ -356,6 +420,26 @@ def build_parser() -> argparse.ArgumentParser:
     pack.add_argument("--samples", type=int, default=32, help="AO bake samples")
     pack.add_argument("--slots", action="store_true", help="FMPK v2: also write each vertex's material slot")
     pack.set_defaults(func=cmd_pack)
+
+    review = subparsers.add_parser(
+        "review", help="a round for a fresh reviewer: clean pictures, reference, prompt (docs/REVIEW.md)"
+    )
+    review.add_argument("spec", help="spec id")
+    review.add_argument("--init", action="store_true", help="write assets/reviews/<id>.json to fill in")
+    review.add_argument("--snapshot", metavar="NAME", help="keep today's pictures under NAME for --against")
+    review.add_argument("--against", metavar="NAME", help="blind A/B of now against snapshot NAME")
+    review.add_argument("--glb", action="store_true", help="picture the shipped .glb even for a kit asset")
+    review.add_argument("--size", type=int, default=640, help="picture size in pixels")
+    review.set_defaults(func=cmd_review)
+
+    cull = subparsers.add_parser(
+        "cull", help="measure the faces nobody can see, with a before/after picture (changes nothing)"
+    )
+    cull.add_argument("spec", help="spec id")
+    cull.add_argument("--upper", action="store_true", help="only views from above the ground (a floor prop)")
+    cull.add_argument("--directions", type=int, default=48, help="how many view directions (more is slower)")
+    cull.add_argument("--glb", action="store_true", help="measure the shipped .glb even for a kit asset")
+    cull.set_defaults(func=cmd_cull)
 
     return parser
 
