@@ -16,12 +16,11 @@ export interface Follower { value: Texture }
  * by the same texture nodes (`follow`), so the shader stays the same.
  */
 abstract class Layered<T extends Uint8Array | Float32Array> {
-  texture: DataArrayTexture;
+  /** Made by the subclass's constructor (`make`), once its own fields are set: they are not yet in this one. */
+  texture!: DataArrayTexture;
   private readonly followers: Follower[] = [];
 
-  constructor(protected data: T, layers: number) {
-    this.texture = this.make(layers);
-  }
+  constructor(protected data: T) {}
 
   /** Texture nodes that read this texture: they read the new one when it grows. */
   follow(node: Follower): void { this.followers.push(node); }
@@ -55,7 +54,8 @@ export class AlbedoArray extends Layered<Uint8Array> {
   private readonly names = new Set<string>();
 
   constructor(readonly size = 256, layers = 4) {
-    super(new Uint8Array(size * size * 4 * layers), layers);
+    super(new Uint8Array(size * size * 4 * layers));
+    this.texture = this.make(layers);
   }
 
   /** A layer of sRGB bytes (`size` × `size` × RGBA), by name (once): its number. */
@@ -122,8 +122,9 @@ export class PoseAtlas extends Layered<Float32Array> {
   private readonly dirty = new Set<number>();
 
   constructor(readonly maxBones = 96, layers = 1) {
-    super(new Float32Array(maxBones * BONE_FLOATS * ATLAS_ROWS * layers), layers);
+    super(new Float32Array(maxBones * BONE_FLOATS * ATLAS_ROWS * layers));
     for (let b = 0; b < maxBones; b++) this.data.set(IDENTITY_ROWS, b * BONE_FLOATS);
+    this.texture = this.make(layers);
   }
 
   /** `frames` frames in a row: the first one's number. */

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { BoxGeometry, BufferAttribute, Material, Matrix4, PlaneGeometry } from 'three/webgpu';
 import { AT, INSTANCE_ATTRIBUTES, INSTANCE_STRIDE, SURFACE_ATTRIBUTES, SurfaceDraw, writeBlock, writePose } from '../src/surface/mesh';
 import { LookTable } from '../src/surface/looks';
-import { ATLAS_ROWS, Palette, PALETTE_TEXELS, PoseAtlas } from '../src/surface/tables';
+import { AlbedoArray, ATLAS_ROWS, Palette, PALETTE_TEXELS, PoseAtlas } from '../src/surface/tables';
 
 const material = {} as Material;
 
@@ -86,4 +86,14 @@ test('looks: one row each, by name once', () => {
   assert.equal(t.add({ name: 'oak', color: '#b08a62', roughness: 0.8, sway: 0.5 }), 0);
   assert.throws(() => t.add({ name: 'oak', color: '#000000', roughness: 1 }), /twice/);
   assert.equal(t.id('oak'), 0);
+});
+
+test('the growing textures are made to their own sizes, and keep them as they grow', () => {
+  const albedo = new AlbedoArray(64, 1), atlas = new PoseAtlas(10);
+  const dims = (t: { image: { width: number; height: number; depth: number } }) => [t.image.width, t.image.height, t.image.depth];
+  assert.deepEqual(dims(albedo.texture), [64, 64, 1]);
+  assert.deepEqual(dims(atlas.texture), [30, ATLAS_ROWS, 1]);
+  albedo.add('a', new Uint8Array(64 * 64 * 4)); albedo.add('b', new Uint8Array(64 * 64 * 4));
+  assert.deepEqual(dims(albedo.texture), [64, 64, 2]);
+  assert.equal(albedo.texture.image.data?.length, 64 * 64 * 4 * 2);
 });
