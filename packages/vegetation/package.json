@@ -6,7 +6,8 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
-    "./node": "./src/node.ts"
+    "./node": "./src/node.ts",
+    "./flora": "./src/flora.ts"
   },
   "dependencies": {
     "@futuremagic/core": "*",

@@ -158,3 +158,23 @@ test('the CPU path carries framed instances with their frame each update, withou
   assert.equal(near(0).instanceCount, 0);
   assert.equal(near(1).instanceCount, 2);
 });
+
+test('camera cells: the cells round the camera are asked for, far ones forgotten, touched ones placed anew', async () => {
+  const { CameraCells } = await import('../src/index');
+  const asked: string[] = [], placed: string[] = [];
+  const cells = new CameraCells(100, 1, async (x0, z0, side) => { asked.push(`${x0},${z0},${side}`); return new Float32Array([x0, z0]); }, { placed: (c) => placed.push(`${c.i},${c.j}`) });
+  cells.askAround(150, 150);
+  assert.equal(asked.length, 9);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(placed.length, 9);
+  assert.ok(cells.allHere);
+  assert.deepEqual([...cells.cellOf(150, 150)], [1, 1]);
+  // Far away: the new cells are asked for; the old ones are kept a little, then forgotten.
+  cells.askAround(1_050, 150);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.ok(!cells.cells.has('0,0') && cells.cells.has('10,1'));
+  // A change of the land touching one cell has it placed again.
+  asked.length = 0;
+  cells.placeAnew((x0, z0, x1, z1) => x0 <= 1_000 && 1_000 < x1 && z0 <= 150 && 150 < z1);
+  assert.deepEqual(asked, ['1000,100,100']);
+});
