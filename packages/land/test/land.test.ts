@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseSeed } from '@futuremagic/core';
-import { Land, drawnOutline, emptySample, lineDistance, peninsula, type WaterHere } from '../src';
+import { Land, alongLine, drawnOutline, emptySample, lineDistance, peninsula, type WaterHere } from '../src';
 import { SMALL, TEMPERATE } from './temperate';
 
 const seed = parseSeed('masterworld');
@@ -82,16 +82,15 @@ test('peninsula: sea on three sides of the map, one neck to the mainland beyond 
   let dry = 0;
   for (let j = 0; j < 24; j++) for (let i = 0; i < 24; i++) if (land.height(-h + (i + 0.5) * 1_000, -h + (j + 0.5) * 1_000) > 0) dry++;
   assert.ok(dry > 576 * 0.25 && dry < 576 * 0.75, `${dry} of 576 square kilometres are land`);
-  // The neck is land all the way, and high in the middle; beyond it the mainland.
+  // The neck is land all the way, and high at its saddle; beyond it the mainland.
   let top = 0;
-  const [a, m, b] = pen.neckLine;
-  for (let k = 0; k <= 40; k++) {
-    const t = k / 40, [p, q] = t < 0.5 ? [a!, m!] : [m!, b!], f = t < 0.5 ? t * 2 : t * 2 - 1;
-    const x = p[0] + (q[0] - p[0]) * f, z = p[1] + (q[1] - p[1]) * f, y = land.height(x, z);
+  for (const [x, z] of alongLine(pen.neckLine, 60)) {
+    const y = land.height(x, z);
     assert.ok(y > 0, `the neck is under water at (${x.toFixed(0)}, ${z.toFixed(0)})`);
     top = Math.max(top, y);
   }
   assert.ok(top > 150, `the saddle across the neck rises only ${top.toFixed(0)} m`);
+  assert.ok(land.height(pen.saddle[0], pen.saddle[1]) > 150, 'the saddle is high');
   assert.ok(land.height(0, -h - pen.size * 0.5) > 0, 'the mainland lies beyond the neck');
 });
 
