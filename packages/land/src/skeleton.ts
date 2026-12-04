@@ -57,9 +57,9 @@ const ISLE_RAGGED = 0.22;
 /** An island out at sea (S7): the middle of its rise and its radius (m). */
 export interface Isle { readonly x: number; readonly z: number; readonly r: number }
 
-/** Kinds of country (D55): stretches round seed points this far apart (metres), so 5-20 km across. */
+/** Kinds of country (D55): stretches round seed points this far apart (metres), so 5-20 km across, unless the shape says. */
 const KIND_CELL = 11_000;
-/** Width of the border between two kinds (metres): one blends into the other over it. */
+/** Width of the border between two kinds (metres) at KIND_CELL: one blends into the other over it. */
 const KIND_BORDER = 1600;
 /** Slope of a pass up a mesa wall (rise per metre): a ramp of fallen rock, walked at a steady climb. */
 const PASS_SLOPE = 0.6;
@@ -85,6 +85,11 @@ export class Skeleton<S extends LandShape = LandShape> {
   /** Scratch for the sea cliffs' gully noise with its slope. */
   private readonly cleftNoise = new Float64Array(3);
   private readonly kindSeed: number;
+  /** The kinds' stretches: how far apart (`LandShape.kindCell`), their border's width, how far their borders wander and over what. */
+  private readonly kindCell: number;
+  private readonly kindBorder: number;
+  private readonly kindWander: number;
+  private readonly kindWave: number;
   /** The kinds of country, and the mesa country's shape (if any kind is one). */
   readonly kinds: readonly KindOf<S>[];
   private readonly mesa: MesaDef | null;
@@ -123,6 +128,10 @@ export class Skeleton<S extends LandShape = LandShape> {
     this.kindNoise = new Noise(deriveSeed(seed, 'skeleton', 'kind'));
     this.mesaNoise = new Noise(deriveSeed(seed, 'skeleton', 'mesa'));
     this.kindSeed = deriveSeed(seed, 'skeleton', 'kinds');
+    this.kindCell = shape.kindCell ?? KIND_CELL;
+    if (!(this.kindCell > 0)) throw new Error(`land: kindCell ${shape.kindCell} must be over 0`);
+    const scale = this.kindCell / KIND_CELL;
+    this.kindBorder = KIND_BORDER * scale; this.kindWander = 2600 * scale; this.kindWave = 7000 * scale;
     this.isleSeed = deriveSeed(seed, 'skeleton', 'isles');
     this.kinds = shape.kinds?.length ? shape.kinds : OPEN;
     this.mesa = this.kinds.find((k) => k.mesa)?.mesa ?? null;
@@ -141,7 +150,7 @@ export class Skeleton<S extends LandShape = LandShape> {
 
   /**
    * How much of each kind of country (index into `kinds`) is at (x, z), summing to 1: one inside a stretch,
-   * blended over a border KIND_BORDER wide. The stretches are the cells round seed points KIND_CELL apart,
+   * blended over a border `kindBorder` wide. The stretches are the cells round seed points `kindCell` apart,
    * their borders wandering. The array is reused: read it before the next call.
    */
   kindWeights(x: number, z: number): Float64Array {
@@ -152,8 +161,9 @@ export class Skeleton<S extends LandShape = LandShape> {
     w.fill(0);
     if (this.kinds.length === 1) { w[0] = 1; return w; }
     const n = this.kindNoise;
-    const px = (x + n.fbm2(x / 7000 + 1.7, z / 7000 - 4.2, 2) * 2600) / KIND_CELL;
-    const pz = (z + n.fbm2(x / 7000 - 6.3, z / 7000 + 2.8, 2) * 2600) / KIND_CELL;
+    const v = this.kindWave, cell = this.kindCell;
+    const px = (x + n.fbm2(x / v + 1.7, z / v - 4.2, 2) * this.kindWander) / cell;
+    const pz = (z + n.fbm2(x / v - 6.3, z / v + 2.8, 2) * this.kindWander) / cell;
     const xi = Math.floor(px), zi = Math.floor(pz);
     const ds = near9, ks = this.kinds9, sx = this.seedX9, sz = this.seedZ9;
     // The 3 × 3 seed points and their kinds, kept from the last call in the same cell (nearly every call).
@@ -172,14 +182,14 @@ export class Skeleton<S extends LandShape = LandShape> {
     let f1 = Infinity;
     for (let m = 0; m < 9; m++) {
       const dx = sx[m] - px, dz = sz[m] - pz;
-      const d = Math.sqrt(dx * dx + dz * dz) * KIND_CELL;
+      const d = Math.sqrt(dx * dx + dz * dz) * cell;
       ds[m] = d;
       f1 = Math.min(f1, d);
     }
     let sum = 0;
     for (let k = 0; k < 9; k++) {
       // Seed points about as near as the nearest share the point (d - f1 is about twice the way to their border).
-      const a = Math.max(0, 1 - (ds[k] - f1) / (2 * KIND_BORDER));
+      const a = Math.max(0, 1 - (ds[k] - f1) / (2 * this.kindBorder));
       w[ks[k]] += a * a;
       sum += a * a;
     }

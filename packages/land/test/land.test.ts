@@ -95,6 +95,22 @@ test('peninsula: sea on three sides of the map, one neck to the mainland beyond 
   assert.ok(land.height(0, -h - pen.size * 0.5) > 0, 'the mainland lies beyond the neck');
 });
 
+test('kinds of country: a smaller kindCell gives smaller stretches, the default is as it was', () => {
+  const switches = (kindCell?: number): number => {
+    const sk = new Land(seed, { ...TEMPERATE, ...(kindCell ? { kindCell } : {}) }, { hydro: SMALL, brooks: null }).skeleton;
+    let n = 0, last = sk.kindAt(0, 0);
+    for (let x = 250; x <= 60_000; x += 250) {
+      const k = sk.kindAt(x, 0);
+      if (k !== last) n++;
+      last = k;
+    }
+    return n;
+  };
+  const wide = switches(), fine = switches(4_000);
+  assert.ok(fine > wide * 1.8, `60 km cross ${fine} borders between kinds with 4 km stretches, ${wide} with the default`);
+  assert.equal(switches(11_000), wide, 'the default is 11 km');
+});
+
 /** A spot of dry land well away from water near (x0, z0): the first on a seeded walk round it. */
 function drySpot(land: Land, x0: number, z0: number): { x: number; z: number } {
   for (let k = 0; k < 400; k++) {
