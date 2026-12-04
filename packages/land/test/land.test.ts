@@ -90,7 +90,8 @@ test('peninsula: sea on three sides of the map, one neck to the mainland beyond 
     top = Math.max(top, y);
   }
   assert.ok(top > 150, `the saddle across the neck rises only ${top.toFixed(0)} m`);
-  assert.ok(land.height(pen.saddle[0], pen.saddle[1]) > 150, 'the saddle is high');
+  // The saddle stands high whatever the mountains' noise does there (its lift).
+  assert.ok(land.height(pen.saddle[0], pen.saddle[1]) > 400, `the saddle rises only ${land.height(pen.saddle[0], pen.saddle[1]).toFixed(0)} m`);
   assert.ok(land.height(0, -h - pen.size * 0.5) > 0, 'the mainland lies beyond the neck');
 });
 

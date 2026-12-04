@@ -25,6 +25,8 @@ export interface Outline {
   continent(x: number, z: number): number;
   /** Where mountains rise, 0..1, given what the noise would raise there (`natural`); the noise's alone if absent. */
   range?(x: number, z: number, natural: number): number;
+  /** Metres the land is lifted at (x, z) besides its mountains (none at the shore, all of it 700 m inland). */
+  lift?(x: number, z: number): number;
 }
 
 /**
@@ -37,11 +39,15 @@ export type LandPiece = (
   | { readonly stroke: readonly Point[]; readonly width: number | readonly number[] }
 ) & { readonly rough?: number };
 
-/** A line along which mountains rise: `weight` (0..1) on the line, none `width` / 2 metres from it. */
+/**
+ * A line along which mountains rise: `weight` (0..1) on the line, none `width` / 2 metres from it. `lift`: metres the
+ * land stands higher on the line besides (falling off the same way), so a saddle is high whatever the mountains do.
+ */
 export interface Ridge {
   readonly line: readonly Point[];
   readonly width: number;
   readonly weight: number;
+  readonly lift?: number;
 }
 
 export interface DrawnCoast {
@@ -184,7 +190,8 @@ export function drawnOutline(seed: number, coast: DrawnCoast): Outline {
     .filter(([p]) => (p.rough ?? 1) < 1)
     .map(([p, d]) => ({ rough: clamp(p.rough!, 0, 1), d }));
   const fade = Math.max(rough * 2, 1), scale = rough * 6;
-  const ridges = coast.ridges ?? [];
+  const ridges = coast.ridges ?? [], lifts = ridges.filter((g) => g.lift);
+  const along = (g: Ridge, x: number, z: number): number => 1 - smoothstep(0, g.width / 2, lineDistance(g.line, x, z));
   return {
     key: `drawn|${seed}|${JSON.stringify(coast)}`,
     continent(x, z) {
@@ -205,8 +212,15 @@ export function drawnOutline(seed: number, coast: DrawnCoast): Outline {
     range: ridges.length
       ? (x, z, natural) => {
           let r = natural;
-          for (const g of ridges) r = Math.max(r, g.weight * (1 - smoothstep(0, g.width / 2, lineDistance(g.line, x, z))));
+          for (const g of ridges) r = Math.max(r, g.weight * along(g, x, z));
           return r;
+        }
+      : undefined,
+    lift: lifts.length
+      ? (x, z) => {
+          let l = 0;
+          for (const g of lifts) l = Math.max(l, g.lift! * along(g, x, z));
+          return l;
         }
       : undefined,
   };
@@ -221,6 +235,8 @@ export interface PeninsulaOptions {
   readonly neck?: number;
   /** How high the ridge across the isthmus rises (a range weight, 0..1). Default 0.85. */
   readonly ridge?: number;
+  /** Metres the saddle stands high besides the ridge's mountains (`Ridge.lift`). Default 2% of the size. */
+  readonly lift?: number;
   /** How far the coast strays from the drawn line, metres (`DrawnCoast.rough`). Default 4% of the size. */
   readonly rough?: number;
   /** How many drowned valleys run into the body from the sea, two of them long harbours. Default 8 to 12, by the seed. */
@@ -338,7 +354,7 @@ export function peninsula(seed: number, o: PeninsulaOptions = {}): Peninsula {
   }
   const along = [beyond[0] - rim[0], beyond[1] - rim[1]], len = Math.hypot(along[0]!, along[1]!);
   const nx = -along[1]! / len, nz = along[0]! / len, half = neck * 3;
-  ridges.push({ line: [[saddle[0] - nx * half, saddle[1] - nz * half], [saddle[0] + nx * half, saddle[1] + nz * half]], width: neck * 2.5, weight: o.ridge ?? 0.85 });
+  ridges.push({ line: [[saddle[0] - nx * half, saddle[1] - nz * half], [saddle[0] + nx * half, saddle[1] + nz * half]], width: neck * 2.5, weight: o.ridge ?? 0.85, lift: o.lift ?? size * 0.02 });
 
   return {
     land: [{ polygon: body }, { stroke: neckLine, width: neckWidths, rough: 0.35 }, { polygon: main }],

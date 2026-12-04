@@ -32,6 +32,9 @@ const LAPSE = 0.0065; // °C per metre of height
  * The shore: the ground runs through the waterline at one slope, levelling off to a berm on land and a
  * shelf in the sea. Where hill country meets the sea, cliffs rise behind a narrow strip of beach.
  */
+/** How far inland an outline's lift (outline.ts) has fully risen, metres. */
+const LIFT_SHORE = 700;
+
 export const SHORE = {
   /** Rise per metre at the waterline (both sides, so the beach runs smoothly into the sea floor). */
   slope: 0.07,
@@ -442,6 +445,8 @@ export class Skeleton<S extends LandShape = LandShape> {
     // land is high, the sea cliffs take over from there).
     const rise = this.lastRise;
     let h = smoothstep(0, 60, s) * (smoothstep(0, SHORE.band, c) * (land - rise) + rise * smoothstep(80, 500, s)) + r * peaks * (w.mountainHeight - amp);
+    // A drawn coast's lift (a saddle that must stand high, whatever the mountains' noise does there), down to nothing at the shore.
+    if (this.outline?.lift) h += this.outline.lift(x, z) * smoothstep(0, LIFT_SHORE, s);
     // High ground gets broad steps too (benches and cliffs below the peaks).
     if (w.drama > 0 && h > 600) {
       const step = 160;

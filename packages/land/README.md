@@ -15,7 +15,7 @@ references in the comments (D50, D55, S7, W3, plan 5.2 …) are MasterWorld's de
 | `Landforms` | the small shapes (knolls, dells with ponds, gullies, ravines, ridges, scarps, tors, cinder cones …), placed per cell from the seed | `landforms.ts` |
 | `Volcanoes` | cones with craters, lava lakes and flows in volcanic country (a kind with the id `volcanic`) | `volcano.ts` |
 | `Land` | all of it as one height field (`height`), with `biomeAt`, `waterDepth`, `pondAt`, `lavaAt`, `steepness`, `climbable` | `land.ts` |
-| `Outline` | a coastline the game draws instead of the noise continents: `drawnOutline` (polygons, strokes whose width may change along them, pieces of sea cut out for inlets, ridges for mountains along a line, a fractal `rough` coast with islets), `peninsula` (a seeded one in a square map after Banks Peninsula: drowned valleys from all round, an isthmus narrowing to a saddle) | `outline.ts` |
+| `Outline` | a coastline the game draws instead of the noise continents: `drawnOutline` (polygons, strokes whose width may change along them, pieces of sea cut out for inlets, ridges for mountains along a line with a `lift` for a saddle that must stand high, a fractal `rough` coast with islets), `peninsula` (a seeded one in a square map after Banks Peninsula: drowned valleys from all round, an isthmus narrowing to a saddle) | `outline.ts` |
 
 ## Using it
 
