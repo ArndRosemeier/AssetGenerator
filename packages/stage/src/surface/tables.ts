@@ -33,8 +33,13 @@ abstract class Layered<T extends Uint8Array | Float32Array> {
     const old = this.data, more = new (old.constructor as new (n: number) => T)(old.length * 2);
     more.set(old);
     this.data = more;
-    const before = this.texture;
-    this.texture = this.make(before.image.depth * 2);
+    const before = this.texture, depth = before.image.depth;
+    this.texture = this.make(depth * 2);
+    // Every layer it already holds goes up with the new texture. Once any layer is marked (`addLayerUpdate`), three
+    // sends only the marked ones, its first upload too: a layer added right after a growth would otherwise go up alone
+    // and leave every older one blank on the GPU (the trees' bark and leaves went black and bare once the people's
+    // hair grew the albedo array).
+    for (let l = 0; l < depth; l++) this.texture.addLayerUpdate(l);
     for (const n of this.followers) n.value = this.texture;
     before.dispose();
   }

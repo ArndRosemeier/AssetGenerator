@@ -97,3 +97,17 @@ test('the growing textures are made to their own sizes, and keep them as they gr
   assert.deepEqual(dims(albedo.texture), [64, 64, 2]);
   assert.equal(albedo.texture.image.data?.length, 64 * 64 * 4 * 2);
 });
+
+test('a texture that grew sends every layer it already held, though one was added before its first upload', () => {
+  // three sends only the marked layers once any is marked, the first upload too (WebGPUTextureUtils.updateTexture).
+  const px = new Uint8Array(4 * 4 * 4);
+  const albedo = new AlbedoArray(4, 2);
+  albedo.add('a', px); albedo.add('b', px);
+  albedo.add('c', px); // grows: 2 → 4 layers
+  assert.deepEqual([...albedo.texture.layerUpdates].sort(), [0, 1, 2]);
+  const atlas = new PoseAtlas(2);
+  atlas.alloc(ATLAS_ROWS); // grows: 1 → 2 layers
+  atlas.write(ATLAS_ROWS, 0, new Matrix4());
+  atlas.send();
+  assert.deepEqual([...atlas.texture.layerUpdates].sort(), [0, 1]);
+});
