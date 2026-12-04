@@ -5,7 +5,7 @@
  * translucency, crown occlusion), far canopy hulls (noise-dissolved edges), all swaying in the
  * wind; clumps darkened towards the base of the crown.
  *
- * Wind: vegWind works in the instance's own space and needs the instance matrix (origin, rotation
+ * Wind: vegWind (its motion `swayed`, exported for other shaders) works in the instance's own space and needs the instance matrix (origin, rotation
  * and scale). The node material applies instancing before `positionNode`, so `positionNode` here
  * recomputes the position from the geometry: wind in instance space, then the instance matrix
  * (read through its own nodes, see instanceCols). `positionNode` is also what the shadow pass
@@ -102,24 +102,35 @@ function instanceCols(builder): Cols | null {
 // Wind (WIND_PARS)
 // ---------------------------------------------------------------------------------------------
 
-const DIR_W = new THREE.Vector3(1.0, 0.0, 0.42).normalize();
+/** The wind's direction over the land (world xz, normalized): every plant sways along it. */
+export const WIND_DIR = new THREE.Vector3(1.0, 0.0, 0.42).normalize();
 
 /** vegWind(p, n, w, flutter, seed) in the instance's space (I: instance matrix columns or null). */
 function vegWind(U: VegUniforms, I: Cols | null, p, n, w, flutter: number, seed) {
-  const uTime = shared(U.uTime), uWind = shared(U.uWind);
   const org = I ? I.c3.xyz : vec3(0.0);
   const wo = modelWorldMatrix.mul(vec4(org, 1.0)).xyz.add(originOf(U));
-  const ph = dot(wo.xz, vec2(0.137, 0.213)).toVar();
-  const dirW = vec3(DIR_W.x, DIR_W.y, DIR_W.z);
+  const dirW = vec3(WIND_DIR.x, WIND_DIR.y, WIND_DIR.z);
   let dir;
   if (I) {
     const sc = max(1e-3, length(I.c0.xyz));
     // transpose(rot) * dirW / sc
     dir = vec3(dot(I.c0.xyz, dirW), dot(I.c1.xyz, dirW), dot(I.c2.xyz, dirW)).div(sc);
   } else dir = dirW;
-  const t = uTime;
+  return swayed(shared(U.uTime), shared(U.uWind), wo, dir, p, n, w, flutter, seed);
+}
+
+/**
+ * A plant's point swayed by the wind (TSL), for any shader that draws plants: `time` (s) and `wind` (its strength,
+ * vegetationUniforms' uTime and uWind), `where` the plant's foot in the world (its phase: neighbours sway apart),
+ * `dir` WIND_DIR in the plant's own space (its rotation's transpose times WIND_DIR, over its scale), `p` and `n` the
+ * point and its normal in that space, `w` its wind weight (the models' aWind: 0 at the foot, 1 at the twigs),
+ * `flutter` how much the leaves flutter about their normal (0: none) and `seed` the card's own phase.
+ */
+export function swayed(time, wind, where, dir, p, n, w, flutter: number, seed) {
+  const ph = dot(where.xz, vec2(0.137, 0.213)).toVar();
+  const t = time;
   const gust = add(0.55, mul(0.45, sin(t.mul(0.37).add(ph.mul(0.5)))).mul(sin(t.mul(0.23).add(ph.mul(0.9)).add(1.3))));
-  const s = uWind.mul(add(0.35, gust)).toVar();
+  const s = wind.mul(add(0.35, gust)).toVar();
   const w2 = w.mul(w).toVar();
   const sway = add(0.55, mul(0.45, sin(t.mul(1.05).add(ph))));
   const off = dir.mul(s.mul(w2).mul(0.42).mul(sway)).toVar();
