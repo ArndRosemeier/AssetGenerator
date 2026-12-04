@@ -92,6 +92,11 @@ export class LookTable {
     return id;
   }
 
+  /** Whether a look of that name is in the table. */
+  has(name: string): boolean {
+    return this.byName.has(name);
+  }
+
   /** A look's number by its name. */
   id(name: string): number {
     const id = this.byName.get(name);

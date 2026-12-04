@@ -189,9 +189,9 @@ const ALL_SHOWN = 2 ** PIECE_BITS - 1;
 
 /** An instance's own colours (linear rgb) and the optional pieces it shows (bit k: piece k + 1). */
 export interface Colours {
-  readonly skin?: readonly [number, number, number];
-  readonly hair?: readonly [number, number, number];
-  readonly tints?: readonly (readonly [number, number, number])[];
+  readonly skin?: ArrayLike<number>;
+  readonly hair?: ArrayLike<number>;
+  readonly tints?: readonly ArrayLike<number>[];
   readonly shows?: number;
 }
 
@@ -224,7 +224,9 @@ export class Palette {
 
   /** Sets row `row`'s colours (those given) and the pieces it shows. */
   set(row: number, c: Colours): void {
-    const o = row * PALETTE_TEXELS * 4, put = (texel: number, rgb: readonly number[] | undefined): void => { if (rgb) this.data.set(rgb.slice(0, 3), o + texel * 4); };
+    const o = row * PALETTE_TEXELS * 4, put = (texel: number, rgb: ArrayLike<number> | undefined): void => {
+      if (rgb) for (let k = 0; k < 3; k++) this.data[o + texel * 4 + k] = rgb[k]!;
+    };
     put(0, c.skin);
     put(1, c.hair);
     c.tints?.slice(0, PALETTE_TEXELS - 2).forEach((t, k) => put(2 + k, t));
