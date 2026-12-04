@@ -85,3 +85,19 @@ out of view, and changes levels every frame instead of every `step` metres.
 - **Check:** `npm i --no-save playwright` once, then `npm run test:gpu:instances`: the GPU counts must equal
   the rules in `select.ts`, the image must equal the CPU path's, with no WebGPU errors, also for two ships far
   from zero whose fittings are in their own moving frames; it also times the cull of 100k instances.
+
+## Cells of placements round the camera
+
+`CameraCells` keeps square cells of placements (trees, rocks) round the camera: the missing ones are asked for
+as it moves (`askAround`), those far behind forgotten, and those a change of the land touches placed anew
+(`placeAnew`; the old placements stay until the new ones are back). How a cell is placed is the game's: on a
+worker, or at once.
+
+```ts
+const cells = new CameraCells(64, 6, (x0, z0, side) => placeOn(x0, z0, side), { placed: () => { dirty = true; } });
+cells.askAround(camera.position.x, camera.position.z);    // every frame
+for (const c of cells.cells.values()) if (c.data) { /* c.data: the game's records */ }
+```
+
+`@futuremagic/vegetation/flora` (`FloraDraws`) draws trees and shrubs through these draws: a vegetation model per
+kind, full model up close, far hull beyond, the hulls thinning out where the ground's woods take over.
