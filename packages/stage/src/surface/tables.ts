@@ -11,11 +11,34 @@ import { DataArrayTexture, DataTexture, FloatType, LinearFilter, NearestFilter, 
 /** A texture node that reads one of these textures (TSL `texture(...)`): its value is swapped when the texture grows. */
 export interface Follower { value: Texture }
 
-/** Texture nodes reading a growing texture, and the swap when it grows. */
-class Followers {
-  private readonly nodes: Follower[] = [];
-  add(node: Follower): void { this.nodes.push(node); }
-  swap(t: Texture): void { for (const n of this.nodes) n.value = t; }
+/**
+ * An array texture over a typed array that doubles its layers when it fills: a new texture over the old data, read
+ * by the same texture nodes (`follow`), so the shader stays the same.
+ */
+abstract class Layered<T extends Uint8Array | Float32Array> {
+  texture: DataArrayTexture;
+  private readonly followers: Follower[] = [];
+
+  constructor(protected data: T, layers: number) {
+    this.texture = this.make(layers);
+  }
+
+  /** Texture nodes that read this texture: they read the new one when it grows. */
+  follow(node: Follower): void { this.followers.push(node); }
+
+  /** The texture over `data`, `layers` deep. */
+  protected abstract make(layers: number): DataArrayTexture;
+
+  /** Twice the layers, the data kept. */
+  protected double(): void {
+    const old = this.data, more = new (old.constructor as new (n: number) => T)(old.length * 2);
+    more.set(old);
+    this.data = more;
+    const before = this.texture;
+    this.texture = this.make(before.image.depth * 2);
+    for (const n of this.followers) n.value = this.texture;
+    before.dispose();
+  }
 }
 
 function nearest(t: Texture): void {
@@ -27,27 +50,23 @@ function nearest(t: Texture): void {
  * number (`Look.albedo`). A layer is painted (`add`), or kept (`reserve`) and drawn from an image once it has
  * loaded (`draw`; in a browser).
  */
-export class AlbedoArray {
-  texture: DataArrayTexture;
-  private data: Uint8Array;
+export class AlbedoArray extends Layered<Uint8Array> {
   private used = 0;
-  private readonly byName = new Map<string, number>();
-  private readonly followers = new Followers();
+  private readonly names = new Set<string>();
 
   constructor(readonly size = 256, layers = 4) {
-    this.data = new Uint8Array(size * size * 4 * layers);
-    this.texture = this.make(layers);
+    super(new Uint8Array(size * size * 4 * layers), layers);
   }
 
   /** A layer of sRGB bytes (`size` × `size` × RGBA), by name (once): its number. */
   add(name: string, pixels: Uint8Array): number {
     const bytes = this.size * this.size * 4;
     if (pixels.length !== bytes) throw new Error(`albedo layer "${name}": ${pixels.length} bytes, a layer is ${bytes}`);
-    if (this.byName.has(name)) throw new Error(`albedo layer "${name}" added twice`);
-    if (this.used === this.texture.image.depth) this.grow();
+    if (this.names.has(name)) throw new Error(`albedo layer "${name}" added twice`);
+    if (this.used === this.texture.image.depth) this.double();
     const layer = this.used++;
     this.data.set(pixels, layer * bytes);
-    this.byName.set(name, layer);
+    this.names.add(name);
     this.texture.addLayerUpdate(layer);
     this.texture.needsUpdate = true;
     return layer;
@@ -74,16 +93,7 @@ export class AlbedoArray {
     this.texture.needsUpdate = true;
   }
 
-  /** A layer's number by its name. */
-  id(name: string): number {
-    const id = this.byName.get(name);
-    if (id === undefined) throw new Error(`no albedo layer "${name}"`);
-    return id;
-  }
-
-  follow(node: Follower): void { this.followers.add(node); }
-
-  private make(layers: number): DataArrayTexture {
+  protected make(layers: number): DataArrayTexture {
     const t = new DataArrayTexture(this.data, this.size, this.size, layers);
     t.type = UnsignedByteType;
     t.colorSpace = SRGBColorSpace;
@@ -94,15 +104,6 @@ export class AlbedoArray {
     return t;
   }
 
-  private grow(): void {
-    const old = this.data;
-    this.data = new Uint8Array(old.length * 2);
-    this.data.set(old);
-    const before = this.texture;
-    this.texture = this.make(before.image.depth * 2);
-    this.followers.swap(this.texture);
-    before.dispose();
-  }
 }
 
 /** Frames (rows) in a layer of the pose atlas. */
@@ -116,24 +117,20 @@ const BONE_FLOATS = 12;
  * takes a frame it rewrites. An instance names two frames and the share between them, and a second pair fading out
  * (mesh.ts `iPoseA`, `iPoseB`). Frame 0 is the identity (a thing at rest).
  */
-export class PoseAtlas {
-  texture: DataArrayTexture;
-  private data: Float32Array;
+export class PoseAtlas extends Layered<Float32Array> {
   private used = 1;
   private readonly dirty = new Set<number>();
-  private readonly followers = new Followers();
 
   constructor(readonly maxBones = 96, layers = 1) {
-    this.data = new Float32Array(maxBones * BONE_FLOATS * ATLAS_ROWS * layers);
+    super(new Float32Array(maxBones * BONE_FLOATS * ATLAS_ROWS * layers), layers);
     for (let b = 0; b < maxBones; b++) this.data.set(IDENTITY_ROWS, b * BONE_FLOATS);
-    this.texture = this.make(layers);
   }
 
   /** `frames` frames in a row: the first one's number. */
   alloc(frames: number): number {
     const first = this.used;
     this.used += frames;
-    while (this.used > this.texture.image.depth * ATLAS_ROWS) this.grow();
+    while (this.used > this.texture.image.depth * ATLAS_ROWS) { this.double(); this.dirty.clear(); }
     return first;
   }
 
@@ -162,9 +159,7 @@ export class PoseAtlas {
     this.texture.needsUpdate = true;
   }
 
-  follow(node: Follower): void { this.followers.add(node); }
-
-  private make(layers: number): DataArrayTexture {
+  protected make(layers: number): DataArrayTexture {
     const t = new DataArrayTexture(this.data, this.maxBones * 3, ATLAS_ROWS, layers);
     t.format = RGBAFormat;
     t.type = FloatType;
@@ -173,16 +168,6 @@ export class PoseAtlas {
     return t;
   }
 
-  private grow(): void {
-    const old = this.data;
-    this.data = new Float32Array(old.length * 2);
-    this.data.set(old);
-    const before = this.texture;
-    this.texture = this.make(before.image.depth * 2);
-    this.dirty.clear();
-    this.followers.swap(this.texture);
-    before.dispose();
-  }
 }
 
 const IDENTITY_ROWS = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
@@ -230,12 +215,12 @@ export class Palette {
 
   /** Sets row `row`'s colours (those given) and the pieces it shows. */
   set(row: number, c: Colours): void {
-    const o = row * PALETTE_TEXELS * 4, put = (texel: number, rgb: ArrayLike<number> | undefined): void => {
+    const o = row * PALETTE_TEXELS * 4, rgbAt = (texel: number, rgb: ArrayLike<number> | undefined): void => {
       if (rgb) for (let k = 0; k < 3; k++) this.data[o + texel * 4 + k] = rgb[k]!;
     };
-    put(0, c.skin);
-    put(1, c.hair);
-    c.tints?.slice(0, PALETTE_TEXELS - 2).forEach((t, k) => put(2 + k, t));
+    rgbAt(0, c.skin);
+    rgbAt(1, c.hair);
+    c.tints?.slice(0, PALETTE_TEXELS - 2).forEach((t, k) => rgbAt(2 + k, t));
     if (c.shows !== undefined) this.data[o + 3] = c.shows;
   }
 
