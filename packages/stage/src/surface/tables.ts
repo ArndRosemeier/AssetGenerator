@@ -6,7 +6,7 @@
  * The albedo array and the pose atlas grow by layers as they fill (a new texture, the same shader: the material's
  * texture nodes follow, `follow`).
  */
-import { DataArrayTexture, DataTexture, FloatType, LinearFilter, NearestFilter, RepeatWrapping, RGBAFormat, SRGBColorSpace, UnsignedByteType, type Matrix4, type Texture } from 'three/webgpu';
+import { DataArrayTexture, DataTexture, FloatType, LinearFilter, LinearMipmapLinearFilter, NearestFilter, RepeatWrapping, RGBAFormat, SRGBColorSpace, UnsignedByteType, type Matrix4, type Texture } from 'three/webgpu';
 
 /** A texture node that reads one of these textures (TSL `texture(...)`): its value is swapped when the texture grows. */
 export interface Follower { value: Texture }
@@ -45,8 +45,8 @@ function nearest(t: Texture): void {
 }
 
 /**
- * Every picture the looks read, as layers of one 2D array texture (sRGB bytes, `size` × `size`, repeating), by
- * number (`Look.albedo`). A layer is painted (`add`), or kept (`reserve`) and drawn from an image once it has
+ * Every picture the looks read, as layers of one 2D array texture (sRGB bytes, `size` × `size`, repeating, with
+ * mipmaps), by number (`Look.albedo`). A layer is painted (`add`), or kept (`reserve`) and drawn from an image once it has
  * loaded (`draw`; in a browser).
  */
 export class AlbedoArray extends Layered<Uint8Array> {
@@ -88,7 +88,15 @@ export class AlbedoArray extends Layered<Uint8Array> {
     ctx.drawImage(image, 0, 0, this.size, this.size);
     const pixels = new Uint8Array(ctx.getImageData(0, 0, this.size, this.size).data.buffer);
     if (alpha) for (let i = 0; i < pixels.length; i += 4) pixels[i] = pixels[i + 1] = pixels[i + 2] = 255;
-    this.data.set(pixels, layer * pixels.length);
+    this.paint(layer, pixels);
+  }
+
+  /** Paints a kept layer (`reserve`) with sRGB bytes (`size` × `size` × RGBA), once its picture is made. */
+  paint(layer: number, pixels: Uint8Array): void {
+    const bytes = this.size * this.size * 4;
+    if (pixels.length !== bytes) throw new Error(`albedo layer ${layer}: ${pixels.length} bytes, a layer is ${bytes}`);
+    if (layer < 0 || layer >= this.used) throw new Error(`albedo layer ${layer} was never added or kept`);
+    this.data.set(pixels, layer * bytes);
     this.texture.addLayerUpdate(layer);
     this.texture.needsUpdate = true;
   }
@@ -98,8 +106,10 @@ export class AlbedoArray extends Layered<Uint8Array> {
     t.type = UnsignedByteType;
     t.colorSpace = SRGBColorSpace;
     t.wrapS = RepeatWrapping; t.wrapT = RepeatWrapping;
-    t.magFilter = LinearFilter; t.minFilter = LinearFilter;
-    t.generateMipmaps = false;
+    // Mipmapped (made on the GPU, layer by layer): a picture stays sharp near the eye and calm far off.
+    t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter;
+    t.generateMipmaps = true;
+    t.anisotropy = 8;
     t.needsUpdate = true;
     return t;
   }
