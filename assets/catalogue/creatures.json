@@ -1,32 +1,32 @@
 {
   "creature_adult_griffin": {
     "name": "Adult griffin",
-    "height_m": 1.8,
+    "height_m": 2.304,
     "clips": {
       "Idle": {
-        "seconds": 3.0,
+        "seconds": 3.4,
         "loop": true
       },
       "Walk": {
-        "seconds": 1.0,
+        "seconds": 1.133,
         "loop": true,
-        "speed_mps": 1.077
+        "speed_mps": 1.216
       },
       "Run": {
-        "seconds": 0.5,
+        "seconds": 0.567,
         "loop": true,
-        "speed_mps": 5.5
+        "speed_mps": 6.212
       },
       "Attack": {
-        "seconds": 1.0,
+        "seconds": 1.133,
         "loop": false
       },
       "Death": {
-        "seconds": 1.6,
+        "seconds": 1.8,
         "loop": false
       },
       "Fly": {
-        "seconds": 0.8,
+        "seconds": 0.9,
         "loop": true
       }
     }
