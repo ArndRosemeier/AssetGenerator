@@ -447,6 +447,15 @@ What a generated model brings with it:
   of feathers (a capsule along the leading edge alone would leave the trailing feathers to the
   hips), and Idle (wings mantled), Walk, Fly, Attack and Death. Hunyuan paled the plumage; the
   material's `base_color` multiplies the maps back toward the sheet's greys.
+- A creature holding a staff or a shield out to one side has its footprint off its body, and
+  the left limbs would mirror onto the wrong place: `shift: [x, y]` moves the model after it is
+  centred so the body's middle is at x = 0, and the spec sets `qa.require_origin_at_base:
+  false` (the origin is the body, not the footprint). The Redjaw ranks and bosses
+  (`creature_redjaw_pup`, `_scryer`, `_elite_guard`, `_shaman`, `creature_gnoll_grizzak`,
+  `_snarltooth`, `_ironmaw`) are the scout's rig and clips fitted to seven more models: props
+  on their own bones (club, staff, shield, keg, sword) with `apart` from the legs, a cloak's
+  back carried by the chest (`cloak_hi`) so a swinging arm does not drag it, and Death keys
+  raised until the body lies on the ground instead of in it.
 - One model, one material: the reduction joins the meshes, and `mesh.source` reads one primitive.
 - No `lods` yet: the source has one size. Reduce again (`--reduce`, a smaller `max_triangles`)
   for a lighter asset.

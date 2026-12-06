@@ -18,8 +18,11 @@ model's maker guessed.
     }
 
 `height` (metres) scales the model; `turn` (degrees about Z) turns it to face front (-Y); the
-footprint is centred on the origin and the lowest point put on z = 0, and `parts` and `rig` are
-written in that final frame. The slot's material in the spec multiplies the textures (white,
+footprint is centred on the origin and the lowest point put on z = 0, then moved by `shift`
+([x, y] metres; for a body held off centre by a staff or a lantern in one hand, so that its
+middle is at x = 0 and the left side mirrors onto the right; such a spec sets
+`qa.require_origin_at_base` false, as the origin is then the body's middle, not the footprint's),
+and `parts` and `rig` are written in that final frame. The slot's material in the spec multiplies the textures (white,
 roughness and metallic 1 keep them as they are). Optional `smooth` (default true).
 
 A generated model often fuses parts that must move apart: a hand resting on a thigh, a tail
@@ -60,7 +63,7 @@ from blender.lib.spec import (
 
 MATERIAL_SLOTS: tuple[str, ...] = ()  # from the spec: `slot`
 
-_KEYS = ("source", "slot", "height", "turn", "smooth", "parts", "rig", "apart")
+_KEYS = ("source", "slot", "height", "turn", "shift", "smooth", "parts", "rig", "apart")
 WELD = 1e-6  # metres: glTF splits vertices along UV seams; the skin treats them as one
 
 
@@ -95,7 +98,7 @@ def build(spec: AssetSpec) -> Asset:
 
     height = positive_float(require_key(raw, "height", "params"), "params.height")
     turn = math.radians(as_float(raw.get("turn", 0.0), "params.turn"))
-    points = _placed(source.vertices, height, turn)
+    points = _placed(source.vertices, height, turn, _shift(raw.get("shift", (0.0, 0.0))))
     if len(source.triangles) > spec.qa.max_triangles:
         raise SpecError(
             f"params.source: {len(source.triangles)} triangles, over qa.max_triangles "
@@ -188,8 +191,17 @@ def _cut_apart(
     return triangles[~joins]
 
 
-def _placed(vertices: np.ndarray, height: float, turn: float) -> np.ndarray:
-    """Scaled to `height`, turned about Z, footprint centred on the origin, lowest point on z = 0."""
+def _shift(raw: object) -> tuple[float, float]:
+    if not isinstance(raw, (list, tuple)) or len(raw) != 2:
+        raise SpecError("params.shift: [x, y] in metres")
+    return as_float(raw[0], "params.shift[0]"), as_float(raw[1], "params.shift[1]")
+
+
+def _placed(
+    vertices: np.ndarray, height: float, turn: float, shift: tuple[float, float] = (0.0, 0.0)
+) -> np.ndarray:
+    """Scaled to `height`, turned about Z, footprint centred on the origin, lowest point on z = 0,
+    then moved by `shift` (x, y)."""
     lower, upper = vertices.min(axis=0), vertices.max(axis=0)
     span = upper[2] - lower[2]
     if span <= 0:
@@ -198,7 +210,8 @@ def _placed(vertices: np.ndarray, height: float, turn: float) -> np.ndarray:
     c, s = math.cos(turn), math.sin(turn)
     points = points @ np.array([[c, s, 0.0], [-s, c, 0.0], [0.0, 0.0, 1.0]])
     lower, upper = points.min(axis=0), points.max(axis=0)
-    return points - np.array([(lower[0] + upper[0]) / 2, (lower[1] + upper[1]) / 2, lower[2]])
+    centre = np.array([(lower[0] + upper[0]) / 2, (lower[1] + upper[1]) / 2, lower[2]])
+    return points - centre + np.array([shift[0], shift[1], 0.0])
 
 
 def _skin(points: np.ndarray, triangles: np.ndarray, rig: object) -> Skin:
