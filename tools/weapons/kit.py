@@ -1213,6 +1213,7 @@ def scythe() -> tuple[list, dict]:
         "slot": "steel",
         "rotate": [90, 0, 0],
         "at": [0, -0.048, 0.86],
+        "bevel": False,
     }
     return [
         {"tube": {"path": snath, "radius": 0.017}, "slot": "wood"},
