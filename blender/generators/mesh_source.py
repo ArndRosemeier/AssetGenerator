@@ -21,6 +21,14 @@ model's maker guessed.
 footprint is centred on the origin and the lowest point put on z = 0, and `parts` and `rig` are
 written in that final frame. The slot's material in the spec multiplies the textures (white,
 roughness and metallic 1 keep them as they are). Optional `smooth` (default true).
+
+A generated model often fuses parts that must move apart: a hand resting on a thigh, a tail
+lying on a leg. `apart` (with a `rig`) lists pairs of bones whose flesh the model joined,
+`[["hand.L", "thigh.L"], ...]` (a `.L` pair also stands for its `.R` twin): every triangle
+that joins a vertex of one bone to a vertex of the other is cut away before the skin is bound,
+so the weights do not blend across the join and the two pieces move apart without a sheet of
+stretched skin between them. A vertex belongs to the bone whose part it is nearest. The cut
+leaves a gap only where the two surfaces touched, usually hidden between them.
 """
 
 from __future__ import annotations
@@ -35,7 +43,7 @@ from assetkit import Asset, Mesh, Part, ShadeFlat, ShadeSmooth, Textures
 from assetkit.rigspec import RigError, build_rig
 from assetkit.sculpt import SculptError, build_shape
 from assetkit.skinning import bind
-from assetkit.rig import Skin
+from assetkit.rig import Skin, twin_name
 from blender.lib.glb import Glb
 from blender.lib.spec import (
     AssetSpec,
@@ -52,7 +60,7 @@ from blender.lib.spec import (
 
 MATERIAL_SLOTS: tuple[str, ...] = ()  # from the spec: `slot`
 
-_KEYS = ("source", "slot", "height", "turn", "smooth", "parts", "rig")
+_KEYS = ("source", "slot", "height", "turn", "smooth", "parts", "rig", "apart")
 WELD = 1e-6  # metres: glTF splits vertices along UV seams; the skin treats them as one
 
 
@@ -94,17 +102,13 @@ def build(spec: AssetSpec) -> Asset:
             f"{spec.qa.max_triangles}; reduce it again with tools/fal3d.py --reduce"
         )
 
-    mesh = Mesh(
-        vertices=tuple(map(tuple, points.tolist())),
-        faces=tuple(map(tuple, source.triangles.tolist())),
-        face_slots=(0,) * len(source.triangles),
-        slots=(slot,),
-        uvs=tuple(map(tuple, source.uvs.tolist())),
-    )
     m = spec.materials[slot]
     materials = {slot: SourceMaterial(m.base_color, m.roughness, m.metallic, source.textures)}
     finish = (ShadeSmooth(),) if as_bool(raw.get("smooth", True), "params.smooth") else (ShadeFlat(),)
     if "rig" not in raw:
+        if "apart" in raw:
+            raise SpecError("params.apart: needs a params.rig (it names bones)")
+        mesh = _mesh(points, source.triangles, source.uvs, slot)
         return Asset((Part(spec.asset_id, mesh, materials, finish),))
 
     parts = dict(as_mapping(raw.get("parts", {}), "params.parts"))
@@ -117,11 +121,71 @@ def build(spec: AssetSpec) -> Asset:
             (0.0, 0.0, 0.0),
             "params.rig",
         )
-        skin = _skin(points, source.triangles, rig)
+        triangles = source.triangles
+        if "apart" in raw:
+            triangles = _cut_apart(points, triangles, rig, _apart_pairs(raw["apart"], rig))
+        skin = _skin(points, triangles, rig)
     except (RigError, SculptError, ValueError) as exc:
         raise SpecError(str(exc)) from exc
+    mesh = _mesh(points, triangles, source.uvs, slot)
     part = Part(spec.asset_id, mesh, materials, finish, skin=skin)
     return Asset((part,), skeleton=rig.skeleton, clips=rig.clips)
+
+
+def _mesh(points: np.ndarray, triangles: np.ndarray, uvs: np.ndarray, slot: str) -> Mesh:
+    return Mesh(
+        vertices=tuple(map(tuple, points.tolist())),
+        faces=tuple(map(tuple, triangles.tolist())),
+        face_slots=(0,) * len(triangles),
+        slots=(slot,),
+        uvs=tuple(map(tuple, uvs.tolist())),
+    )
+
+
+def _apart_pairs(raw: object, rig: object) -> set[frozenset[str]]:
+    """`params.apart` as unordered bone pairs, each `.L` pair with its `.R` twin."""
+    names = {b.name for b in rig.skeleton.bones}  # type: ignore[attr-defined]
+    if not isinstance(raw, list):
+        raise SpecError("params.apart: a list of [bone, bone] pairs")
+    pairs: set[frozenset[str]] = set()
+    for i, pair in enumerate(raw):
+        if not (isinstance(pair, list) and len(pair) == 2 and all(isinstance(n, str) for n in pair)):
+            raise SpecError(f"params.apart[{i}]: a pair of bone names")
+        for name in pair:
+            if name not in names:
+                raise SpecError(f"params.apart[{i}]: no bone '{name}'")
+        if pair[0] == pair[1]:
+            raise SpecError(f"params.apart[{i}]: a bone cannot be apart from itself")
+        pairs.add(frozenset(pair))
+        twins = [twin_name(n) if n.endswith(".L") else n for n in pair]
+        if twins != pair and all(t in names for t in twins):
+            pairs.add(frozenset(twins))  # type: ignore[arg-type]
+    return pairs
+
+
+def _cut_apart(
+    points: np.ndarray, triangles: np.ndarray, rig: object, pairs: set[frozenset[str]]
+) -> np.ndarray:
+    """`triangles` without those that join a vertex of one bone of a pair to one of the other;
+    a vertex belongs to the bone whose carried part is nearest (seam copies welded)."""
+    carriers = rig.carriers  # type: ignore[attr-defined]
+    names = list(carriers)
+    keys = np.round(points / WELD).astype(np.int64)
+    _, first, inverse = np.unique(keys, axis=0, return_index=True, return_inverse=True)
+    welded = points[first]
+    distance = np.full((len(welded), len(names)), np.inf)
+    for j, name in enumerate(names):
+        for shape in carriers[name]:
+            distance[:, j] = np.minimum(distance[:, j], shape(welded))
+    owner = np.argmin(distance, axis=1)[inverse.reshape(-1)]
+    cut = np.zeros((len(names), len(names)), dtype=bool)
+    for pair in pairs:
+        a, b = tuple(pair)
+        if a in carriers and b in carriers:
+            cut[names.index(a), names.index(b)] = cut[names.index(b), names.index(a)] = True
+    o = owner[triangles]
+    joins = cut[o[:, 0], o[:, 1]] | cut[o[:, 1], o[:, 2]] | cut[o[:, 2], o[:, 0]]
+    return triangles[~joins]
 
 
 def _placed(vertices: np.ndarray, height: float, turn: float) -> np.ndarray:

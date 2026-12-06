@@ -411,6 +411,10 @@ game size in Blender (`blender/entrypoints/reduce_source.py`: collapse decimatio
 UV seams, maps scaled down, PNG). The result, `mesh.glb`, is committed: a model comes out
 different every time, so it is a source like a scan, not a product. The raw model stays in
 `raw/` (git-ignored). The key comes from `FAL_KEY`; the recipe's `made` notes what each call cost.
+A model that takes more views (Hunyuan3D's side and back pictures) gets them from the recipe's
+`views`, `{"left_image_url": "concept_left.jpg", "back_image_url": "concept_back.jpg"}`: crops of
+a turnaround give a much truer shape than one front picture. An existing `concept.jpg` is used
+as it is, so a concept painted elsewhere can be the start.
 
 The `mesh.source` generator reads that file without Blender, scales it to `height`, turns it by
 `turn` degrees to face -Y, settles it, keeps its UVs and its maps (colour, metallic-roughness,
@@ -425,8 +429,15 @@ and Idle, Drift, Lunge, Recoil, Death.
 What a generated model brings with it:
 - It is open (thin strands, UV seams), so its spec sets `qa.require_manifold: false`, and `look`
   reports open edges and many parts: expected.
-- Parts the model fused (a feeler lying along the tendrils) cannot move apart without tearing.
-  Let one bone carry both, or keep that joint's turns small; `look` says where it tears.
+- Parts the model fused (a feeler lying along the tendrils, a hand resting on a thigh) cannot
+  move apart without tearing. Let one bone carry both, keep that joint's turns small, or cut
+  them apart: `apart: [["hand.L", "thigh.L"], ["hand.L", "hips"]]` (a `.L` pair stands for its
+  `.R` twin too) removes every triangle that joins a vertex of one bone to a vertex of the
+  other (a vertex belongs to the bone whose part is nearest) before the skin is bound. The gap
+  sits where the two surfaces touched, usually hidden. `look` says where it still tears.
+- `creature_redjaw_gnoll` is a biped made this way (a Hunyuan3D model from three views of a
+  concept turnaround, `views` in its recipe): 19 bones with gait legs and a spear on the right
+  hand, Idle, Walk, Run, Attack, Death; `apart` cuts the hands and the spear free of the hips.
 - One model, one material: the reduction joins the meshes, and `mesh.source` reads one primitive.
 - No `lods` yet: the source has one size. Reduce again (`--reduce`, a smaller `max_triangles`)
   for a lighter asset.

@@ -73,6 +73,30 @@ class MeshSourceTests(unittest.TestCase):
         )
         self.assertIn("feeler_upper.R", asset.skeleton)
 
+    def test_apart_cuts_the_faces_between_two_bones(self) -> None:
+        """`apart` cuts the triangles that join two bones' flesh (a hand fused to a thigh), so
+        they move apart without a sheet of stretched skin; the rest of the mesh stays."""
+        from dataclasses import replace
+
+        generator = importlib.import_module("blender.generators.mesh_source")
+        cut = generator.build(replace(self.spec, params=dict(self.spec.params, apart=[["body", "skirt1"]])))
+        whole = len(self.asset.parts[0].mesh.faces)
+        kept = len(cut.parts[0].mesh.faces)
+        self.assertLess(kept, whole)
+        self.assertGreater(kept, 0.9 * whole)
+        self.assertEqual(len(cut.parts[0].mesh.vertices), len(self.asset.parts[0].mesh.vertices))
+
+    def test_apart_names_real_bones(self) -> None:
+        from dataclasses import replace
+
+        from blender.lib.spec import SpecError
+
+        generator = importlib.import_module("blender.generators.mesh_source")
+        cases = (([["body", "tail"]], "no bone 'tail'"), ([["body"]], "pair"), ([["body", "body"]], "itself"))
+        for apart, message in cases:
+            with self.subTest(apart=apart), self.assertRaisesRegex(SpecError, message):
+                generator.build(replace(self.spec, params=dict(self.spec.params, apart=apart)))
+
     def test_missing_source_names_the_tool(self) -> None:
         from dataclasses import replace
 

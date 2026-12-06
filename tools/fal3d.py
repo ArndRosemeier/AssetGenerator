@@ -12,8 +12,13 @@ The recipe is `assets/sources/<id>/recipe.json`:
     {"concept": {"model": "fal-ai/flux/schnell", "args": {"prompt": "...", "seed": 21,
                  "num_images": 4}, "pick": 2},
      "mesh":    {"model": "fal-ai/hunyuan3d-v3/image-to-3d", "image_arg": "input_image_url",
-                 "args": {"generate_type": "Normal", "enable_pbr": true}},
+                 "args": {"generate_type": "Normal", "enable_pbr": true},
+                 "views": {"left_image_url": "concept_left.jpg", "back_image_url": "concept_back.jpg"}},
      "reduce":  {"max_triangles": 12000, "texture_size": 1024}}
+
+`views` (optional) sends more pictures of the same creature, such as a turnaround's side and back
+(Hunyuan3D v3: left_image_url, right_image_url, back_image_url); a concept you made elsewhere is
+used as it is when `concept.jpg` already exists (the recipe then needs no `concept` step).
 
 It writes `concept.jpg` (the picked picture), `raw/model.glb` (as fal sent it; git-ignored),
 `mesh.glb` (reduced: commit it) and `made` in the recipe (what each call cost). A model comes out
@@ -104,19 +109,33 @@ def concept(folder: Path, recipe: dict) -> None:
     print(f"  {len(images)} pictures in {folder / 'raw'}; picked {pick} as concept.jpg (change `pick` to choose)")
 
 
+def _data_url(picture: Path) -> str:
+    return "data:image/jpeg;base64," + base64.b64encode(picture.read_bytes()).decode()
+
+
 def model(folder: Path, recipe: dict) -> None:
     step = recipe["mesh"]
     picture = folder / "concept.jpg"
     if not picture.is_file():
         raise SystemExit(f"No {picture}: make one with --concept first")
-    image = "data:image/jpeg;base64," + base64.b64encode(picture.read_bytes()).decode()
-    result = run(step["model"], {step.get("image_arg", "image_url"): image, **step.get("args", {})})
+    args = {step.get("image_arg", "image_url"): _data_url(picture), **step.get("args", {})}
+    # More views of the same creature (a turnaround's side and back): {"left_image_url":
+    # "concept_left.jpg", ...}. Hunyuan3D v3 takes left, right and back views.
+    for arg, name in step.get("views", {}).items():
+        view = folder / name
+        if not view.is_file():
+            raise SystemExit(f"No {view} (named in the recipe's mesh.views)")
+        args[arg] = _data_url(view)
+    result = run(step["model"], args)
     found = result.get("model_glb") or result.get("model_mesh")
     if not found:
         raise SystemExit(f"{step['model']} sent no model: {sorted(result)}")
     _download(found["url"], folder / "raw" / "model.glb")
     args = step.get("args", {})
-    extras = sum(0.15 for flag in ("enable_pbr", "face_count") if args.get(flag)) if "hunyuan" in step["model"] else 0.0
+    extras = 0.0
+    if "hunyuan" in step["model"]:
+        extras = sum(0.15 for flag in ("enable_pbr", "face_count") if args.get(flag))
+        extras += 0.15 if step.get("views") else 0.0  # multi-view
     _note(recipe, "mesh", PRICES.get(step["model"], 0.0) + extras)
 
 
