@@ -38,6 +38,14 @@ class MeshSourceTests(unittest.TestCase):
         self.assertAlmostEqual(x0 + x1, 0.0, places=9)
         self.assertAlmostEqual(y0 + y1, 0.0, places=9)
 
+    def test_shift_moves_the_body_off_the_footprint_centre(self) -> None:
+        mod = importlib.import_module("blender.generators.mesh_source")
+        v = np.array([[0.0, 0.0, 0.0], [2.0, 1.0, 1.0]])
+        p = mod._placed(v, 1.0, 0.0, (0.25, -0.5))
+        self.assertAlmostEqual(p[:, 0].min() + p[:, 0].max(), 0.5)
+        self.assertAlmostEqual(p[:, 1].min() + p[:, 1].max(), -1.0)
+        self.assertAlmostEqual(p[:, 2].min(), 0.0)
+
     def test_keeps_its_uvs_and_textures(self) -> None:
         part = self.asset.parts[0]
         self.assertEqual(len(part.mesh.uvs), len(part.mesh.vertices))
