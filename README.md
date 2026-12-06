@@ -244,10 +244,11 @@ Generators are written against `assetkit/`, a small stable API (meshes, closed s
 finishing steps such as bevel, shading and unwrap) that never imports Blender. They return
 plain data; `blender/backend/` builds it in whichever Blender runs, and every Blender-version
 difference lives in `blender/backend/compat.py`. So a new Blender changes the backend, not the
-generators, and kit generators can be tested without Blender in under a second:
+generators, and kit generators can be tested without Blender:
 
 ```bash
-python -m unittest discover tests
+python tools/test.py           # the fast suite: every push, 2 minute CI budget
+python tools/test.py --slow    # also the slow tests (every kit spec built), by hand
 ```
 
 Newer Blender versions may make better assets; they must not break the spec's contract (QA
