@@ -7,6 +7,8 @@
     python tools/ag.py validate crate_small
     python tools/ag.py look crate_small
     python tools/ag.py review crate_small
+    python tools/ag.py variant creature_wharf_rat --count 3
+    python tools/ag.py catalogue
 
 For a fresh clone (bootstrap Blender + rebuild everything):
 
@@ -369,6 +371,36 @@ def cmd_cull(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_variant(args: argparse.Namespace) -> int:
+    """Write variant specs of a rigged mesh.source creature (tools/variants.py)."""
+    from tools.variants import make_variant
+
+    seeds = [args.seed] if args.count is None else list(range(args.seed, args.seed + args.count))
+    if args.id and len(seeds) > 1:
+        raise SpecError("--id names one variant; leave it out with --count")
+    bones = {}
+    for item in args.bone or []:
+        name, _, value = item.partition("=")
+        bones[name] = float(value)
+    for seed in seeds:
+        spec = make_variant(
+            args.base, seed, strength=args.strength, asset_id=args.id, scale=args.scale, bulk=args.bulk,
+            tint=tuple(args.tint) if args.tint else None, bones=bones or None, tempo=args.tempo,
+        )
+        print(f"{spec['id']}: {json.dumps(spec['params']['mutate'])}, colour {spec['materials'][next(iter(spec['materials']))]['base_color']}")
+    print("now `python tools/ag.py look <id>`, then `generate`; `python tools/ag.py catalogue` lists them")
+    return 0
+
+
+def cmd_catalogue(args: argparse.Namespace) -> int:
+    """Rewrite assets/catalogue/creatures.json from the specs."""
+    from tools.variants import write_catalogue
+
+    path = write_catalogue()
+    print(f"-> {path} ({len(json.loads(path.read_text(encoding='utf-8')))} creatures)")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ag", description="Blender Asset Lab")
     parser.add_argument("--json", action="store_true", help="print the raw JSON report")
@@ -440,6 +472,25 @@ def build_parser() -> argparse.ArgumentParser:
     cull.add_argument("--directions", type=int, default=48, help="how many view directions (more is slower)")
     cull.add_argument("--glb", action="store_true", help="measure the shipped .glb even for a kit asset")
     cull.set_defaults(func=cmd_cull)
+
+    variant = subparsers.add_parser(
+        "variant", help="write variant specs of a rigged mesh.source creature: size, build, proportions, colour"
+    )
+    variant.add_argument("base", help="the base creature's spec id")
+    variant.add_argument("--seed", type=int, default=1, help="draws the variant (first seed with --count)")
+    variant.add_argument("--count", type=int, help="this many variants, seeds seed..seed+count-1")
+    variant.add_argument("--strength", type=float, default=1.0, help="how far from the base (0 none, 1 default)")
+    variant.add_argument("--id", help="the variant's spec id (default <base>_v<seed>)")
+    variant.add_argument("--scale", type=float, help="size factor (a giant: 2.5); clips slow down by its square root")
+    variant.add_argument("--bulk", type=float, help="width and depth against height (1.15 heavier)")
+    variant.add_argument("--tempo", type=float, help="clip length factor (default: square root of the scale)")
+    variant.add_argument("--tint", type=float, nargs=3, metavar=("R", "G", "B"), help="multiplies the base colour")
+    variant.add_argument("--bone", action="append", metavar="NAME=FACTOR",
+                         help="a group (head, neck, arms, legs, tail, wings) or .L bone scaled; repeatable")
+    variant.set_defaults(func=cmd_variant)
+
+    catalogue = subparsers.add_parser("catalogue", help="rewrite assets/catalogue/creatures.json")
+    catalogue.set_defaults(func=cmd_catalogue)
 
     return parser
 

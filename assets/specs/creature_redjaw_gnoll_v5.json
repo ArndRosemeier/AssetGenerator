@@ -1,0 +1,38 @@
+{
+  "spec_version": 1,
+  "id": "creature_redjaw_gnoll_v5",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        0.724,
+        0.722,
+        0.719,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_redjaw_gnoll",
+    "mutate": {
+      "scale": 1.039,
+      "bulk": 1.174,
+      "bones": {
+        "head": 1.2,
+        "neck": 0.866,
+        "arms": 0.879,
+        "legs": 0.932,
+        "tail": 1.089
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 2.42
+  }
+}

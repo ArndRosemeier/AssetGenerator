@@ -479,6 +479,17 @@ What a generated model brings with it:
   a still `root` bone carries the base, the body above it sways, rakes and slumps.
 - A stray piece the model added (`creature_blight_twisted`'s hatchet floating beside the hand)
   goes with `drop`: boxes whose triangles are cut away.
+- Variants: a spec with `params.base` (a rigged `mesh.source` creature) and `params.mutate`
+  (`scale`, `bulk`, `bones` per group or bone, `tempo`) reuses the base's model, rig and clips,
+  reshaped by its own skin weights. Size slows the clips by its square root (a giant takes longer
+  steps and covers more ground per second, as real animals do) and every keyed pose keeps its
+  height above the ground. `python tools/ag.py variant <base> --seed N` (or `--count`, `--scale
+  2.5`, `--bone head=1.2`, `--tint r g b`) draws one from a seed and writes its spec;
+  `creature_cavern_rat_giant`, `creature_redjaw_gnoll_v5` are examples. Details in
+  `blender/generators/mesh_variant.py`.
+- The catalogue `assets/catalogue/creatures.json` lists every rigged creature with its name,
+  height, clips and the ground speed of each stepping clip (what a game moves it by while the
+  clip plays); `python tools/ag.py catalogue` rewrites it, and a test fails when it is stale.
 - One model, one material: the reduction joins the meshes, and `mesh.source` reads one primitive.
 - No `lods` yet: the source has one size. Reduce again (`--reduce`, a smaller `max_triangles`)
   for a lighter asset.
