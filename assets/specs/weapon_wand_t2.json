@@ -1,0 +1,322 @@
+{
+ "spec_version": 1,
+ "id": "weapon_wand_t2",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0,
+       -0.1
+      ],
+      [
+       0.008,
+       -0.1
+      ],
+      [
+       0.011,
+       -0.09
+      ],
+      [
+       0.012,
+       -0.05
+      ],
+      [
+       0.0105,
+       0.0
+      ],
+      [
+       0.008,
+       0.12
+      ],
+      [
+       0.0065,
+       0.22
+      ],
+      [
+       0.005,
+       0.235
+      ],
+      [
+       0,
+       0.236
+      ]
+     ]
+    },
+    "slot": "wood"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      -0.1
+     ],
+     "b": [
+      0,
+      0,
+      -0.075
+     ],
+     "radius": 0.0115,
+     "radius_b": 0.012
+    },
+    "slot": "fitting"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.05
+     ],
+     "radius": 0.0105,
+     "thickness": 0.003,
+     "axis": "z"
+    },
+    "slot": "fitting"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      0.2
+     ],
+     "b": [
+      0,
+      0,
+      0.232
+     ],
+     "radius": 0.006,
+     "radius_b": 0.0085
+    },
+    "slot": "fitting"
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0.243
+     ],
+     "radius": 0.009
+    },
+    "slot": "stone"
+   }
+  ],
+  "marks": {
+   "grip": {
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   "tip": {
+    "at": [
+     0,
+     0,
+     0.252
+    ]
+   },
+   "sheath": {
+    "at": [
+     0,
+     0,
+     0.0
+    ]
+   }
+  },
+  "bevel": 0.0008,
+  "settle": false,
+  "detail": 1.5
+ },
+ "materials": {
+  "wood": {
+   "base_color": [
+    0.085,
+    0.04,
+    0.022,
+    1
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.12325,
+        0.057999999999999996,
+        0.0319
+       ],
+       "scale": 9,
+       "coverage": 0.45,
+       "contrast": 1.2,
+       "stretch": [
+        1,
+        1,
+        12
+       ],
+       "amount": 0.7
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.04675000000000001,
+        0.022000000000000002,
+        0.0121
+       ],
+       "scale": 220,
+       "coverage": 0.35,
+       "contrast": 2.2,
+       "stretch": [
+        1,
+        1,
+        45
+       ],
+       "seed": 4,
+       "roughness": 0.7,
+       "relief": -8e-05
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.038250000000000006,
+        0.018000000000000002,
+        0.009899999999999999
+       ],
+       "scale": 70,
+       "coverage": 0.12,
+       "contrast": 3,
+       "stretch": [
+        1,
+        1,
+        25
+       ],
+       "seed": 8,
+       "amount": 0.8
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.136,
+        0.064,
+        0.0352
+       ],
+       "radius": 0.003,
+       "breakup": 0.6,
+       "amount": 0.5,
+       "roughness": 0.35
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.025500000000000002,
+        0.012,
+        0.006599999999999999
+       ],
+       "radius": 0.004,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "fitting": {
+   "base_color": [
+    0.62,
+    0.6,
+    0.56,
+    1
+   ],
+   "roughness": 0.3,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.42,
+        0.33,
+        0.2
+       ],
+       "scale": 30,
+       "coverage": 0.3,
+       "contrast": 2,
+       "amount": 0.6,
+       "roughness": 0.4
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.12,
+        0.1,
+        0.07
+       ],
+       "radius": 0.004,
+       "roughness": 0.7
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.85,
+        0.84,
+        0.8
+       ],
+       "radius": 0.002,
+       "breakup": 0.3,
+       "roughness": 0.15
+      }
+     }
+    ]
+   }
+  },
+  "stone": {
+   "base_color": [
+    0.62,
+    0.68,
+    0.78,
+    1
+   ],
+   "roughness": 0.12,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.85,
+        0.88,
+        0.95
+       ],
+       "scale": 40,
+       "coverage": 0.4,
+       "contrast": 1.5,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 2048,
+  "max_size": 2048
+ },
+ "qa": {
+  "max_triangles": 16000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 2.8
+ }
+}

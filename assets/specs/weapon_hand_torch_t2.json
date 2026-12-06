@@ -1,0 +1,398 @@
+{
+ "spec_version": 1,
+ "id": "weapon_hand_torch_t2",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.1,
+       0.014280000000000001,
+       0.01344
+      ],
+      [
+       -0.092,
+       0.01972,
+       0.017920000000000002
+      ],
+      [
+       -0.07,
+       0.017,
+       0.016
+      ],
+      [
+       0.12999999999999998,
+       0.01632,
+       0.01536
+      ],
+      [
+       0.356,
+       0.017,
+       0.016
+      ],
+      [
+       0.36,
+       0.014960000000000001,
+       0.01408
+      ]
+     ],
+     "power": 2.2
+    },
+    "slot": "wood"
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.075,
+       0.01656,
+       0.01564
+      ],
+      [
+       -0.053000000000000005,
+       0.018,
+       0.017
+      ],
+      [
+       0.013000000000000001,
+       0.018,
+       0.017
+      ],
+      [
+       0.035,
+       0.01656,
+       0.01564
+      ]
+     ],
+     "power": 2.3
+    },
+    "slot": "grip"
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       0.24,
+       0.02,
+       0.02
+      ],
+      [
+       0.27,
+       0.038,
+       0.037
+      ],
+      [
+       0.33,
+       0.042,
+       0.041,
+       0.002
+      ],
+      [
+       0.39,
+       0.036,
+       0.035
+      ],
+      [
+       0.41,
+       0.022,
+       0.022
+      ],
+      [
+       0.415,
+       0.0,
+       0.0
+      ]
+     ],
+     "power": 2
+    },
+    "slot": "cloth"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.28
+     ],
+     "radius": 0.037,
+     "thickness": 0.004,
+     "axis": "z"
+    },
+    "slot": "cord"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.36
+     ],
+     "radius": 0.039,
+     "thickness": 0.004,
+     "axis": "z"
+    },
+    "slot": "cord"
+   }
+  ],
+  "marks": {
+   "grip": {
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   "tip": {
+    "at": [
+     0,
+     0,
+     0.415
+    ]
+   },
+   "sheath": {
+    "at": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "bevel": 0.0008,
+  "settle": false,
+  "detail": 1.5
+ },
+ "materials": {
+  "wood": {
+   "base_color": [
+    0.085,
+    0.04,
+    0.022,
+    1
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.12325,
+        0.057999999999999996,
+        0.0319
+       ],
+       "scale": 9,
+       "coverage": 0.45,
+       "contrast": 1.2,
+       "stretch": [
+        1,
+        1,
+        12
+       ],
+       "amount": 0.7
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.04675000000000001,
+        0.022000000000000002,
+        0.0121
+       ],
+       "scale": 220,
+       "coverage": 0.35,
+       "contrast": 2.2,
+       "stretch": [
+        1,
+        1,
+        45
+       ],
+       "seed": 4,
+       "roughness": 0.7,
+       "relief": -8e-05
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.038250000000000006,
+        0.018000000000000002,
+        0.009899999999999999
+       ],
+       "scale": 70,
+       "coverage": 0.12,
+       "contrast": 3,
+       "stretch": [
+        1,
+        1,
+        25
+       ],
+       "seed": 8,
+       "amount": 0.8
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.136,
+        0.064,
+        0.0352
+       ],
+       "radius": 0.003,
+       "breakup": 0.6,
+       "amount": 0.5,
+       "roughness": 0.35
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.025500000000000002,
+        0.012,
+        0.006599999999999999
+       ],
+       "radius": 0.004,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "grip": {
+   "base_color": [
+    0.09,
+    0.025,
+    0.018,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.0315,
+        0.008749999999999999,
+        0.006299999999999999
+       ],
+       "axis": "z",
+       "spacing": 0.0075,
+       "warp": 0.15,
+       "sharpness": 4,
+       "roughness": 0.85,
+       "relief": -0.0007
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.153,
+        0.0425,
+        0.030599999999999995
+       ],
+       "scale": 40,
+       "coverage": 0.35,
+       "contrast": 2,
+       "amount": 0.6,
+       "roughness": 0.55
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.198,
+        0.05500000000000001,
+        0.0396
+       ],
+       "radius": 0.002,
+       "breakup": 0.5,
+       "amount": 0.6,
+       "roughness": 0.45
+      }
+     }
+    ]
+   }
+  },
+  "cloth": {
+   "base_color": [
+    0.06,
+    0.045,
+    0.03,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.16,
+        0.12,
+        0.08
+       ],
+       "axis": "z",
+       "spacing": 0.01,
+       "warp": 0.5,
+       "sharpness": 3,
+       "relief": 0.0008
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.015,
+        0.012,
+        0.01
+       ],
+       "scale": 25,
+       "coverage": 0.45,
+       "contrast": 2,
+       "roughness": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "cord": {
+   "base_color": [
+    0.32,
+    0.3,
+    0.27,
+    1
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.192,
+        0.18,
+        0.162
+       ],
+       "axis": "z",
+       "spacing": 0.002,
+       "sharpness": 3,
+       "amount": 0.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 2048,
+  "max_size": 2048
+ },
+ "qa": {
+  "max_triangles": 16000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 2.8
+ }
+}

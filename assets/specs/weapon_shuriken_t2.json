@@ -1,0 +1,250 @@
+{
+ "spec_version": 1,
+ "id": "weapon_shuriken_t2",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "extrude": {
+     "outline": [
+      [
+       0.03889,
+       0.03889
+      ],
+      [
+       0.0,
+       0.016
+      ],
+      [
+       -0.03889,
+       0.03889
+      ],
+      [
+       -0.016,
+       0.0
+      ],
+      [
+       -0.03889,
+       -0.03889
+      ],
+      [
+       -0.0,
+       -0.016
+      ],
+      [
+       0.03889,
+       -0.03889
+      ],
+      [
+       0.016,
+       -0.0
+      ]
+     ],
+     "height": 0.003
+    },
+    "rotate": [
+     0,
+     90,
+     0
+    ],
+    "at": [
+     -0.0015,
+     0,
+     0.0
+    ],
+    "slot": "head"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.007,
+     "thickness": 0.003,
+     "axis": "x"
+    },
+    "slot": "fitting"
+   }
+  ],
+  "marks": {
+   "grip": {
+    "at": [
+     0,
+     0,
+     -0.04
+    ],
+    "thickness": 0.005,
+    "measure": false
+   },
+   "tip": {
+    "at": [
+     0,
+     0,
+     0.039
+    ]
+   },
+   "sheath": {
+    "at": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "bevel": 0.0008,
+  "settle": false,
+  "detail": 1.5
+ },
+ "materials": {
+  "head": {
+   "base_color": [
+    0.6,
+    0.62,
+    0.64,
+    1
+   ],
+   "roughness": 0.27,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.44,
+        0.56,
+        0.58
+       ],
+       "scale": 5,
+       "coverage": 0.55,
+       "contrast": 1.1,
+       "stretch": [
+        1,
+        1,
+        3
+       ],
+       "amount": 0.55,
+       "roughness": 0.15
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.72,
+        0.74,
+        0.75
+       ],
+       "axis": "y",
+       "spacing": 0.0016,
+       "warp": 0.4,
+       "sharpness": 8,
+       "amount": 0.3,
+       "roughness": 0.12
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.4,
+        0.42,
+        0.43
+       ],
+       "scale": 120,
+       "coverage": 0.25,
+       "contrast": 1.5,
+       "amount": 0.25,
+       "roughness": 0.25
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.85,
+        0.86,
+        0.87
+       ],
+       "radius": 0.004,
+       "breakup": 0.3,
+       "roughness": 0.2
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.04,
+        0.035,
+        0.03
+       ],
+       "radius": 0.005,
+       "amount": 0.8,
+       "roughness": 0.85
+      }
+     }
+    ]
+   }
+  },
+  "fitting": {
+   "base_color": [
+    0.62,
+    0.6,
+    0.56,
+    1
+   ],
+   "roughness": 0.3,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.42,
+        0.33,
+        0.2
+       ],
+       "scale": 30,
+       "coverage": 0.3,
+       "contrast": 2,
+       "amount": 0.6,
+       "roughness": 0.4
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.12,
+        0.1,
+        0.07
+       ],
+       "radius": 0.004,
+       "roughness": 0.7
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.85,
+        0.84,
+        0.8
+       ],
+       "radius": 0.002,
+       "breakup": 0.3,
+       "roughness": 0.15
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 2048,
+  "max_size": 2048
+ },
+ "qa": {
+  "max_triangles": 16000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 2.8
+ }
+}

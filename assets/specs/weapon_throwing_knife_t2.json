@@ -1,0 +1,329 @@
+{
+ "spec_version": 1,
+ "id": "weapon_throwing_knife_t2",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.04,
+       0.01196,
+       0.0092
+      ],
+      [
+       -0.024,
+       0.013,
+       0.01
+      ],
+      [
+       0.024,
+       0.013,
+       0.01
+      ],
+      [
+       0.04,
+       0.01196,
+       0.0092
+      ]
+     ],
+     "power": 2.3
+    },
+    "slot": "cord"
+   },
+   {
+    "blade": {
+     "stations": [
+      [
+       0.04,
+       0.016,
+       0.016,
+       0.005
+      ],
+      [
+       0.065,
+       0.01536,
+       0.01536,
+       0.0048
+      ],
+      [
+       0.12000000000000002,
+       0.016,
+       0.016,
+       0.0039000000000000003
+      ],
+      [
+       0.15300000000000002,
+       0.00992,
+       0.00992,
+       0.003
+      ],
+      [
+       0.18000000000000002,
+       0,
+       0,
+       0.0016
+      ]
+     ],
+     "grind": 0.8,
+     "edge": 0.0007,
+     "edge_slot": "edge",
+     "back": "edge"
+    },
+    "slot": "steel"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      -0.048
+     ],
+     "b": [
+      0,
+      0,
+      -0.04
+     ],
+     "radius": 0.009,
+     "radius_b": 0.011
+    },
+    "slot": "fitting"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      -0.058
+     ],
+     "radius": 0.01,
+     "thickness": 0.004,
+     "axis": "x"
+    },
+    "slot": "fitting"
+   }
+  ],
+  "marks": {
+   "grip": {
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   "tip": {
+    "at": [
+     0,
+     0,
+     0.18
+    ]
+   },
+   "sheath": {
+    "at": [
+     0,
+     0,
+     0.04
+    ]
+   }
+  },
+  "bevel": 0.0008,
+  "settle": false,
+  "detail": 1.5
+ },
+ "materials": {
+  "cord": {
+   "base_color": [
+    0.32,
+    0.3,
+    0.27,
+    1
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.192,
+        0.18,
+        0.162
+       ],
+       "axis": "z",
+       "spacing": 0.002,
+       "sharpness": 3,
+       "amount": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "steel": {
+   "base_color": [
+    0.6,
+    0.62,
+    0.64,
+    1
+   ],
+   "roughness": 0.27,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.44,
+        0.56,
+        0.58
+       ],
+       "scale": 5,
+       "coverage": 0.55,
+       "contrast": 1.1,
+       "stretch": [
+        1,
+        1,
+        3
+       ],
+       "amount": 0.55,
+       "roughness": 0.15
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.72,
+        0.74,
+        0.75
+       ],
+       "axis": "y",
+       "spacing": 0.0016,
+       "warp": 0.4,
+       "sharpness": 8,
+       "amount": 0.3,
+       "roughness": 0.12
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.4,
+        0.42,
+        0.43
+       ],
+       "scale": 120,
+       "coverage": 0.25,
+       "contrast": 1.5,
+       "amount": 0.25,
+       "roughness": 0.25
+      }
+     }
+    ]
+   }
+  },
+  "edge": {
+   "base_color": [
+    0.78,
+    0.79,
+    0.8,
+    1
+   ],
+   "roughness": 0.11,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.5459999999999999,
+        0.5529999999999999,
+        0.5599999999999999
+       ],
+       "axis": "y",
+       "spacing": 0.0012,
+       "warp": 1,
+       "sharpness": 6,
+       "amount": 0.4,
+       "roughness": 0.3
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.6240000000000001,
+        0.6320000000000001,
+        0.6400000000000001
+       ],
+       "scale": 40,
+       "coverage": 0.3,
+       "contrast": 1.5,
+       "amount": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "fitting": {
+   "base_color": [
+    0.62,
+    0.6,
+    0.56,
+    1
+   ],
+   "roughness": 0.3,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.42,
+        0.33,
+        0.2
+       ],
+       "scale": 30,
+       "coverage": 0.3,
+       "contrast": 2,
+       "amount": 0.6,
+       "roughness": 0.4
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.12,
+        0.1,
+        0.07
+       ],
+       "radius": 0.004,
+       "roughness": 0.7
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.85,
+        0.84,
+        0.8
+       ],
+       "radius": 0.002,
+       "breakup": 0.3,
+       "roughness": 0.15
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 2048,
+  "max_size": 2048
+ },
+ "qa": {
+  "max_triangles": 16000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 2.8
+ }
+}
