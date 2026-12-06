@@ -38,11 +38,12 @@ class _BlockBlender(importlib.abc.MetaPathFinder):
 
 sys.meta_path.insert(0, _BlockBlender())
 
+from suites import slow  # noqa: E402
+
 import assetkit  # noqa: E402
 from assetkit import Asset, Mesh, MeshBuilder, noise, shells  # noqa: E402
 from blender.lib.registry import KIT_GENERATORS, resolve_generator_module  # noqa: E402
 from blender.lib.spec import load_spec  # noqa: E402
-from suites import slow  # noqa: E402
 
 
 def _open_edges(vertices: list[tuple[float, float, float]], faces: list[list[int]] | tuple) -> int:
