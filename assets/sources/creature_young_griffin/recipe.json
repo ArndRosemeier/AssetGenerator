@@ -1,0 +1,26 @@
+{
+  "about": "Solvane's young crag griffin, from the concept sheet world_bible/art/creatures/c09_crag_griffin.jpg. Meta Muse drew modelling views from that figure (front, side, back), cropped by /mnt/project-files/tools/creatures/views.py into concept.jpg, concept_left.jpg and concept_back.jpg. Wings drawn spread out to the sides (front and back views as separate pictures, the side view with the wings edge-on) so they model as separate surfaces.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-06",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 499804
+  }
+}
