@@ -1,0 +1,25 @@
+{
+  "about": "Suncoast cliff harpy, Solvane's coastal harpies (world_bible/art/creatures/c06_coastal_harpy.jpg). For 3D the sheet's folded wings would fuse with the body, so Meta Muse drew two modelling views from that sheet with the wings spread straight out (a T-pose): concept.jpg (front) and concept_back.jpg. A side view came out wrong (wings pointing front and back) and is not sent.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-06",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 500000
+  }
+}
