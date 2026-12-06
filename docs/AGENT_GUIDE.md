@@ -377,7 +377,7 @@ and flags fused limbs, tearing skin and sinking feet. See "Rigging and animating
 4. Build with `assetkit.MeshBuilder` and `assetkit.shells`. Interpenetrate boxes; avoid
    coplanar exterior faces. No `bpy`, `bmesh` or `mathutils` (use `assetkit.noise`).
 5. Finish with the steps `Bevel` → `ShadeFlat` → `Unwrap` so QA measures the shipped mesh.
-6. Run `python -m unittest discover tests` (no Blender needed), then add a sample spec under
+6. Run `python tools/test.py` (no Blender needed; `--slow` builds every kit spec), then add a sample spec under
    `assets/specs/` and run `generate` until report + previews both look right.
 
 A generator that must use `bpy` returns `list[bpy.types.Object]` as before; anything that

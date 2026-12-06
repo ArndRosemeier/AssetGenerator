@@ -38,6 +38,8 @@ class _BlockBlender(importlib.abc.MetaPathFinder):
 
 sys.meta_path.insert(0, _BlockBlender())
 
+from suites import slow  # noqa: E402
+
 import assetkit  # noqa: E402
 from assetkit import Asset, Mesh, MeshBuilder, noise, shells  # noqa: E402
 from blender.lib.registry import KIT_GENERATORS, resolve_generator_module  # noqa: E402
@@ -163,15 +165,39 @@ class MeshBuilderTests(unittest.TestCase):
         self.assertAlmostEqual(z0, 0.0)
 
 
+# Generators whose specs take long to build (seconds each, and there are more every week).
+# The fast suite builds one sample of each; the slow suite builds them all.
+SAMPLED = {"organic.sculpt": "sculpt_boulder_mossy", "mesh.source": "creature_cellar_ooze"}
+
+
+def _kit_specs(every: bool) -> list:
+    paths = [
+        path
+        for path in sorted((REPO_ROOT / "assets" / "specs").glob("*.json"))
+        if _generator(path) in KIT_GENERATORS and (_HAS_NUMPY or _generator(path) not in NEEDS_NUMPY)
+    ]
+    if not every:
+        # One sample per slow generator: the named one, or its first spec if that is gone.
+        keep = []
+        for generator, sample in SAMPLED.items():
+            mine = [p for p in paths if _generator(p) == generator]
+            keep += [p for p in mine if p.stem == sample][:1] or mine[:1]
+        paths = [p for p in paths if _generator(p) not in SAMPLED or p in keep]
+    return [load_spec(path) for path in paths]
+
+
 class KitGeneratorTests(unittest.TestCase):
     """Every spec of every kit generator builds without Blender into closed, outward shells."""
 
+    def test_kit_specs_build_without_blender(self) -> None:
+        """Fast suite: every spec of the quick generators, one sample of the slow ones."""
+        self._build(_kit_specs(every=False))
+
+    @slow
     def test_every_kit_spec_builds_without_blender(self) -> None:
-        specs = [
-            load_spec(path)
-            for path in sorted((REPO_ROOT / "assets" / "specs").glob("*.json"))
-            if _generator(path) in KIT_GENERATORS and (_HAS_NUMPY or _generator(path) not in NEEDS_NUMPY)
-        ]
+        self._build(_kit_specs(every=True))
+
+    def _build(self, specs: list) -> None:
         self.assertTrue(specs, "no spec uses a kit generator")
         for spec in specs:
             with self.subTest(spec=spec.asset_id):

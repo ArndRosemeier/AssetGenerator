@@ -16,4 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      # CI test budget: 2 minutes. A slow test goes to its own script, run by hand.
+      - name: Tests (2 minute budget)
+        timeout-minutes: 2
+        run: npm test

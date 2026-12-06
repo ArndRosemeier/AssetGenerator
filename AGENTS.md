@@ -18,7 +18,7 @@ animation, materials, the inspection sheet).
    together (tiles): `look kit:<name>` measures every joint.
 3. `python tools/ag.py generate <id>`: build in Blender, QA gates, export, previews. Exit 0 is
    green. Blender as a Python module: set `BLENDER_PYTHON` (see README).
-4. `python -m unittest discover tests` must pass. Commit specs and code, never `assets/out/`.
+4. `python tools/test.py` (the fast suite) must pass. Commit specs and code, never `assets/out/`.
 
 ## What exists, and where to start
 
@@ -37,6 +37,18 @@ animation, materials, the inspection sheet).
 | Walls, floors, fences: tiles that fit together | `prop.assembly` with `settle: false`, patterns with a `period` (`bricks`), and a kit `assets/kits/<name>.json` | "Tiles that fit together", "Kits", `tile_brick_wall.json`, `brick_wall_run.json` |
 | A verdict on how good it looks, from an agent that did not build it | a brief `assets/reviews/<id>.json` with a reference image (OpenRouter skill), then `ag.py review <id>` and two fresh subagents; `--snapshot`/`--against` for a blind before/after | [`docs/REVIEW.md`](docs/REVIEW.md), `assets/reviews/prop_crypt_lantern.json` |
 | Fewer triangles where nobody looks | `ag.py cull <id>` measures the faces no view shows, with a proof picture (opt-in, changes nothing) | "Faces nobody can see" in [`docs/REVIEW.md`](docs/REVIEW.md) |
+
+## Tests and the CI budget
+
+- **CI test budget: 2 minutes.** The tests CI runs on every push finish within 2 minutes per
+  job (the time the tests run; installing doesn't count). `python tools/test.py` is the fast
+  suite and fails past it; `npm test` (packages) has a 2 minute step timeout. Never raise the
+  budget to fit a test: make it faster or move it to the slow suite.
+- **Slow suite:** mark a slow test, or one that grows with the number of assets, `@slow`
+  (`tests/suites.py`); `python tools/test.py --slow` runs everything. On GitHub the `slow`
+  workflow runs it and the Blender version matrix, only by hand ("Run workflow") or on a push
+  that changes what they guard (`blender/`, `assetkit/`). Run it yourself when you change a
+  generator or the backend.
 
 ## Rules
 

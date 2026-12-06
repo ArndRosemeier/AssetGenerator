@@ -56,7 +56,9 @@ python tools/backend_matrix.py --blender <blender-4.5> --blender <blender-5.2> p
 ```
 
 Supported range: `SUPPORTED_MIN` to below `SUPPORTED_BELOW` in `compat.py` (now 4.5 to 5.x).
-CI (`.github/workflows/assetkit.yml`) runs the kit tests and the matrix on 4.5 LTS and 5.2.
+CI (`.github/workflows/assetkit.yml`) runs the fast kit tests on every push; the matrix on 4.5 LTS
+and 5.2 is in the slow suite (`.github/workflows/slow.yml`: by hand, or when `blender/` or
+`assetkit/` change).
 
 ## API (version 1)
 
@@ -692,7 +694,7 @@ volume; one inverted shell hid in the positive total). The kit tests now hold ev
 3. Return an `Asset`. Finish with the steps the old `apply_bevel -> shade_flat -> unwrap`
    chain did, in the same order.
 4. Register it in `blender/lib/registry.py` and add its name to `KIT_GENERATORS`.
-5. `python -m unittest discover tests`, then `python tools/ag.py generate <id>` and look at the
+5. `python tools/test.py --slow` (every kit spec), then `python tools/ag.py generate <id>` and look at the
    previews, as for any asset.
 
 Reference: `blender/generators/hard_surface_crate.py` (boxes and a bevel) and
