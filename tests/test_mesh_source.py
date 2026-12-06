@@ -94,6 +94,36 @@ class MeshSourceTests(unittest.TestCase):
         self.assertGreater(kept, 0.9 * whole)
         self.assertEqual(len(cut.parts[0].mesh.vertices), len(self.asset.parts[0].mesh.vertices))
 
+    def test_apart_pairs_take_their_mirror_image(self) -> None:
+        """A `.L` pair also cuts its `.R` twin; a pair across the middle (the two thighs of
+        fused trousers) is its own mirror image and stays one pair."""
+        generator = importlib.import_module("blender.generators.mesh_source")
+        rig = self.asset
+        pairs = generator._apart_pairs([["feeler_upper.L", "body"], ["feeler_upper.L", "feeler_upper.R"]], rig)
+        self.assertIn(frozenset(["feeler_upper.R", "body"]), pairs)
+        self.assertIn(frozenset(["feeler_upper.L", "feeler_upper.R"]), pairs)
+        self.assertTrue(all(len(p) == 2 for p in pairs))
+        self.assertEqual(len(pairs), 3)
+
+    def test_drop_removes_a_stray_piece(self) -> None:
+        """`drop` takes out the triangles inside a box, and the vertices only they used."""
+        from dataclasses import replace
+
+        from blender.lib.spec import SpecError
+
+        generator = importlib.import_module("blender.generators.mesh_source")
+        whole = self.asset.parts[0].mesh
+        (x0, y0, z0), (x1, y1, z1) = whole.bounds()
+        box = [[x0 - 1, y0 - 1, z1 - 0.1 * (z1 - z0)], [x1 + 1, y1 + 1, z1 + 1]]  # the top tenth
+        cut = generator.build(replace(self.spec, params=dict(self.spec.params, drop=[box]))).parts[0].mesh
+        self.assertLess(len(cut.faces), len(whole.faces))
+        self.assertLess(len(cut.vertices), len(whole.vertices))
+        self.assertLess(cut.bounds()[1][2], z1)
+        self.assertEqual(len(cut.uvs), len(cut.vertices))
+        self.assertLess(max(max(f) for f in cut.faces), len(cut.vertices))
+        with self.assertRaisesRegex(SpecError, "no triangle"):
+            generator.build(replace(self.spec, params=dict(self.spec.params, drop=[[[5, 5, 5], [6, 6, 6]]])))
+
     def test_apart_names_real_bones(self) -> None:
         from dataclasses import replace
 

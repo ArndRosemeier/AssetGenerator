@@ -467,6 +467,18 @@ What a generated model brings with it:
   three wing bones a side, wings half folded on the ground and beating in Fly. The oozes
   (`creature_cellar_ooze`, `_cistern_ooze`, `creature_vat_slime`) are three stacked bones that
   wobble, surge, rear and slump; `creature_briar_spriggan` is the biped rig without a tail.
+- Spectres hover: `creature_spectral_wraith`, `_blood_wraith`, `creature_pale_crown_banshee` and
+  `creature_highland_spirit` have a biped's upper body over a robe carried by a two-bone chain
+  down the middle (`skirt1`, `skirt2`) whose ripple is the cloth; thin legs inside go with it.
+  Clips: Idle (a bob above the ground), Walk (a drift, robe trailing), Attack (both claws),
+  Death (onto the face). Rags hanging from a forearm need their own part on it (`sleeve`), or
+  they stay with the body and tear when the arm lifts. `creature_slate_gargoyle` is the biped
+  with harpy-style wing bones added. `creature_blight_cinder_crust` and `_twisted` are human
+  bipeds; fused baggy trousers want `["thigh.L", "thigh.R"]` in `apart` (a pair across the
+  middle is its own mirror image). `creature_blight_ash_spire` stands rooted in its crystals:
+  a still `root` bone carries the base, the body above it sways, rakes and slumps.
+- A stray piece the model added (`creature_blight_twisted`'s hatchet floating beside the hand)
+  goes with `drop`: boxes whose triangles are cut away.
 - One model, one material: the reduction joins the meshes, and `mesh.source` reads one primitive.
 - No `lods` yet: the source has one size. Reduce again (`--reduce`, a smaller `max_triangles`)
   for a lighter asset.

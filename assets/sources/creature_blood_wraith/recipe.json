@@ -1,0 +1,26 @@
+{
+  "about": "Solvane's blood-wraith, from the concept sheet world_bible/art/creatures/c11_duskhollow_spectres.jpg. Meta Muse drew modelling views from that figure (front, side, back), cropped by /mnt/project-files/tools/creatures/views.py into the concept pictures. Spectres are drawn solid and opaque for modelling; translucency belongs to the material in the engine. fal's content checker refused the first, blood-red drawing (\"violence\"), so the views were drawn again with plum-brown cloth and no stains; the spec's base_color brings back the wine-red.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-06",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 500000
+  }
+}
