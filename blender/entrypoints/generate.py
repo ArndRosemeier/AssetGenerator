@@ -14,6 +14,8 @@ from assetview import from_glb, look
 from assetview.cli import look_rig
 from blender.backend import build, rig_deviation
 from blender.lib.export import clip_checks, export_glb, import_glb, roundtrip_checks
+from blender.lib.glb import add_nodes
+from blender.lib.glb import marks as glb_marks
 from blender.lib.qa import collect_stats, run_checks
 from blender.lib.registry import resolve_generator_module
 from blender.lib.report import Report, check, failed_checks
@@ -43,6 +45,25 @@ def handle(payload: Mapping[str, object]) -> Report:
 
     rigged = any(obj.type == "ARMATURE" for obj in objects)
     glb_path = export_glb(objects, out_dir / spec.glb_name, getattr(module, "IMAGE_FORMAT", "AUTO"))
+
+    if kit_asset is not None and kit_asset.marks:
+        add_nodes(glb_path, [m.gltf_node() for m in kit_asset.marks])
+        shipped = glb_marks(glb_path)
+        missing = [m.name for m in kit_asset.marks if m.name not in shipped]
+        held = ", ".join(
+            f"{m.name} {m.extras['thickness'] * 1000:.1f} mm"
+            for m in kit_asset.marks
+            if "thickness" in m.extras
+        )
+        checks.append(
+            check(
+                "marks",
+                not missing,
+                f"{len(shipped)} mark(s) in the .glb"
+                + (f" ({held})" if held else "")
+                + (f"; missing {missing}" if missing else ""),
+            )
+        )
 
     reimported = import_glb(glb_path)
     roundtrip_stats = collect_stats(reimported)

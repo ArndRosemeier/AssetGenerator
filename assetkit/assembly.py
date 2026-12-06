@@ -24,6 +24,20 @@ Shapes (metres; Z up; front is -Y):
               blades, brackets
     sheet     {"size": [w, h], "thickness": t?, "divisions": [nx, nz]?}  a thin panel facing -Y,
               divided so it can bend: cloth, banners, sails
+    loft      {"sections": [[z, half_y, half_x, y?, x?], ...], "power": p?}  rounded sections
+              stacked up Z (superellipses: power 2 an ellipse, 4 or more a rounded box; a half
+              size of 0 closes to a point): grips, pommels, axe heads, stocks, guards
+    blade     {"stations": [[z, front, back, thick, y?], ...], "edge": e?, "back": "edge" | "spine",
+               "grind": g?, "round": bool?, "fuller": {"from", "to", "width", "depth", "at"?}?}
+              a blade up Z, sharp toward the front (-Y): at each station it reaches `front`
+              metres to the front edge and `back` to the back edge (or spine), `thick` through
+              its middle, shifted by `y` (a curve); it narrows to `edge` metres at a sharp edge
+              over the outer `grind` share of each half (1: a diamond; 0.3: flat with ground
+              edges), rounded (`round`, a lens) or straight; a `fuller` is a groove down both
+              flats; a station with front + back 0 is a point; `edge_slot` gives the ground edges
+              their own material (a polished bevel); `curl` bends it across its width round a
+              line that far off toward +X (a shield's dished board). Swords, daggers, axe bits,
+              spears, shield boards
 
 Every piece also takes:
 
@@ -47,7 +61,7 @@ a piece from the spec's `parts`. Standard library only.
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 
 from assetkit.shells import Shell, Vec, lathe, ring, triangulate
 
@@ -60,7 +74,8 @@ class AssemblyError(ValueError):
 
 
 Binding = str | tuple[str, ...] | None  # one bone (rigid), a chain (blended), or none
-Piece = tuple[Shell, str, bool, Binding]  # a closed shell, its slot, whether to bevel it, its bones
+# A closed shell, its slot (or one per face), whether to bevel it, its bones.
+Piece = tuple[Shell, str | tuple[str, ...], bool, Binding]
 
 
 def build_pieces(
@@ -79,7 +94,20 @@ def build_pieces(
     return out
 
 
-_SHAPES = ("box", "cylinder", "sphere", "torus", "lathe", "tube", "extrude", "sheet", "group", "ref")
+_SHAPES = (
+    "box",
+    "cylinder",
+    "sphere",
+    "torus",
+    "lathe",
+    "tube",
+    "extrude",
+    "sheet",
+    "loft",
+    "blade",
+    "group",
+    "ref",
+)
 _COMMON = ("slot", "scale", "rotate", "at", "repeat", "mirror", "segments", "bevel", "bone", "bones")
 
 
@@ -149,11 +177,19 @@ def _piece(
         body = node[kind]
         if not isinstance(body, dict):
             raise AssemblyError(f"{here}: expected an object")
-        shape = _transform(_shape(kind, body, here, segments, opts), node, path)
+        made = _shape(kind, body, here, segments, opts)
+        tags = made[2] if len(made) == 3 else None  # type: ignore[misc]
+        shape = _transform((made[0], made[1]), node, path)
         if bevel is None:
             lower = [min(v[k] for v in shape[0]) for k in range(3)]
             upper = [max(v[k] for v in shape[0]) for k in range(3)]
             bevel = min(u - lo for lo, u in zip(lower, upper, strict=True)) >= BEVEL_ROOM * opts[1]
+        if tags is not None:  # per-face slots (a blade's ground edges)
+            edge_slot = body["edge_slot"]
+            if not isinstance(edge_slot, str) or not edge_slot:
+                raise AssemblyError(f"{here}.edge_slot: expected a material slot name")
+            faces_slots = tuple(edge_slot if t else slot for t in tags)
+            return _arrange([(shape, faces_slots, bevel, binding)], node, path)
         return _arrange([(shape, slot, bevel, binding)], node, path)
 
     shells = [(_transform(shell, node, path), s, b, w) for shell, s, b, w in shells]
@@ -309,6 +345,13 @@ def _shape(kind: str, f: dict, path: str, segments: int | None, opts: tuple[floa
             nx = max(2, min(64, round(size[0] / 0.06 * detail)))
             nz = max(2, min(64, round(size[1] / 0.06 * detail)))
         return _sheet(float(size[0]), float(size[1]), t, nx, nz)
+    if kind == "loft":
+        _only(f, ("sections", "power"), path)
+        return _loft(f, path, sides)
+    if kind == "blade":
+        keys = ("stations", "edge", "back", "grind", "round", "fuller", "samples", "edge_slot", "curl")
+        _only(f, keys, path)
+        return _blade(f, path)
     if kind == "extrude":
         _only(f, ("outline", "height"), path)
         raw = f.get("outline")
@@ -318,6 +361,196 @@ def _shape(kind: str, f: dict, path: str, segments: int | None, opts: tuple[floa
         h = _num(f, "height", path, positive=True)
         return _extrude(outline, h)
     raise AssertionError(kind)
+
+
+def _stack(rings: list[list[Vec]], path: str, where: list[int] | None = None) -> Shell:
+    """A closed shell through rings of equal size stacked in order; a ring whose points all
+    coincide becomes a pole (a point), an open end gets a fan to its centre. `where`, if given,
+    receives for every face the ring position it starts at."""
+    n = len(rings[0])
+    verts: list[Vec] = []
+    index: list[list[int]] = []
+    for ring_ in rings:
+        if max(_dist(p, ring_[0]) for p in ring_) < 1e-7:
+            verts.append(ring_[0])
+            index.append([len(verts) - 1] * n)
+        else:
+            index.append(list(range(len(verts), len(verts) + n)))
+            verts.extend(ring_)
+    faces: list[list[int]] = []
+    for lo, hi in zip(index, index[1:], strict=False):
+        for k in range(n):
+            k1 = (k + 1) % n
+            face: list[int] = []
+            for v in (lo[k], lo[k1], hi[k1], hi[k]):
+                if v not in face:
+                    face.append(v)
+            if len(face) >= 3:
+                faces.append(face)
+                if where is not None:
+                    where.append(k)
+    for end, flip in ((index[0], True), (index[-1], False)):
+        if len(set(end)) == 1:
+            continue
+        c = tuple(sum(verts[i][a] for i in end) / n for a in range(3))
+        verts.append(c)  # type: ignore[arg-type]
+        ci = len(verts) - 1
+        for k in range(n):
+            tri = [end[k], end[(k + 1) % n], ci]
+            faces.append(tri[::-1] if flip else tri)
+            if where is not None:
+                where.append(-1)  # a cap
+    if not faces:
+        raise AssemblyError(f"{path}: encloses no volume")
+    return _outward(verts, faces)
+
+
+def _loft(f: dict, path: str, sides: Callable[..., int]) -> Shell:
+    raw = f.get("sections")
+    if not isinstance(raw, list) or len(raw) < 2:
+        raise AssemblyError(f"{path}.sections: expected [[z, half_y, half_x, y?, x?], ...], two or more")
+    secs = []
+    for i, r in enumerate(raw):
+        if not (isinstance(r, list) and 3 <= len(r) <= 5 and all(_is_number(v) for v in r)):
+            raise AssemblyError(f"{path}.sections[{i}]: expected [z, half_y, half_x, y?, x?]")
+        if r[1] < 0 or r[2] < 0:
+            raise AssemblyError(f"{path}.sections[{i}]: half sizes must not be negative")
+        secs.append([float(v) for v in r] + [0.0] * (5 - len(r)))
+    if any(b[0] <= a[0] for a, b in zip(secs, secs[1:], strict=False)):
+        raise AssemblyError(f"{path}.sections: z must rise from section to section")
+    for i in range(1, len(secs) - 1):
+        if secs[i][1] == 0 or secs[i][2] == 0:
+            raise AssemblyError(f"{path}.sections[{i}]: only the first and last may close to a point")
+    power = float(f.get("power", 2.0))
+    if not 1.0 <= power <= 20.0:
+        raise AssemblyError(f"{path}.power: expected 1..20")
+    n = sides(max(max(s[1], s[2]) for s in secs), low=12)
+    rings = []
+    for z, hy, hx, oy, ox in secs:
+        ring_ = []
+        for k in range(n):
+            a = math.tau * k / n
+            c, s_ = math.cos(a), math.sin(a)
+            x = math.copysign(abs(c) ** (2 / power), c) * hx
+            y = math.copysign(abs(s_) ** (2 / power), s_) * hy
+            ring_.append((x + ox, y + oy, z))
+        rings.append(ring_)
+    return _stack(rings, path)
+
+
+def _blade(f: dict, path: str) -> Shell:
+    raw = f.get("stations")
+    if not isinstance(raw, list) or len(raw) < 2:
+        raise AssemblyError(f"{path}.stations: expected [[z, front, back, thick, y?], ...], two or more")
+    sts = []
+    for i, r in enumerate(raw):
+        if not (isinstance(r, list) and 4 <= len(r) <= 5 and all(_is_number(v) for v in r)):
+            raise AssemblyError(f"{path}.stations[{i}]: expected [z, front, back, thick, y?]")
+        if min(r[1], r[2], r[3]) < 0:
+            raise AssemblyError(f"{path}.stations[{i}]: front, back and thick must not be negative")
+        sts.append([float(v) for v in r] + [0.0] * (5 - len(r)))
+    edge = _num(f, "edge", path, positive=True) if "edge" in f else 0.0008
+    back = f.get("back", "edge")
+    if back not in ("edge", "spine"):
+        raise AssemblyError(f"{path}.back: expected 'edge' (double-edged) or 'spine'")
+    grind = float(f.get("grind", 1.0))
+    if not 0.05 <= grind <= 1.0:
+        raise AssemblyError(f"{path}.grind: expected 0.05..1")
+    lens = f.get("round", False)
+    if not isinstance(lens, bool):
+        raise AssemblyError(f"{path}.round: expected true or false")
+    fuller = f.get("fuller")
+    if fuller is not None:
+        if not isinstance(fuller, dict) or not {"from", "to", "width", "depth"} <= set(fuller):
+            raise AssemblyError(f"{path}.fuller: expected from, to, width, depth (and at)")
+        unknown = sorted(set(fuller) - {"from", "to", "width", "depth", "at"})
+        if unknown:
+            raise AssemblyError(f"{path}.fuller: unknown key(s) {unknown}")
+    curl = float(f.get("curl", 0.0))  # bends the section about a line up Z, this far off (metres)
+    samples = int(f.get("samples", 14))
+    if not 4 <= samples <= 40:
+        raise AssemblyError(f"{path}.samples: expected 4..40")
+    for i in range(1, len(sts) - 1):
+        if sts[i][1] + sts[i][2] < 1e-6:
+            raise AssemblyError(f"{path}.stations[{i}]: only the first and last may close to a point")
+    # Across the blade: fractions from the front edge (-1) through the middle (0) to the back (+1),
+    # closer together toward the edges where the grind turns.
+    fr = [-math.cos(math.pi * k / samples) for k in range(samples + 1)]
+    for g in (grind, -grind):
+        if all(abs(g - v) > 1e-3 for v in fr) and abs(g) < 1:
+            fr.append(1 - g if g > 0 else -(1 - abs(g)))
+    fr = sorted(set(round(v, 6) for v in fr))
+    # Stations every 2 cm or closer (and where a fuller starts and stops), so the grind and the
+    # fuller follow the outline; the outline between given stations is straight.
+    marks = [float(fuller["from"]), float(fuller["to"])] if fuller is not None else []
+    dense = [sts[0]]
+    for a, b in zip(sts, sts[1:], strict=False):
+        steps = max(1, math.ceil((b[0] - a[0]) / 0.02))
+        cuts = {a[0] + (b[0] - a[0]) * k / steps for k in range(1, steps)}
+        cuts |= {m for m in marks if a[0] + 1e-6 < m < b[0] - 1e-6}
+        cuts = sorted(cuts)
+        for z in cuts:
+            t = (z - a[0]) / (b[0] - a[0])
+            dense.append([z] + [a[k] + (b[k] - a[k]) * t for k in range(1, 5)])
+        dense.append(b)
+    sts = dense
+
+    def half_thick(u: float, front: float, back_: float, thick: float, z: float) -> float:
+        w = front if u < 0 else back_
+        if w < 1e-9:
+            return edge / 2
+        t = abs(u) / w  # 0 in the middle, 1 at the edge
+        if u > 0 and back == "spine":
+            ht = thick / 2 * (1 - 0.25 * max(0.0, (t - 0.85) / 0.15))  # a slightly eased spine
+        else:
+            g0 = 1 - grind
+            if t <= g0:
+                ht = thick / 2
+            else:
+                s = (t - g0) / grind
+                fall = 1 - (1 - s) ** 2 if lens else s
+                ht = thick / 2 + (edge / 2 - thick / 2) * fall
+        if fuller is not None:
+            z0, z1 = float(fuller["from"]), float(fuller["to"])
+            fw, depth = float(fuller["width"]) / 2, float(fuller["depth"])
+            centre = float(fuller.get("at", 0.0))
+            if z0 < z < z1:
+                ramp = min(1.0, (z - z0) / max(fw, 1e-6), (z1 - z) / max(2 * fw, 1e-6))
+                d = abs(u - centre)
+                if d < fw:
+                    ht -= depth * ramp * 0.5 * (1 + math.cos(math.pi * d / fw))
+        return max(edge / 2 * 0.6, ht)
+
+    rings = []
+    for z, front, back_, thick, oy in sts:
+        if front + back_ < 1e-6:
+            rings.append([(0.0, oy, z)] * (2 * len(fr)))
+            continue
+        side_a, side_b = [], []
+        for v in fr:
+            u = v * (front if v < 0 else back_)
+            h = half_thick(u, front, back_, thick, z)
+            bend = u * u / (2 * curl) if curl else 0.0
+            side_a.append((h + bend, u + oy, z))
+            side_b.append((-h + bend, u + oy, z))
+        rings.append(side_a + side_b[::-1])
+    where: list[int] = []
+    shell = _stack(rings, path, where)
+    if "edge_slot" not in f:
+        return shell
+    # The ground edges (where the blade narrows to its edge) as their own material: a polished
+    # bevel against the forged flat. Ring positions run the front edge to the back on one face,
+    # then back again on the other.
+    m = len(fr)
+    cut = 1 - grind - 1e-6
+
+    def ground(k: int) -> bool:
+        v = fr[k] if k < m else fr[2 * m - 1 - k]
+        return v <= -cut or (back == "edge" and v >= cut)
+
+    n = 2 * m
+    tags = tuple(k >= 0 and ground(k) and ground((k + 1) % n) for k in where)
+    return shell[0], shell[1], tags  # type: ignore[return-value]
 
 
 def _box(lower: Vec, upper: Vec) -> Shell:

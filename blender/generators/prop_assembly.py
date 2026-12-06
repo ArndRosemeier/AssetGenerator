@@ -21,6 +21,17 @@ the footprint on the origin and stands the prop on z = 0.
 Material slots are the spec's materials, each used by some piece. Patterns on them are written
 in the pieces' coordinates.
 
+`marks` name frames a game attaches things to, written into the .glb as empty nodes
+(assetkit/marks.py): a weapon's `grip`, `grip2`, `sheath`, `tip`, a bow's `nock`, a shield's
+`strap`. Build a held item with its grip at the origin, the handle up Z and the edge to the
+front (-Y), and `"settle": false`; a grip's `thickness` is measured from the mesh when left out.
+
+    "marks": {"grip": {"at": [0, 0, 0]}, "tip": {"at": [0, 0, 0.71]}}
+
+`separate` lists material slots whose pieces become their own mesh node, named after the slot,
+so a game can hide or replace them: a bow's `string`, drawn live from `tip` to `tip2` through
+the hand. Needs `"settle": false` and no `rig`.
+
 A `rig` makes it move: a drum and its crank, a lid, a wheel, a banner.
 
     "rig": {
@@ -43,13 +54,15 @@ from collections.abc import Sequence
 
 from assetkit import Asset, Bevel, MeshBuilder, Part, ShadeSmooth, Unwrap
 from assetkit.assembly import AssemblyError, bevelled_triangles, build_pieces
+from assetkit.marks import HELD, Mark, MarkError, handle_width, parse_marks
+from assetkit.mesh import Mesh
 from assetkit.motion import MotionError, build_clips
 from assetkit.rig import Bone, Skeleton, Skin, Vec, add, dot, length, scale, sub
 from blender.lib.spec import AssetSpec, SpecError, as_bool, as_float, as_mapping, reject_unknown, require_key
 
 MATERIAL_SLOTS: tuple[str, ...] = ()  # from the spec: every slot a piece uses
 
-_KEYS = ("pieces", "parts", "bevel", "sharp_angle", "detail", "settle", "rig")
+_KEYS = ("pieces", "parts", "bevel", "sharp_angle", "detail", "settle", "rig", "marks", "separate")
 
 
 def build(spec: AssetSpec) -> Asset:
@@ -74,7 +87,9 @@ def assemble(spec: AssetSpec, pieces: list, raw: dict) -> Asset:
     """The asset from its pieces (closed shells with their slots, bevel marks and bones) and the
     params that finish it (`bevel`, `sharp_angle`, `settle`, `rig`): shared with prop.boat."""
     bevel = as_float(raw.get("bevel", 0.0), "params.bevel")
-    used = list(dict.fromkeys(slot for _, slot, _, _ in pieces))
+    used = list(
+        dict.fromkeys(s for _, slot, _, _ in pieces for s in ((slot,) if isinstance(slot, str) else slot))
+    )
     unknown = [s for s in used if s not in spec.materials]
     if unknown:
         raise SpecError(
@@ -84,14 +99,31 @@ def assemble(spec: AssetSpec, pieces: list, raw: dict) -> Asset:
     if unused:
         raise SpecError(f"materials: {unused} are used by no piece")
 
-    builder = MeshBuilder(used)
+    separate = _separate(raw, pieces, used)
+    builders = {name: MeshBuilder([name]) for name in separate}
+    builder = MeshBuilder([s for s in used if s not in separate])
     marks: list[float] = []
+    apart_marks: dict[str, list[float]] = {name: [] for name in separate}
     for shell, slot, bevelled, _ in pieces:
-        builder.add(shell, slot)
-        marks += [1.0 if bevelled else 0.0] * len(shell[0])
+        if isinstance(slot, str) and slot in separate:
+            builders[slot].add(shell, slot)
+            apart_marks[slot] += [1.0 if bevelled else 0.0] * len(shell[0])
+        elif isinstance(slot, str):
+            builder.add(shell, slot)
+            marks += [1.0 if bevelled else 0.0] * len(shell[0])
+        else:
+            builder.add_painted(shell[0], shell[1], slot)
+            marks += [1.0 if bevelled else 0.0] * len(shell[0])
     builder.set_point_attribute("bevel", marks)
     mesh = builder.build()
-    expected = mesh.triangle_count() + (bevelled_triangles(mesh, marks) if bevel > 0 else 0)
+    apart = []
+    for name, b in builders.items():
+        b.set_point_attribute("bevel", apart_marks[name])
+        apart.append((name, b.build(), apart_marks[name]))
+    expected = sum(
+        m.triangle_count() + (bevelled_triangles(m, k) if bevel > 0 else 0)
+        for m, k in ((mesh, marks), *((m, k) for _, m, k in apart))
+    )
     if expected > spec.qa.max_triangles:
         raise SpecError(
             f"params.pieces: about {expected} triangles after the bevel ({mesh.triangle_count()} before), "
@@ -108,14 +140,70 @@ def assemble(spec: AssetSpec, pieces: list, raw: dict) -> Asset:
         ShadeSmooth(sharp_angle_deg=as_float(raw.get("sharp_angle", 35.0), "params.sharp_angle")),
         Unwrap(),
     )
+    marks = _marks(raw, mesh, offset)
     if "rig" not in raw:
-        return Asset((Part(spec.asset_id, mesh, spec.materials, finish, pattern_origin=offset),))
+        own = {k: v for k, v in spec.materials.items() if k not in separate}
+        main = Part(spec.asset_id, mesh, own, finish, pattern_origin=offset)
+        extra = tuple(Part(name, m, {name: spec.materials[name]}, finish) for name, m, _ in apart)
+        return Asset((main, *extra), marks=marks)
     try:
         skeleton, skin, clips = _rig(raw["rig"], pieces, mesh.vertices, offset, "params.rig")
     except (MotionError, ValueError) as exc:
         raise SpecError(str(exc)) from exc
     part = Part(spec.asset_id, mesh, spec.materials, finish, skin=skin, pattern_origin=offset)
-    return Asset((part,), skeleton=skeleton, clips=tuple(clips))
+    return Asset((part,), skeleton=skeleton, clips=tuple(clips), marks=marks)
+
+
+def _separate(raw: dict, pieces: list, used: list) -> list[str]:
+    """The slots whose pieces become their own mesh node (`separate`)."""
+    names = raw.get("separate", [])
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        raise SpecError("params.separate: expected a list of material slot names")
+    if not names:
+        return []
+    if as_bool(raw.get("settle", True), "params.settle") or "rig" in raw:
+        raise SpecError('params.separate: needs "settle": false and no rig')
+    for name in names:
+        if name not in used:
+            raise SpecError(f"params.separate: slot '{name}' is used by no piece")
+        if any(not isinstance(slot, str) and name in slot for _, slot, _, _ in pieces):
+            raise SpecError(f"params.separate: slot '{name}' is painted on part of a piece (an edge_slot)")
+    if len(set(names)) != len(names) or len(names) == len(used):
+        raise SpecError("params.separate: repeats a slot, or leaves nothing in the main mesh")
+    return names
+
+
+def _marks(raw: dict, mesh: Mesh, offset: Vec) -> tuple[Mark, ...]:
+    """The spec's marks, moved with the mesh when it settles; a held grip without a `thickness`
+    gets the handle's measured width, and one that names a thickness must match the mesh."""
+    if "marks" not in raw:
+        return ()
+    try:
+        marks = parse_marks(raw["marks"], "params.marks")
+    except MarkError as exc:
+        raise SpecError(str(exc)) from exc
+    out = []
+    for mark in (m.moved(offset) for m in marks):
+        if mark.name in HELD and mark.measure:
+            width = handle_width(mesh.vertices, mesh.faces, mark)
+            given = mark.extras.get("thickness")
+            if width is None:
+                if given is None:
+                    raise SpecError(
+                        f"params.marks.{mark.name}: no handle within 3 cm of {list(mark.at)}; "
+                        "give its `thickness` if the hand closes on nothing there (fist wraps)"
+                    )
+                out.append(mark)
+                continue
+            if given is not None and abs(given - width) > 0.25 * width:
+                raise SpecError(
+                    f"params.marks.{mark.name}: thickness {given:.4f} m, but the handle there is "
+                    f"{width:.4f} m across: fix one"
+                )
+            if given is None:
+                mark = mark.with_extras(thickness=round(width, 4))
+        out.append(mark)
+    return tuple(out)
 
 
 def _rig(

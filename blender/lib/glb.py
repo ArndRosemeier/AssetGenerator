@@ -53,3 +53,32 @@ class Glb:
                 closed &= same < 1e-4
             out.append({"name": anim.get("name", "?"), "seconds": end, "moves": moves, "closed": closed})
         return out
+
+
+def add_nodes(path: Path, nodes: list[dict]) -> None:
+    """Add empty nodes (marks) at the root of a .glb's scene, rewriting its JSON chunk in place."""
+    data = path.read_bytes()
+    json_size = struct.unpack_from("<I", data, 12)[0]
+    doc = json.loads(data[20 : 20 + json_size])
+    rest = data[20 + json_size :]
+    scene = doc["scenes"][doc.get("scene", 0)]
+    taken = {n.get("name") for n in doc.get("nodes", [])}
+    for node in nodes:
+        if node["name"] in taken:
+            raise ValueError(f"{path.name}: a node named {node['name']!r} is already there")
+        doc.setdefault("nodes", []).append(node)
+        scene.setdefault("nodes", []).append(len(doc["nodes"]) - 1)
+    chunk = json.dumps(doc, separators=(",", ":")).encode()
+    chunk += b" " * (-len(chunk) % 4)
+    body = struct.pack("<II", len(chunk), 0x4E4F534A) + chunk + rest
+    path.write_bytes(struct.pack("<4sII", b"glTF", 2, 12 + len(body)) + body)
+
+
+def marks(path: Path) -> dict[str, dict]:
+    """The named empty nodes (no mesh, no children) of a .glb: its marks."""
+    doc = Glb(path).doc
+    return {
+        n["name"]: n
+        for n in doc.get("nodes", [])
+        if "name" in n and "mesh" not in n and "children" not in n and "skin" not in n
+    }

@@ -1,0 +1,304 @@
+{
+ "spec_version": 1,
+ "id": "weapon_tonfa_t2",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.06,
+       0.01472,
+       0.0138
+      ],
+      [
+       -0.036,
+       0.016,
+       0.015
+      ],
+      [
+       0.036,
+       0.016,
+       0.015
+      ],
+      [
+       0.06,
+       0.01472,
+       0.0138
+      ]
+     ],
+     "power": 2.3
+    },
+    "slot": "wood"
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      -0.062
+     ],
+     "radius": 0.02
+    },
+    "slot": "wood"
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.12,
+       0.019,
+       0.017
+      ],
+      [
+       -0.11,
+       0.021,
+       0.019
+      ],
+      [
+       0.36,
+       0.021,
+       0.019
+      ],
+      [
+       0.37,
+       0.018,
+       0.016
+      ]
+     ],
+     "power": 3
+    },
+    "slot": "wood",
+    "rotate": [
+     -90,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0,
+     0.082
+    ]
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      0.058
+     ],
+     "b": [
+      0,
+      0,
+      0.07
+     ],
+     "radius": 0.017,
+     "radius_b": 0.019
+    },
+    "slot": "fitting"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0.35,
+      0.082
+     ],
+     "b": [
+      0,
+      0.375,
+      0.082
+     ],
+     "radius": 0.0205
+    },
+    "slot": "fitting"
+   }
+  ],
+  "marks": {
+   "grip": {
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   "tip": {
+    "at": [
+     0,
+     0.37,
+     0.082
+    ]
+   },
+   "sheath": {
+    "at": [
+     0,
+     0.12,
+     0.082
+    ]
+   }
+  },
+  "bevel": 0.0008,
+  "settle": false,
+  "detail": 1.5
+ },
+ "materials": {
+  "wood": {
+   "base_color": [
+    0.085,
+    0.04,
+    0.022,
+    1
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.12325,
+        0.057999999999999996,
+        0.0319
+       ],
+       "scale": 9,
+       "coverage": 0.45,
+       "contrast": 1.2,
+       "stretch": [
+        1,
+        1,
+        12
+       ],
+       "amount": 0.7
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.04675000000000001,
+        0.022000000000000002,
+        0.0121
+       ],
+       "scale": 220,
+       "coverage": 0.35,
+       "contrast": 2.2,
+       "stretch": [
+        1,
+        1,
+        45
+       ],
+       "seed": 4,
+       "roughness": 0.7,
+       "relief": -8e-05
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.038250000000000006,
+        0.018000000000000002,
+        0.009899999999999999
+       ],
+       "scale": 70,
+       "coverage": 0.12,
+       "contrast": 3,
+       "stretch": [
+        1,
+        1,
+        25
+       ],
+       "seed": 8,
+       "amount": 0.8
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.136,
+        0.064,
+        0.0352
+       ],
+       "radius": 0.003,
+       "breakup": 0.6,
+       "amount": 0.5,
+       "roughness": 0.35
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.025500000000000002,
+        0.012,
+        0.006599999999999999
+       ],
+       "radius": 0.004,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "fitting": {
+   "base_color": [
+    0.62,
+    0.6,
+    0.56,
+    1
+   ],
+   "roughness": 0.3,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.42,
+        0.33,
+        0.2
+       ],
+       "scale": 30,
+       "coverage": 0.3,
+       "contrast": 2,
+       "amount": 0.6,
+       "roughness": 0.4
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.12,
+        0.1,
+        0.07
+       ],
+       "radius": 0.004,
+       "roughness": 0.7
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.85,
+        0.84,
+        0.8
+       ],
+       "radius": 0.002,
+       "breakup": 0.3,
+       "roughness": 0.15
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 2048,
+  "max_size": 2048
+ },
+ "qa": {
+  "max_triangles": 16000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 2.8
+ }
+}

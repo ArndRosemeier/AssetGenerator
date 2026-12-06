@@ -12,6 +12,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any, Protocol
 
+from assetkit.marks import Mark
 from assetkit.mesh import Mesh
 from assetkit.rig import Clip, Skeleton, Skin
 
@@ -119,7 +120,9 @@ class Part:
             patterned = ["(its exact shape)"]
         textured = [s for s in self.mesh.slots if textures_of(self.materials[s]) is not None]
         if textured and self.mesh.uvs is None:
-            raise ValueError(f"Part '{self.name}': slot(s) {textured} bring textures, so the mesh needs its uvs")
+            raise ValueError(
+                f"Part '{self.name}': slot(s) {textured} bring textures, so the mesh needs its uvs"
+            )
         if textured and any(isinstance(step, Unwrap) for step in self.finish):
             raise ValueError(f"Part '{self.name}': an Unwrap would lose the UVs its textures are laid out on")
         if patterned and self.mesh.uvs is None and not any(isinstance(step, Unwrap) for step in self.finish):
@@ -135,6 +138,8 @@ class Asset:
     skeleton: Skeleton | None = None
     #: Animations of the skeleton; each becomes a glTF animation of its name.
     clips: tuple[Clip, ...] = ()
+    #: Named frames a game attaches things to (assetkit/marks.py): empty nodes in the .glb.
+    marks: tuple[Mark, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.parts:
@@ -146,6 +151,9 @@ class Asset:
             unknown = sorted(set(part.skin.bones) - set(self.skeleton.names))  # type: ignore[union-attr]
             if unknown:
                 raise ValueError(f"Part '{part.name}': skin names bones {unknown} the skeleton lacks")
+        mark_names = [m.name for m in self.marks]
+        if len(set(mark_names)) != len(mark_names):
+            raise ValueError(f"Mark names repeat: {mark_names}")
         names = [clip.name for clip in self.clips]
         if len(set(names)) != len(names):
             raise ValueError(f"Clip names repeat: {names}")

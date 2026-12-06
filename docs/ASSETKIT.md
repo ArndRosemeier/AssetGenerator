@@ -240,6 +240,8 @@ with its own material slot, placed, repeated, mirrored and grouped. A new prop i
 | `tube` | `path` [[x, y, z], ...], `radius`, `smooth` (default true): bent rods, bails, wires |
 | `extrude` | `outline` [[x, y], ...] raised `height` from z = 0: plates, blades, brackets. Any simple outline, concave too (its caps are cut into triangles) |
 | `sheet` | `size` [w, h], `thickness` (4 mm), `divisions` [nx, nz] (about 6 cm squares): a thin panel facing -Y, centred on the origin: cloth, banners, sails, paper. Divided so it can bend when rigged |
+| `loft` | `sections` [[z, half_y, half_x, y?, x?], ...] stacked up Z, `power` (2 an ellipse, 4 or more a rounded box; a half size of 0 closes to a point): grips, pommels, axe heads, stocks, guards |
+| `blade` | `stations` [[z, front, back, thick, y?], ...] up Z, sharp toward -Y; `edge` (0.8 mm), `back` `edge` or `spine`, `grind` (share of each half that is ground to the edge: 1 a diamond, 0.3 flat with ground edges), `round` (a lens), `fuller` {`from`, `to`, `width`, `depth`, `at`?}, `edge_slot` (the ground edges take this material: a polished bevel), `curl` (bends it across its width, for a dished shield board). Front + back 0 at a station is a point. Swords, daggers, axe bits, spear heads |
 
 Every piece takes `slot`, `scale`, `rotate` (degrees, X then Y then Z), `at`, `repeat`
 (`{"count", "step"}` or `{"around", "start"}`), `mirror` (`x` or `y`), `segments` and
@@ -254,6 +256,41 @@ them; `"bevel": true | false` on a piece decides instead. The generator checks t
 count the bevel will produce against `qa.max_triangles` before Blender starts.
 
 Example: `prop_crypt_lantern` (rusted iron, see-through glass, a candle).
+
+### Held items: grips and marks
+
+Weapons, tools and shields carry **marks**: named frames that the game and the animation code
+attach to. A mark becomes an empty node in the .glb (no mesh), so any glTF reader finds it by
+name.
+
+```json
+"marks": {
+  "grip": {"at": [0, 0, 0]},
+  "grip2": {"at": [0, 0, -0.5]},
+  "tip": {"at": [0, 0, 0.67]},
+  "sheath": {"at": [0, 0, 0.06]}
+}
+```
+
+- Each mark has `at`, `along` (default +Z: up the handle toward the business end) and `edge`
+  (default -Y: the leading edge, the front). In the .glb they turn Y-up: `along` is the node's
+  +Y and `edge` its +Z.
+- Known names: `grip` (main hand), `grip2` (off hand), `sheath` (where it hangs on the body),
+  `tip` (the business end; on a bow the string's upper end), `tip2` (a bow string's lower
+  end), `nock` (where the arrow sits on the string at rest), `strap` (a shield's forearm
+  strap).
+- `"separate": ["string"]` puts the pieces of that material slot in their own mesh node, named
+  after the slot: a bow's string, which the game hides and draws live from `tip` through the
+  hand to `tip2`.
+- `grip` and `grip2` measure the handle across its narrow side and store it as
+  `extras.thickness` (metres); a given `thickness` must agree within 25%. For a grip that is not
+  a solid handle (a fist wrap, a shuriken) give `thickness` and `"measure": false`.
+- Build the item with `grip` at the origin, handle up +Z and the edge toward -Y, so the grip
+  frame is the identity. The generate report lists the marks it wrote (`marks: 4 mark(s) in the
+  .glb (grip 31.0 mm)`).
+- `tools/weapons/kit.py` writes the weapon specs (`weapon_<kind>_t<tier>.json`, tiers as
+  material rows); `tools/weapons/render.py` makes a studio render of any .glb (Cycles, run with
+  the Blender Python).
 
 ### Moving parts: wheels, doors, cranks, cloth
 
