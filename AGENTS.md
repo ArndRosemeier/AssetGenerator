@@ -47,9 +47,10 @@ animation, materials, the inspection sheet).
   budget to fit a test: make it faster or move it to the slow suite.
 - **Slow suite:** mark a slow test, or one that grows with the number of assets, `@slow`
   (`tests/suites.py`); `python tools/test.py --slow` runs everything. On GitHub the `slow`
-  workflow runs it and the Blender version matrix, only by hand ("Run workflow") or on a push
-  that changes what they guard (`blender/`, `assetkit/`). Run it yourself when you change a
-  generator or the backend.
+  workflow runs it and the Blender version matrix (about 30 minutes). It never starts on its
+  own: start it by hand ("Run workflow", or `gh api -X POST
+  repos/ArndRosemeier/AssetGenerator/actions/workflows/slow.yml/dispatches -f ref=<branch>`)
+  when you change a generator, the kit or the backend.
 
 ## Rules
 
