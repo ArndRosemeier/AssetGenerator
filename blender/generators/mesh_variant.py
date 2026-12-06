@@ -18,6 +18,9 @@ clips) comes from the base spec, so a fix to the base reaches every variant:
   animals of one build but another size move (a creature twice as big takes 1.4 times as long
   per step and covers 1.4 times the ground per second). 1 keeps the base's timing.
 - `bulk`: width and depth against height (1.15 a heavier build, 0.9 a gaunt one).
+- `recolour`: colour ranges of the texture replaced by others, a list of rules (red spiders,
+  purple slimes, a clan's colours): `[{"hue": [15, 45], "to": "#5a6478"}, ...]`, see
+  assetkit/recolour.py; `python tools/ag.py palette <base>` lists the model's colour groups.
 - `bones`: a factor per bone or per group, each bone scaled about its own head with what hangs
   from it (an arm 1.2 brings a bigger hand and weapon). Groups: `head`, `neck`, `arms`, `legs`,
   `tail`, `wings`; a `.L` bone name changes its `.R` twin alike (the rig is symmetric).
@@ -39,7 +42,9 @@ import re
 
 import numpy as np
 
-from assetkit import Asset, ShadeFlat, ShadeSmooth
+from assetkit import Asset, ShadeFlat, ShadeSmooth, Textures
+from assetkit import png
+from assetkit.recolour import RecolourError, check_rules, recolour
 from blender.generators import mesh_source as ms
 from blender.lib.spec import (
     AssetSpec,
@@ -54,7 +59,7 @@ from blender.lib.spec import (
 )
 
 _KEYS = ("base", "mutate", "smooth")
-_MUTATE = ("scale", "bulk", "bones", "tempo")
+_MUTATE = ("scale", "bulk", "bones", "tempo", "recolour")
 GROUPS: dict[str, str] = {
     "head": r"^(head|jaw|snout|skull)$",
     "neck": r"^neck\d*$",
@@ -73,6 +78,12 @@ class Mutation:
         self.scale = _factor(m.get("scale", 1.0), "params.mutate.scale")
         self.bulk = _factor(m.get("bulk", 1.0), "params.mutate.bulk")
         self.tempo = _factor(m.get("tempo", math.sqrt(self.scale)), "params.mutate.tempo")
+        self.recolour = None
+        if "recolour" in m:
+            try:
+                self.recolour = check_rules(m["recolour"], "params.mutate.recolour")
+            except RecolourError as exc:
+                raise SpecError(str(exc)) from exc
         self.bones: dict[str, float] = {}
         for key, value in as_mapping(m.get("bones", {}), "params.mutate.bones").items():
             self.bones[key] = _factor(value, f"params.mutate.bones.{key}")
@@ -125,6 +136,9 @@ def variant(spec: AssetSpec) -> Asset:
     mut.check(names)
     points = np.asarray(part.mesh.vertices, float)
     _, triangles, uvs, textures = ms._prepare(base)
+    if mut.recolour:
+        colour = png.encode(recolour(png.decode(textures.color), mut.recolour))
+        textures = Textures(colour, textures.metallic_roughness, textures.normal)
 
     # Each bone's reshape, x -> a * x + t: scaled about its head by its factor, after its parent's.
     affine: dict[str, tuple[float, np.ndarray]] = {}

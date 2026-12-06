@@ -1,0 +1,47 @@
+{
+  "spec_version": 1,
+  "id": "creature_redjaw_gnoll_duskfang",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_redjaw_gnoll",
+    "mutate": {
+      "scale": 0.977,
+      "bulk": 1.025,
+      "bones": {
+        "head": 1.02,
+        "neck": 0.984,
+        "arms": 0.974,
+        "legs": 0.987,
+        "tail": 0.966
+      },
+      "recolour": [
+        {
+          "hue": [
+            0.0,
+            60.0
+          ],
+          "to": "#3b2c3a"
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.95
+  }
+}

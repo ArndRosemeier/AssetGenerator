@@ -487,6 +487,13 @@ What a generated model brings with it:
   2.5`, `--bone head=1.2`, `--tint r g b`) draws one from a seed and writes its spec;
   `creature_cavern_rat_giant`, `creature_redjaw_gnoll_v5` are examples. Details in
   `blender/generators/mesh_variant.py`.
+- Other colours: `mutate.recolour` is a list of rules, each taking a colour range of the texture
+  (a hue range, optionally narrowed by saturation and brightness) to a new colour with its
+  shading kept, or turning its hue (`assetkit/recolour.py`). `python tools/ag.py palette <id>`
+  lists a model's colour groups with the ranges that pick them; `ag.py variant ... --recolour
+  0-70=#7a1a10` (repeatable, `,sat=LO-HI`, `,val=LO-HI`, `=+180` to turn) writes the rules.
+  Examples: `creature_forest_spider_red`, `creature_vat_slime_purple`, and two gnoll clans,
+  `creature_redjaw_gnoll_ashpelt` (grey fur, blue paint) and `_duskfang` (dark plum).
 - The catalogue `assets/catalogue/creatures.json` lists every rigged creature with its name,
   height, clips and the ground speed of each stepping clip (what a game moves it by while the
   clip plays); `python tools/ag.py catalogue` rewrites it, and a test fails when it is stale.

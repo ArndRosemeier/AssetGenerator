@@ -88,6 +88,56 @@ class MeshVariantTests(unittest.TestCase):
                 self.gen.build(variant_spec(mutate))
 
 
+@unittest.skipIf(np is None, "needs numpy")
+class RecolourTests(unittest.TestCase):
+    def picture(self):
+        # orange, a darker orange, grey, blue
+        return np.array([[[0.8, 0.4, 0.1], [0.4, 0.2, 0.05], [0.5, 0.5, 0.5], [0.1, 0.2, 0.8]]])
+
+    def test_a_range_takes_the_new_colour_and_keeps_its_shading(self) -> None:
+        from assetkit.recolour import check_rules, recolour, rgb_to_hsv
+
+        out = recolour(self.picture(), check_rules([{"hue": [15, 45], "to": "#2050c0"}]))
+        h, s, v = rgb_to_hsv(out)
+        self.assertTrue(200 < h[0, 0] < 240 and 200 < h[0, 1] < 240, h)
+        self.assertGreater(v[0, 0], v[0, 1])  # the darker one stays darker
+        np.testing.assert_allclose(out[0, 2:], self.picture()[0, 2:])  # grey and blue untouched
+
+    def test_a_brightness_range_narrows_the_pick(self) -> None:
+        from assetkit.recolour import check_rules, recolour
+
+        out = recolour(self.picture(), check_rules([{"hue": [15, 45], "shift": 180, "val_range": [0.0, 0.5]}]))
+        np.testing.assert_allclose(out[0, 0], self.picture()[0, 0])  # the bright orange stays
+        self.assertGreater(out[0, 1, 2], out[0, 1, 0])  # the dark one turned blue
+
+    def test_bad_rules_say_what_is_wrong(self) -> None:
+        from assetkit.recolour import RecolourError, check_rules
+
+        cases = (([{"hue": [10, 20]}], "one of them"), ([{"hue": [10], "to": "#000000"}], "hue"),
+                 ([{"hue": [10, 20], "to": "blue"}], "colour like"), ([{"hue": [1, 2], "shift": 9, "tint": 1}], "unknown"))
+        for rules, message in cases:
+            with self.subTest(rules=rules), self.assertRaisesRegex(RecolourError, message):
+                check_rules(rules)
+
+    def test_png_round_trip(self) -> None:
+        from assetkit import png
+
+        image = np.random.default_rng(1).random((5, 7, 3))
+        np.testing.assert_allclose(png.decode(png.encode(image)), np.round(image * 255) / 255, atol=1e-9)
+
+    def test_a_variant_recolours_its_texture(self) -> None:
+        from assetkit import png
+        from assetkit.asset import textures_of
+
+        gen = importlib.import_module("blender.generators.mesh_source")
+        base = gen.build(load_spec(SPECS / f"{BASE}.json")).parts[0]
+        red = gen.build(variant_spec({"recolour": [{"hue": [0, 360], "shift": 120}]})).parts[0]
+        a = png.decode(textures_of(base.materials[base.mesh.slots[0]]).color)
+        b = png.decode(textures_of(red.materials[red.mesh.slots[0]]).color)
+        self.assertEqual(a.shape, b.shape)
+        self.assertGreater(float(np.abs(a - b).mean()), 0.01)
+
+
 class VariantToolTests(unittest.TestCase):
     def test_same_seed_same_variant(self) -> None:
         from tools.variants import make_variant
@@ -107,6 +157,13 @@ class VariantToolTests(unittest.TestCase):
         self.assertEqual(v["params"]["mutate"], {"scale": 1.0, "bulk": 1.0})
         slot = base["params"]["slot"]
         self.assertEqual(v["materials"][slot]["base_color"], [round(c, 3) for c in base["materials"][slot]["base_color"]])
+
+    def test_recolour_from_the_command_line(self) -> None:
+        from tools.variants import parse_recolour
+
+        self.assertEqual(parse_recolour("20-40=#4a5a78,val=0-0.35"),
+                         {"hue": [20.0, 40.0], "to": "#4a5a78", "val_range": [0.0, 0.35]})
+        self.assertEqual(parse_recolour("340-20=+180"), {"hue": [340.0, 20.0], "shift": 180.0})
 
     def test_catalogue_is_up_to_date(self) -> None:
         from tools.variants import CATALOGUE, catalogue
