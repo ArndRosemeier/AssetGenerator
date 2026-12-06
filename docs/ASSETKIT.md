@@ -57,8 +57,7 @@ python tools/backend_matrix.py --blender <blender-4.5> --blender <blender-5.2> p
 
 Supported range: `SUPPORTED_MIN` to below `SUPPORTED_BELOW` in `compat.py` (now 4.5 to 5.x).
 CI (`.github/workflows/assetkit.yml`) runs the fast kit tests on every push; the matrix on 4.5 LTS
-and 5.2 is in the slow suite (`.github/workflows/slow.yml`: by hand, or when `blender/` or
-`assetkit/` change).
+and 5.2 is in the slow suite (`.github/workflows/slow.yml`, by hand only).
 
 ## API (version 1)
 
