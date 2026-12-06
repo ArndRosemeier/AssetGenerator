@@ -32,6 +32,12 @@ that joins a vertex of one bone to a vertex of the other is cut away before the 
 so the weights do not blend across the join and the two pieces move apart without a sheet of
 stretched skin between them. A vertex belongs to the bone whose part it is nearest. The cut
 leaves a gap only where the two surfaces touched, usually hidden between them.
+
+`drop` (boxes `[[x0, y0, z0], [x1, y1, z1]]` in the final frame) removes every triangle whose
+middle lies inside one: a stray piece the model added, such as a tool floating beside a hand.
+The model is placed before the cut, so the boxes and the parts are read off the same sheet; the
+footprint left after the cut may be off centre (such a spec, like a shifted one, sets
+`qa.require_origin_at_base` false).
 """
 
 from __future__ import annotations
@@ -63,7 +69,7 @@ from blender.lib.spec import (
 
 MATERIAL_SLOTS: tuple[str, ...] = ()  # from the spec: `slot`
 
-_KEYS = ("source", "slot", "height", "turn", "shift", "smooth", "parts", "rig", "apart")
+_KEYS = ("source", "slot", "height", "turn", "shift", "smooth", "drop", "parts", "rig", "apart")
 WELD = 1e-6  # metres: glTF splits vertices along UV seams; the skin treats them as one
 
 
@@ -105,13 +111,17 @@ def build(spec: AssetSpec) -> Asset:
             f"{spec.qa.max_triangles}; reduce it again with tools/fal3d.py --reduce"
         )
 
+    triangles, uvs = source.triangles, source.uvs
+    if "drop" in raw:
+        points, triangles, uvs = _drop(points, triangles, uvs, raw["drop"])
+
     m = spec.materials[slot]
     materials = {slot: SourceMaterial(m.base_color, m.roughness, m.metallic, source.textures)}
     finish = (ShadeSmooth(),) if as_bool(raw.get("smooth", True), "params.smooth") else (ShadeFlat(),)
     if "rig" not in raw:
         if "apart" in raw:
             raise SpecError("params.apart: needs a params.rig (it names bones)")
-        mesh = _mesh(points, source.triangles, source.uvs, slot)
+        mesh = _mesh(points, triangles, uvs, slot)
         return Asset((Part(spec.asset_id, mesh, materials, finish),))
 
     parts = dict(as_mapping(raw.get("parts", {}), "params.parts"))
@@ -124,15 +134,41 @@ def build(spec: AssetSpec) -> Asset:
             (0.0, 0.0, 0.0),
             "params.rig",
         )
-        triangles = source.triangles
         if "apart" in raw:
             triangles = _cut_apart(points, triangles, rig, _apart_pairs(raw["apart"], rig))
         skin = _skin(points, triangles, rig)
     except (RigError, SculptError, ValueError) as exc:
         raise SpecError(str(exc)) from exc
-    mesh = _mesh(points, triangles, source.uvs, slot)
+    mesh = _mesh(points, triangles, uvs, slot)
     part = Part(spec.asset_id, mesh, materials, finish, skin=skin)
     return Asset((part,), skeleton=rig.skeleton, clips=rig.clips)
+
+
+def _drop(
+    points: np.ndarray, triangles: np.ndarray, uvs: np.ndarray, raw: object
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """`params.drop`: boxes `[[x0, y0, z0], [x1, y1, z1]]` (final frame, metres); every triangle
+    whose middle is inside one is removed, with the vertices only it used. For a stray piece the
+    model added (a tool floating beside the hand) that no rig can carry convincingly."""
+    if not isinstance(raw, list) or not raw:
+        raise SpecError("params.drop: a list of boxes [[x0, y0, z0], [x1, y1, z1]]")
+    middles = points[triangles].mean(axis=1)
+    gone = np.zeros(len(triangles), bool)
+    for i, box in enumerate(raw):
+        try:
+            lo, hi = np.asarray(box, float)
+            assert lo.shape == (3,) and (hi > lo).all()
+        except (ValueError, TypeError, AssertionError):
+            raise SpecError(f"params.drop[{i}]: a box [[x0, y0, z0], [x1, y1, z1]] with x0 < x1, y0 < y1, z0 < z1") from None
+        inside = ((middles >= lo) & (middles <= hi)).all(axis=1)
+        if not inside.any():
+            raise SpecError(f"params.drop[{i}]: no triangle has its middle inside this box")
+        gone |= inside
+    kept = triangles[~gone]
+    used = np.unique(kept)
+    index = np.full(len(points), -1, np.int64)
+    index[used] = np.arange(len(used))
+    return points[used], index[kept], uvs[used]
 
 
 def _mesh(points: np.ndarray, triangles: np.ndarray, uvs: np.ndarray, slot: str) -> Mesh:
@@ -146,7 +182,8 @@ def _mesh(points: np.ndarray, triangles: np.ndarray, uvs: np.ndarray, slot: str)
 
 
 def _apart_pairs(raw: object, rig: object) -> set[frozenset[str]]:
-    """`params.apart` as unordered bone pairs, each `.L` pair with its `.R` twin."""
+    """`params.apart` as unordered bone pairs, each with its mirror image (`.L` and `.R` swapped;
+    a pair across the middle, `["thigh.L", "thigh.R"]`, is its own mirror image)."""
     names = {b.name for b in rig.skeleton.bones}  # type: ignore[attr-defined]
     if not isinstance(raw, list):
         raise SpecError("params.apart: a list of [bone, bone] pairs")
@@ -160,7 +197,7 @@ def _apart_pairs(raw: object, rig: object) -> set[frozenset[str]]:
         if pair[0] == pair[1]:
             raise SpecError(f"params.apart[{i}]: a bone cannot be apart from itself")
         pairs.add(frozenset(pair))
-        twins = [twin_name(n) if n.endswith(".L") else n for n in pair]
+        twins = [twin_name(n) if n.endswith((".L", ".R")) else n for n in pair]
         if twins != pair and all(t in names for t in twins):
             pairs.add(frozenset(twins))  # type: ignore[arg-type]
     return pairs
