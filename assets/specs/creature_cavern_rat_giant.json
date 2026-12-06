@@ -1,0 +1,37 @@
+{
+  "spec_version": 1,
+  "id": "creature_cavern_rat_giant",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        0.83,
+        0.815,
+        0.771,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_cavern_rat",
+    "mutate": {
+      "scale": 2.5,
+      "bulk": 1.032,
+      "bones": {
+        "head": 0.902,
+        "neck": 0.999,
+        "legs": 0.953,
+        "tail": 0.858
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 8.13
+  }
+}

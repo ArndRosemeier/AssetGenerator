@@ -92,10 +92,28 @@ class Source:
 
 
 def build(spec: AssetSpec) -> Asset:
+    if "base" in spec.params:
+        return _variant(spec)
     raw = spec.params
     reject_unknown(raw, _KEYS, "params")
     slot = as_str(require_key(raw, "slot", "params"), "params.slot")
     require_materials(spec.materials, (slot,), spec.generator)
+    points, triangles, uvs, textures = _prepare(spec)
+    m = spec.materials[slot]
+    materials = {slot: SourceMaterial(m.base_color, m.roughness, m.metallic, textures)}
+    finish = (ShadeSmooth(),) if as_bool(raw.get("smooth", True), "params.smooth") else (ShadeFlat(),)
+    if "rig" not in raw:
+        if "apart" in raw:
+            raise SpecError("params.apart: needs a params.rig (it names bones)")
+        mesh = _mesh(points, triangles, uvs, slot)
+        return Asset((Part(spec.asset_id, mesh, materials, finish),))
+    height = positive_float(require_key(raw, "height", "params"), "params.height")
+    return _rigged(spec.asset_id, raw, height, points, triangles, uvs, slot, materials, finish)
+
+
+def _prepare(spec: AssetSpec) -> tuple[np.ndarray, np.ndarray, np.ndarray, Textures]:
+    """The source read, placed in the kit's frame and size, and cut by `drop`."""
+    raw = spec.params
     root = spec.source_path.resolve().parents[2]
     path = root / as_str(require_key(raw, "source", "params"), "params.source")
     if not path.is_file():
@@ -114,16 +132,20 @@ def build(spec: AssetSpec) -> Asset:
     triangles, uvs = source.triangles, source.uvs
     if "drop" in raw:
         points, triangles, uvs = _drop(points, triangles, uvs, raw["drop"])
+    return points, triangles, uvs, source.textures
 
-    m = spec.materials[slot]
-    materials = {slot: SourceMaterial(m.base_color, m.roughness, m.metallic, source.textures)}
-    finish = (ShadeSmooth(),) if as_bool(raw.get("smooth", True), "params.smooth") else (ShadeFlat(),)
-    if "rig" not in raw:
-        if "apart" in raw:
-            raise SpecError("params.apart: needs a params.rig (it names bones)")
-        mesh = _mesh(points, triangles, uvs, slot)
-        return Asset((Part(spec.asset_id, mesh, materials, finish),))
 
+def _rigged(
+    asset_id: str,
+    raw: dict,
+    height: float,
+    points: np.ndarray,
+    triangles: np.ndarray,
+    uvs: np.ndarray,
+    slot: str,
+    materials: dict,
+    finish: tuple,
+) -> Asset:
     parts = dict(as_mapping(raw.get("parts", {}), "params.parts"))
     try:
         rig = build_rig(
@@ -140,7 +162,7 @@ def build(spec: AssetSpec) -> Asset:
     except (RigError, SculptError, ValueError) as exc:
         raise SpecError(str(exc)) from exc
     mesh = _mesh(points, triangles, uvs, slot)
-    part = Part(spec.asset_id, mesh, materials, finish, skin=skin)
+    part = Part(asset_id, mesh, materials, finish, skin=skin)
     return Asset((part,), skeleton=rig.skeleton, clips=rig.clips)
 
 
@@ -326,3 +348,6 @@ def _node_matrix(node: dict) -> np.ndarray:
     matrix[:3, :3] = rotation * np.asarray(node.get("scale", [1.0, 1.0, 1.0]))[None, :]
     matrix[:3, 3] = node.get("translation", [0.0, 0.0, 0.0])
     return matrix
+
+
+from blender.generators.mesh_variant import variant as _variant  # noqa: E402  (it builds on this module)

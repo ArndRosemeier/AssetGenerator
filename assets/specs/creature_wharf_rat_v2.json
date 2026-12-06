@@ -1,0 +1,37 @@
+{
+  "spec_version": 1,
+  "id": "creature_wharf_rat_v2",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        0.98,
+        0.966,
+        0.925,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_wharf_rat",
+    "mutate": {
+      "scale": 0.942,
+      "bulk": 1.009,
+      "bones": {
+        "head": 0.932,
+        "neck": 1.083,
+        "legs": 1.029,
+        "tail": 0.998
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 3.21
+  }
+}
