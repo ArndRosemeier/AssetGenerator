@@ -438,6 +438,15 @@ What a generated model brings with it:
 - `creature_redjaw_gnoll` is a biped made this way (a Hunyuan3D model from three views of a
   concept turnaround, `views` in its recipe): 19 bones with gait legs and a spear on the right
   hand, Idle, Walk, Run, Attack, Death; `apart` cuts the hands and the spear free of the hips.
+- Wings, tails, anything that must later spread or fold: ask the concept for it spread out
+  (wings straight out to the sides, like a T-pose). A model of folded wings fuses them to the
+  body; spread ones come back as clean separate surfaces, and folding them is a turn.
+  `creature_cliff_harpy` is that case: Meta Muse drew front and back modelling views from the
+  harpy's concept sheet with the wings spread (a side view of spread wings came out wrong, so
+  only the two are sent), three bones per arm-wing with flat ellipsoid `parts` over each panel
+  of feathers (a capsule along the leading edge alone would leave the trailing feathers to the
+  hips), and Idle (wings mantled), Walk, Fly, Attack and Death. Hunyuan paled the plumage; the
+  material's `base_color` multiplies the maps back toward the sheet's greys.
 - One model, one material: the reduction joins the meshes, and `mesh.source` reads one primitive.
 - No `lods` yet: the source has one size. Reduce again (`--reduce`, a smaller `max_triangles`)
   for a lighter asset.
