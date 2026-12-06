@@ -1,0 +1,40 @@
+{
+  "spec_version": 1,
+  "id": "creature_vat_slime_purple",
+  "generator": "mesh.source",
+  "materials": {
+    "jelly": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_vat_slime",
+    "mutate": {
+      "scale": 1.024,
+      "bulk": 1.005,
+      "recolour": [
+        {
+          "hue": [
+            0.0,
+            70.0
+          ],
+          "to": "#6a3590"
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.3
+  }
+}

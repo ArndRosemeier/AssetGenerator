@@ -8,6 +8,7 @@
     python tools/ag.py look crate_small
     python tools/ag.py review crate_small
     python tools/ag.py variant creature_wharf_rat --count 3
+    python tools/ag.py palette creature_redjaw_gnoll
     python tools/ag.py catalogue
 
 For a fresh clone (bootstrap Blender + rebuild everything):
@@ -373,7 +374,7 @@ def cmd_cull(args: argparse.Namespace) -> int:
 
 def cmd_variant(args: argparse.Namespace) -> int:
     """Write variant specs of a rigged mesh.source creature (tools/variants.py)."""
-    from tools.variants import make_variant
+    from tools.variants import make_variant, parse_recolour
 
     seeds = [args.seed] if args.count is None else list(range(args.seed, args.seed + args.count))
     if args.id and len(seeds) > 1:
@@ -386,9 +387,22 @@ def cmd_variant(args: argparse.Namespace) -> int:
         spec = make_variant(
             args.base, seed, strength=args.strength, asset_id=args.id, scale=args.scale, bulk=args.bulk,
             tint=tuple(args.tint) if args.tint else None, bones=bones or None, tempo=args.tempo,
+            recolour=[parse_recolour(r) for r in args.recolour] if args.recolour else None,
         )
         print(f"{spec['id']}: {json.dumps(spec['params']['mutate'])}, colour {spec['materials'][next(iter(spec['materials']))]['base_color']}")
     print("now `python tools/ag.py look <id>`, then `generate`; `python tools/ag.py catalogue` lists them")
+    return 0
+
+
+def cmd_palette(args: argparse.Namespace) -> int:
+    """A creature's colour groups, to pick `--recolour` ranges from."""
+    from tools.variants import palette
+
+    print(f"{args.spec}: colour groups (hue degrees, saturation and brightness 0..1, 10th-90th percentile)")
+    for g in palette(args.spec):
+        hue = "grey" if g["hue"] is None else f"hue {g['hue'][0]:>3}-{g['hue'][1]:<3}"
+        print(f"  {g['share']:6.1%}  {g['typical']}  {hue:12} sat {g['sat_range'][0]:.2f}-{g['sat_range'][1]:.2f}"
+              f"  val {g['val_range'][0]:.2f}-{g['val_range'][1]:.2f}")
     return 0
 
 
@@ -487,7 +501,13 @@ def build_parser() -> argparse.ArgumentParser:
     variant.add_argument("--tint", type=float, nargs=3, metavar=("R", "G", "B"), help="multiplies the base colour")
     variant.add_argument("--bone", action="append", metavar="NAME=FACTOR",
                          help="a group (head, neck, arms, legs, tail, wings) or .L bone scaled; repeatable")
+    variant.add_argument("--recolour", action="append", metavar="FROM-TO=#RRGGBB",
+                         help="hue range (degrees) to a colour, or =+DEG to turn it; ,sat=LO-HI ,val=LO-HI narrow it; repeatable")
     variant.set_defaults(func=cmd_variant)
+
+    palette = subparsers.add_parser("palette", help="list a creature's colour groups, for variant --recolour")
+    palette.add_argument("spec", help="spec id")
+    palette.set_defaults(func=cmd_palette)
 
     catalogue = subparsers.add_parser("catalogue", help="rewrite assets/catalogue/creatures.json")
     catalogue.set_defaults(func=cmd_catalogue)

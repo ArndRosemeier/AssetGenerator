@@ -1,0 +1,43 @@
+{
+  "spec_version": 1,
+  "id": "creature_forest_spider_red",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_forest_spider",
+    "mutate": {
+      "scale": 0.974,
+      "bulk": 1.017,
+      "bones": {
+        "legs": 1.011
+      },
+      "recolour": [
+        {
+          "hue": [
+            0.0,
+            70.0
+          ],
+          "to": "#7a1a10"
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.46
+  }
+}

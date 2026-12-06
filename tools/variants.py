@@ -3,6 +3,8 @@
     python tools/ag.py variant creature_wharf_rat --seed 3            # one variant spec
     python tools/ag.py variant creature_wharf_rat --count 4           # seeds 1..4
     python tools/ag.py variant creature_cavern_rat --scale 2.5 --id creature_cavern_rat_giant
+    python tools/ag.py variant creature_forest_spider --id creature_forest_spider_red --recolour 0-60=#8a1c14
+    python tools/ag.py palette creature_redjaw_gnoll                  # its colour groups, to recolour
     python tools/ag.py catalogue                                      # assets/catalogue/creatures.json
 
 `make_variant` draws a variant from a seed: a size, a build, head/neck/limb/tail/wing
@@ -11,7 +13,7 @@ and writes `assets/specs/<id>.json` with the numbers it chose (see
 blender/generators/mesh_variant.py for what they do). Same base, seed and strength, same spec.
 Anything given explicitly (scale, bulk, tint, a bone factor) replaces the drawn value.
 
-Stdlib only, like ag.py.
+Stdlib only, like ag.py (`palette` reads the texture with numpy).
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ import json
 import math
 import random
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,6 +63,7 @@ def make_variant(
     tint: tuple[float, float, float] | None = None,
     bones: dict[str, float] | None = None,
     tempo: float | None = None,
+    recolour: list[dict] | None = None,
     write: bool = True,
 ) -> dict:
     """The spec of a variant of `base` (a rigged mesh.source creature), written to assets/specs."""
@@ -90,6 +94,8 @@ def make_variant(
         mutate["bones"] = factors
     if tempo is not None:
         mutate["tempo"] = round(tempo, 3)
+    if recolour:
+        mutate["recolour"] = recolour
     t = list(tint) if tint is not None else drawn_tint
     slot = b["params"]["slot"]
     material = dict(b["materials"][slot])
@@ -109,6 +115,41 @@ def make_variant(
     if write:
         (SPECS / f"{spec['id']}.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
     return spec
+
+
+def parse_recolour(text: str) -> dict:
+    """`FROM-TO=#rrggbb` or `FROM-TO=+DEG` (hue range in degrees; a colour or a hue turn), with
+    optional `,sat=LO-HI,val=LO-HI` to narrow the pick: `20-40=#4a5a78,val=0-0.35`."""
+    head, *opts = text.split(",")
+    rng, _, target = head.partition("=")
+    a, _, b = rng.partition("-")
+    rule: dict[str, object] = {"hue": [float(a), float(b)]}
+    if target.startswith(("+", "-")) and not target.startswith("#"):
+        rule["shift"] = float(target)
+    else:
+        rule["to"] = target if target.startswith("#") else "#" + target
+    for opt in opts:
+        key, _, value = opt.partition("=")
+        lo, _, hi = value.partition("-")
+        name = {"sat": "sat_range", "val": "val_range"}.get(key.strip())
+        if name is None:
+            raise SystemExit(f"--recolour {text}: options are sat=LO-HI and val=LO-HI")
+        rule[name] = [float(lo), float(hi)]
+    return rule
+
+
+def palette(asset_id: str) -> list[dict]:
+    """The colour groups of a creature's texture (assetkit.recolour.palette)."""
+    sys.path.insert(0, str(ROOT))
+    from assetkit import png
+    from assetkit.recolour import palette as groups
+    from blender.generators.mesh_source import read_source
+
+    spec = _spec(asset_id)
+    params = spec["params"]
+    if "base" in params:
+        params = _spec(params["base"])["params"]
+    return groups(png.decode(read_source(ROOT / params["source"]).textures.color))
 
 
 def _speed(clip: dict) -> float | None:

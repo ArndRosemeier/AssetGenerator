@@ -311,6 +311,35 @@
       }
     }
   },
+  "creature_forest_spider_red": {
+    "name": "Forest spider red",
+    "height_m": 0.682,
+    "base": "creature_forest_spider",
+    "clips": {
+      "Idle": {
+        "seconds": 2.967,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.859
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 2.48
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.567,
+        "loop": false
+      }
+    }
+  },
   "creature_gnoll_grizzak": {
     "name": "Gnoll grizzak",
     "height_m": 1.85,
@@ -517,6 +546,64 @@
       },
       "Death": {
         "seconds": 2.0,
+        "loop": false
+      }
+    }
+  },
+  "creature_redjaw_gnoll_ashpelt": {
+    "name": "Redjaw gnoll ashpelt",
+    "height_m": 1.795,
+    "base": "creature_redjaw_gnoll",
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.81
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 3.39
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      }
+    }
+  },
+  "creature_redjaw_gnoll_duskfang": {
+    "name": "Redjaw gnoll duskfang",
+    "height_m": 1.759,
+    "base": "creature_redjaw_gnoll",
+    "clips": {
+      "Idle": {
+        "seconds": 2.967,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.778
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 3.253
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.967,
         "loop": false
       }
     }
@@ -762,6 +849,29 @@
       },
       "Death": {
         "seconds": 2.0,
+        "loop": false
+      }
+    }
+  },
+  "creature_vat_slime_purple": {
+    "name": "Vat slime purple",
+    "height_m": 1.024,
+    "base": "creature_vat_slime",
+    "clips": {
+      "Idle": {
+        "seconds": 3.033,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.533,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.033,
         "loop": false
       }
     }

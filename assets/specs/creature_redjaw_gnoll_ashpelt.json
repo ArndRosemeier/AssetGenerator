@@ -1,0 +1,62 @@
+{
+  "spec_version": 1,
+  "id": "creature_redjaw_gnoll_ashpelt",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_redjaw_gnoll",
+    "mutate": {
+      "scale": 0.997,
+      "bulk": 1.009,
+      "bones": {
+        "head": 1.033,
+        "neck": 1.042,
+        "arms": 0.968,
+        "legs": 1.008,
+        "tail": 1.083
+      },
+      "recolour": [
+        {
+          "hue": [
+            10.0,
+            60.0
+          ],
+          "to": "#77726c",
+          "sat_range": [
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "hue": [
+            340.0,
+            25.0
+          ],
+          "to": "#34466e",
+          "sat_range": [
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 2.1
+  }
+}
