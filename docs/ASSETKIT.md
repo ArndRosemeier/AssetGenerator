@@ -456,6 +456,17 @@ What a generated model brings with it:
   on their own bones (club, staff, shield, keg, sword) with `apart` from the legs, a cloak's
   back carried by the chest (`cloak_hi`) so a swinging arm does not drag it, and Death keys
   raised until the body lies on the ground instead of in it.
+- Four legs: a front, side and back set made a stubby, upright, egg-shaped rat (the front
+  view of a long low animal hides its length), while one side-on picture alone gave a true one;
+  `turn` faces it front if the model comes out sideways (`creature_wharf_rat`, `turn: -90`).
+  `creature_cavern_rat` has 20 bones (three per leg, a four-bone tail) and Idle, Walk (a
+  four-beat gait), Run (a bound), Attack (a lunge and bite) and Death (onto its side).
+  `creature_forest_spider` has eight two-bone legs placed from the model itself (leg points
+  grouped by their angle round the body: root nearest, knee highest, tip lowest) and a
+  tetrapod Walk; `creature_adult_griffin` and `_young_griffin` are the four-legged rig with
+  three wing bones a side, wings half folded on the ground and beating in Fly. The oozes
+  (`creature_cellar_ooze`, `_cistern_ooze`, `creature_vat_slime`) are three stacked bones that
+  wobble, surge, rear and slump; `creature_briar_spriggan` is the biped rig without a tail.
 - One model, one material: the reduction joins the meshes, and `mesh.source` reads one primitive.
 - No `lods` yet: the source has one size. Reduce again (`--reduce`, a smaller `max_triangles`)
   for a lighter asset.

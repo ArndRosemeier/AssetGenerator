@@ -1,0 +1,678 @@
+{
+  "spec_version": 1,
+  "id": "creature_forest_spider",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_forest_spider/mesh.glb",
+    "slot": "hide",
+    "height": 0.7,
+    "parts": {
+      "thorax": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.2,
+            0.42
+          ],
+          "radii": [
+            0.18,
+            0.2,
+            0.14
+          ]
+        }
+      },
+      "abdomen": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            0.27,
+            0.45
+          ],
+          "radii": [
+            0.23,
+            0.27,
+            0.24
+          ]
+        }
+      },
+      "fangs": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.42,
+            0.28
+          ],
+          "radii": [
+            0.09,
+            0.05,
+            0.08
+          ]
+        }
+      },
+      "palp": {
+        "capsule": {
+          "a": [
+            0.08,
+            -0.36,
+            0.32
+          ],
+          "b": [
+            0.14,
+            -0.46,
+            0.1
+          ],
+          "radius": 0.035
+        }
+      },
+      "femur1": {
+        "capsule": {
+          "a": [
+            0.12,
+            -0.25,
+            0.32
+          ],
+          "b": [
+            0.24,
+            -0.33,
+            0.57
+          ],
+          "radius": 0.05
+        }
+      },
+      "tibia1": {
+        "capsule": {
+          "a": [
+            0.24,
+            -0.33,
+            0.57
+          ],
+          "b": [
+            0.35,
+            -0.6,
+            0.04
+          ],
+          "radius": 0.04
+        }
+      },
+      "femur2": {
+        "capsule": {
+          "a": [
+            0.15,
+            -0.15,
+            0.32
+          ],
+          "b": [
+            0.32,
+            -0.2,
+            0.57
+          ],
+          "radius": 0.05
+        }
+      },
+      "tibia2": {
+        "capsule": {
+          "a": [
+            0.32,
+            -0.2,
+            0.57
+          ],
+          "b": [
+            0.58,
+            -0.34,
+            0.05
+          ],
+          "radius": 0.04
+        }
+      },
+      "femur3": {
+        "capsule": {
+          "a": [
+            0.13,
+            -0.05,
+            0.33
+          ],
+          "b": [
+            0.35,
+            0.09,
+            0.55
+          ],
+          "radius": 0.05
+        }
+      },
+      "tibia3": {
+        "capsule": {
+          "a": [
+            0.35,
+            0.09,
+            0.55
+          ],
+          "b": [
+            0.6,
+            0.24,
+            0.03
+          ],
+          "radius": 0.04
+        }
+      },
+      "femur4": {
+        "capsule": {
+          "a": [
+            0.09,
+            0.02,
+            0.39
+          ],
+          "b": [
+            0.24,
+            0.19,
+            0.62
+          ],
+          "radius": 0.05
+        }
+      },
+      "tibia4": {
+        "capsule": {
+          "a": [
+            0.24,
+            0.19,
+            0.62
+          ],
+          "b": [
+            0.34,
+            0.6,
+            0.05
+          ],
+          "radius": 0.04
+        }
+      }
+    },
+    "apart": [
+      [
+        "tibia1.L",
+        "tibia2.L"
+      ],
+      [
+        "tibia1.L",
+        "tibia3.L"
+      ],
+      [
+        "tibia1.L",
+        "tibia4.L"
+      ],
+      [
+        "tibia2.L",
+        "tibia3.L"
+      ],
+      [
+        "tibia2.L",
+        "tibia4.L"
+      ],
+      [
+        "tibia3.L",
+        "tibia4.L"
+      ],
+      [
+        "palp.L",
+        "femur1.L"
+      ],
+      [
+        "palp.L",
+        "tibia1.L"
+      ],
+      [
+        "body",
+        "femur1.L"
+      ],
+      [
+        "body",
+        "tibia1.L"
+      ],
+      [
+        "body",
+        "tibia4.L"
+      ],
+      [
+        "abdomen",
+        "tibia4.L"
+      ],
+      [
+        "abdomen",
+        "femur4.L"
+      ]
+    ],
+    "rig": {
+      "bones": {
+        "body": {
+          "head": [
+            0,
+            -0.02,
+            0.42
+          ],
+          "tail": [
+            0,
+            -0.38,
+            0.42
+          ]
+        },
+        "abdomen": {
+          "parent": "body",
+          "head": [
+            0,
+            0.02,
+            0.42
+          ],
+          "tail": [
+            0,
+            0.52,
+            0.5
+          ]
+        },
+        "palp.L": {
+          "parent": "body",
+          "from": "palp"
+        },
+        "femur1.L": {
+          "parent": "body",
+          "from": "femur1"
+        },
+        "tibia1.L": {
+          "parent": "femur1.L",
+          "from": "tibia1"
+        },
+        "femur2.L": {
+          "parent": "body",
+          "from": "femur2"
+        },
+        "tibia2.L": {
+          "parent": "femur2.L",
+          "from": "tibia2"
+        },
+        "femur3.L": {
+          "parent": "body",
+          "from": "femur3"
+        },
+        "tibia3.L": {
+          "parent": "femur3.L",
+          "from": "tibia3"
+        },
+        "femur4.L": {
+          "parent": "body",
+          "from": "femur4"
+        },
+        "tibia4.L": {
+          "parent": "femur4.L",
+          "from": "tibia4"
+        }
+      },
+      "carry": {
+        "body": [
+          "thorax",
+          "fangs"
+        ],
+        "abdomen": [
+          "abdomen"
+        ]
+      },
+      "legs": {
+        "leg1.L": {
+          "upper": "femur1.L",
+          "lower": "tibia1.L"
+        },
+        "leg2.L": {
+          "upper": "femur2.L",
+          "lower": "tibia2.L"
+        },
+        "leg3.L": {
+          "upper": "femur3.L",
+          "lower": "tibia3.L"
+        },
+        "leg4.L": {
+          "upper": "femur4.L",
+          "lower": "tibia4.L"
+        }
+      },
+      "softness": {
+        "default": 0.02,
+        "body": 0.04,
+        "abdomen": 0.04
+      },
+      "clips": {
+        "Idle": {
+          "seconds": 3.0,
+          "loop": true,
+          "motions": [
+            {
+              "move": {
+                "z": 0.005,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "pitch": 3,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "palp.*",
+                "pitch": 10,
+                "cycles": 3
+              }
+            },
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0,
+                  "leg2.L": 0,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0,
+                  "leg4.L": 0,
+                  "leg4.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            }
+          ]
+        },
+        "Walk": {
+          "seconds": 1.0,
+          "loop": true,
+          "motions": [
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg4.R": 0,
+                  "leg1.R": 0.5,
+                  "leg2.L": 0.5,
+                  "leg3.R": 0.5,
+                  "leg4.L": 0.5
+                },
+                "stride": 0.24,
+                "lift": 0.06,
+                "duty": 0.55,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "yaw": 4,
+                "cycles": 2
+              }
+            },
+            {
+              "move": {
+                "z": 0.008,
+                "wave": "bounce",
+                "cycles": 4
+              }
+            },
+            {
+              "turn": {
+                "bone": "palp.*",
+                "pitch": 8,
+                "cycles": 2
+              }
+            }
+          ]
+        },
+        "Run": {
+          "seconds": 0.6,
+          "loop": true,
+          "motions": [
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg4.R": 0,
+                  "leg1.R": 0.5,
+                  "leg2.L": 0.5,
+                  "leg3.R": 0.5,
+                  "leg4.L": 0.5
+                },
+                "stride": 0.34,
+                "lift": 0.08,
+                "duty": 0.45,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "yaw": 5,
+                "cycles": 2
+              }
+            },
+            {
+              "move": {
+                "z": 0.012,
+                "wave": "bounce",
+                "cycles": 4
+              }
+            }
+          ]
+        },
+        "Attack": {
+          "seconds": 1.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.35,
+                    "turns": {
+                      "body": {
+                        "pitch": 18
+                      },
+                      "abdomen": {
+                        "pitch": -14
+                      },
+                      "palp.*": {
+                        "pitch": 30
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.06,
+                      0.06
+                    ]
+                  },
+                  {
+                    "t": 0.55,
+                    "turns": {
+                      "body": {
+                        "pitch": -8
+                      },
+                      "abdomen": {
+                        "pitch": 6
+                      },
+                      "palp.*": {
+                        "pitch": -10
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.16,
+                      -0.02
+                    ]
+                  },
+                  {
+                    "t": 0.75,
+                    "turns": {
+                      "body": {
+                        "pitch": -5
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.12,
+                      -0.01
+                    ]
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0,
+                  "leg2.L": 0,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0,
+                  "leg4.L": 0,
+                  "leg4.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            }
+          ]
+        },
+        "Death": {
+          "seconds": 1.6,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.2,
+                    "turns": {
+                      "body": {
+                        "pitch": 10
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.02,
+                      0.04
+                    ]
+                  },
+                  {
+                    "t": 0.5,
+                    "turns": {
+                      "femur1.*": {
+                        "roll": 35
+                      },
+                      "femur2.*": {
+                        "roll": 35
+                      },
+                      "femur3.*": {
+                        "roll": 35
+                      },
+                      "femur4.*": {
+                        "roll": 35
+                      },
+                      "tibia1.*": {
+                        "roll": -80
+                      },
+                      "tibia2.*": {
+                        "roll": -80
+                      },
+                      "tibia3.*": {
+                        "roll": -80
+                      },
+                      "tibia4.*": {
+                        "roll": -80
+                      },
+                      "body": {
+                        "roll": 10
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.024
+                    ]
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "femur1.*": {
+                        "roll": 35
+                      },
+                      "femur2.*": {
+                        "roll": 35
+                      },
+                      "femur3.*": {
+                        "roll": 35
+                      },
+                      "femur4.*": {
+                        "roll": 35
+                      },
+                      "tibia1.*": {
+                        "roll": -80
+                      },
+                      "tibia2.*": {
+                        "roll": -80
+                      },
+                      "tibia3.*": {
+                        "roll": -80
+                      },
+                      "tibia4.*": {
+                        "roll": -80
+                      },
+                      "body": {
+                        "roll": 12
+                      },
+                      "abdomen": {
+                        "pitch": -6
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.027
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.4
+  }
+}

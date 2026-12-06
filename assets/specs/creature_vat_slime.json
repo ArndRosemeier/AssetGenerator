@@ -1,0 +1,382 @@
+{
+  "spec_version": 1,
+  "id": "creature_vat_slime",
+  "generator": "mesh.source",
+  "materials": {
+    "jelly": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_vat_slime/mesh.glb",
+    "slot": "jelly",
+    "height": 1.0,
+    "parts": {
+      "base": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            0.0,
+            0.18
+          ],
+          "radii": [
+            0.42,
+            0.31,
+            0.2
+          ]
+        }
+      },
+      "body": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "radii": [
+            0.357,
+            0.264,
+            0.22
+          ]
+        }
+      },
+      "top": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            0.0,
+            0.82
+          ],
+          "radii": [
+            0.252,
+            0.186,
+            0.2
+          ]
+        }
+      }
+    },
+    "rig": {
+      "bones": {
+        "base": {
+          "head": [
+            0,
+            0,
+            0.0
+          ],
+          "tail": [
+            0,
+            0,
+            0.33
+          ]
+        },
+        "body": {
+          "parent": "base",
+          "head": [
+            0,
+            0,
+            0.33
+          ],
+          "tail": [
+            0,
+            0,
+            0.66
+          ]
+        },
+        "top": {
+          "parent": "body",
+          "head": [
+            0,
+            0,
+            0.66
+          ],
+          "tail": [
+            0,
+            0,
+            1.0
+          ]
+        }
+      },
+      "carry": {
+        "base": [
+          "base"
+        ],
+        "body": [
+          "body"
+        ],
+        "top": [
+          "top"
+        ]
+      },
+      "softness": {
+        "default": 0.12
+      },
+      "clips": {
+        "Idle": {
+          "seconds": 3.0,
+          "loop": true,
+          "motions": [
+            {
+              "turn": {
+                "bone": "body",
+                "roll": 2,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "top",
+                "roll": 2.8,
+                "cycles": 2,
+                "phase": 0.12
+              }
+            },
+            {
+              "turn": {
+                "bone": "body",
+                "pitch": 1.4,
+                "cycles": 2,
+                "phase": 0.3
+              }
+            },
+            {
+              "turn": {
+                "bone": "top",
+                "pitch": 2,
+                "cycles": 2,
+                "phase": 0.42
+              }
+            },
+            {
+              "move": {
+                "z": 0.012,
+                "wave": "bounce",
+                "cycles": 3
+              }
+            }
+          ]
+        },
+        "Walk": {
+          "seconds": 1.5,
+          "loop": true,
+          "motions": [
+            {
+              "turn": {
+                "bone": "body",
+                "pitch": -9,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "top",
+                "pitch": -12,
+                "cycles": 1,
+                "phase": 0.15
+              }
+            },
+            {
+              "turn": {
+                "bone": "base",
+                "pitch": 3,
+                "cycles": 1,
+                "phase": 0.5
+              }
+            },
+            {
+              "move": {
+                "y": -0.05,
+                "cycles": 1
+              }
+            },
+            {
+              "move": {
+                "z": 0.02,
+                "wave": "bounce",
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "body",
+                "roll": 2,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "top",
+                "roll": 2.8,
+                "cycles": 2,
+                "phase": 0.12
+              }
+            },
+            {
+              "turn": {
+                "bone": "body",
+                "pitch": 1.4,
+                "cycles": 2,
+                "phase": 0.3
+              }
+            },
+            {
+              "turn": {
+                "bone": "top",
+                "pitch": 2,
+                "cycles": 2,
+                "phase": 0.42
+              }
+            }
+          ]
+        },
+        "Attack": {
+          "seconds": 1.2,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.35,
+                    "turns": {
+                      "body": {
+                        "pitch": 12
+                      },
+                      "top": {
+                        "pitch": 18
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.05,
+                      0.03
+                    ]
+                  },
+                  {
+                    "t": 0.55,
+                    "turns": {
+                      "body": {
+                        "pitch": -22
+                      },
+                      "top": {
+                        "pitch": -30
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.12,
+                      0
+                    ]
+                  },
+                  {
+                    "t": 0.7,
+                    "turns": {
+                      "body": {
+                        "pitch": -16
+                      },
+                      "top": {
+                        "pitch": -18
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.1,
+                      0
+                    ]
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Death": {
+          "seconds": 2.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.2,
+                    "turns": {
+                      "body": {
+                        "pitch": 8
+                      },
+                      "top": {
+                        "pitch": 10
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      0.02
+                    ]
+                  },
+                  {
+                    "t": 0.55,
+                    "turns": {
+                      "body": {
+                        "pitch": -26,
+                        "roll": 8
+                      },
+                      "top": {
+                        "pitch": -34
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.006
+                    ]
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "base": {
+                        "pitch": -10
+                      },
+                      "body": {
+                        "pitch": -32,
+                        "roll": 10
+                      },
+                      "top": {
+                        "pitch": -40
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      0.014
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.2
+  }
+}

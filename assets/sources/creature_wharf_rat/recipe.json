@@ -1,0 +1,22 @@
+{
+  "about": "Solvane's wharf-rat, from the concept sheet world_bible/art/creatures/c05_giant_rats.jpg. One picture: the concept sheet's own side view, cropped. A front/side/back set made a stubby, upright, egg-shaped rat (a quadruped's front view hides its length), so a long low body is modelled from one side-on picture.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-06",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 497280
+  }
+}
