@@ -17,6 +17,15 @@ A clip is a list of motions, applied in order and added up:
         {"t": 1.0, "turns": {"head": {"pitch": 0}}}]}}
         poses at times, eased between ("smooth" or "linear"). A turn or move a key leaves out is
         the rest pose there. A loop's keys wrap from the last back to the first.
+        A key may also place feet: `"feet": {"hind.*": [0, -0.04, 0]}` puts each named leg's far
+        end (ankle, wrist) that many metres from where it stands at rest, in asset space, and
+        the leg is solved by inverse kinematics; `.*` names both legs, x mirrored on the right.
+        A leg any key places is planted in every frame of the motion (at rest where a key
+        leaves it out), so the body can sit, crouch or lean over feet that stay put. The foot
+        keeps its rest angle plus its own turn: `"hind_paw.*": {"pitch": -60}` lays it down.
+        `null` lets a leg go (`"fore.*": null`): its own turns place it, and between a key that
+        plants it and one that frees it the leg turns part way, so paws leave the ground and
+        land again smoothly (a jump, a pounce).
 
     {"gait": {"legs": {"hind.L": 0.0, "fore.L": 0.5}, "stride": 0.12, "lift": 0.04,
               "duty": 0.6, "cycles": 1}}
@@ -167,7 +176,7 @@ def _motion(raw: object, skeleton: Skeleton, legs: Mapping[str, Leg], loop: bool
     if kind == "move":
         return _move(fields, loop, here)
     if kind == "keys":
-        return _keys(fields, skeleton, loop, here)
+        return _keys(fields, skeleton, legs, loop, here)
     if kind == "gait":
         return _gait(fields, skeleton, legs, loop, here)
     if kind == "spin":
@@ -231,6 +240,18 @@ def _wave(fields: dict, loop: bool, path: str) -> Callable[[float], float]:
     return lambda t: wave(cycles * t + phase)
 
 
+def _legs(name: str, legs: Mapping[str, Leg], path: str) -> list[tuple[str, float]]:
+    """The legs a key's `feet` names, with the sign x takes on each ('hind.*' -> both, mirrored)."""
+    if name.endswith(".*"):
+        pair = [(name[:-2] + ".L", 1.0), (name[:-2] + ".R", -1.0)]
+    else:
+        pair = [(name, 1.0)]
+    for leg, _ in pair:
+        if leg not in legs:
+            raise MotionError(f"{path}: no leg '{leg}'; legs are {sorted(legs)}")
+    return pair
+
+
 def _bones(name: object, skeleton: Skeleton, path: str) -> list[tuple[str, float]]:
     """The bones a motion names, with the sign its yaw and roll take on each ('ear.*' -> both)."""
     if not isinstance(name, str):
@@ -272,7 +293,7 @@ def _move(fields: dict, loop: bool, path: str) -> Apply:
     return apply
 
 
-def _keys(fields: dict, skeleton: Skeleton, loop: bool, path: str) -> Apply:
+def _keys(fields: dict, skeleton: Skeleton, legs: Mapping[str, Leg], loop: bool, path: str) -> Apply:
     _only(fields, ("ease", "at"), path)
     ease_name = fields.get("ease", "smooth")
     if ease_name not in ("smooth", "linear"):
@@ -284,7 +305,7 @@ def _keys(fields: dict, skeleton: Skeleton, loop: bool, path: str) -> Apply:
     for i, raw in enumerate(raw_keys):
         here = f"{path}.at[{i}]"
         key = _object(raw, here)
-        _only(key, ("t", "turns", "move"), here)
+        _only(key, ("t", "turns", "move", "feet"), here)
         t = _number(key, "t", here)
         if not 0.0 <= t <= 1.0:
             raise MotionError(f"{here}.t: expected 0..1, got {t}")
@@ -299,12 +320,30 @@ def _keys(fields: dict, skeleton: Skeleton, loop: bool, path: str) -> Apply:
                     value = _number(angle_fields, axis, f"{here}.turns.{bone_name}", 0.0)
                     channels[(bone, axis)] = value * (side if axis != "pitch" else 1.0)
         move = _vec(key, "move", here) if "move" in key else (0.0, 0.0, 0.0)
+        for leg_name, offset in _object(key.get("feet", {}), f"{here}.feet").items():
+            for leg, side in _legs(leg_name, legs, f"{here}.feet"):
+                if offset is None:  # free: its own turns place it (a jump)
+                    channels[(leg, "foot free")] = 1.0
+                    continue
+                dx, dy, dz = _vec({"v": offset}, "v", f"{here}.feet.{leg_name}")
+                for axis, value in zip("xyz", (dx * side, dy, dz), strict=True):
+                    channels[(leg, "foot " + axis)] = value
         keys.append((t, channels, move))
     if loop:
         first = keys[0]
         if keys[-1][0] < 1.0:
             keys.append((1.0 + first[0], first[1], first[2]))
-    every = sorted({c for _, channels, _ in keys for c in channels})
+    every = sorted({c for _, channels, _ in keys for c in channels if not c[1].startswith("foot ")})
+    planted = sorted({c[0] for _, channels, _ in keys for c in channels if c[1].startswith("foot ")})
+    ankles = {name: skeleton[legs[name].lower].tail for name in planted}
+    # A free key holds the place of the nearest key that sets one, so only the weight changes.
+    for name in planted:
+        for i, (_, channels, _) in enumerate(keys):
+            if channels.get((name, "foot free")):
+                near = sorted(range(len(keys)), key=lambda j: abs(j - i))
+                src = next((keys[j][1] for j in near if not keys[j][1].get((name, "foot free"))), {})
+                for a in "xyz":
+                    channels[(name, "foot " + a)] = src.get((name, "foot " + a), 0.0)
     ease = (lambda u: u * u * (3 - 2 * u)) if ease_name == "smooth" else (lambda u: u)
 
     def apply(pose: Pose, t: float) -> None:
@@ -322,6 +361,17 @@ def _keys(fields: dict, skeleton: Skeleton, loop: bool, path: str) -> Apply:
         for bone, a in angles.items():
             pose.add_turn(bone, turn(a.get("pitch", 0.0), a.get("yaw", 0.0), a.get("roll", 0.0)))
         pose.lift = add(pose.lift, tuple(m0[i] + (m1[i] - m0[i]) * u for i in range(3)))
+        for name in planted:
+            ankle = ankles[name]
+            free = c0.get((name, "foot free"), 0.0) + (c1.get((name, "foot free"), 0.0) - c0.get((name, "foot free"), 0.0)) * u
+            if free >= 1.0:
+                pose.reach.pop(legs[name].upper, None)
+                continue
+            pose.reach_weight[legs[name].upper] = 1.0 - free
+            pose.reach[legs[name].upper] = tuple(
+                ankle[i] + c0.get((name, "foot " + a), 0.0) + (c1.get((name, "foot " + a), 0.0) - c0.get((name, "foot " + a), 0.0)) * u
+                for i, a in enumerate("xyz")
+            )
 
     return apply
 

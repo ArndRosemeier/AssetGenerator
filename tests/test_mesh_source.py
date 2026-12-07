@@ -73,6 +73,39 @@ class MeshSourceTests(unittest.TestCase):
             self.assertEqual(seen.setdefault(int(key), here), here)
         self.assertGreater(split, 0, "the source has no seams to test")
 
+    def test_thinned_seams_move_as_one(self) -> None:
+        """A reduced model's seams can be thinned apart on each side, so their vertices no longer
+        meet; open-edge vertices that close together share one skin weight, or the seam opens
+        into a crack when the body bends. Never across bones that do not touch (an `apart` cut)."""
+        from types import SimpleNamespace
+
+        weld = importlib.import_module("blender.generators.mesh_source")._seam_weld
+        gap = 0.01  # of an edge 1 long: the two sides of a thinned seam
+        # Two strips of quads, one each side of x = 0, their facing edges `gap` apart.
+        pts, tris = [], []
+        for side in (-1, 1):
+            base = len(pts)
+            for k in range(4):
+                pts += [(side * gap / 2, float(k), 0.0), (side * (gap / 2 + 1.0), float(k), 0.0)]
+            for k in range(3):
+                a, b, c, d = base + 2 * k, base + 2 * k + 1, base + 2 * k + 2, base + 2 * k + 3
+                tris += [(a, b, d), (a, d, c)] if side > 0 else [(a, d, b), (a, c, d)]
+        points, triangles = np.array(pts), np.array(tris)
+
+        def rig(left: str, right: str, parent: str | None) -> SimpleNamespace:
+            bones = [SimpleNamespace(name=left, parent=None), SimpleNamespace(name=right, parent=parent)]
+            carriers = {left: [lambda q: q[:, 0] + 1.0], right: [lambda q: 1.0 - q[:, 0]]}
+            if left == right:
+                carriers = {left: [lambda q: np.abs(q[:, 0])]}
+            return SimpleNamespace(carriers=carriers, skeleton=SimpleNamespace(bones=bones))
+
+        inner = [2 * k for k in range(4)]  # left strip's seam side; the right's is 8 + these
+        for left, right, parent, joined in (("a", "a", None, True), ("a", "b", "a", True), ("a", "b", None, False)):
+            _, inverse = weld(points, triangles, rig(left, right, parent))
+            together = [inverse[v] == inverse[v + 8] for v in inner]
+            self.assertEqual(all(together) if joined else any(together), joined, (left, right, parent))
+        self.assertEqual(len(set(inverse.tolist())), len(points), "far vertices stay apart")
+
     def test_rig_and_clips(self) -> None:
         asset = self.asset
         self.assertEqual(len(asset.parts[0].skin.indices), len(asset.parts[0].mesh.vertices))
