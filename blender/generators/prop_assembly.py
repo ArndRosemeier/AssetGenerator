@@ -30,7 +30,8 @@ front (-Y), and `"settle": false`; a grip's `thickness` is measured from the mes
 
 `separate` lists material slots whose pieces become their own mesh node, named after the slot,
 so a game can hide or replace them: a bow's `string`, drawn live from `tip` to `tip2` through
-the hand. Needs `"settle": false` and no `rig`.
+the hand. `{"node": "bow", "slots": ["bow_stick", "bow_hair"]}` puts several slots in one node
+(a fiddle's bow). Needs `"settle": false` and no `rig`.
 
 A `rig` makes it move: a drum and its crank, a lid, a wheel, a banner.
 
@@ -99,15 +100,16 @@ def assemble(spec: AssetSpec, pieces: list, raw: dict) -> Asset:
     if unused:
         raise SpecError(f"materials: {unused} are used by no piece")
 
-    separate = _separate(raw, pieces, used)
-    builders = {name: MeshBuilder([name]) for name in separate}
+    separate = _separate(raw, pieces, used)  # slot -> node
+    nodes = list(dict.fromkeys(separate.values()))
+    builders = {n: MeshBuilder([s for s in used if separate.get(s) == n]) for n in nodes}
     builder = MeshBuilder([s for s in used if s not in separate])
     marks: list[float] = []
-    apart_marks: dict[str, list[float]] = {name: [] for name in separate}
+    apart_marks: dict[str, list[float]] = {n: [] for n in nodes}
     for shell, slot, bevelled, _ in pieces:
         if isinstance(slot, str) and slot in separate:
-            builders[slot].add(shell, slot)
-            apart_marks[slot] += [1.0 if bevelled else 0.0] * len(shell[0])
+            builders[separate[slot]].add(shell, slot)
+            apart_marks[separate[slot]] += [1.0 if bevelled else 0.0] * len(shell[0])
         elif isinstance(slot, str):
             builder.add(shell, slot)
             marks += [1.0 if bevelled else 0.0] * len(shell[0])
@@ -144,7 +146,7 @@ def assemble(spec: AssetSpec, pieces: list, raw: dict) -> Asset:
     if "rig" not in raw:
         own = {k: v for k, v in spec.materials.items() if k not in separate}
         main = Part(spec.asset_id, mesh, own, finish, pattern_origin=offset)
-        extra = tuple(Part(name, m, {name: spec.materials[name]}, finish) for name, m, _ in apart)
+        extra = tuple(Part(name, m, {s: spec.materials[s] for s in m.slots}, finish) for name, m, _ in apart)
         return Asset((main, *extra), marks=marks)
     try:
         skeleton, skin, clips = _rig(raw["rig"], pieces, mesh.vertices, offset, "params.rig")
@@ -154,23 +156,38 @@ def assemble(spec: AssetSpec, pieces: list, raw: dict) -> Asset:
     return Asset((part,), skeleton=skeleton, clips=tuple(clips), marks=marks)
 
 
-def _separate(raw: dict, pieces: list, used: list) -> list[str]:
-    """The slots whose pieces become their own mesh node (`separate`)."""
-    names = raw.get("separate", [])
-    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
-        raise SpecError("params.separate: expected a list of material slot names")
-    if not names:
-        return []
+def _separate(raw: dict, pieces: list, used: list) -> dict[str, str]:
+    """`separate`: which material slots become their own mesh node, as slot -> node name. An
+    entry is a slot (a node of its own name) or {"node": name, "slots": [slot, ...]}."""
+    entries = raw.get("separate", [])
+    if not isinstance(entries, list):
+        raise SpecError("params.separate: expected a list of slots or {node, slots}")
+    out: dict[str, str] = {}
+    for i, e in enumerate(entries):
+        if isinstance(e, str):
+            node, slots = e, [e]
+        elif isinstance(e, dict) and set(e) == {"node", "slots"} and isinstance(e["node"], str):
+            node, slots = e["node"], e["slots"]
+        else:
+            raise SpecError(f"params.separate[{i}]: expected a slot name or {{node, slots}}")
+        if not isinstance(slots, list) or not slots or not all(isinstance(s, str) for s in slots):
+            raise SpecError(f"params.separate[{i}].slots: expected a list of slot names")
+        for slot in slots:
+            if slot in out:
+                raise SpecError(f"params.separate: slot '{slot}' is in two nodes")
+            out[slot] = node
+    if not out:
+        return {}
     if as_bool(raw.get("settle", True), "params.settle") or "rig" in raw:
         raise SpecError('params.separate: needs "settle": false and no rig')
-    for name in names:
+    for name in out:
         if name not in used:
             raise SpecError(f"params.separate: slot '{name}' is used by no piece")
         if any(not isinstance(slot, str) and name in slot for _, slot, _, _ in pieces):
             raise SpecError(f"params.separate: slot '{name}' is painted on part of a piece (an edge_slot)")
-    if len(set(names)) != len(names) or len(names) == len(used):
-        raise SpecError("params.separate: repeats a slot, or leaves nothing in the main mesh")
-    return names
+    if len(out) == len(used):
+        raise SpecError("params.separate: leaves nothing in the main mesh")
+    return out
 
 
 def _marks(raw: dict, mesh: Mesh, offset: Vec) -> tuple[Mark, ...]:

@@ -26,7 +26,9 @@ Shapes (metres; Z up; front is -Y):
               divided so it can bend: cloth, banners, sails
     loft      {"sections": [[z, half_y, half_x, y?, x?], ...], "power": p?}  rounded sections
               stacked up Z (superellipses: power 2 an ellipse, 4 or more a rounded box; a half
-              size of 0 closes to a point): grips, pommels, axe heads, stocks, guards
+              size of 0 closes to a point): grips, pommels, axe heads, stocks, guards;
+              "flat": "front" | "back" cuts each section flat through its middle on the -Y | +Y
+              side: a lute's bowl, a fiddle's neck, a half-round moulding
     blade     {"stations": [[z, front, back, thick, y?], ...], "edge": e?, "back": "edge" | "spine",
                "grind": g?, "round": bool?, "fuller": {"from", "to", "width", "depth", "at"?}?}
               a blade up Z, sharp toward the front (-Y): at each station it reaches `front`
@@ -346,7 +348,7 @@ def _shape(kind: str, f: dict, path: str, segments: int | None, opts: tuple[floa
             nz = max(2, min(64, round(size[1] / 0.06 * detail)))
         return _sheet(float(size[0]), float(size[1]), t, nx, nz)
     if kind == "loft":
-        _only(f, ("sections", "power"), path)
+        _only(f, ("sections", "power", "flat"), path)
         return _loft(f, path, sides)
     if kind == "blade":
         keys = ("stations", "edge", "back", "grind", "round", "fuller", "samples", "edge_slot", "curl")
@@ -424,6 +426,9 @@ def _loft(f: dict, path: str, sides: Callable[..., int]) -> Shell:
     power = float(f.get("power", 2.0))
     if not 1.0 <= power <= 20.0:
         raise AssemblyError(f"{path}.power: expected 1..20")
+    flat = f.get("flat")
+    if flat not in (None, "front", "back"):
+        raise AssemblyError(f"{path}.flat: expected 'front' (flat on the -Y side) or 'back' (+Y)")
     n = sides(max(max(s[1], s[2]) for s in secs), low=12)
     rings = []
     for z, hy, hx, oy, ox in secs:
@@ -433,6 +438,10 @@ def _loft(f: dict, path: str, sides: Callable[..., int]) -> Shell:
             c, s_ = math.cos(a), math.sin(a)
             x = math.copysign(abs(c) ** (2 / power), c) * hx
             y = math.copysign(abs(s_) ** (2 / power), s_) * hy
+            if flat == "front":
+                y = max(y, 0.0)
+            elif flat == "back":
+                y = min(y, 0.0)
             ring_.append((x + ox, y + oy, z))
         rings.append(ring_)
     return _stack(rings, path)

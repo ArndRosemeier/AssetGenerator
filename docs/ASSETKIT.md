@@ -239,7 +239,7 @@ with its own material slot, placed, repeated, mirrored and grouped. A new prop i
 | `tube` | `path` [[x, y, z], ...], `radius`, `smooth` (default true): bent rods, bails, wires |
 | `extrude` | `outline` [[x, y], ...] raised `height` from z = 0: plates, blades, brackets. Any simple outline, concave too (its caps are cut into triangles) |
 | `sheet` | `size` [w, h], `thickness` (4 mm), `divisions` [nx, nz] (about 6 cm squares): a thin panel facing -Y, centred on the origin: cloth, banners, sails, paper. Divided so it can bend when rigged |
-| `loft` | `sections` [[z, half_y, half_x, y?, x?], ...] stacked up Z, `power` (2 an ellipse, 4 or more a rounded box; a half size of 0 closes to a point): grips, pommels, axe heads, stocks, guards |
+| `loft` | `sections` [[z, half_y, half_x, y?, x?], ...] stacked up Z, `power` (2 an ellipse, 4 or more a rounded box; a half size of 0 closes to a point): grips, pommels, axe heads, stocks, guards. `flat`: `front` or `back` cuts every section flat through its middle on the -Y or +Y side: a lute's bowl, a neck |
 | `blade` | `stations` [[z, front, back, thick, y?], ...] up Z, sharp toward -Y; `edge` (0.8 mm), `back` `edge` or `spine`, `grind` (share of each half that is ground to the edge: 1 a diamond, 0.3 flat with ground edges), `round` (a lens), `fuller` {`from`, `to`, `width`, `depth`, `at`?}, `edge_slot` (the ground edges take this material: a polished bevel), `curl` (bends it across its width, for a dished shield board). Front + back 0 at a station is a point. Swords, daggers, axe bits, spear heads |
 
 Every piece takes `slot`, `scale`, `rotate` (degrees, X then Y then Z), `at`, `repeat`
@@ -277,10 +277,15 @@ name.
 - Known names: `grip` (main hand), `grip2` (off hand), `sheath` (where it hangs on the body),
   `tip` (the business end; on a bow the string's upper end), `tip2` (a bow string's lower
   end), `nock` (where the arrow sits on the string at rest), `strap` (a shield's forearm
-  strap).
+  strap), `mouth` (where the lips meet a wind instrument) and `chin` (a fiddle's chin rest).
+  `mouth` and `chin` are the player's head frame while playing: `along` the player's up,
+  `edge` the way the player faces; put that node on the head and the instrument sits as it is
+  played.
 - `"separate": ["string"]` puts the pieces of that material slot in their own mesh node, named
   after the slot: a bow's string, which the game hides and draws live from `tip` through the
-  hand to `tip2`.
+  hand to `tip2`. `{"node": "beater", "slots": ["beater_stick", "beater_head"]}` puts several
+  slots in one node: a part the other hand takes away (a drum's beater, a fiddle's bow), built
+  at rest beside the instrument with its own `grip` on it.
 - `grip` and `grip2` measure the handle across its narrow side and store it as
   `extras.thickness` (metres); a given `thickness` must agree within 25%. For a grip that is not
   a solid handle (a fist wrap, a shuriken) give `thickness` and `"measure": false`.
@@ -288,7 +293,8 @@ name.
   frame is the identity. The generate report lists the marks it wrote (`marks: 4 mark(s) in the
   .glb (grip 31.0 mm)`).
 - `tools/weapons/kit.py` writes the weapon specs (`weapon_<kind>_t<tier>.json`, tiers as
-  material rows); `tools/weapons/render.py` makes a studio render of any .glb (Cycles, run with
+  material rows), `tools/weapons/instruments.py` the bards' instruments
+  (`instrument_<kind>_t<tier>.json`: lute, wind flute, drum, brass horn, lyre, fiddle); `tools/weapons/render.py` makes a studio render of any .glb (Cycles, run with
   the Blender Python).
 
 ### Moving parts: wheels, doors, cranks, cloth
