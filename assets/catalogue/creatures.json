@@ -1266,6 +1266,34 @@
       "Death": {
         "seconds": 2.0,
         "loop": false
+      },
+      "Sit": {
+        "seconds": 6.0,
+        "loop": true
+      },
+      "Eat": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Talk": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Laugh": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Sleep": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 4.0,
+        "loop": true
       }
     }
   },
@@ -1295,6 +1323,34 @@
       "Death": {
         "seconds": 2.0,
         "loop": false
+      },
+      "Sit": {
+        "seconds": 6.0,
+        "loop": true
+      },
+      "Eat": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Talk": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Laugh": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Sleep": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 4.0,
+        "loop": true
       }
     }
   },
@@ -1324,6 +1380,34 @@
       "Death": {
         "seconds": 1.967,
         "loop": false
+      },
+      "Sit": {
+        "seconds": 5.933,
+        "loop": true
+      },
+      "Eat": {
+        "seconds": 3.967,
+        "loop": true
+      },
+      "Talk": {
+        "seconds": 4.933,
+        "loop": true
+      },
+      "Laugh": {
+        "seconds": 2.967,
+        "loop": true
+      },
+      "Sleep": {
+        "seconds": 4.933,
+        "loop": true
+      },
+      "Watch": {
+        "seconds": 8.9,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 3.967,
+        "loop": true
       }
     }
   },
@@ -1353,6 +1437,34 @@
       "Death": {
         "seconds": 2.033,
         "loop": false
+      },
+      "Sit": {
+        "seconds": 6.1,
+        "loop": true
+      },
+      "Eat": {
+        "seconds": 4.067,
+        "loop": true
+      },
+      "Talk": {
+        "seconds": 5.1,
+        "loop": true
+      },
+      "Laugh": {
+        "seconds": 3.067,
+        "loop": true
+      },
+      "Sleep": {
+        "seconds": 5.1,
+        "loop": true
+      },
+      "Watch": {
+        "seconds": 9.167,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 4.067,
+        "loop": true
       }
     }
   },
@@ -1381,6 +1493,26 @@
       "Death": {
         "seconds": 2.0,
         "loop": false
+      },
+      "Sit": {
+        "seconds": 6.0,
+        "loop": true
+      },
+      "Talk": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Laugh": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Sleep": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
       }
     }
   },
@@ -1437,6 +1569,14 @@
       "Death": {
         "seconds": 2.0,
         "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 4.0,
+        "loop": true
       }
     }
   },
