@@ -714,6 +714,118 @@
       }
     }
   },
+  "creature_house_cat": {
+    "name": "House cat",
+    "height_m": 0.32,
+    "clips": {
+      "Idle": {
+        "seconds": 6.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 0.8,
+        "loop": true,
+        "speed_mps": 0.354
+      },
+      "WalkTailUp": {
+        "seconds": 0.8,
+        "loop": true,
+        "speed_mps": 0.354
+      },
+      "Trot": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 0.68
+      },
+      "Run": {
+        "seconds": 0.4,
+        "loop": true,
+        "speed_mps": 2.0
+      },
+      "Stalk": {
+        "seconds": 2.4,
+        "loop": true,
+        "speed_mps": 0.043
+      },
+      "Crouch": {
+        "seconds": 1.2,
+        "loop": true
+      },
+      "Pounce": {
+        "seconds": 1.1,
+        "loop": false
+      },
+      "Sit": {
+        "seconds": 6.0,
+        "loop": true
+      },
+      "SitDown": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "SitUp": {
+        "seconds": 0.8,
+        "loop": false
+      },
+      "Groom": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Loaf": {
+        "seconds": 6.0,
+        "loop": true
+      },
+      "LoafDown": {
+        "seconds": 1.4,
+        "loop": false
+      },
+      "LoafUp": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Sleep": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "CurlUp": {
+        "seconds": 2.4,
+        "loop": false
+      },
+      "WakeUp": {
+        "seconds": 1.8,
+        "loop": false
+      },
+      "Stretch": {
+        "seconds": 3.6,
+        "loop": false
+      },
+      "Jump": {
+        "seconds": 0.5,
+        "loop": false
+      },
+      "Air": {
+        "seconds": 0.5,
+        "loop": true
+      },
+      "Land": {
+        "seconds": 0.5,
+        "loop": false
+      },
+      "Rub": {
+        "seconds": 1.6,
+        "loop": true,
+        "speed_mps": 0.089
+      },
+      "Startle": {
+        "seconds": 0.5,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false
+      }
+    }
+  },
   "creature_murkwatcher": {
     "name": "Murkwatcher",
     "height_m": 1.4,

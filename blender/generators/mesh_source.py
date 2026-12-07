@@ -275,9 +275,7 @@ def _placed(
 
 def _skin(points: np.ndarray, triangles: np.ndarray, rig: object) -> Skin:
     """The kit's weights, bound on the welded surface (vertices split along UV seams move as one)."""
-    keys = np.round(points / WELD).astype(np.int64)
-    _, first, inverse = np.unique(keys, axis=0, return_index=True, return_inverse=True)
-    inverse = inverse.reshape(-1)
+    first, inverse = _seam_weld(points, triangles, rig)
     welded = bind(
         points[first],
         rig.carriers,  # type: ignore[attr-defined]
@@ -291,6 +289,75 @@ def _skin(points: np.ndarray, triangles: np.ndarray, rig: object) -> Skin:
         tuple(welded.indices[i] for i in inverse),
         tuple(welded.weights[i] for i in inverse),
     )
+
+
+SEAM = 0.25  # of the median edge: open edges this close are the two sides of one seam
+
+
+def _seam_weld(points: np.ndarray, triangles: np.ndarray, rig: object) -> tuple[np.ndarray, np.ndarray]:
+    """Which vertices share one skin weight: `(first, inverse)` as np.unique gives them.
+
+    Copies at the same place (split along UV seams) are one. A reduced model also leaves seams
+    whose two sides were thinned apart, so their vertices no longer meet: an open-edge vertex
+    within `SEAM` of the median edge length of another open-edge vertex is welded to it too, if
+    the bones they belong to are the same or touch (never across an `apart` cut). Without this
+    the two sides get different weights and the seam opens into a crack when the body bends."""
+    keys = np.round(points / WELD).astype(np.int64)
+    _, first, inverse = np.unique(keys, axis=0, return_index=True, return_inverse=True)
+    inverse = inverse.reshape(-1)
+    welded = points[first]
+    faces = inverse[triangles]
+    edges = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
+    edges = edges[edges[:, 0] != edges[:, 1]]
+    unique, count = np.unique(edges, axis=0, return_counts=True)
+    if not len(unique):
+        return first, inverse
+    lengths = np.linalg.norm(welded[unique[:, 0]] - welded[unique[:, 1]], axis=1)
+    tol = SEAM * float(np.median(lengths))
+    border = np.unique(unique[count == 1])
+    if tol <= 0 or not len(border):
+        return first, inverse
+    carriers = rig.carriers  # type: ignore[attr-defined]
+    parents = {b.name: b.parent for b in rig.skeleton.bones}  # type: ignore[attr-defined]
+    names = list(carriers)
+    distance = np.full((len(border), len(names)), np.inf)
+    for j, name in enumerate(names):
+        for shape in carriers[name]:
+            distance[:, j] = np.minimum(distance[:, j], shape(welded[border]))
+    owner = [names[k] for k in np.argmin(distance, axis=1)]
+    cells: dict[tuple[int, int, int], list[int]] = {}
+    cell = np.floor(welded[border] / tol).astype(np.int64)
+    for i, c in enumerate(map(tuple, cell.tolist())):
+        cells.setdefault(c, []).append(i)
+    root = list(range(len(welded)))
+
+    def find(v: int) -> int:
+        while root[v] != v:
+            root[v] = root[root[v]]
+            v = root[v]
+        return v
+
+    for i, c in enumerate(map(tuple, cell.tolist())):
+        best, best_d = -1, tol
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for k in cells.get((c[0] + dx, c[1] + dy, c[2] + dz), ()):
+                        if k == i:
+                            continue
+                        d = float(np.linalg.norm(welded[border[i]] - welded[border[k]]))
+                        if d < best_d:
+                            best, best_d = k, d
+        if best < 0:
+            continue
+        a, b = owner[i], owner[best]
+        if a == b or parents.get(a) == b or parents.get(b) == a:
+            ra, rb = find(int(border[i])), find(int(border[best]))
+            if ra != rb:
+                root[max(ra, rb)] = min(ra, rb)
+    group = np.array([find(v) for v in range(len(welded))])
+    _, rep, regroup = np.unique(group, return_index=True, return_inverse=True)
+    return first[rep], regroup.reshape(-1)[inverse]
 
 
 def read_source(path: Path) -> Source:

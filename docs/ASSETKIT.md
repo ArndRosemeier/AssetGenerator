@@ -398,7 +398,7 @@ moved. `"bone": "ear.*"` turns both ears, the right one mirrored. Times `t` run 
 | --- | --- |
 | `turn` | a bone swings: `pitch`/`yaw`/`roll` degrees times a wave (`sine`, `bounce`, `constant`) at `cycles` per clip, `phase` 0..1 |
 | `move` | the whole body moves `x`/`y`/`z` metres: bob (`bounce`), sway, hop |
-| `keys` | poses at times (`at: [{t, turns, move}]`), eased `smooth` or `linear`; a key leaves out what is at rest |
+| `keys` | poses at times (`at: [{t, turns, move, feet}]`), eased `smooth` or `linear`; a key leaves out what is at rest. `feet: {"fore.*": [x, y, z]}` holds a leg's foot at its rest place plus that offset in metres (x mirrored on `.R`) while the body moves: a sit, a crouch, a paw lifted to the face; `null` frees the leg, which then follows its own `turns` (a leap, a tuck). Between a held key and a free one the leg blends from one to the other, so a paw leaves the ground without a jump; the foot bone's own `turns` still tilt the paw |
 | `spin` | a bone turns steadily about its own axis (head to tail), `turns` per clip: wheels, drums, propellers |
 | `wave` | a chain of `bones` (root first) swings the same way, each `lag` of a cycle after the one before, `grow` times as far: flags, tails, tentacles, ropes |
 | `gait` | legs step in place: `legs: {name: phase}`, `stride`, `lift`, `duty` (share of a cycle on the ground). Feet are planted by inverse kinematics; knees bend the way they were modelled. A `.L` leg's twin steps half a cycle later unless listed. `per_leg: {"leg.R": {"lift": 0.015, "duty": 0.5}}` gives one leg its own lift and duty: a **limp** (its stride follows from its duty, so no foot skates) |
@@ -407,7 +407,9 @@ Recipes that work: a **walk** staggers four feet (`hind.L 0, fore.L 0.25, hind.R
 fore.R 0.75`) or alternates two (`leg.L 0`), with a `bounce` bob at two cycles. **Arms** swing
 against the legs: `upper_arm.L` and `upper_arm.R` as two `turn`s half a cycle apart (`.*`
 would swing them together). **Feet stay put** in a clip that is not a walk (idle, attack):
-add a `gait` with `stride: 0`. A **loop** must hold whole cycles; the clip ends where it began.
+add a `gait` with `stride: 0`. A **pose held by its feet** (sit, crouch, groom) is `keys` with `feet`: the body drops and tilts, the legs fold to where the feet are. A **jump** keys `feet: {"fore.*": null, "hind.*": null}` from take-off to landing. A **loop** must hold whole cycles; the clip ends where it began.
+
+A **tail that wraps round the feet** (a sitting cat) cannot be one yaw on a raised tail: each bone turns in its rest axes after its parents, so a yaw on a pitched chain curls it into an upright loop. Pitch the first bone down to the ground, yaw the second to aim along it, then curl the rest with `pitch` (now a sideways bend): `creature_house_cat`'s Sit.
 
 Every clip lasts exactly its `seconds`: without an `fps` the rig picks the first of 24, 30, 25,
 60, ... at which every clip is a whole number of frames (3.0, 1.2 and 0.9 s give 30), and
@@ -460,7 +462,7 @@ normal; the spec's material multiplies them, so white, roughness 1 and metallic 
 rigs it as a sculpt is rigged: `parts` are rough shapes (capsules, ellipsoids, cylinders, any
 sculpt node) that say where each bone's flesh lies, `rig` places the bones and carries the parts,
 and the kit derives the weights from them. The weights are bound on the welded surface, so
-vertices split along a UV seam move as one. The clips, `look` flags and `generate` checks are the
+vertices split along a UV seam move as one. A reduced model also has seams whose two sides were thinned apart; open edges closer than a quarter of the median edge are welded for the weights too, when their bones are the same or joined (never across `apart`), or they would crack open into white lines when the body bends. The clips, `look` flags and `generate` checks are the
 sculpt's. `creature_murkwatcher` is the example: six bones (body, a three-bone skirt, two feelers)
 and Idle, Drift, Lunge, Recoil, Death.
 
