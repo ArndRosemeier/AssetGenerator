@@ -1,0 +1,929 @@
+{
+  "spec_version": 1,
+  "id": "prop_gnoll_scaffold",
+  "generator": "prop.assembly",
+  "params": {
+    "pieces": [
+      {
+        "cylinder": {
+          "a": [
+            -1.65,
+            -1.1,
+            0.0
+          ],
+          "b": [
+            -1.5,
+            -1.0,
+            3.1
+          ],
+          "radius": 0.09,
+          "radius_b": 0.07
+        },
+        "slot": "log",
+        "segments": 10
+      },
+      {
+        "torus": {
+          "centre": [
+            -1.5,
+            -1.0,
+            2.9013
+          ],
+          "radius": 0.091,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            -1.5,
+            -1.0,
+            2.9387
+          ],
+          "radius": 0.091,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "cylinder": {
+          "a": [
+            -1.65,
+            1.1,
+            0.0
+          ],
+          "b": [
+            -1.5,
+            1.0,
+            3.9
+          ],
+          "radius": 0.09,
+          "radius_b": 0.07
+        },
+        "slot": "log",
+        "segments": 10
+      },
+      {
+        "torus": {
+          "centre": [
+            -1.5,
+            1.0,
+            2.9013
+          ],
+          "radius": 0.091,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            -1.5,
+            1.0,
+            2.9387
+          ],
+          "radius": 0.091,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "cylinder": {
+          "a": [
+            1.65,
+            -1.1,
+            0.0
+          ],
+          "b": [
+            1.5,
+            -1.0,
+            3.1
+          ],
+          "radius": 0.09,
+          "radius_b": 0.07
+        },
+        "slot": "log",
+        "segments": 10
+      },
+      {
+        "torus": {
+          "centre": [
+            1.5,
+            -1.0,
+            2.9013
+          ],
+          "radius": 0.091,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            1.5,
+            -1.0,
+            2.9387
+          ],
+          "radius": 0.091,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "cylinder": {
+          "a": [
+            1.65,
+            1.1,
+            0.0
+          ],
+          "b": [
+            1.5,
+            1.0,
+            3.9
+          ],
+          "radius": 0.09,
+          "radius_b": 0.07
+        },
+        "slot": "log",
+        "segments": 10
+      },
+      {
+        "torus": {
+          "centre": [
+            1.5,
+            1.0,
+            2.9013
+          ],
+          "radius": 0.091,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            1.5,
+            1.0,
+            2.9387
+          ],
+          "radius": 0.091,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "cylinder": {
+          "a": [
+            -1.7,
+            -1.0,
+            2.9
+          ],
+          "b": [
+            1.7,
+            -1.0,
+            2.92
+          ],
+          "radius": 0.07
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            -1.6,
+            -1.08,
+            0.5
+          ],
+          "b": [
+            1.55,
+            -1.02,
+            2.5
+          ],
+          "radius": 0.05
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            -1.7,
+            1.0,
+            2.9
+          ],
+          "b": [
+            1.7,
+            1.0,
+            2.92
+          ],
+          "radius": 0.07
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            -1.6,
+            1.08,
+            0.5
+          ],
+          "b": [
+            1.55,
+            1.02,
+            2.5
+          ],
+          "radius": 0.05
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            -1.6,
+            -1.1,
+            1.2
+          ],
+          "b": [
+            -1.52,
+            1.1,
+            2.2
+          ],
+          "radius": 0.05
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            1.6,
+            -1.1,
+            1.2
+          ],
+          "b": [
+            1.52,
+            1.1,
+            2.2
+          ],
+          "radius": 0.05
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            -1.6,
+            1.0,
+            3.8
+          ],
+          "b": [
+            1.6,
+            1.0,
+            3.75
+          ],
+          "radius": 0.045
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "box": {
+          "lower": [
+            -1.638076923076923,
+            -1.22,
+            2.98
+          ],
+          "upper": [
+            -1.408076923076923,
+            1.2,
+            3.03
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            -1.3842307692307692,
+            -1.22,
+            2.984
+          ],
+          "upper": [
+            -1.1542307692307692,
+            1.2,
+            3.034
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            -1.1303846153846153,
+            -1.22,
+            2.988
+          ],
+          "upper": [
+            -0.9003846153846153,
+            1.2,
+            3.038
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            -0.8765384615384615,
+            -1.22,
+            2.98
+          ],
+          "upper": [
+            -0.6465384615384615,
+            1.2,
+            3.03
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            -0.6226923076923077,
+            -1.22,
+            2.984
+          ],
+          "upper": [
+            -0.3926923076923077,
+            1.2,
+            3.034
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            -0.3688461538461538,
+            -1.22,
+            2.988
+          ],
+          "upper": [
+            -0.13884615384615384,
+            1.2,
+            3.038
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            -0.115,
+            -1.22,
+            2.98
+          ],
+          "upper": [
+            0.115,
+            1.2,
+            3.03
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            0.13884615384615384,
+            -1.22,
+            2.984
+          ],
+          "upper": [
+            0.3688461538461538,
+            1.2,
+            3.034
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            0.3926923076923077,
+            -1.22,
+            2.988
+          ],
+          "upper": [
+            0.6226923076923077,
+            1.2,
+            3.038
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            0.6465384615384615,
+            -1.22,
+            2.98
+          ],
+          "upper": [
+            0.8765384615384615,
+            1.2,
+            3.03
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            0.9003846153846153,
+            -1.22,
+            2.984
+          ],
+          "upper": [
+            1.1303846153846153,
+            1.2,
+            3.034
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            1.1542307692307692,
+            -1.22,
+            2.988
+          ],
+          "upper": [
+            1.3842307692307692,
+            1.2,
+            3.038
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "box": {
+          "lower": [
+            1.408076923076923,
+            -1.22,
+            2.98
+          ],
+          "upper": [
+            1.638076923076923,
+            1.2,
+            3.03
+          ]
+        },
+        "slot": "plank"
+      },
+      {
+        "group": [
+          {
+            "cylinder": {
+              "a": [
+                -0.25,
+                0.0,
+                0.0
+              ],
+              "b": [
+                -0.25,
+                0.0,
+                3.5
+              ],
+              "radius": 0.04
+            },
+            "slot": "log",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                0.25,
+                0.0,
+                0.0
+              ],
+              "b": [
+                0.25,
+                0.0,
+                3.5
+              ],
+              "radius": 0.04
+            },
+            "slot": "log",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                0.3
+              ],
+              "b": [
+                0.32,
+                0.0,
+                0.3
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                0.66
+              ],
+              "b": [
+                0.32,
+                0.0,
+                0.66
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                1.02
+              ],
+              "b": [
+                0.32,
+                0.0,
+                1.02
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                1.38
+              ],
+              "b": [
+                0.32,
+                0.0,
+                1.38
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                1.74
+              ],
+              "b": [
+                0.32,
+                0.0,
+                1.74
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                2.1
+              ],
+              "b": [
+                0.32,
+                0.0,
+                2.1
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                2.46
+              ],
+              "b": [
+                0.32,
+                0.0,
+                2.46
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                2.82
+              ],
+              "b": [
+                0.32,
+                0.0,
+                2.82
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          },
+          {
+            "cylinder": {
+              "a": [
+                -0.32,
+                0.0,
+                3.18
+              ],
+              "b": [
+                0.32,
+                0.0,
+                3.18
+              ],
+              "radius": 0.025
+            },
+            "slot": "beam",
+            "segments": 8
+          }
+        ],
+        "rotate": [
+          -17,
+          0,
+          0
+        ],
+        "at": [
+          0.6,
+          -2.05,
+          0
+        ]
+      }
+    ]
+  },
+  "materials": {
+    "log": {
+      "base_color": [
+        0.2,
+        0.13,
+        0.08,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.09,
+                0.055,
+                0.035
+              ],
+              "scale": 22,
+              "stretch": [
+                1,
+                1,
+                8
+              ],
+              "coverage": 0.5,
+              "contrast": 2.5,
+              "relief": -0.0006
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.33,
+                0.25,
+                0.16
+              ],
+              "scale": 9,
+              "stretch": [
+                1,
+                1,
+                8
+              ],
+              "coverage": 0.22,
+              "seed": 5
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.03,
+                0.025,
+                0.02
+              ],
+              "scale": 3,
+              "coverage": 0.2,
+              "seed": 9,
+              "amount": 0.7
+            }
+          }
+        ]
+      }
+    },
+    "beam": {
+      "base_color": [
+        0.2,
+        0.13,
+        0.08,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.09,
+                0.055,
+                0.035
+              ],
+              "scale": 22,
+              "stretch": [
+                8,
+                1,
+                1
+              ],
+              "coverage": 0.5,
+              "contrast": 2.5,
+              "relief": -0.0006
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.33,
+                0.25,
+                0.16
+              ],
+              "scale": 9,
+              "stretch": [
+                8,
+                1,
+                1
+              ],
+              "coverage": 0.22,
+              "seed": 5
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.03,
+                0.025,
+                0.02
+              ],
+              "scale": 3,
+              "coverage": 0.2,
+              "seed": 9,
+              "amount": 0.7
+            }
+          }
+        ]
+      }
+    },
+    "rope": {
+      "base_color": [
+        0.4,
+        0.31,
+        0.18,
+        1
+      ],
+      "roughness": 0.95,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.22,
+                0.16,
+                0.09
+              ],
+              "scale": 40,
+              "coverage": 0.5,
+              "contrast": 2
+            }
+          }
+        ]
+      }
+    },
+    "plank": {
+      "base_color": [
+        0.26,
+        0.18,
+        0.11,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.09,
+                0.055,
+                0.035
+              ],
+              "scale": 22,
+              "stretch": [
+                8,
+                1,
+                1
+              ],
+              "coverage": 0.5,
+              "contrast": 2.5,
+              "relief": -0.0006
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.33,
+                0.25,
+                0.16
+              ],
+              "scale": 9,
+              "stretch": [
+                8,
+                1,
+                1
+              ],
+              "coverage": 0.22,
+              "seed": 5
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.03,
+                0.025,
+                0.02
+              ],
+              "scale": 3,
+              "coverage": 0.2,
+              "seed": 9,
+              "amount": 0.7
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 9000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 4.6
+  }
+}
