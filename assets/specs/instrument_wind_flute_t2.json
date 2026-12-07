@@ -1,0 +1,522 @@
+{
+ "spec_version": 1,
+ "id": "instrument_wind_flute_t2",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0,
+       -0.26
+      ],
+      [
+       0.017,
+       -0.26
+      ],
+      [
+       0.018,
+       -0.25
+      ],
+      [
+       0.0145,
+       -0.225
+      ],
+      [
+       0.0125,
+       -0.19
+      ],
+      [
+       0.012,
+       -0.03
+      ],
+      [
+       0.0135,
+       -0.025
+      ],
+      [
+       0.0135,
+       -0.015
+      ],
+      [
+       0.012,
+       -0.01
+      ],
+      [
+       0.0125,
+       0.18
+      ],
+      [
+       0.0145,
+       0.19
+      ],
+      [
+       0.0145,
+       0.205
+      ],
+      [
+       0.0135,
+       0.21
+      ],
+      [
+       0.0125,
+       0.245
+      ],
+      [
+       0.0,
+       0.245
+      ]
+     ]
+    },
+    "slot": "boxwood"
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       0.24,
+       0.0115,
+       0.0125
+      ],
+      [
+       0.27,
+       0.0075,
+       0.011
+      ],
+      [
+       0.285,
+       0.0045,
+       0.008
+      ]
+     ],
+     "power": 2.5
+    },
+    "slot": "boxwood"
+   },
+   {
+    "box": {
+     "size": [
+      0.009,
+      0.004,
+      0.008
+     ]
+    },
+    "at": [
+     0,
+     -0.0115,
+     0.225
+    ],
+    "slot": "hole"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      -0.0108,
+      0.14
+     ],
+     "b": [
+      0,
+      -0.0123,
+      0.14
+     ],
+     "radius": 0.0034
+    },
+    "slot": "hole"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      -0.0108,
+      0.115
+     ],
+     "b": [
+      0,
+      -0.0123,
+      0.115
+     ],
+     "radius": 0.0034
+    },
+    "slot": "hole"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      -0.0108,
+      0.09
+     ],
+     "b": [
+      0,
+      -0.0123,
+      0.09
+     ],
+     "radius": 0.0034
+    },
+    "slot": "hole"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      -0.0108,
+      0.05
+     ],
+     "b": [
+      0,
+      -0.0123,
+      0.05
+     ],
+     "radius": 0.0034
+    },
+    "slot": "hole"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      -0.0108,
+      0.025
+     ],
+     "b": [
+      0,
+      -0.0123,
+      0.025
+     ],
+     "radius": 0.0034
+    },
+    "slot": "hole"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      -0.0108,
+      0.0
+     ],
+     "b": [
+      0,
+      -0.0123,
+      0.0
+     ],
+     "radius": 0.0034
+    },
+    "slot": "hole"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      -0.0108,
+      -0.035
+     ],
+     "b": [
+      0,
+      -0.0123,
+      -0.035
+     ],
+     "radius": 0.0034
+    },
+    "slot": "hole"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0.0108,
+      0.165
+     ],
+     "b": [
+      0,
+      0.0123,
+      0.165
+     ],
+     "radius": 0.0034
+    },
+    "slot": "hole"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      -0.02
+     ],
+     "radius": 0.0138,
+     "thickness": 0.003,
+     "axis": "z"
+    },
+    "slot": "inlay"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.2
+     ],
+     "radius": 0.0138,
+     "thickness": 0.003,
+     "axis": "z"
+    },
+    "slot": "inlay"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      -0.24
+     ],
+     "radius": 0.0165,
+     "thickness": 0.0028,
+     "axis": "z"
+    },
+    "slot": "brass"
+   }
+  ],
+  "marks": {
+   "grip": {
+    "at": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "grip2": {
+    "at": [
+     0,
+     0,
+     0.11
+    ]
+   },
+   "mouth": {
+    "at": [
+     0,
+     0,
+     0.285
+    ],
+    "along": [
+     0,
+     -0.5735764363510462,
+     0.8191520442889918
+    ],
+    "edge": [
+     0,
+     -0.8191520442889918,
+     -0.5735764363510462
+    ]
+   },
+   "sheath": {
+    "at": [
+     0,
+     0,
+     0.0
+    ]
+   }
+  },
+  "bevel": 0.0006,
+  "settle": false,
+  "detail": 1.5
+ },
+ "materials": {
+  "boxwood": {
+   "base_color": [
+    0.07,
+    0.03,
+    0.016,
+    1
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.1015,
+        0.0435,
+        0.0232
+       ],
+       "scale": 9,
+       "coverage": 0.45,
+       "contrast": 1.2,
+       "stretch": [
+        1,
+        1,
+        12
+       ],
+       "amount": 0.7
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.038500000000000006,
+        0.0165,
+        0.0088
+       ],
+       "scale": 220,
+       "coverage": 0.35,
+       "contrast": 2.2,
+       "stretch": [
+        1,
+        1,
+        45
+       ],
+       "seed": 4,
+       "roughness": 0.7,
+       "relief": -8e-05
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.03150000000000001,
+        0.0135,
+        0.007200000000000001
+       ],
+       "scale": 70,
+       "coverage": 0.12,
+       "contrast": 3,
+       "stretch": [
+        1,
+        1,
+        25
+       ],
+       "seed": 8,
+       "amount": 0.8
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.11200000000000002,
+        0.048,
+        0.0256
+       ],
+       "radius": 0.003,
+       "breakup": 0.6,
+       "amount": 0.5,
+       "roughness": 0.35
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.021,
+        0.009,
+        0.0048
+       ],
+       "radius": 0.004,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "hole": {
+   "base_color": [
+    0.008,
+    0.006,
+    0.005,
+    1
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0
+  },
+  "inlay": {
+   "base_color": [
+    0.72,
+    0.74,
+    0.76,
+    1
+   ],
+   "roughness": 0.18,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.6,
+        0.75,
+        0.8
+       ],
+       "scale": 60,
+       "coverage": 0.4,
+       "contrast": 2,
+       "amount": 0.5
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.8,
+        0.68,
+        0.75
+       ],
+       "scale": 45,
+       "coverage": 0.3,
+       "contrast": 2,
+       "seed": 2,
+       "amount": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "brass": {
+   "base_color": [
+    0.78,
+    0.56,
+    0.22,
+    1
+   ],
+   "roughness": 0.2,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.55,
+        0.36,
+        0.13
+       ],
+       "scale": 25,
+       "coverage": 0.3,
+       "contrast": 1.8,
+       "amount": 0.5,
+       "roughness": 0.35
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.2,
+        0.12,
+        0.04
+       ],
+       "radius": 0.004,
+       "roughness": 0.6
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 2048,
+  "max_size": 2048
+ },
+ "qa": {
+  "max_triangles": 24000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.0
+ }
+}

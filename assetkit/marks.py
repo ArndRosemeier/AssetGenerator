@@ -14,6 +14,9 @@ written into the .glb as an empty node of that name: glTF +Y along `along`, glTF
     tip     the far end of the edge or head (weapon trails run grip to tip)
     nock    a bow's or crossbow's string centre, where the drawing hand pulls
     strap   a shield's forearm strap
+    mouth   where the lips meet a wind instrument, as the player's head frame while playing:
+            `along` the player's up, `edge` the way the player faces
+    chin    a fiddle's chin rest, the same head frame
 
     "marks": {"grip": {"at": [0, 0, 0], "along": [0, 0, 1], "edge": [0, -1, 0]},
               "tip": {"at": [0, 0, 0.62]}}
@@ -29,7 +32,7 @@ from dataclasses import dataclass, field
 
 Vec = tuple[float, float, float]
 
-KNOWN = ("grip", "grip2", "sheath", "tip", "tip2", "nock", "strap")
+KNOWN = ("grip", "grip2", "sheath", "tip", "tip2", "nock", "strap", "mouth", "chin")
 #: Marks whose `thickness` the hand closes by (measured when not given).
 HELD = ("grip", "grip2")
 

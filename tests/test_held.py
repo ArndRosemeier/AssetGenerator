@@ -63,6 +63,8 @@ class HeldTest(unittest.TestCase):
                 }
             },
             {"loft": {"sections": [[0, 0.02, 0.02], [0.05, 0.03, 0.02]], "power": 6}},
+            {"loft": {"sections": [[0, 0.03, 0.05], [0.1, 0.15, 0.15], [0.2, 0.03, 0.03]], "flat": "front"}},
+            {"loft": {"sections": [[0, 0.02, 0.03], [0.1, 0.02, 0.025]], "flat": "back"}},
         ]
         for case in cases:
             ((shell, _, _, _),) = build_pieces([{**case, "slot": "s"}], {}, "p")
@@ -206,9 +208,17 @@ class HeldTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 add_nodes(path, [Mark("grip", (0.0, 0.0, 0.0)).gltf_node()])
 
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_a_flat_loft_stays_on_one_side(self) -> None:
+        sections = [[0, 0.03, 0.05], [0.1, 0.15, 0.15], [0.2, 0.03, 0.03]]
+        for flat, sign in (("front", 1), ("back", -1)):
+            ((shell, _, _, _),) = build_pieces(
+                [{"loft": {"sections": sections, "flat": flat}, "slot": "s"}], {}, "p"
+            )
+            ys = [v[1] * sign for v in shell[0]]
+            self.assertGreaterEqual(min(ys), -1e-9, flat)
+            self.assertAlmostEqual(max(ys), 0.15, places=3)
+        with self.assertRaisesRegex(AssemblyError, "flat"):
+            build_pieces([{"loft": {"sections": sections, "flat": "left"}, "slot": "s"}], {}, "p")
 
 
 class HeldSpecTests(unittest.TestCase):
@@ -226,3 +236,35 @@ class HeldSpecTests(unittest.TestCase):
         self.assertAlmostEqual(at["tip2"][2], lower[2], delta=0.02)
         grip = next(m for m in asset.marks if m.name == "grip")
         self.assertGreater(grip.extras["thickness"], 0.02)
+
+    def test_parts_a_hand_takes_away_are_one_node_with_their_slots(self) -> None:
+        from blender.generators import prop_assembly
+        from blender.lib.spec import load_spec
+
+        for name, node, slots in (
+            ("instrument_drum_t1", "beater", {"beater_stick", "beater_head"}),
+            ("instrument_fiddle_t2", "bow", {"bow_stick", "bow_hair"}),
+        ):
+            asset = prop_assembly.build(load_spec(REPO_ROOT / "assets" / "specs" / f"{name}.json"))
+            self.assertEqual([p.name for p in asset.parts], [name, node])
+            self.assertEqual(set(asset.parts[1].mesh.slots), slots)
+            self.assertFalse(slots & set(asset.parts[0].mesh.slots))
+            self.assertEqual(set(asset.parts[1].materials), slots)
+            # The hand's grip on the taken part sits on it.
+            grip = next(m for m in asset.marks if m.name == "grip")
+            lower, upper = asset.parts[1].mesh.bounds()
+            for k in range(3):
+                self.assertTrue(lower[k] - 0.01 <= grip.at[k] <= upper[k] + 0.01, (name, k))
+
+    def test_wind_instruments_carry_a_mouth_frame(self) -> None:
+        from blender.generators import prop_assembly
+        from blender.lib.spec import load_spec
+
+        for name in ("instrument_wind_flute_t1", "instrument_brass_horn_t1"):
+            asset = prop_assembly.build(load_spec(REPO_ROOT / "assets" / "specs" / f"{name}.json"))
+            names = {m.name for m in asset.marks}
+            self.assertTrue({"grip", "mouth", "sheath"} <= names, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

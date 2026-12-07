@@ -268,10 +268,11 @@ def grip_leather(tier: int) -> dict:
 # ---------------------------------------------------------------------------------------------
 
 
-def wood(tier: int, along: str = "z") -> dict:
+def wood(tier: int, along: str = "z", base: list | None = None, roughness: float | None = None) -> dict:
     """Hafts and stocks: tier 1 oiled ash, tier 2 dark heartwood. The fibres run `along` an
-    axis: long thin streaks over a broader figure, with worn lighter edges."""
-    base = [0.16, 0.095, 0.05] if tier == 1 else [0.085, 0.04, 0.022]
+    axis: long thin streaks over a broader figure, with worn lighter edges. `base` and
+    `roughness` make other woods (a spruce soundboard, varnished maple)."""
+    base = base or ([0.16, 0.095, 0.05] if tier == 1 else [0.085, 0.04, 0.022])
     i = "xyz".index(along)
 
     def stretch(n: float) -> list:
@@ -279,7 +280,7 @@ def wood(tier: int, along: str = "z") -> dict:
 
     return {
         "base_color": [*base, 1],
-        "roughness": 0.58 if tier == 1 else 0.42,
+        "roughness": roughness if roughness is not None else (0.58 if tier == 1 else 0.42),
         "metallic": 0.0,
         "pattern": {
             "layers": [
