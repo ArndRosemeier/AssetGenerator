@@ -1,0 +1,46 @@
+{
+  "spec_version": 1,
+  "id": "creature_farm_pig_black",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        0.953,
+        0.956,
+        0.958,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_farm_pig",
+    "mutate": {
+      "scale": 1.026,
+      "bulk": 0.974,
+      "bones": {
+        "head": 1.034,
+        "neck": 1.02,
+        "legs": 1.025,
+        "tail": 1.033
+      },
+      "recolour": [
+        {
+          "hue": [
+            0.0,
+            40.0
+          ],
+          "to": "#2f2927"
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 3.34
+  }
+}

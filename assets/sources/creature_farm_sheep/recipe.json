@@ -1,0 +1,22 @@
+{
+  "about": "Solvane's farm sheep (a hornless lowland ewe in thick cream fleece), for the herds round the towns (replaces the bighorn/boar stand-ins). One three-quarter picture Meta Muse drew from a description (a quadruped is modelled from one picture).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-07",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499794
+  }
+}
