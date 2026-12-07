@@ -274,6 +274,9 @@ class Pose:
     lift: Vec = ZERO
     #: Per leg (keyed by its upper bone): where its far end (the lower bone's tail) goes, in asset space.
     reach: dict[str, Vec] = field(default_factory=dict)
+    #: Per leg in `reach`: how far the leg follows it (1, the default: wholly; 0: not at all, its
+    #: own turns place it). Between, the bones turn part way: a paw leaving the ground for a jump.
+    reach_weight: dict[str, float] = field(default_factory=dict)
 
     def add_turn(self, bone: str, q: Quat) -> None:
         self.turns[bone] = q_mul(q, self.turns.get(bone, IDENTITY))
@@ -291,7 +294,11 @@ def solve(skeleton: Skeleton, pose: Pose, legs: Mapping[str, Leg] | None = None)
             leg = legs.get(bone.name)
             if leg is None:
                 raise ValueError(f"pose reaches with '{bone.name}', which starts no leg")
-            motion.update(_solve_leg(skeleton, leg, pose.reach[bone.name], motion, pose))
+            solved_leg = _solve_leg(skeleton, leg, pose.reach[bone.name], motion, pose)
+            w = pose.reach_weight.get(bone.name, 1.0)
+            if w < 1.0:
+                solved_leg = _blend_leg(skeleton, leg, solved_leg, motion, pose, w)
+            motion.update(solved_leg)
             solved.update(n for n in (leg.upper, leg.lower, leg.foot) if n)
             continue
         own = Motion.about(bone.head, pose.turns.get(bone.name, IDENTITY))
@@ -300,6 +307,43 @@ def solve(skeleton: Skeleton, pose: Pose, legs: Mapping[str, Leg] | None = None)
         else:
             motion[bone.name] = own.then(motion[bone.parent])
     return motion
+
+
+def q_slerp(a: Quat, b: Quat, u: float) -> Quat:
+    """Part way (u: 0..1) from rotation a to rotation b, the short way round."""
+    d = sum(x * y for x, y in zip(a, b, strict=True))
+    if d < 0:
+        b, d = (-b[0], -b[1], -b[2], -b[3]), -d
+    if d > 0.9995:
+        q = tuple(x + (y - x) * u for x, y in zip(a, b, strict=True))
+    else:
+        theta = math.acos(min(1.0, d))
+        sa, sb = math.sin((1 - u) * theta) / math.sin(theta), math.sin(u * theta) / math.sin(theta)
+        q = tuple(sa * x + sb * y for x, y in zip(a, b, strict=True))
+    n = math.sqrt(sum(c * c for c in q))
+    return (q[0] / n, q[1] / n, q[2] / n, q[3] / n)
+
+
+def _blend_leg(
+    skeleton: Skeleton, leg: Leg, ik: dict[str, Motion], motion: dict[str, Motion], pose: Pose, w: float
+) -> dict[str, Motion]:
+    """A leg `w` of the way from its own turns (0) to its IK solution (1): each bone's turn is
+    blended, and each bone stays joined to the one above it."""
+    out: dict[str, Motion] = {}
+    above: Motion | None = None
+    for name in (leg.upper, leg.lower, leg.foot):
+        if name is None:
+            continue
+        bone = skeleton[name]
+        parent = motion[bone.parent] if bone.parent and bone.parent not in out else out.get(bone.parent or "", None)
+        if parent is None:
+            parent = Motion(IDENTITY, pose.lift)
+        fk = Motion.about(bone.head, pose.turns.get(name, IDENTITY)).then(parent)
+        rotation = q_slerp(fk.rotation, ik[name].rotation, w)
+        head = fk.apply(bone.head) if above is None else above.apply(bone.head)
+        out[name] = Motion(rotation, sub(head, q_rotate(rotation, bone.head)))
+        above = out[name]
+    return out
 
 
 def _frame(direction: Vec, lateral: Vec) -> tuple[Vec, Vec, Vec]:
@@ -357,8 +401,10 @@ def _solve_leg(
         lower.name: _aim(lower.head, rest_ankle, normal0, knee, ankle, normal),
     }
     if leg.foot is not None:
-        # Level on the ground as at rest, carried along by the ankle.
-        out[leg.foot] = Motion(IDENTITY, sub(ankle, rest_ankle))
+        # Level on the ground as at rest, carried along by the ankle; the foot's own turn (a paw
+        # laid flat, a heel lifted) still applies about the ankle, in rest axes.
+        own = Motion.about(rest_ankle, pose.turns.get(leg.foot, IDENTITY))
+        out[leg.foot] = own.then(Motion(IDENTITY, sub(ankle, rest_ankle)))
     return out
 
 

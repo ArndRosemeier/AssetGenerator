@@ -183,6 +183,52 @@ class ClipTests(unittest.TestCase):
             self.assertAlmostEqual(h, rest_ankle[2], places=9)
         self.assertGreater(max(heights), rest_ankle[2] + 0.02)  # it lifts while it swings
 
+    def test_keyed_feet_stay_put_while_the_body_moves(self) -> None:
+        """A key's `feet` plants a leg by IK: the body sits down, the ankle stays where it was
+        put; `null` frees the leg to its own turns; a foot's own turn still applies."""
+        skeleton, legs = _creature()
+        rest_ankle = skeleton["shin.L"].tail
+        clip = build_clip(
+            "Sit",
+            {
+                "seconds": 1.0,
+                "loop": False,
+                "motions": [
+                    {
+                        "keys": {
+                            "at": [
+                                {"t": 0.0, "feet": {"hind.*": [0, 0, 0]}},
+                                {"t": 0.5, "move": [0, 0, -0.06], "feet": {"hind.*": [0, -0.02, 0]},
+                                 "turns": {"foot.*": {"pitch": -40}}},
+                                {"t": 1.0, "move": [0, 0, 0.1], "feet": {"hind.*": None},
+                                 "turns": {"thigh.*": {"pitch": 30}}},
+                            ]
+                        }
+                    }
+                ],
+            },
+            skeleton,
+            legs,
+            24,
+            "clips.Sit",
+        )
+        mid = clip.frames[12]
+        _close(self, mid["shin.L"].apply(rest_ankle), (rest_ankle[0], rest_ankle[1] - 0.02, rest_ankle[2]))
+        _close(self, mid["shin.R"].apply(skeleton["shin.R"].tail), (-rest_ankle[0], rest_ankle[1] - 0.02, rest_ankle[2]))
+        self.assertAlmostEqual(mid["body"].apply(skeleton["body"].head)[2], 0.3 - 0.06, places=9)
+        # The foot's own pitch turned it about the ankle: its toe went down.
+        toe = skeleton["foot.L"].tail
+        self.assertLess(mid["foot.L"].apply(toe)[2], mid["shin.L"].apply(rest_ankle)[2] - 0.01)
+        # Freed at the end: the leg follows the body and its own turn, not the ground.
+        last = clip.frames[-1]
+        hip = last["thigh.L"].apply(skeleton["thigh.L"].head)
+        self.assertAlmostEqual(hip[2], 0.3 + 0.1, places=9)
+        free = Motion.about(skeleton["thigh.L"].head, turn(pitch=30)).then(Motion((1.0, 0.0, 0.0, 0.0), (0, 0, 0.1)))
+        _close(self, last["shin.L"].apply(rest_ankle), free.apply(rest_ankle), places=6)
+        # Between, the leg turns part way and stays joined: knee on both bones.
+        for frame in clip.frames[12:]:
+            _close(self, frame["thigh.L"].apply(skeleton["thigh.L"].tail), frame["shin.L"].apply(skeleton["shin.L"].head), places=9)
+
     def test_errors_name_the_path(self) -> None:
         skeleton, legs = _creature()
         cases = [
