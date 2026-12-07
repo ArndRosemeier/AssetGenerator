@@ -1,0 +1,22 @@
+{
+  "about": "Solvane's house cat (a brown mackerel tabby with a white chest and paws), for the towns and farms: wild-life thread, Arnd wants cat-typical moves. One three-quarter picture Meta Muse drew from a description (a quadruped is modelled from one picture).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 14000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-07",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 500000
+  }
+}
