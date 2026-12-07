@@ -1,0 +1,49 @@
+{
+  "spec_version": 1,
+  "id": "creature_farm_sheep_brown",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        0.976,
+        0.979,
+        0.981,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_farm_sheep",
+    "mutate": {
+      "scale": 0.98,
+      "bulk": 0.975,
+      "bones": {
+        "head": 1.015,
+        "neck": 0.977,
+        "tail": 1.022
+      },
+      "recolour": [
+        {
+          "hue": [
+            20.0,
+            45.0
+          ],
+          "to": "#6e5039",
+          "sat_range": [
+            0.12,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 3.15
+  }
+}

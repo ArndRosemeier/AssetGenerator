@@ -283,6 +283,274 @@
       }
     }
   },
+  "creature_farm_pig": {
+    "name": "Farm pig",
+    "height_m": 0.85,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.431
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.5
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      },
+      "Graze": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Lying": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "LieDown": {
+        "seconds": 1.8,
+        "loop": false
+      },
+      "GetUp": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
+  "creature_farm_pig_black": {
+    "name": "Farm pig black",
+    "height_m": 0.872,
+    "base": "creature_farm_pig",
+    "clips": {
+      "Idle": {
+        "seconds": 3.033,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.453
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.629
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.633,
+        "loop": false
+      },
+      "Graze": {
+        "seconds": 4.067,
+        "loop": true
+      },
+      "Lying": {
+        "seconds": 4.067,
+        "loop": true
+      },
+      "LieDown": {
+        "seconds": 1.833,
+        "loop": false
+      },
+      "GetUp": {
+        "seconds": 1.633,
+        "loop": false
+      }
+    }
+  },
+  "creature_farm_pig_pink": {
+    "name": "Farm pig pink",
+    "height_m": 0.892,
+    "base": "creature_farm_pig",
+    "clips": {
+      "Idle": {
+        "seconds": 3.067,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.033,
+        "loop": true,
+        "speed_mps": 0.429
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.57
+      },
+      "Attack": {
+        "seconds": 1.033,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.633,
+        "loop": false
+      },
+      "Graze": {
+        "seconds": 4.1,
+        "loop": true
+      },
+      "Lying": {
+        "seconds": 4.1,
+        "loop": true
+      },
+      "LieDown": {
+        "seconds": 1.833,
+        "loop": false
+      },
+      "GetUp": {
+        "seconds": 1.633,
+        "loop": false
+      }
+    }
+  },
+  "creature_farm_sheep": {
+    "name": "Farm sheep",
+    "height_m": 0.95,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.462
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.75
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      },
+      "Graze": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Lying": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "LieDown": {
+        "seconds": 1.8,
+        "loop": false
+      },
+      "GetUp": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
+  "creature_farm_sheep_black": {
+    "name": "Farm sheep black",
+    "height_m": 0.916,
+    "base": "creature_farm_sheep",
+    "clips": {
+      "Idle": {
+        "seconds": 2.933,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 0.967,
+        "loop": true,
+        "speed_mps": 0.472
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.72
+      },
+      "Attack": {
+        "seconds": 0.967,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.567,
+        "loop": false
+      },
+      "Graze": {
+        "seconds": 3.933,
+        "loop": true
+      },
+      "Lying": {
+        "seconds": 3.933,
+        "loop": true
+      },
+      "LieDown": {
+        "seconds": 1.767,
+        "loop": false
+      },
+      "GetUp": {
+        "seconds": 1.567,
+        "loop": false
+      }
+    }
+  },
+  "creature_farm_sheep_brown": {
+    "name": "Farm sheep brown",
+    "height_m": 0.931,
+    "base": "creature_farm_sheep",
+    "clips": {
+      "Idle": {
+        "seconds": 2.967,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.452
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.695
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      },
+      "Graze": {
+        "seconds": 3.967,
+        "loop": true
+      },
+      "Lying": {
+        "seconds": 3.967,
+        "loop": true
+      },
+      "LieDown": {
+        "seconds": 1.767,
+        "loop": false
+      },
+      "GetUp": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
   "creature_forest_spider": {
     "name": "Forest spider",
     "height_m": 0.7,
