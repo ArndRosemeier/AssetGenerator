@@ -540,6 +540,9 @@ What a generated model brings with it:
   0-70=#7a1a10` (repeatable, `,sat=LO-HI`, `,val=LO-HI`, `=+180` to turn) writes the rules.
   Examples: `creature_forest_spider_red`, `creature_vat_slime_purple`, and two gnoll clans,
   `creature_redjaw_gnoll_ashpelt` (grey fur, blue paint) and `_duskfang` (dark plum).
+  Coats of one animal: `creature_house_cat_grey`, `_ginger` (a second rule turns the dark
+  stripes of the same hue rust, picked by `val_range`) and `_black` (the white bib and paws are
+  grey pixels, so they stay).
 - The catalogue `assets/catalogue/creatures.json` lists every rigged creature with its name,
   height, clips and the ground speed of each stepping clip (what a game moves it by while the
   clip plays); `python tools/ag.py catalogue` rewrites it, and a test fails when it is stale.
