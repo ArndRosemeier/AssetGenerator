@@ -1,0 +1,338 @@
+{
+  "spec_version": 1,
+  "id": "prop_gnoll_torch",
+  "generator": "prop.assembly",
+  "params": {
+    "pieces": [
+      {
+        "cylinder": {
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.0,
+            -0.16,
+            1.97
+          ],
+          "radius": 0.035,
+          "radius_b": 0.03
+        },
+        "slot": "log",
+        "segments": 8
+      },
+      {
+        "lathe": {
+          "profile": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.05,
+              0.02
+            ],
+            [
+              0.075,
+              0.14
+            ],
+            [
+              0.06,
+              0.26
+            ],
+            [
+              0.0,
+              0.3
+            ]
+          ]
+        },
+        "rotate": [
+          5,
+          0,
+          0
+        ],
+        "at": [
+          0,
+          -0.155,
+          1.92
+        ],
+        "slot": "rag",
+        "segments": 10
+      },
+      {
+        "torus": {
+          "centre": [
+            0.0,
+            -0.155,
+            1.8762
+          ],
+          "radius": 0.042,
+          "thickness": 0.014,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            0.0,
+            -0.155,
+            1.9
+          ],
+          "radius": 0.042,
+          "thickness": 0.014,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            0.0,
+            -0.155,
+            1.9238
+          ],
+          "radius": 0.042,
+          "thickness": 0.014,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "loft": {
+          "sections": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.04,
+              0.1,
+              0.13
+            ],
+            [
+              0.1,
+              0.07,
+              0.09
+            ],
+            [
+              0.13,
+              0,
+              0
+            ]
+          ],
+          "power": 2.5
+        },
+        "at": [
+          0.1,
+          0.03,
+          0
+        ],
+        "slot": "stone"
+      },
+      {
+        "loft": {
+          "sections": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0.08,
+              0.1
+            ],
+            [
+              0.08,
+              0.05,
+              0.07
+            ],
+            [
+              0.1,
+              0,
+              0
+            ]
+          ],
+          "power": 2.5
+        },
+        "at": [
+          -0.11,
+          -0.04,
+          0
+        ],
+        "slot": "stone"
+      },
+      {
+        "loft": {
+          "sections": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0.09,
+              0.1
+            ],
+            [
+              0.09,
+              0.06,
+              0.07
+            ],
+            [
+              0.11,
+              0,
+              0
+            ]
+          ],
+          "power": 2.5
+        },
+        "at": [
+          0.0,
+          -0.2,
+          0
+        ],
+        "slot": "stone"
+      }
+    ]
+  },
+  "materials": {
+    "log": {
+      "base_color": [
+        0.2,
+        0.13,
+        0.08,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.09,
+                0.055,
+                0.035
+              ],
+              "scale": 22,
+              "stretch": [
+                1,
+                1,
+                8
+              ],
+              "coverage": 0.5,
+              "contrast": 2.5,
+              "relief": -0.0006
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.33,
+                0.25,
+                0.16
+              ],
+              "scale": 9,
+              "stretch": [
+                1,
+                1,
+                8
+              ],
+              "coverage": 0.22,
+              "seed": 5
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.03,
+                0.025,
+                0.02
+              ],
+              "scale": 3,
+              "coverage": 0.2,
+              "seed": 9,
+              "amount": 0.7
+            }
+          }
+        ]
+      }
+    },
+    "rag": {
+      "base_color": [
+        0.06,
+        0.045,
+        0.035,
+        1
+      ],
+      "roughness": 0.95,
+      "metallic": 0.0
+    },
+    "rope": {
+      "base_color": [
+        0.4,
+        0.31,
+        0.18,
+        1
+      ],
+      "roughness": 0.95,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.22,
+                0.16,
+                0.09
+              ],
+              "scale": 40,
+              "coverage": 0.5,
+              "contrast": 2
+            }
+          }
+        ]
+      }
+    },
+    "stone": {
+      "base_color": [
+        0.5,
+        0.47,
+        0.41,
+        1
+      ],
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.3,
+                0.28,
+                0.24
+              ],
+              "scale": 12,
+              "coverage": 0.45
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 2500,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 2.4
+  }
+}

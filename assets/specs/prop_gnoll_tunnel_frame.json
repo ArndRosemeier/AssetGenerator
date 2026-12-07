@@ -1,0 +1,884 @@
+{
+  "spec_version": 1,
+  "id": "prop_gnoll_tunnel_frame",
+  "generator": "prop.assembly",
+  "params": {
+    "pieces": [
+      {
+        "cylinder": {
+          "a": [
+            -2.5,
+            0.0,
+            0.0
+          ],
+          "b": [
+            -2.1,
+            0.0,
+            4.85
+          ],
+          "radius": 0.17,
+          "radius_b": 0.13
+        },
+        "slot": "log",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            2.5,
+            0.0,
+            0.0
+          ],
+          "b": [
+            2.08,
+            0.0,
+            4.7
+          ],
+          "radius": 0.16,
+          "radius_b": 0.13
+        },
+        "slot": "log",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            -2.55,
+            0.02,
+            4.55
+          ],
+          "b": [
+            2.65,
+            -0.02,
+            4.65
+          ],
+          "radius": 0.15,
+          "radius_b": 0.13
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            -2.22,
+            0.03,
+            3.2
+          ],
+          "b": [
+            -1.0,
+            0.03,
+            4.58
+          ],
+          "radius": 0.085
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "cylinder": {
+          "a": [
+            2.2,
+            0.03,
+            3.1
+          ],
+          "b": [
+            1.1,
+            0.03,
+            4.6
+          ],
+          "radius": 0.08
+        },
+        "slot": "beam",
+        "segments": 10
+      },
+      {
+        "torus": {
+          "centre": [
+            -2.11,
+            0.0,
+            4.5126
+          ],
+          "radius": 0.161,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            -2.11,
+            0.0,
+            4.55
+          ],
+          "radius": 0.161,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            -2.11,
+            0.0,
+            4.5874
+          ],
+          "radius": 0.161,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            2.09,
+            0.0,
+            4.5826
+          ],
+          "radius": 0.15100000000000002,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            2.09,
+            0.0,
+            4.62
+          ],
+          "radius": 0.15100000000000002,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            2.09,
+            0.0,
+            4.6574
+          ],
+          "radius": 0.15100000000000002,
+          "thickness": 0.022,
+          "axis": "z"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            -1.0374,
+            0.0,
+            4.58
+          ],
+          "radius": 0.161,
+          "thickness": 0.022,
+          "axis": "x"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            -1.0,
+            0.0,
+            4.58
+          ],
+          "radius": 0.161,
+          "thickness": 0.022,
+          "axis": "x"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            -0.9626,
+            0.0,
+            4.58
+          ],
+          "radius": 0.161,
+          "thickness": 0.022,
+          "axis": "x"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            1.0626,
+            0.0,
+            4.62
+          ],
+          "radius": 0.15100000000000002,
+          "thickness": 0.022,
+          "axis": "x"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            1.1,
+            0.0,
+            4.62
+          ],
+          "radius": 0.15100000000000002,
+          "thickness": 0.022,
+          "axis": "x"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "torus": {
+          "centre": [
+            1.1374,
+            0.0,
+            4.62
+          ],
+          "radius": 0.15100000000000002,
+          "thickness": 0.022,
+          "axis": "x"
+        },
+        "slot": "rope",
+        "segments": 8
+      },
+      {
+        "group": [
+          {
+            "cylinder": {
+              "a": [
+                0.0,
+                0.0,
+                0.03
+              ],
+              "b": [
+                0.0,
+                0.0,
+                -0.25
+              ],
+              "radius": 0.011
+            },
+            "slot": "rope",
+            "segments": 6
+          },
+          {
+            "ref": "bone",
+            "at": [
+              0,
+              0,
+              -0.52
+            ]
+          }
+        ],
+        "rotate": [
+          0,
+          4.2,
+          0
+        ],
+        "at": [
+          -1.6,
+          -0.05,
+          4.4799999999999995
+        ]
+      },
+      {
+        "group": [
+          {
+            "cylinder": {
+              "a": [
+                0.0,
+                0.0,
+                0.03
+              ],
+              "b": [
+                0.0,
+                0.0,
+                -0.4
+              ],
+              "radius": 0.011
+            },
+            "slot": "rope",
+            "segments": 6
+          },
+          {
+            "ref": "skull",
+            "scale": 0.7,
+            "at": [
+              0,
+              0.0,
+              -0.48500000000000004
+            ]
+          }
+        ],
+        "rotate": [
+          0,
+          -3.5,
+          0
+        ],
+        "at": [
+          -0.75,
+          -0.05,
+          4.4799999999999995
+        ]
+      },
+      {
+        "group": [
+          {
+            "cylinder": {
+              "a": [
+                0.0,
+                0.0,
+                0.03
+              ],
+              "b": [
+                0.0,
+                0.0,
+                -0.2
+              ],
+              "radius": 0.011
+            },
+            "slot": "rope",
+            "segments": 6
+          },
+          {
+            "ref": "bone",
+            "at": [
+              0,
+              0,
+              -0.47000000000000003
+            ]
+          }
+        ],
+        "rotate": [
+          0,
+          1.4,
+          0
+        ],
+        "at": [
+          -0.2,
+          -0.05,
+          4.4799999999999995
+        ]
+      },
+      {
+        "group": [
+          {
+            "cylinder": {
+              "a": [
+                0.0,
+                0.0,
+                0.03
+              ],
+              "b": [
+                0.0,
+                0.0,
+                -0.55
+              ],
+              "radius": 0.011
+            },
+            "slot": "rope",
+            "segments": 6
+          },
+          {
+            "ref": "bone",
+            "at": [
+              0,
+              0,
+              -0.8200000000000001
+            ]
+          }
+        ],
+        "rotate": [
+          0,
+          2.1,
+          0
+        ],
+        "at": [
+          0.45,
+          -0.05,
+          4.4799999999999995
+        ]
+      },
+      {
+        "group": [
+          {
+            "cylinder": {
+              "a": [
+                0.0,
+                0.0,
+                0.03
+              ],
+              "b": [
+                0.0,
+                0.0,
+                -0.3
+              ],
+              "radius": 0.011
+            },
+            "slot": "rope",
+            "segments": 6
+          },
+          {
+            "ref": "skull",
+            "scale": 0.7,
+            "at": [
+              0,
+              0.0,
+              -0.385
+            ]
+          }
+        ],
+        "rotate": [
+          0,
+          -3.5,
+          0
+        ],
+        "at": [
+          1.25,
+          -0.05,
+          4.4799999999999995
+        ]
+      },
+      {
+        "group": [
+          {
+            "cylinder": {
+              "a": [
+                0.0,
+                0.0,
+                0.03
+              ],
+              "b": [
+                0.0,
+                0.0,
+                -0.2
+              ],
+              "radius": 0.011
+            },
+            "slot": "rope",
+            "segments": 6
+          },
+          {
+            "ref": "bone",
+            "at": [
+              0,
+              0,
+              -0.47000000000000003
+            ]
+          }
+        ],
+        "rotate": [
+          0,
+          3.5,
+          0
+        ],
+        "at": [
+          1.75,
+          -0.05,
+          4.4799999999999995
+        ]
+      }
+    ],
+    "parts": {
+      "skull": {
+        "group": [
+          {
+            "loft": {
+              "sections": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.03,
+                  0.085,
+                  0.07
+                ],
+                [
+                  0.09,
+                  0.11,
+                  0.085
+                ],
+                [
+                  0.15,
+                  0.085,
+                  0.07
+                ],
+                [
+                  0.18,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "power": 2.4
+            },
+            "slot": "bone",
+            "segments": 12
+          },
+          {
+            "loft": {
+              "sections": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.03,
+                  0.05,
+                  0.055
+                ],
+                [
+                  0.12,
+                  0.04,
+                  0.045
+                ],
+                [
+                  0.19,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "power": 2.6
+            },
+            "rotate": [
+              90,
+              0,
+              0
+            ],
+            "at": [
+              0,
+              -0.06,
+              0.06
+            ],
+            "slot": "bone",
+            "segments": 10
+          },
+          {
+            "sphere": {
+              "centre": [
+                0.04,
+                -0.085,
+                0.1
+              ],
+              "radius": 0.026
+            },
+            "slot": "dark",
+            "segments": 8,
+            "mirror": "x"
+          },
+          {
+            "box": {
+              "size": [
+                0.06,
+                0.08,
+                0.012
+              ]
+            },
+            "at": [
+              0,
+              -0.17,
+              0.035
+            ],
+            "slot": "dark"
+          }
+        ],
+        "scale": 1.0
+      },
+      "bone": {
+        "group": [
+          {
+            "cylinder": {
+              "a": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "b": [
+                0.0,
+                0.0,
+                0.3
+              ],
+              "radius": 0.018
+            },
+            "slot": "bone",
+            "segments": 8
+          },
+          {
+            "sphere": {
+              "centre": [
+                0.012,
+                0,
+                0
+              ],
+              "radius": 0.026999999999999996
+            },
+            "slot": "bone",
+            "segments": 8
+          },
+          {
+            "sphere": {
+              "centre": [
+                -0.012,
+                0,
+                0
+              ],
+              "radius": 0.026999999999999996
+            },
+            "slot": "bone",
+            "segments": 8
+          },
+          {
+            "sphere": {
+              "centre": [
+                0,
+                0,
+                0.3
+              ],
+              "radius": 0.0288
+            },
+            "slot": "bone",
+            "segments": 8
+          }
+        ]
+      }
+    }
+  },
+  "materials": {
+    "log": {
+      "base_color": [
+        0.2,
+        0.13,
+        0.08,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.09,
+                0.055,
+                0.035
+              ],
+              "scale": 22,
+              "stretch": [
+                1,
+                1,
+                8
+              ],
+              "coverage": 0.5,
+              "contrast": 2.5,
+              "relief": -0.0006
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.33,
+                0.25,
+                0.16
+              ],
+              "scale": 9,
+              "stretch": [
+                1,
+                1,
+                8
+              ],
+              "coverage": 0.22,
+              "seed": 5
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.03,
+                0.025,
+                0.02
+              ],
+              "scale": 3,
+              "coverage": 0.2,
+              "seed": 9,
+              "amount": 0.7
+            }
+          }
+        ]
+      }
+    },
+    "beam": {
+      "base_color": [
+        0.2,
+        0.13,
+        0.08,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.09,
+                0.055,
+                0.035
+              ],
+              "scale": 22,
+              "stretch": [
+                8,
+                1,
+                1
+              ],
+              "coverage": 0.5,
+              "contrast": 2.5,
+              "relief": -0.0006
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.33,
+                0.25,
+                0.16
+              ],
+              "scale": 9,
+              "stretch": [
+                8,
+                1,
+                1
+              ],
+              "coverage": 0.22,
+              "seed": 5
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.03,
+                0.025,
+                0.02
+              ],
+              "scale": 3,
+              "coverage": 0.2,
+              "seed": 9,
+              "amount": 0.7
+            }
+          }
+        ]
+      }
+    },
+    "rope": {
+      "base_color": [
+        0.4,
+        0.31,
+        0.18,
+        1
+      ],
+      "roughness": 0.95,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.22,
+                0.16,
+                0.09
+              ],
+              "scale": 40,
+              "coverage": 0.5,
+              "contrast": 2
+            }
+          }
+        ]
+      }
+    },
+    "bone": {
+      "base_color": [
+        0.72,
+        0.66,
+        0.52,
+        1
+      ],
+      "roughness": 0.7,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.45,
+                0.37,
+                0.25
+              ],
+              "scale": 14,
+              "coverage": 0.4,
+              "contrast": 2
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.08,
+                0.07,
+                0.06
+              ],
+              "scale": 5,
+              "coverage": 0.25,
+              "seed": 3,
+              "amount": 0.75
+            }
+          },
+          {
+            "cavities": {
+              "color": [
+                0.1,
+                0.08,
+                0.06
+              ],
+              "radius": 0.03
+            }
+          }
+        ]
+      }
+    },
+    "dark": {
+      "base_color": [
+        0.02,
+        0.018,
+        0.015,
+        1
+      ],
+      "roughness": 0.95,
+      "metallic": 0.0
+    }
+  },
+  "qa": {
+    "max_triangles": 9000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 5.6
+  }
+}
