@@ -1547,6 +1547,188 @@
               }
             }
           ]
+        },
+        "Dive": {
+          "seconds": 1.2,
+          "loop": true,
+          "motions": [
+            {
+              "turn": {
+                "bone": "wing1.*",
+                "yaw": 28,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing1.*",
+                "roll": -4,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing2.*",
+                "yaw": 18,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing3.*",
+                "yaw": 12,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing1.*",
+                "roll": 2,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "pitch": 8,
+                "wave": "constant"
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "tail1",
+                  "tail2",
+                  "tail3",
+                  "tail4"
+                ],
+                "yaw": 4,
+                "cycles": 1,
+                "lag": 0.12,
+                "grow": 1.2
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_fore.*",
+                "pitch": -40,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "lower_fore.*",
+                "pitch": 70,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "thigh.*",
+                "pitch": -45,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "shin.*",
+                "pitch": 30,
+                "wave": "constant"
+              }
+            }
+          ]
+        },
+        "Flare": {
+          "seconds": 0.8,
+          "loop": true,
+          "motions": [
+            {
+              "turn": {
+                "bone": "wing1.*",
+                "roll": 26,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing1.*",
+                "yaw": -12,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing1.*",
+                "roll": 22,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing2.*",
+                "roll": 14,
+                "cycles": 1,
+                "phase": 0.08
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing3.*",
+                "roll": 10,
+                "cycles": 1,
+                "phase": 0.15
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_fore.*",
+                "pitch": 35,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "lower_fore.*",
+                "pitch": -15,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "thigh.*",
+                "pitch": 25,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "shin.*",
+                "pitch": -10,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "pitch": -8,
+                "wave": "constant"
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "tail1",
+                  "tail2",
+                  "tail3",
+                  "tail4"
+                ],
+                "pitch": -10,
+                "cycles": 1,
+                "lag": 0.1,
+                "grow": 1.2
+              }
+            }
+          ]
         }
       },
       "fps": 30
