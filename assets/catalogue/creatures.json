@@ -40,6 +40,14 @@
       "Rouse": {
         "seconds": 1.6,
         "loop": false
+      },
+      "Dive": {
+        "seconds": 1.2,
+        "loop": true
+      },
+      "Flare": {
+        "seconds": 0.8,
+        "loop": true
       }
     }
   },
