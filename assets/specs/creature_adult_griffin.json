@@ -1180,6 +1180,373 @@
               }
             }
           ]
+        },
+        "Glide": {
+          "seconds": 2.4,
+          "loop": true,
+          "motions": [
+            {
+              "move": {
+                "z": 0.03,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing1.*",
+                "roll": 6,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing1.*",
+                "roll": 4,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing2.*",
+                "roll": 4,
+                "cycles": 1,
+                "phase": 0.1
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing3.*",
+                "roll": 5,
+                "cycles": 1,
+                "phase": 0.2
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "pitch": 4,
+                "cycles": 1
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "tail1",
+                  "tail2",
+                  "tail3",
+                  "tail4"
+                ],
+                "pitch": 6,
+                "cycles": 1,
+                "lag": 0.12,
+                "grow": 1.2
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_fore.*",
+                "pitch": -40,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "lower_fore.*",
+                "pitch": 70,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "thigh.*",
+                "pitch": -45,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "shin.*",
+                "pitch": 30,
+                "wave": "constant"
+              }
+            }
+          ]
+        },
+        "Preen": {
+          "seconds": 4.0,
+          "loop": true,
+          "motions": [
+            {
+              "gait": {
+                "legs": {
+                  "fore.L": 0,
+                  "fore.R": 0,
+                  "hind.L": 0,
+                  "hind.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            },
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "t": 0.0,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": -20,
+                        "yaw": 45
+                      },
+                      "wing2.*": {
+                        "yaw": 25
+                      },
+                      "wing3.*": {
+                        "yaw": 15
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.25,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": -20,
+                        "yaw": 45
+                      },
+                      "wing2.*": {
+                        "yaw": 25
+                      },
+                      "wing3.*": {
+                        "yaw": 15
+                      },
+                      "neck": {
+                        "yaw": 30,
+                        "pitch": 10
+                      },
+                      "head": {
+                        "yaw": 55,
+                        "pitch": 35,
+                        "roll": 10
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.4,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": -20,
+                        "yaw": 45
+                      },
+                      "wing2.*": {
+                        "yaw": 25
+                      },
+                      "wing3.*": {
+                        "yaw": 15
+                      },
+                      "neck": {
+                        "yaw": 30,
+                        "pitch": 10
+                      },
+                      "head": {
+                        "yaw": 62,
+                        "pitch": 42,
+                        "roll": 18
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.55,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": -20,
+                        "yaw": 45
+                      },
+                      "wing2.*": {
+                        "yaw": 25
+                      },
+                      "wing3.*": {
+                        "yaw": 15
+                      },
+                      "neck": {
+                        "yaw": 30,
+                        "pitch": 10
+                      },
+                      "head": {
+                        "yaw": 55,
+                        "pitch": 35,
+                        "roll": 10
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.7,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": -20,
+                        "yaw": 45
+                      },
+                      "wing2.*": {
+                        "yaw": 25
+                      },
+                      "wing3.*": {
+                        "yaw": 15
+                      },
+                      "neck": {
+                        "yaw": 30,
+                        "pitch": 10
+                      },
+                      "head": {
+                        "yaw": 60,
+                        "pitch": 40,
+                        "roll": 4
+                      }
+                    }
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": -20,
+                        "yaw": 45
+                      },
+                      "wing2.*": {
+                        "yaw": 25
+                      },
+                      "wing3.*": {
+                        "yaw": 15
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "tail1",
+                  "tail2",
+                  "tail3",
+                  "tail4"
+                ],
+                "yaw": 6,
+                "cycles": 1,
+                "lag": 0.12,
+                "grow": 1.3
+              }
+            }
+          ]
+        },
+        "Rouse": {
+          "seconds": 1.6,
+          "loop": false,
+          "motions": [
+            {
+              "gait": {
+                "legs": {
+                  "fore.L": 0,
+                  "fore.R": 0,
+                  "hind.L": 0,
+                  "hind.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            },
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "t": 0.0,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": -20,
+                        "yaw": 45
+                      },
+                      "wing2.*": {
+                        "yaw": 25
+                      },
+                      "wing3.*": {
+                        "yaw": 15
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.3,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": 22
+                      },
+                      "wing2.*": {
+                        "yaw": 0
+                      },
+                      "wing3.*": {
+                        "yaw": 0
+                      },
+                      "chest": {
+                        "pitch": -6
+                      },
+                      "head": {
+                        "pitch": -10
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.45,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": 8
+                      },
+                      "wing2.*": {
+                        "yaw": 0
+                      },
+                      "wing3.*": {
+                        "yaw": 0
+                      },
+                      "chest": {
+                        "pitch": -6
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.6,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": 24
+                      },
+                      "wing2.*": {
+                        "yaw": 0
+                      },
+                      "wing3.*": {
+                        "yaw": 0
+                      },
+                      "chest": {
+                        "pitch": -6
+                      }
+                    }
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "wing1.*": {
+                        "roll": -20,
+                        "yaw": 45
+                      },
+                      "wing2.*": {
+                        "yaw": 25
+                      },
+                      "wing3.*": {
+                        "yaw": 15
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       "fps": 30
