@@ -28,6 +28,18 @@
       "Fly": {
         "seconds": 0.9,
         "loop": true
+      },
+      "Glide": {
+        "seconds": 2.4,
+        "loop": true
+      },
+      "Preen": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Rouse": {
+        "seconds": 1.6,
+        "loop": false
       }
     }
   },
