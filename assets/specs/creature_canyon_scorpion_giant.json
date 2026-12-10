@@ -1,0 +1,45 @@
+{
+  "spec_version": 1,
+  "id": "creature_canyon_scorpion_giant",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        0.926,
+        0.916,
+        0.886,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_canyon_scorpion",
+    "mutate": {
+      "scale": 1.4,
+      "bulk": 1.1,
+      "bones": {
+        "arms": 0.964,
+        "legs": 1.007,
+        "tail": 1.094
+      },
+      "recolour": [
+        {
+          "hue": [
+            0.0,
+            40.0
+          ],
+          "to": "#2b1d16"
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.78
+  }
+}

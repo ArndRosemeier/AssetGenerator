@@ -1,0 +1,54 @@
+{
+  "spec_version": 1,
+  "id": "creature_risen_skeleton_bleached",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        0.993,
+        0.983,
+        0.954,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_risen_skeleton",
+    "mutate": {
+      "scale": 1.051,
+      "bulk": 0.998,
+      "bones": {
+        "head": 0.996,
+        "neck": 1.006,
+        "arms": 1.026,
+        "legs": 1.002
+      },
+      "recolour": [
+        {
+          "hue": [
+            0.0,
+            60.0
+          ],
+          "to": "#e2ddd0",
+          "sat_range": [
+            0.0,
+            0.3
+          ],
+          "val_range": [
+            0.45,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": false,
+    "max_dimension_m": 2.21
+  }
+}

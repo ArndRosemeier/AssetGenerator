@@ -1,0 +1,22 @@
+{
+  "about": "Solvane's canyon scorpion, from the concept sheet world_bible/art/creatures/c14_canyon_scorpion.jpg (spec 'Pockets and life in Veridia', new base creatures). One three-quarter picture Meta Muse drew from that figure (a long low creature is modelled from one picture).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-10",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499926
+  }
+}
