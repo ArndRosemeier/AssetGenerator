@@ -1,0 +1,337 @@
+{
+  "spec_version": 1,
+  "id": "creature_grave_wisp",
+  "generator": "prop.assembly",
+  "params": {
+    "pieces": [
+      {
+        "sphere": {
+          "centre": [
+            0,
+            0,
+            1.25
+          ],
+          "radius": 0.05
+        },
+        "slot": "pale",
+        "bone": "heart",
+        "segments": 12
+      },
+      {
+        "sphere": {
+          "centre": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.012
+        },
+        "at": [
+          0.172,
+          -0.035,
+          1.268
+        ],
+        "slot": "pale",
+        "bone": "motes",
+        "segments": 6
+      },
+      {
+        "sphere": {
+          "centre": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.013
+        },
+        "at": [
+          0.085,
+          0.162,
+          1.279
+        ],
+        "slot": "pale",
+        "bone": "motes",
+        "segments": 6
+      },
+      {
+        "sphere": {
+          "centre": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.008
+        },
+        "at": [
+          -0.113,
+          0.081,
+          1.23
+        ],
+        "slot": "pale",
+        "bone": "motes",
+        "segments": 6
+      },
+      {
+        "sphere": {
+          "centre": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.013
+        },
+        "at": [
+          -0.098,
+          -0.079,
+          1.181
+        ],
+        "slot": "pale",
+        "bone": "motes",
+        "segments": 6
+      },
+      {
+        "sphere": {
+          "centre": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.014
+        },
+        "at": [
+          0.019,
+          -0.122,
+          1.359
+        ],
+        "slot": "pale",
+        "bone": "motes",
+        "segments": 6
+      }
+    ],
+    "settle": false,
+    "rig": {
+      "bones": {
+        "root": {
+          "head": [
+            0,
+            0,
+            0
+          ],
+          "tail": [
+            0,
+            0,
+            0.3
+          ]
+        },
+        "heart": {
+          "parent": "root",
+          "head": [
+            0,
+            0,
+            0.3
+          ],
+          "tail": [
+            0,
+            0,
+            1.25
+          ]
+        },
+        "motes": {
+          "parent": "heart",
+          "head": [
+            0,
+            0,
+            1.25
+          ],
+          "tail": [
+            0,
+            0,
+            1.45
+          ]
+        }
+      },
+      "clips": {
+        "Idle": {
+          "seconds": 4.0,
+          "motions": [
+            {
+              "move": {
+                "z": 0.05,
+                "wave": "sine",
+                "cycles": 1
+              }
+            },
+            {
+              "spin": {
+                "bone": "motes",
+                "turns": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "heart",
+                "roll": 4,
+                "cycles": 1
+              }
+            }
+          ]
+        },
+        "Walk": {
+          "seconds": 2.0,
+          "motions": [
+            {
+              "move": {
+                "z": 0.04,
+                "wave": "sine",
+                "cycles": 1
+              }
+            },
+            {
+              "spin": {
+                "bone": "motes",
+                "turns": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "heart",
+                "pitch": 6,
+                "wave": "constant"
+              }
+            }
+          ]
+        },
+        "Run": {
+          "seconds": 1.0,
+          "motions": [
+            {
+              "move": {
+                "z": 0.03,
+                "wave": "sine",
+                "cycles": 1
+              }
+            },
+            {
+              "spin": {
+                "bone": "motes",
+                "turns": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "heart",
+                "pitch": 14,
+                "wave": "constant"
+              }
+            }
+          ]
+        },
+        "Attack": {
+          "seconds": 1.2,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.35,
+                    "turns": {
+                      "heart": {
+                        "pitch": -12
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.08,
+                      0.08
+                    ]
+                  },
+                  {
+                    "t": 0.5,
+                    "turns": {
+                      "heart": {
+                        "pitch": 18
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.25,
+                      -0.05
+                    ]
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "spin": {
+                "bone": "motes",
+                "turns": 2
+              }
+            }
+          ]
+        },
+        "Death": {
+          "seconds": 2.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "heart": {
+                        "pitch": 80
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.05
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "spin": {
+                "bone": "motes",
+                "turns": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "materials": {
+    "pale": {
+      "base_color": [
+        0.62,
+        0.66,
+        0.66,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 0.0
+    }
+  },
+  "qa": {
+    "max_triangles": 4000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": false,
+    "max_dimension_m": 1.6
+  }
+}
