@@ -175,6 +175,91 @@
       }
     }
   },
+  "creature_canyon_drake_hatchling": {
+    "name": "Canyon drake hatchling",
+    "height_m": 0.85,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.338
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.0
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
+  "creature_canyon_scorpion": {
+    "name": "Canyon scorpion",
+    "height_m": 0.75,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.509
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 1.778
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
+  "creature_canyon_scorpion_giant": {
+    "name": "Canyon scorpion giant",
+    "height_m": 1.05,
+    "base": "creature_canyon_scorpion",
+    "clips": {
+      "Idle": {
+        "seconds": 3.533,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.167,
+        "loop": true,
+        "speed_mps": 0.615
+      },
+      "Run": {
+        "seconds": 0.7,
+        "loop": true,
+        "speed_mps": 2.148
+      },
+      "Attack": {
+        "seconds": 1.167,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.9,
+        "loop": false
+      }
+    }
+  },
   "creature_cavern_rat": {
     "name": "Cavern rat",
     "height_m": 0.75,
@@ -328,6 +413,38 @@
       "Death": {
         "seconds": 2.267,
         "loop": false
+      }
+    }
+  },
+  "creature_cyclops_brute": {
+    "name": "Cyclops brute",
+    "height_m": 4.0,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 1.735
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 7.254
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
       }
     }
   },
@@ -656,6 +773,38 @@
       }
     }
   },
+  "creature_forest_sprite": {
+    "name": "Forest sprite",
+    "height_m": 0.55,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.14
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 0.587
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Laugh": {
+        "seconds": 3.0,
+        "loop": true
+      }
+    }
+  },
   "creature_gnoll_grizzak": {
     "name": "Gnoll grizzak",
     "height_m": 1.85,
@@ -740,6 +889,62 @@
       }
     }
   },
+  "creature_goblin_scavenger": {
+    "name": "Goblin scavenger",
+    "height_m": 1.1,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.45
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 1.881
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Sit": {
+        "seconds": 6.0,
+        "loop": true
+      },
+      "Eat": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Talk": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Laugh": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Sleep": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 4.0,
+        "loop": true
+      }
+    }
+  },
   "creature_highland_spirit": {
     "name": "Highland spirit",
     "height_m": 1.8,
@@ -759,6 +964,38 @@
       "Death": {
         "seconds": 2.4,
         "loop": false
+      }
+    }
+  },
+  "creature_hill_giant": {
+    "name": "Hill giant",
+    "height_m": 5.0,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 2.016
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 8.433
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
       }
     }
   },
@@ -1213,6 +1450,34 @@
       }
     }
   },
+  "creature_manticore": {
+    "name": "Manticore",
+    "height_m": 2.1,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.769
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 4.5
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
   "creature_murkwatcher": {
     "name": "Murkwatcher",
     "height_m": 1.4,
@@ -1628,6 +1893,104 @@
       }
     }
   },
+  "creature_risen_skeleton": {
+    "name": "Risen skeleton",
+    "height_m": 1.8,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.91
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 3.806
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      }
+    }
+  },
+  "creature_risen_skeleton_bleached": {
+    "name": "Risen skeleton bleached",
+    "height_m": 1.892,
+    "base": "creature_risen_skeleton",
+    "clips": {
+      "Idle": {
+        "seconds": 3.067,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.033,
+        "loop": true,
+        "speed_mps": 0.927
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 4.008
+      },
+      "Attack": {
+        "seconds": 1.233,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.067,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.233,
+        "loop": true
+      }
+    }
+  },
+  "creature_risen_skeleton_bog": {
+    "name": "Risen skeleton bog",
+    "height_m": 1.897,
+    "base": "creature_risen_skeleton",
+    "clips": {
+      "Idle": {
+        "seconds": 3.067,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.033,
+        "loop": true,
+        "speed_mps": 0.916
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 3.959
+      },
+      "Attack": {
+        "seconds": 1.233,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.067,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.233,
+        "loop": true
+      }
+    }
+  },
   "creature_slate_gargoyle": {
     "name": "Slate gargoyle",
     "height_m": 2.0,
@@ -1693,6 +2056,34 @@
       }
     }
   },
+  "creature_snapping_turtle": {
+    "name": "Snapping turtle",
+    "height_m": 0.6,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.185
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 1.0
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
   "creature_spectral_wraith": {
     "name": "Spectral wraith",
     "height_m": 2.0,
@@ -1734,6 +2125,34 @@
       },
       "Death": {
         "seconds": 2.833,
+        "loop": false
+      }
+    }
+  },
+  "creature_stone_basilisk": {
+    "name": "Stone basilisk",
+    "height_m": 1.4,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 1.455
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 5.185
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
         "loop": false
       }
     }

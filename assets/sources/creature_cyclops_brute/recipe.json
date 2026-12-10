@@ -1,0 +1,25 @@
+{
+  "about": "Solvane's cyclops brute, from the concept sheet world_bible/art/creatures/c18_cyclops_brute.jpg (spec 'Pockets and life in Veridia', new base creatures). Meta Muse drew a modelling turnaround from that figure, split by /mnt/project-files/tools/creatures/views.py into concept.jpg and concept_left.jpg (the back view caught a piece of the side view's club, so it is left out).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-10",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 497672
+  }
+}
