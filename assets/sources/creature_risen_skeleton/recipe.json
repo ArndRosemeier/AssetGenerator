@@ -1,0 +1,26 @@
+{
+  "about": "Solvane's risen skeleton (ivory; bog-stained and sun-bleached are recolours), from the concept sheet world_bible/art/creatures/c20_risen_skeleton.jpg (spec 'Pockets and life in Veridia', new base creatures). Meta Muse drew a modelling turnaround from that figure, split by /mnt/project-files/tools/creatures/views.py into concept.jpg, concept_left.jpg and concept_back.jpg.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "date": "2026-12-10",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 500000
+  }
+}
