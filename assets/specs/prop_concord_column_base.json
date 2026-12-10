@@ -1,0 +1,252 @@
+{
+  "spec_version": 1,
+  "id": "prop_concord_column_base",
+  "generator": "organic.sculpt",
+  "params": {
+    "parts": {
+      "flute_cuts": {
+        "repeat": {
+          "around": 14,
+          "shape": {
+            "capsule": {
+              "a": [0.395, 0.0, 0.62],
+              "b": [0.380, 0.0, 3.45],
+              "radius": 0.056
+            }
+          }
+        }
+      },
+      "shear_cut": {
+        "rotate": {
+          "degrees": [30, 0, 14],
+          "about": [0, 0, 2.78],
+          "shape": {
+            "box": {
+              "centre": [0, 0, 3.78],
+              "size": [2.2, 2.2, 2.0]
+            }
+          }
+        }
+      },
+      "plinth_and_base": {
+        "union": [
+          {
+            "cylinder": {
+              "a": [0, 0, 0.0],
+              "b": [0, 0, 0.13],
+              "radius": 0.56,
+              "rounding": 0.015
+            }
+          },
+          {
+            "cylinder": {
+              "a": [0, 0, 0.12],
+              "b": [0, 0, 0.22],
+              "radius": 0.50,
+              "rounding": 0.015
+            }
+          },
+          {
+            "torus": {
+              "centre": [0, 0, 0.255],
+              "radius": 0.445,
+              "thickness": 0.055,
+              "axis": "z"
+            }
+          },
+          {
+            "cylinder": {
+              "a": [0, 0, 0.0],
+              "b": [0, 0, 0.50],
+              "radius": 0.425
+            }
+          },
+          {
+            "torus": {
+              "centre": [0, 0, 0.415],
+              "radius": 0.415,
+              "thickness": 0.044,
+              "axis": "z"
+            }
+          },
+          {
+            "torus": {
+              "centre": [0, 0, 0.485],
+              "radius": 0.395,
+              "thickness": 0.025,
+              "axis": "z"
+            }
+          }
+        ]
+      },
+      "drum_seam": {
+        "torus": {
+          "centre": [0, 0, 1.78],
+          "radius": 0.382,
+          "thickness": 0.018,
+          "axis": "z"
+        }
+      }
+    },
+    "shape": {
+      "above": {
+        "height": 0.0,
+        "shape": {
+          "subtract": {
+            "from": {
+              "union": [
+                {"ref": "plinth_and_base"},
+                {
+                  "subtract": {
+                    "from": {
+                      "cone": {
+                        "a": [0, 0, 0.45],
+                        "b": [0, 0, 3.40],
+                        "radius": 0.388,
+                        "radius_b": 0.365
+                      }
+                    },
+                    "cut": [
+                      {"ref": "flute_cuts"},
+                      {"ref": "drum_seam"}
+                    ]
+                  }
+                }
+              ]
+            },
+            "cut": [
+              {"ref": "shear_cut"}
+            ]
+          }
+        }
+      }
+    },
+    "base_slot": "marble",
+    "paint": {
+      "fracture": {
+        "move": {
+          "by": [0, 0, -0.02],
+          "shape": {"ref": "shear_cut"}
+        }
+      }
+    },
+    "paint_reach": 0.01,
+    "max_triangles": 4200,
+    "detail": 4,
+    "sharp_angle": 36
+  },
+  "materials": {
+    "marble": {
+      "base_color": [0.66, 0.62, 0.54, 1.0],
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.48, 0.44, 0.37],
+              "scale": 3.5,
+              "coverage": 0.42,
+              "contrast": 2.2,
+              "relief": -0.0014
+            }
+          },
+          {
+            "grain": {
+              "color": [0.76, 0.72, 0.64],
+              "axis": "z",
+              "spacing": 0.09,
+              "warp": 1.6,
+              "sharpness": 5.0,
+              "amount": 0.52,
+              "relief": -0.0008,
+              "seed": 4
+            }
+          },
+          {
+            "cells": {
+              "size": 0.28,
+              "width": 0.007,
+              "color": [0.24, 0.22, 0.19],
+              "fill": 0.08,
+              "amount": 0.55,
+              "relief": -0.0016,
+              "seed": 11
+            }
+          },
+          {
+            "gradient": {
+              "color": [0.2, 0.24, 0.12],
+              "axis": "z",
+              "from": 0.0,
+              "to": 0.45,
+              "breakup": 0.55,
+              "amount": 0.72,
+              "roughness": 0.95
+            }
+          },
+          {
+            "cavities": {
+              "color": [0.24, 0.22, 0.18],
+              "radius": 0.045,
+              "amount": 0.78
+            }
+          },
+          {
+            "edges": {
+              "color": [0.82, 0.79, 0.72],
+              "radius": 0.025,
+              "breakup": 0.45,
+              "amount": 0.52
+            }
+          }
+        ]
+      }
+    },
+    "fracture": {
+      "base_color": [0.76, 0.74, 0.68, 1.0],
+      "roughness": 0.76,
+      "metallic": 0.05,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.56, 0.54, 0.49],
+              "scale": 8,
+              "coverage": 0.42,
+              "contrast": 2.6,
+              "relief": -0.0022
+            }
+          },
+          {
+            "cells": {
+              "size": 0.14,
+              "width": 0.009,
+              "color": [0.36, 0.48, 0.62],
+              "fill": 0.0,
+              "amount": 0.78,
+              "roughness": 0.35,
+              "relief": -0.0025,
+              "seed": 7
+            }
+          },
+          {
+            "edges": {
+              "color": [0.88, 0.86, 0.82],
+              "radius": 0.025,
+              "breakup": 0.35,
+              "amount": 0.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 6500,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 3.5
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "spec_version": 1,
+  "id": "prop_shelf_fungi",
+  "generator": "organic.sculpt",
+  "params": {
+    "parts": {
+      "mycelium_spine": {
+        "sweep": {
+          "points": [
+            [-0.02, 0.065, 0.06],
+            [0.01, 0.068, 0.24],
+            [-0.015, 0.065, 0.42],
+            [0.02, 0.068, 0.56]
+          ],
+          "radius": [0.036, 0.034, 0.030, 0.024]
+        }
+      },
+      "cap_lower_a": {
+        "rotate": {
+          "degrees": [6, -4, -12],
+          "about": [-0.04, 0.04, 0.09],
+          "shape": {
+            "below": {
+              "height": 0.125,
+              "shape": {
+                "above": {
+                  "height": 0.065,
+                  "shape": {
+                    "ellipsoid": {
+                      "centre": [-0.04, -0.045, 0.088],
+                      "radii": [0.145, 0.135, 0.042]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "cap_lower_b": {
+        "rotate": {
+          "degrees": [8, 5, 16],
+          "about": [0.06, 0.04, 0.155],
+          "shape": {
+            "ellipsoid": {
+              "centre": [0.07, -0.038, 0.155],
+              "radii": [0.125, 0.115, 0.032]
+            }
+          }
+        }
+      },
+      "cap_lower_c": {
+        "rotate": {
+          "degrees": [5, -6, -24],
+          "about": [-0.08, 0.04, 0.21],
+          "shape": {
+            "ellipsoid": {
+              "centre": [-0.09, -0.028, 0.215],
+              "radii": [0.105, 0.095, 0.028]
+            }
+          }
+        }
+      },
+      "cap_mid_a": {
+        "rotate": {
+          "degrees": [7, 3, 4],
+          "about": [0.0, 0.04, 0.29],
+          "shape": {
+            "ellipsoid": {
+              "centre": [0.01, -0.055, 0.292],
+              "radii": [0.155, 0.145, 0.036]
+            }
+          }
+        }
+      },
+      "cap_mid_b": {
+        "rotate": {
+          "degrees": [9, -5, -18],
+          "about": [-0.06, 0.04, 0.365],
+          "shape": {
+            "ellipsoid": {
+              "centre": [-0.075, -0.035, 0.365],
+              "radii": [0.12, 0.11, 0.030]
+            }
+          }
+        }
+      },
+      "cap_upper_a": {
+        "rotate": {
+          "degrees": [6, 6, 18],
+          "about": [0.05, 0.04, 0.44],
+          "shape": {
+            "ellipsoid": {
+              "centre": [0.065, -0.04, 0.44],
+              "radii": [0.125, 0.115, 0.030]
+            }
+          }
+        }
+      },
+      "cap_upper_b": {
+        "rotate": {
+          "degrees": [8, -4, -10],
+          "about": [-0.03, 0.04, 0.515],
+          "shape": {
+            "ellipsoid": {
+              "centre": [-0.03, -0.03, 0.515],
+              "radii": [0.10, 0.095, 0.026]
+            }
+          }
+        }
+      },
+      "cap_top": {
+        "rotate": {
+          "degrees": [7, 4, 14],
+          "about": [0.03, 0.04, 0.575],
+          "shape": {
+            "ellipsoid": {
+              "centre": [0.035, -0.018, 0.575],
+              "radii": [0.075, 0.072, 0.022]
+            }
+          }
+        }
+      },
+      "lower_group": {
+        "union": [
+          {"ref": "cap_lower_a"},
+          {"ref": "cap_lower_b"},
+          {"ref": "cap_lower_c"}
+        ]
+      },
+      "upper_group": {
+        "union": [
+          {"ref": "cap_mid_a"},
+          {"ref": "cap_mid_b"},
+          {"ref": "cap_upper_a"},
+          {"ref": "cap_upper_b"},
+          {"ref": "cap_top"}
+        ]
+      },
+      "all_caps": {
+        "union": [
+          {"ref": "lower_group"},
+          {"ref": "upper_group"}
+        ]
+      }
+    },
+    "shape": {
+      "subtract": {
+        "from": {
+          "displace": {
+            "amount": 0.011,
+            "scale": 14.0,
+            "seed": 23,
+            "octaves": 3,
+            "shape": {
+              "smooth_union": {
+                "k": 0.018,
+                "shapes": [
+                  {"ref": "mycelium_spine"},
+                  {"ref": "all_caps"}
+                ]
+              }
+            }
+          }
+        },
+        "cut": [
+          {
+            "box": {
+              "centre": [0, 0.24, 0.32],
+              "size": [0.8, 0.34, 1.0]
+            }
+          }
+        ]
+      }
+    },
+    "base_slot": "cap_amber",
+    "paint": {
+      "cap_violet": {
+        "box": {
+          "centre": [0, -0.04, 0.13],
+          "size": [0.55, 0.42, 0.24]
+        }
+      },
+      "gills": {
+        "union": [
+          {"box": {"centre": [-0.04, -0.055, 0.062], "size": [0.34, 0.26, 0.032]}},
+          {"box": {"centre": [0.07, -0.045, 0.133], "size": [0.28, 0.22, 0.026]}},
+          {"box": {"centre": [-0.09, -0.038, 0.194], "size": [0.24, 0.20, 0.024]}},
+          {"box": {"centre": [0.01, -0.065, 0.266], "size": [0.34, 0.28, 0.028]}},
+          {"box": {"centre": [-0.075, -0.045, 0.343], "size": [0.26, 0.22, 0.024]}},
+          {"box": {"centre": [0.065, -0.048, 0.418], "size": [0.28, 0.22, 0.024]}},
+          {"box": {"centre": [-0.03, -0.038, 0.497], "size": [0.22, 0.19, 0.022]}},
+          {"box": {"centre": [0.035, -0.026, 0.560], "size": [0.18, 0.15, 0.018]}}
+        ]
+      }
+    },
+    "paint_reach": 0.006,
+    "max_triangles": 3200,
+    "detail": 4,
+    "sharp_angle": 42
+  },
+  "materials": {
+    "cap_amber": {
+      "base_color": [0.56, 0.33, 0.12, 1.0],
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "grain": {
+              "color": [0.32, 0.16, 0.055],
+              "axis": "radial",
+              "spacing": 0.024,
+              "warp": 0.9,
+              "sharpness": 3.0,
+              "amount": 0.78,
+              "relief": -0.0018
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.74, 0.50, 0.20],
+              "scale": 14,
+              "coverage": 0.38,
+              "contrast": 2.4,
+              "seed": 5,
+              "amount": 0.65
+            }
+          },
+          {
+            "edges": {
+              "color": [0.82, 0.70, 0.46],
+              "radius": 0.018,
+              "breakup": 0.35,
+              "amount": 0.78
+            }
+          },
+          {
+            "cavities": {
+              "color": [0.16, 0.09, 0.04],
+              "radius": 0.028,
+              "amount": 0.75
+            }
+          }
+        ]
+      }
+    },
+    "cap_violet": {
+      "base_color": [0.34, 0.22, 0.30, 1.0],
+      "roughness": 0.76,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "grain": {
+              "color": [0.18, 0.11, 0.18],
+              "axis": "radial",
+              "spacing": 0.024,
+              "warp": 0.9,
+              "sharpness": 3.0,
+              "amount": 0.78,
+              "relief": -0.0018
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.50, 0.34, 0.42],
+              "scale": 14,
+              "coverage": 0.36,
+              "contrast": 2.4,
+              "seed": 9,
+              "amount": 0.65
+            }
+          },
+          {
+            "edges": {
+              "color": [0.72, 0.60, 0.58],
+              "radius": 0.018,
+              "breakup": 0.35,
+              "amount": 0.75
+            }
+          },
+          {
+            "cavities": {
+              "color": [0.12, 0.08, 0.12],
+              "radius": 0.028,
+              "amount": 0.78
+            }
+          }
+        ]
+      }
+    },
+    "gills": {
+      "base_color": [0.72, 0.64, 0.48, 1.0],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.46, 0.38, 0.26],
+              "scale": 32,
+              "coverage": 0.45,
+              "contrast": 2.8,
+              "relief": -0.0016
+            }
+          },
+          {
+            "cavities": {
+              "color": [0.24, 0.19, 0.12],
+              "radius": 0.022,
+              "amount": 0.78
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 4500,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.0
+  }
+}

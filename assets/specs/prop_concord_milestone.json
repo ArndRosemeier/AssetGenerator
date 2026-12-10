@@ -1,0 +1,385 @@
+{
+  "spec_version": 1,
+  "id": "prop_concord_milestone",
+  "generator": "prop.assembly",
+  "params": {
+    "parts": {
+      "band_boss": {
+        "extrude": {
+          "outline": [
+            [0.0, -0.022],
+            [0.022, 0.0],
+            [0.0, 0.022],
+            [-0.022, 0.0]
+          ],
+          "height": 0.012
+        },
+        "slot": "carving"
+      },
+      "sigil_plaque": {
+        "group": [
+          {
+            "box": {"size": [0.21, 0.024, 0.42]},
+            "at": [0, 0.004, 0],
+            "slot": "carving"
+          },
+          {
+            "box": {"size": [0.246, 0.026, 0.024]},
+            "at": [0, -0.005, 0.215],
+            "slot": "limestone"
+          },
+          {
+            "box": {"size": [0.246, 0.026, 0.024]},
+            "at": [0, -0.005, -0.215],
+            "slot": "limestone"
+          },
+          {
+            "box": {"size": [0.024, 0.022, 0.408]},
+            "at": [-0.11, -0.004, 0],
+            "slot": "limestone"
+          },
+          {
+            "box": {"size": [0.024, 0.022, 0.408]},
+            "at": [0.11, -0.004, 0],
+            "slot": "limestone"
+          },
+          {
+            "box": {"size": [0.014, 0.018, 0.30]},
+            "at": [0, -0.008, 0.0],
+            "slot": "inlay"
+          },
+          {
+            "extrude": {
+              "outline": [
+                [0.0, -0.056],
+                [0.044, 0.0],
+                [0.0, 0.056],
+                [-0.044, 0.0]
+              ],
+              "height": 0.015
+            },
+            "rotate": [90, 0, 0],
+            "at": [0, -0.004, 0.075],
+            "slot": "inlay"
+          },
+          {
+            "box": {"size": [0.115, 0.016, 0.014]},
+            "at": [0, -0.011, -0.035],
+            "slot": "inlay"
+          },
+          {
+            "box": {"size": [0.078, 0.016, 0.014]},
+            "at": [0, -0.011, -0.095],
+            "slot": "inlay"
+          },
+          {
+            "box": {"size": [0.046, 0.014, 0.014]},
+            "at": [-0.038, -0.010, 0.145],
+            "rotate": [0, 32, 0],
+            "slot": "inlay"
+          },
+          {
+            "box": {"size": [0.046, 0.014, 0.014]},
+            "at": [0.038, -0.010, 0.145],
+            "rotate": [0, -32, 0],
+            "slot": "inlay"
+          }
+        ]
+      }
+    },
+    "pieces": [
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.295, 0.345],
+            [0.03, 0.298, 0.348],
+            [0.14, 0.288, 0.338],
+            [0.165, 0.255, 0.305]
+          ],
+          "power": 8
+        },
+        "slot": "limestone",
+        "segments": 20
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.15, 0.248, 0.298],
+            [0.255, 0.242, 0.292],
+            [0.285, 0.205, 0.252],
+            [0.32, 0.215, 0.262],
+            [0.355, 0.175, 0.222]
+          ],
+          "power": 7
+        },
+        "slot": "limestone",
+        "segments": 20
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.34, 0.172, 0.218],
+            [1.14, 0.146, 0.190],
+            [1.155, 0.158, 0.202],
+            [1.18, 0.158, 0.202],
+            [1.195, 0.142, 0.186],
+            [1.245, 0.140, 0.184],
+            [1.26, 0.154, 0.198],
+            [1.285, 0.154, 0.198],
+            [1.305, 0.136, 0.178],
+            [1.485, 0.045, 0.072],
+            [1.54, 0.0, 0.0]
+          ],
+          "power": 5
+        },
+        "slot": "limestone",
+        "segments": 20
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [90, 0, 0],
+        "at": [-0.095, -0.145, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [90, 0, 0],
+        "at": [0.0, -0.145, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [90, 0, 0],
+        "at": [0.095, -0.145, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [-90, 0, 0],
+        "at": [-0.095, 0.145, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [-90, 0, 0],
+        "at": [0.0, 0.145, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [-90, 0, 0],
+        "at": [0.095, 0.145, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [90, 0, 90],
+        "at": [0.188, -0.055, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [90, 0, 90],
+        "at": [0.188, 0.055, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [90, 0, -90],
+        "at": [-0.188, -0.055, 1.22]
+      },
+      {
+        "ref": "band_boss",
+        "rotate": [90, 0, -90],
+        "at": [-0.188, 0.055, 1.22]
+      },
+      {
+        "ref": "sigil_plaque",
+        "rotate": [-2.0, 0, 0],
+        "at": [0, -0.155, 0.78]
+      },
+      {
+        "ref": "sigil_plaque",
+        "rotate": [-2.0, 0, 180],
+        "at": [0, 0.155, 0.78]
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.0, 0.0],
+            [0.02, 0.09, 0.11],
+            [0.08, 0.08, 0.095],
+            [0.12, 0.0, 0.0]
+          ],
+          "power": 2.6
+        },
+        "rotate": [5, -4, 22],
+        "at": [0.21, -0.19, 0.0],
+        "slot": "carving",
+        "segments": 10
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.0, 0.0],
+            [0.018, 0.075, 0.09],
+            [0.068, 0.062, 0.075],
+            [0.095, 0.0, 0.0]
+          ],
+          "power": 2.4
+        },
+        "rotate": [-4, 6, -40],
+        "at": [-0.22, 0.19, 0.0],
+        "slot": "carving",
+        "segments": 10
+      }
+    ],
+    "bevel": 0.003,
+    "detail": 0.9
+  },
+  "materials": {
+    "limestone": {
+      "base_color": [0.62, 0.58, 0.50, 1.0],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.44, 0.41, 0.35],
+              "scale": 5,
+              "coverage": 0.44,
+              "contrast": 2.2,
+              "relief": -0.0018
+            }
+          },
+          {
+            "grain": {
+              "color": [0.71, 0.67, 0.58],
+              "axis": "z",
+              "spacing": 0.055,
+              "warp": 1.2,
+              "sharpness": 5,
+              "amount": 0.55,
+              "relief": -0.001,
+              "seed": 3
+            }
+          },
+          {
+            "cells": {
+              "size": 0.16,
+              "width": 0.006,
+              "color": [0.26, 0.24, 0.20],
+              "fill": 0.12,
+              "amount": 0.52,
+              "relief": -0.0016,
+              "seed": 8
+            }
+          },
+          {
+            "gradient": {
+              "color": [0.16, 0.23, 0.09],
+              "axis": "z",
+              "from": 0.02,
+              "to": 0.36,
+              "breakup": 0.55,
+              "amount": 0.82,
+              "roughness": 0.96
+            }
+          },
+          {
+            "facing": {
+              "color": [0.18, 0.27, 0.10],
+              "direction": [0, 0, 1],
+              "angle": 46,
+              "soft": 22,
+              "breakup": 0.5,
+              "scale": 10,
+              "amount": 0.72,
+              "roughness": 0.96
+            }
+          },
+          {
+            "cavities": {
+              "color": [0.18, 0.17, 0.14],
+              "radius": 0.035,
+              "amount": 0.8
+            }
+          },
+          {
+            "edges": {
+              "color": [0.78, 0.75, 0.67],
+              "radius": 0.022,
+              "breakup": 0.45,
+              "amount": 0.58
+            }
+          }
+        ]
+      }
+    },
+    "carving": {
+      "base_color": [0.43, 0.40, 0.34, 1.0],
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.28, 0.26, 0.22],
+              "scale": 14,
+              "coverage": 0.45,
+              "contrast": 2.5,
+              "relief": -0.0015
+            }
+          },
+          {
+            "grain": {
+              "color": [0.24, 0.22, 0.18],
+              "axis": "z",
+              "spacing": 0.032,
+              "warp": 0.9,
+              "sharpness": 4.0,
+              "amount": 0.52,
+              "relief": -0.001
+            }
+          },
+          {
+            "edges": {
+              "color": [0.64, 0.60, 0.52],
+              "radius": 0.012,
+              "breakup": 0.4,
+              "amount": 0.62
+            }
+          }
+        ]
+      }
+    },
+    "inlay": {
+      "base_color": [0.36, 0.41, 0.45, 1.0],
+      "roughness": 0.46,
+      "metallic": 0.55,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.18, 0.22, 0.26],
+              "scale": 25,
+              "coverage": 0.4,
+              "contrast": 2.8,
+              "roughness": 0.78,
+              "relief": -0.0005
+            }
+          },
+          {
+            "edges": {
+              "color": [0.68, 0.74, 0.78],
+              "radius": 0.008,
+              "breakup": 0.35,
+              "amount": 0.75,
+              "roughness": 0.28
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 6000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 2.0
+  }
+}
