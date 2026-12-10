@@ -177,7 +177,9 @@ def glb_textures(glb: object) -> list[np.ndarray | None]:
         if ref is None:
             out.append(None)
             continue
-        source = doc["textures"][ref["index"]]["source"]
+        texture = doc["textures"][ref["index"]]
+        # A WebP texture names its image in EXT_texture_webp (the kit creatures export WebP).
+        source = texture.get("source", texture.get("extensions", {}).get("EXT_texture_webp", {}).get("source"))
         if source not in decoded:
             image = doc["images"][source]
             view = doc["bufferViews"][image["bufferView"]]
