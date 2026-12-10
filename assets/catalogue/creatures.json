@@ -388,6 +388,34 @@
       }
     }
   },
+  "creature_cliff_harpy_matriarch": {
+    "name": "Cliff harpy matriarch",
+    "height_m": 2.275,
+    "base": "creature_cliff_harpy",
+    "clips": {
+      "Idle": {
+        "seconds": 3.433,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.033,
+        "loop": true,
+        "speed_mps": 1.077
+      },
+      "Fly": {
+        "seconds": 0.9,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.367,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.267,
+        "loop": false
+      }
+    }
+  },
   "creature_cyclops_brute": {
     "name": "Cyclops brute",
     "height_m": 4.0,
@@ -2198,6 +2226,35 @@
       },
       "Death": {
         "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
+  "creature_wharf_rat_blacktail": {
+    "name": "Wharf rat blacktail",
+    "height_m": 0.884,
+    "base": "creature_wharf_rat",
+    "clips": {
+      "Idle": {
+        "seconds": 3.433,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.133,
+        "loop": true,
+        "speed_mps": 0.515
+      },
+      "Run": {
+        "seconds": 0.567,
+        "loop": true,
+        "speed_mps": 2.79
+      },
+      "Attack": {
+        "seconds": 1.133,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.833,
         "loop": false
       }
     }
