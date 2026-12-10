@@ -1,0 +1,425 @@
+{
+  "spec_version": 1,
+  "id": "prop_plank_footbridge",
+  "generator": "prop.assembly",
+  "params": {
+    "parts": {
+      "nail": {
+        "box": {"size": [0.018, 0.018, 0.012]},
+        "slot": "iron",
+        "bevel": false
+      },
+      "abutment_stones": {
+        "group": [
+          {
+            "loft": {
+              "sections": [
+                [0.0, 0.0, 0.0],
+                [0.025, 0.17, 0.14],
+                [0.105, 0.155, 0.13],
+                [0.155, 0.095, 0.08],
+                [0.18, 0.0, 0.0]
+              ],
+              "power": 2.6
+            },
+            "rotate": [3, -4, 12],
+            "at": [0.0, -0.44, 0.0],
+            "slot": "stone",
+            "segments": 12
+          },
+          {
+            "loft": {
+              "sections": [
+                [0.0, 0.0, 0.0],
+                [0.025, 0.18, 0.15],
+                [0.11, 0.165, 0.135],
+                [0.16, 0.10, 0.085],
+                [0.185, 0.0, 0.0]
+              ],
+              "power": 2.5
+            },
+            "rotate": [-4, 3, -18],
+            "at": [0.02, -0.14, 0.0],
+            "slot": "stone",
+            "segments": 12
+          },
+          {
+            "loft": {
+              "sections": [
+                [0.0, 0.0, 0.0],
+                [0.025, 0.175, 0.145],
+                [0.105, 0.16, 0.13],
+                [0.155, 0.09, 0.08],
+                [0.18, 0.0, 0.0]
+              ],
+              "power": 2.7
+            },
+            "rotate": [2, 5, 22],
+            "at": [-0.01, 0.16, 0.0],
+            "slot": "stone",
+            "segments": 12
+          },
+          {
+            "loft": {
+              "sections": [
+                [0.0, 0.0, 0.0],
+                [0.025, 0.17, 0.14],
+                [0.10, 0.155, 0.125],
+                [0.15, 0.09, 0.075],
+                [0.175, 0.0, 0.0]
+              ],
+              "power": 2.5
+            },
+            "rotate": [-3, -5, -10],
+            "at": [0.01, 0.45, 0.0],
+            "slot": "stone",
+            "segments": 12
+          },
+          {
+            "box": {"size": [0.20, 1.18, 0.115]},
+            "at": [0.0, 0.0, 0.165],
+            "slot": "stringer"
+          }
+        ]
+      },
+      "plank_nails": {
+        "group": [
+          {"ref": "nail", "at": [-0.042, -0.40, 0]},
+          {"ref": "nail", "at": [0.042, -0.36, 0]},
+          {"ref": "nail", "at": [-0.042, 0.36, 0]},
+          {"ref": "nail", "at": [0.042, 0.40, 0]}
+        ]
+      }
+    },
+    "pieces": [
+      {
+        "ref": "abutment_stones",
+        "at": [-1.42, 0, 0]
+      },
+      {
+        "ref": "abutment_stones",
+        "rotate": [0, 0, 180],
+        "at": [1.42, 0, 0]
+      },
+      {
+        "cylinder": {
+          "a": [-1.58, -0.38, 0.235],
+          "b": [1.58, -0.38, 0.235],
+          "radius": 0.088,
+          "radius_b": 0.082
+        },
+        "slot": "stringer",
+        "segments": 12
+      },
+      {
+        "cylinder": {
+          "a": [-1.58, 0.38, 0.235],
+          "b": [1.58, 0.38, 0.235],
+          "radius": 0.084,
+          "radius_b": 0.090
+        },
+        "slot": "stringer",
+        "segments": 12
+      },
+      {
+        "cylinder": {
+          "a": [-1.54, 0.0, 0.23],
+          "b": [1.54, 0.0, 0.23],
+          "radius": 0.072,
+          "radius_b": 0.072
+        },
+        "slot": "stringer",
+        "segments": 10
+      },
+      {
+        "box": {"size": [0.184, 1.24, 0.046]},
+        "rotate": [0.6, 0.4, 0.8],
+        "at": [-1.42, 0.01, 0.335],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [-1.42, 0, 0.360]},
+      {
+        "box": {"size": [0.178, 1.27, 0.048]},
+        "rotate": [-0.5, -0.4, -0.9],
+        "at": [-1.22, -0.015, 0.338],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [-1.22, 0, 0.364]},
+      {
+        "box": {"size": [0.186, 1.21, 0.044]},
+        "rotate": [0.4, 0.5, 1.1],
+        "at": [-1.02, 0.02, 0.334],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [-1.02, 0, 0.358]},
+      {
+        "box": {"size": [0.180, 1.26, 0.047]},
+        "rotate": [-0.7, 0.3, -0.6],
+        "at": [-0.815, -0.01, 0.337],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [-0.815, 0, 0.362]},
+      {
+        "box": {"size": [0.188, 1.23, 0.045]},
+        "rotate": [0.5, -0.5, 0.5],
+        "at": [-0.61, 0.015, 0.336],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [-0.61, 0, 0.360]},
+      {
+        "box": {"size": [0.176, 1.28, 0.048]},
+        "rotate": [-0.4, 0.4, -1.2],
+        "at": [-0.405, -0.02, 0.338],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [-0.405, 0, 0.364]},
+      {
+        "box": {"size": [0.185, 1.22, 0.045]},
+        "rotate": [0.8, -0.3, 0.7],
+        "at": [-0.20, 0.01, 0.335],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [-0.20, 0, 0.360]},
+      {
+        "box": {"size": [0.182, 1.26, 0.047]},
+        "rotate": [-0.3, 0.5, -0.4],
+        "at": [0.005, -0.012, 0.337],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [0.005, 0, 0.362]},
+      {
+        "box": {"size": [0.188, 1.24, 0.044]},
+        "rotate": [0.5, -0.4, 1.0],
+        "at": [0.21, 0.018, 0.334],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [0.21, 0, 0.358]},
+      {
+        "box": {"size": [0.178, 1.27, 0.048]},
+        "rotate": [-0.6, 0.3, -0.8],
+        "at": [0.415, -0.015, 0.338],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [0.415, 0, 0.364]},
+      {
+        "box": {"size": [0.184, 1.22, 0.045]},
+        "rotate": [0.4, 0.4, 0.6],
+        "at": [0.62, 0.012, 0.335],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [0.62, 0, 0.360]},
+      {
+        "box": {"size": [0.186, 1.26, 0.046]},
+        "rotate": [-0.5, -0.5, -1.0],
+        "at": [0.825, -0.01, 0.336],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [0.825, 0, 0.361]},
+      {
+        "box": {"size": [0.178, 1.23, 0.047]},
+        "rotate": [0.7, 0.3, 0.9],
+        "at": [1.025, 0.016, 0.337],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [1.025, 0, 0.362]},
+      {
+        "box": {"size": [0.185, 1.27, 0.045]},
+        "rotate": [-0.4, -0.4, -0.7],
+        "at": [1.225, -0.014, 0.335],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [1.225, 0, 0.360]},
+      {
+        "box": {"size": [0.182, 1.22, 0.046]},
+        "rotate": [0.5, 0.4, 0.5],
+        "at": [1.425, 0.01, 0.336],
+        "slot": "planks"
+      },
+      {"ref": "plank_nails", "at": [1.425, 0, 0.361]}
+    ],
+    "bevel": 0.0035,
+    "detail": 0.85
+  },
+  "materials": {
+    "planks": {
+      "base_color": [0.27, 0.21, 0.145, 1.0],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "grain": {
+              "color": [0.13, 0.095, 0.06],
+              "axis": "x",
+              "spacing": 0.022,
+              "warp": 1.4,
+              "sharpness": 3.2,
+              "amount": 0.72,
+              "relief": -0.0018
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.39, 0.34, 0.26],
+              "scale": 4,
+              "stretch": [1, 5, 1],
+              "coverage": 0.35,
+              "contrast": 2.2,
+              "seed": 5,
+              "amount": 0.62
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.14, 0.12, 0.09],
+              "scale": 3,
+              "coverage": 0.28,
+              "contrast": 2.5,
+              "seed": 12,
+              "amount": 0.55,
+              "roughness": 0.96
+            }
+          },
+          {
+            "facing": {
+              "color": [0.18, 0.26, 0.1],
+              "direction": [0, 0, 1],
+              "angle": 42,
+              "soft": 22,
+              "breakup": 0.68,
+              "scale": 5,
+              "amount": 0.45,
+              "roughness": 0.96
+            }
+          },
+          {
+            "edges": {
+              "color": [0.47, 0.42, 0.33],
+              "radius": 0.015,
+              "breakup": 0.45,
+              "amount": 0.58
+            }
+          }
+        ]
+      }
+    },
+    "stringer": {
+      "base_color": [0.17, 0.12, 0.075, 1.0],
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.08, 0.055, 0.035],
+              "scale": 10,
+              "stretch": [8, 1, 1],
+              "coverage": 0.46,
+              "contrast": 3.0,
+              "relief": -0.0024
+            }
+          },
+          {
+            "gradient": {
+              "color": [0.06, 0.05, 0.04],
+              "axis": "z",
+              "from": 0.12,
+              "to": 0.28,
+              "breakup": 0.5,
+              "amount": 0.72
+            }
+          },
+          {
+            "facing": {
+              "color": [0.15, 0.24, 0.08],
+              "direction": [0, 0, 1],
+              "angle": 50,
+              "soft": 25,
+              "breakup": 0.55,
+              "scale": 8,
+              "amount": 0.6,
+              "roughness": 0.96
+            }
+          }
+        ]
+      }
+    },
+    "stone": {
+      "base_color": [0.38, 0.34, 0.28, 1.0],
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.22, 0.19, 0.15],
+              "scale": 8,
+              "coverage": 0.44,
+              "contrast": 2.4,
+              "relief": -0.002
+            }
+          },
+          {
+            "cells": {
+              "size": 0.12,
+              "width": 0.007,
+              "color": [0.11, 0.1, 0.08],
+              "fill": 0.18,
+              "amount": 0.6,
+              "relief": -0.0018,
+              "seed": 6
+            }
+          },
+          {
+            "gradient": {
+              "color": [0.13, 0.12, 0.10],
+              "axis": "z",
+              "from": 0.0,
+              "to": 0.10,
+              "breakup": 0.4,
+              "amount": 0.75,
+              "roughness": 0.62
+            }
+          },
+          {
+            "facing": {
+              "color": [0.16, 0.26, 0.09],
+              "direction": [0, 0, 1],
+              "angle": 50,
+              "soft": 25,
+              "breakup": 0.5,
+              "scale": 10,
+              "amount": 0.68,
+              "roughness": 0.96
+            }
+          }
+        ]
+      }
+    },
+    "iron": {
+      "base_color": [0.06, 0.052, 0.048, 1.0],
+      "roughness": 0.62,
+      "metallic": 0.55,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.24, 0.1, 0.04],
+              "scale": 35,
+              "coverage": 0.35,
+              "contrast": 2.8,
+              "roughness": 0.95
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 7000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 3.5
+  }
+}

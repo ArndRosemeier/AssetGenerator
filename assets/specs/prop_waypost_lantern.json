@@ -1,0 +1,415 @@
+{
+  "spec_version": 1,
+  "id": "prop_waypost_lantern",
+  "generator": "prop.assembly",
+  "params": {
+    "parts": {
+      "bolt": {
+        "sphere": {
+          "centre": [0, 0, 0],
+          "radius": 0.011
+        },
+        "slot": "iron",
+        "segments": 6
+      },
+      "lantern_body": {
+        "group": [
+          {
+            "lathe": {
+              "profile": [
+                [0.0, -0.05],
+                [0.016, -0.04],
+                [0.010, -0.022],
+                [0.022, -0.01],
+                [0.082, 0.0],
+                [0.095, 0.018],
+                [0.088, 0.026]
+              ]
+            },
+            "slot": "iron",
+            "segments": 6
+          },
+          {
+            "cylinder": {
+              "a": [0, 0, 0.024],
+              "b": [0, 0, 0.278],
+              "radius": 0.076,
+              "radius_b": 0.104
+            },
+            "slot": "glass",
+            "segments": 6
+          },
+          {
+            "cylinder": {
+              "a": [0, 0, 0.024],
+              "b": [0, 0, 0.125],
+              "radius": 0.022,
+              "radius_b": 0.020
+            },
+            "slot": "wax",
+            "segments": 10
+          },
+          {
+            "cylinder": {
+              "a": [0, 0, 0.122],
+              "b": [0, 0, 0.14],
+              "radius": 0.0025
+            },
+            "slot": "iron",
+            "segments": 6
+          },
+          {
+            "cylinder": {
+              "a": [0.083, 0, 0.016],
+              "b": [0.112, 0, 0.284],
+              "radius": 0.009
+            },
+            "slot": "iron",
+            "segments": 6,
+            "repeat": {"around": 6, "start": 0}
+          },
+          {
+            "torus": {
+              "centre": [0, 0, 0.152],
+              "radius": 0.095,
+              "thickness": 0.006,
+              "axis": "z"
+            },
+            "slot": "iron",
+            "segments": 6
+          },
+          {
+            "lathe": {
+              "profile": [
+                [0.128, 0.276],
+                [0.136, 0.288],
+                [0.122, 0.298],
+                [0.076, 0.355],
+                [0.042, 0.382],
+                [0.048, 0.394],
+                [0.032, 0.408],
+                [0.028, 0.435],
+                [0.038, 0.445],
+                [0.018, 0.462],
+                [0.0, 0.472]
+              ]
+            },
+            "slot": "iron",
+            "segments": 6
+          },
+          {
+            "torus": {
+              "centre": [0, 0, 0.49],
+              "radius": 0.024,
+              "thickness": 0.007,
+              "axis": "x"
+            },
+            "slot": "iron",
+            "segments": 8,
+            "bevel": false
+          }
+        ]
+      }
+    },
+    "pieces": [
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.23, 0.23],
+            [0.04, 0.232, 0.232],
+            [0.15, 0.22, 0.22],
+            [0.18, 0.182, 0.182],
+            [0.31, 0.172, 0.172],
+            [0.345, 0.145, 0.145]
+          ],
+          "power": 6
+        },
+        "slot": "stone",
+        "segments": 12
+      },
+      {
+        "lathe": {
+          "profile": [
+            [0.128, 0.34],
+            [0.128, 0.365],
+            [0.110, 0.382],
+            [0.088, 0.415],
+            [0.068, 0.445],
+            [0.056, 0.48],
+            [0.064, 0.495],
+            [0.054, 0.51],
+            [0.048, 1.02],
+            [0.058, 1.035],
+            [0.046, 1.052],
+            [0.038, 1.62],
+            [0.049, 1.635],
+            [0.037, 1.652],
+            [0.033, 2.08],
+            [0.046, 2.095],
+            [0.036, 2.115],
+            [0.028, 2.16],
+            [0.038, 2.185],
+            [0.016, 2.245],
+            [0.0, 2.29]
+          ]
+        },
+        "slot": "iron",
+        "segments": 10
+      },
+      {
+        "ref": "bolt",
+        "at": [0.105, 0, 0.372],
+        "repeat": {"around": 4, "start": 45}
+      },
+      {
+        "box": {"size": [0.028, 0.47, 0.032]},
+        "at": [0, -0.225, 2.02],
+        "slot": "iron"
+      },
+      {
+        "tube": {
+          "path": [
+            [0, -0.44, 2.02],
+            [0, -0.49, 2.035],
+            [0, -0.51, 2.075],
+            [0, -0.475, 2.105],
+            [0, -0.435, 2.088]
+          ],
+          "radius": 0.011
+        },
+        "slot": "iron",
+        "segments": 6,
+        "bevel": false
+      },
+      {
+        "tube": {
+          "path": [
+            [0, -0.032, 1.56],
+            [0, -0.05, 1.68],
+            [0, -0.115, 1.81],
+            [0, -0.22, 1.935],
+            [0, -0.34, 2.015]
+          ],
+          "radius": 0.012
+        },
+        "slot": "iron",
+        "segments": 6,
+        "bevel": false
+      },
+      {
+        "tube": {
+          "path": [
+            [0, -0.125, 1.84],
+            [0, -0.075, 1.90],
+            [0, -0.085, 1.97],
+            [0, -0.155, 2.005],
+            [0, -0.21, 1.965],
+            [0, -0.19, 1.915]
+          ],
+          "radius": 0.009
+        },
+        "slot": "iron",
+        "segments": 6,
+        "bevel": false
+      },
+      {
+        "torus": {
+          "centre": [0, -0.39, 1.995],
+          "radius": 0.022,
+          "thickness": 0.007,
+          "axis": "x"
+        },
+        "slot": "iron",
+        "segments": 8,
+        "bevel": false
+      },
+      {
+        "torus": {
+          "centre": [0, -0.39, 1.96],
+          "radius": 0.021,
+          "thickness": 0.0065,
+          "axis": "y"
+        },
+        "slot": "iron",
+        "segments": 8,
+        "bevel": false
+      },
+      {
+        "ref": "lantern_body",
+        "at": [0, -0.39, 1.445]
+      }
+    ],
+    "bevel": 0.0018,
+    "detail": 0.75
+  },
+  "materials": {
+    "iron": {
+      "base_color": [0.055, 0.052, 0.05, 1.0],
+      "roughness": 0.52,
+      "metallic": 0.65,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.21, 0.09, 0.036],
+              "scale": 16,
+              "coverage": 0.3,
+              "contrast": 3.0,
+              "roughness": 0.94,
+              "relief": 0.0007
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.11, 0.05, 0.024],
+              "scale": 38,
+              "coverage": 0.3,
+              "contrast": 2.8,
+              "seed": 5,
+              "amount": 0.65,
+              "roughness": 0.88,
+              "relief": -0.0005
+            }
+          },
+          {
+            "facing": {
+              "color": [0.27, 0.12, 0.046],
+              "direction": [0, 0, -1],
+              "angle": 58,
+              "soft": 28,
+              "breakup": 0.55,
+              "scale": 25,
+              "amount": 0.5,
+              "roughness": 0.94
+            }
+          },
+          {
+            "edges": {
+              "color": [0.32, 0.31, 0.29],
+              "radius": 0.007,
+              "breakup": 0.45,
+              "amount": 0.78,
+              "roughness": 0.32
+            }
+          }
+        ]
+      }
+    },
+    "stone": {
+      "base_color": [0.56, 0.52, 0.45, 1.0],
+      "roughness": 0.89,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.38, 0.35, 0.30],
+              "scale": 7,
+              "coverage": 0.45,
+              "contrast": 2.3,
+              "relief": -0.0018
+            }
+          },
+          {
+            "cells": {
+              "size": 0.14,
+              "width": 0.006,
+              "color": [0.2, 0.18, 0.15],
+              "fill": 0.14,
+              "amount": 0.55,
+              "relief": -0.0014,
+              "seed": 4
+            }
+          },
+          {
+            "facing": {
+              "color": [0.18, 0.26, 0.1],
+              "direction": [0, 0, 1],
+              "angle": 48,
+              "soft": 22,
+              "breakup": 0.5,
+              "scale": 14,
+              "amount": 0.65,
+              "roughness": 0.96
+            }
+          },
+          {
+            "gradient": {
+              "color": [0.2, 0.18, 0.14],
+              "axis": "z",
+              "from": 0.0,
+              "to": 0.14,
+              "breakup": 0.45,
+              "amount": 0.7
+            }
+          },
+          {
+            "edges": {
+              "color": [0.72, 0.69, 0.61],
+              "radius": 0.018,
+              "breakup": 0.4,
+              "amount": 0.55
+            }
+          }
+        ]
+      }
+    },
+    "glass": {
+      "base_color": [0.92, 0.72, 0.36, 1.0],
+      "roughness": 0.14,
+      "metallic": 0.0,
+      "alpha": 0.42,
+      "pattern": {
+        "layers": [
+          {
+            "gradient": {
+              "color": [0.14, 0.11, 0.08],
+              "axis": "z",
+              "from": 1.72,
+              "to": 1.62,
+              "breakup": 0.45,
+              "amount": 0.72,
+              "roughness": 0.55
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.72, 0.52, 0.22],
+              "scale": 24,
+              "coverage": 0.32,
+              "contrast": 2.0,
+              "amount": 0.45,
+              "roughness": 0.32
+            }
+          }
+        ]
+      }
+    },
+    "wax": {
+      "base_color": [0.88, 0.80, 0.58, 1.0],
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "grain": {
+              "color": [0.95, 0.9, 0.72],
+              "axis": "z",
+              "spacing": 0.014,
+              "warp": 1.6,
+              "sharpness": 3.0,
+              "amount": 0.45
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 7000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 2.6
+  }
+}
