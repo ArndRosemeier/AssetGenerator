@@ -1,0 +1,814 @@
+{
+  "spec_version": 1,
+  "id": "prop_fallen_giant_trunk",
+  "generator": "organic.sculpt",
+  "params": {
+    "parts": {
+      "main_bole": {
+        "sweep": {
+          "points": [
+            [
+              -4.2,
+              -0.08,
+              0.88
+            ],
+            [
+              -2.6,
+              0.16,
+              0.84
+            ],
+            [
+              -0.4,
+              0.06,
+              0.82
+            ],
+            [
+              2.1,
+              -0.16,
+              0.78
+            ],
+            [
+              4.15,
+              -0.04,
+              0.74
+            ]
+          ],
+          "radius": [
+            1.14,
+            1.03,
+            0.99,
+            0.95,
+            0.9
+          ]
+        }
+      },
+      "buttress_roots": {
+        "union": [
+          {
+            "sweep": {
+              "points": [
+                [
+                  -3.7,
+                  0.35,
+                  1.1
+                ],
+                [
+                  -4.5,
+                  0.92,
+                  0.65
+                ],
+                [
+                  -5.05,
+                  1.38,
+                  0.18
+                ]
+              ],
+              "radius": [
+                0.54,
+                0.36,
+                0.14
+              ]
+            }
+          },
+          {
+            "sweep": {
+              "points": [
+                [
+                  -3.7,
+                  -0.45,
+                  0.96
+                ],
+                [
+                  -4.55,
+                  -1.06,
+                  0.56
+                ],
+                [
+                  -5.1,
+                  -1.48,
+                  0.16
+                ]
+              ],
+              "radius": [
+                0.52,
+                0.35,
+                0.14
+              ]
+            }
+          },
+          {
+            "sweep": {
+              "points": [
+                [
+                  -3.85,
+                  0.02,
+                  1.48
+                ],
+                [
+                  -4.55,
+                  0.14,
+                  1.88
+                ],
+                [
+                  -4.95,
+                  0.24,
+                  2.15
+                ]
+              ],
+              "radius": [
+                0.46,
+                0.28,
+                0.1
+              ]
+            }
+          },
+          {
+            "sweep": {
+              "points": [
+                [
+                  -3.8,
+                  -0.6,
+                  0.32
+                ],
+                [
+                  -4.55,
+                  -1.1,
+                  0.18
+                ],
+                [
+                  -4.95,
+                  -1.35,
+                  0.08
+                ]
+              ],
+              "radius": [
+                0.42,
+                0.26,
+                0.12
+              ]
+            }
+          },
+          {
+            "sweep": {
+              "points": [
+                [
+                  -3.8,
+                  0.62,
+                  0.36
+                ],
+                [
+                  -4.5,
+                  1.12,
+                  0.2
+                ],
+                [
+                  -4.9,
+                  1.36,
+                  0.08
+                ]
+              ],
+              "radius": [
+                0.44,
+                0.28,
+                0.12
+              ]
+            }
+          }
+        ]
+      },
+      "crown_splinters": {
+        "union": [
+          {
+            "cone": {
+              "a": [
+                3.95,
+                0.42,
+                1.18
+              ],
+              "b": [
+                4.95,
+                0.52,
+                1.36
+              ],
+              "radius": 0.34,
+              "radius_b": 0.06
+            }
+          },
+          {
+            "cone": {
+              "a": [
+                3.95,
+                -0.52,
+                0.85
+              ],
+              "b": [
+                4.85,
+                -0.64,
+                0.94
+              ],
+              "radius": 0.3,
+              "radius_b": 0.05
+            }
+          },
+          {
+            "cone": {
+              "a": [
+                4.0,
+                0.15,
+                0.32
+              ],
+              "b": [
+                4.8,
+                0.22,
+                0.22
+              ],
+              "radius": 0.32,
+              "radius_b": 0.06
+            }
+          },
+          {
+            "cone": {
+              "a": [
+                3.95,
+                -0.18,
+                1.46
+              ],
+              "b": [
+                4.72,
+                -0.22,
+                1.62
+              ],
+              "radius": 0.26,
+              "radius_b": 0.05
+            }
+          }
+        ]
+      },
+      "crown_hollow": {
+        "smooth_union": {
+          "k": 0.14,
+          "shapes": [
+            {
+              "capsule": {
+                "a": [
+                  3.25,
+                  -0.04,
+                  0.78
+                ],
+                "b": [
+                  4.85,
+                  -0.04,
+                  0.76
+                ],
+                "radius": 0.56,
+                "radius_b": 0.64
+              }
+            },
+            {
+              "ellipsoid": {
+                "centre": [
+                  4.45,
+                  0.04,
+                  0.86
+                ],
+                "radii": [
+                  0.55,
+                  0.52,
+                  0.48
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "limb_stubs": {
+        "union": [
+          {
+            "sweep": {
+              "points": [
+                [
+                  -1.5,
+                  0.55,
+                  1.38
+                ],
+                [
+                  -1.1,
+                  1.28,
+                  2.02
+                ],
+                [
+                  -0.88,
+                  1.68,
+                  2.38
+                ]
+              ],
+              "radius": [
+                0.36,
+                0.24,
+                0.1
+              ]
+            }
+          },
+          {
+            "sweep": {
+              "points": [
+                [
+                  0.85,
+                  -0.52,
+                  1.26
+                ],
+                [
+                  1.22,
+                  -1.26,
+                  1.84
+                ],
+                [
+                  1.46,
+                  -1.68,
+                  2.1
+                ]
+              ],
+              "radius": [
+                0.34,
+                0.22,
+                0.09
+              ]
+            }
+          },
+          {
+            "sweep": {
+              "points": [
+                [
+                  2.55,
+                  0.48,
+                  1.06
+                ],
+                [
+                  2.95,
+                  1.18,
+                  1.44
+                ],
+                [
+                  3.22,
+                  1.52,
+                  1.62
+                ]
+              ],
+              "radius": [
+                0.28,
+                0.18,
+                0.08
+              ]
+            }
+          },
+          {
+            "sweep": {
+              "points": [
+                [
+                  -2.45,
+                  -0.58,
+                  1.04
+                ],
+                [
+                  -2.72,
+                  -1.24,
+                  1.38
+                ],
+                [
+                  -2.88,
+                  -1.56,
+                  1.5
+                ]
+              ],
+              "radius": [
+                0.29,
+                0.19,
+                0.08
+              ]
+            }
+          }
+        ]
+      },
+      "trunk_body": {
+        "displace": {
+          "amount": 0.055,
+          "scale": 1.6,
+          "seed": 23,
+          "octaves": 3,
+          "shape": {
+            "subtract": {
+              "k": 0.06,
+              "from": {
+                "smooth_union": {
+                  "k": 0.22,
+                  "shapes": [
+                    {
+                      "ref": "main_bole"
+                    },
+                    {
+                      "ref": "buttress_roots"
+                    },
+                    {
+                      "ref": "crown_splinters"
+                    },
+                    {
+                      "ref": "limb_stubs"
+                    }
+                  ]
+                }
+              },
+              "cut": [
+                {
+                  "ref": "crown_hollow"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "moss_zone": {
+        "union": [
+          {
+            "ellipsoid": {
+              "centre": [
+                -3.0,
+                0.28,
+                1.88
+              ],
+              "radii": [
+                1.15,
+                0.72,
+                0.56
+              ]
+            }
+          },
+          {
+            "ellipsoid": {
+              "centre": [
+                -1.4,
+                -0.18,
+                1.9
+              ],
+              "radii": [
+                1.3,
+                0.86,
+                0.6
+              ]
+            }
+          },
+          {
+            "ellipsoid": {
+              "centre": [
+                0.3,
+                0.22,
+                1.86
+              ],
+              "radii": [
+                1.4,
+                0.82,
+                0.58
+              ]
+            }
+          },
+          {
+            "ellipsoid": {
+              "centre": [
+                1.9,
+                -0.24,
+                1.76
+              ],
+              "radii": [
+                1.2,
+                0.78,
+                0.56
+              ]
+            }
+          },
+          {
+            "ellipsoid": {
+              "centre": [
+                3.0,
+                0.1,
+                1.68
+              ],
+              "radii": [
+                0.85,
+                0.56,
+                0.44
+              ]
+            }
+          }
+        ]
+      },
+      "moss_cap": {
+        "displace": {
+          "amount": 0.036,
+          "scale": 4.2,
+          "seed": 31,
+          "octaves": 2,
+          "shape": {
+            "layer": {
+              "on": {
+                "ref": "trunk_body"
+              },
+              "thickness": 0.065,
+              "within": {
+                "ref": "moss_zone"
+              },
+              "k": 0.045
+            }
+          }
+        }
+      },
+      "heartwood_zone": {
+        "union": [
+          {
+            "capsule": {
+              "a": [
+                3.22,
+                -0.04,
+                0.78
+              ],
+              "b": [
+                4.95,
+                -0.04,
+                0.76
+              ],
+              "radius": 0.68,
+              "radius_b": 0.76
+            }
+          },
+          {
+            "ellipsoid": {
+              "centre": [
+                4.62,
+                0.0,
+                0.85
+              ],
+              "radii": [
+                0.58,
+                0.82,
+                0.78
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "above": {
+        "height": 0.0,
+        "shape": {
+          "union": [
+            {
+              "ref": "trunk_body"
+            },
+            {
+              "ref": "moss_cap"
+            }
+          ]
+        }
+      }
+    },
+    "base_slot": "bark",
+    "paint": {
+      "moss": {
+        "ref": "moss_cap"
+      },
+      "heartwood": {
+        "ref": "heartwood_zone"
+      }
+    },
+    "paint_reach": 0.022,
+    "max_triangles": 14000,
+    "sharp_angle": 65,
+    "detail": 5
+  },
+  "materials": {
+    "bark": {
+      "base_color": [
+        0.0612,
+        0.0452,
+        0.0331,
+        1.0
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.0137,
+                0.0097,
+                0.007
+              ],
+              "scale": 7.5,
+              "stretch": [
+                5.5,
+                1.0,
+                1.0
+              ],
+              "coverage": 0.44,
+              "contrast": 3.8,
+              "roughness": 0.98,
+              "relief": -0.015
+            }
+          },
+          {
+            "grain": {
+              "color": [
+                0.0242,
+                0.0168,
+                0.0116
+              ],
+              "axis": "y",
+              "spacing": 0.085,
+              "warp": 1.6,
+              "sharpness": 2.8,
+              "amount": 0.62,
+              "relief": -0.007
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.1356,
+                0.1046,
+                0.0782
+              ],
+              "scale": 8.5,
+              "stretch": [
+                4.5,
+                1.0,
+                1.0
+              ],
+              "coverage": 0.28,
+              "contrast": 2.6,
+              "seed": 6,
+              "amount": 0.65,
+              "relief": 0.0055
+            }
+          },
+          {
+            "gradient": {
+              "color": [
+                0.0176,
+                0.0137,
+                0.0091
+              ],
+              "axis": "z",
+              "from": 0.0,
+              "to": 0.42,
+              "breakup": 0.5,
+              "amount": 0.78,
+              "roughness": 0.98
+            }
+          },
+          {
+            "cavities": {
+              "color": [
+                0.007,
+                0.0052,
+                0.004
+              ],
+              "radius": 0.14,
+              "amount": 0.82
+            }
+          },
+          {
+            "edges": {
+              "color": [
+                0.1812,
+                0.1441,
+                0.1119
+              ],
+              "radius": 0.08,
+              "amount": 0.42,
+              "breakup": 0.55
+            }
+          }
+        ]
+      }
+    },
+    "moss": {
+      "base_color": [
+        0.0331,
+        0.063,
+        0.0144,
+        1.0
+      ],
+      "roughness": 0.96,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.0685,
+                0.1248,
+                0.0232
+              ],
+              "scale": 4.5,
+              "coverage": 0.46,
+              "contrast": 2.2,
+              "relief": 0.006
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.0137,
+                0.0273,
+                0.006
+              ],
+              "scale": 8.0,
+              "coverage": 0.34,
+              "seed": 8,
+              "amount": 0.75,
+              "relief": -0.004
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.1356,
+                0.2051,
+                0.0369
+              ],
+              "size": 0.08,
+              "spacing": 0.18,
+              "density": 0.45,
+              "softness": 0.6,
+              "amount": 0.55,
+              "relief": 0.003
+            }
+          }
+        ]
+      }
+    },
+    "heartwood": {
+      "base_color": [
+        0.1529,
+        0.0999,
+        0.0595,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "grain": {
+              "color": [
+                0.0545,
+                0.0343,
+                0.0194
+              ],
+              "axis": "y",
+              "spacing": 0.055,
+              "warp": 1.8,
+              "sharpness": 3.0,
+              "relief": -0.005
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.2346,
+                0.1746,
+                0.117
+              ],
+              "scale": 3.5,
+              "coverage": 0.35,
+              "amount": 0.55,
+              "relief": 0.002
+            }
+          },
+          {
+            "cavities": {
+              "color": [
+                0.0116,
+                0.0075,
+                0.0048
+              ],
+              "radius": 0.18,
+              "amount": 0.88
+            }
+          }
+        ]
+      }
+    }
+  },
+  "textures": {
+    "texels_per_metre": 256,
+    "max_size": 1024
+  },
+  "qa": {
+    "max_triangles": 15000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 11.5
+  }
+}
