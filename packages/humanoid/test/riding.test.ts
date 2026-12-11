@@ -6,6 +6,9 @@ import * as THREE from 'three/webgpu';
 import { randomAppearance, setHumanAssetBase, RIDE, HORSE_RIDE, pedalAt } from '../src/index';
 import { Humanoid, clipLibraryReady, type Wardrobe } from '../src/three/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 // The assets come from disk: fetch of file:// URLs, which node's fetch does not do.
 const base = new URL('../assets/', import.meta.url);
 const realFetch = globalThis.fetch;
@@ -19,7 +22,7 @@ setHumanAssetBase(base.href);
 const NAKED: Wardrobe = { resolve: () => null, itemDef: () => undefined, buildItem: () => new THREE.Group(), disposeItem: () => {} };
 const at = (h: Humanoid, n: string) => h.char.bone(n).getWorldPosition(new THREE.Vector3());
 
-test('riding a bicycle: on the saddle, hands on the bars, feet on the pedals going round with the distance, one pedal down when stopped', async () => {
+test('riding a bicycle: on the saddle, hands on the bars, feet on the pedals going round with the distance, one pedal down when stopped', SLOW, async () => {
   await clipLibraryReady();
   const h = await Humanoid.create(randomAppearance('human', 7), { wardrobe: NAKED });
   const saddle = 0.92, v = 4; // yaw 0 faces -z: riding at 4 m/s that way
@@ -60,7 +63,7 @@ test('riding a bicycle: on the saddle, hands on the bars, feet on the pedals goi
   assert.ok(Math.abs(at(h, 'foot.L').y - L) < 0.002, 'the feet rest');
 });
 
-test('riding a horse: upright on the saddle, the knees round the barrel, the feet hanging below, the hands on the reins', async () => {
+test('riding a horse: upright on the saddle, the knees round the barrel, the feet hanging below, the hands on the reins', SLOW, async () => {
   await clipLibraryReady();
   const h = await Humanoid.create(randomAppearance('human', 7), { wardrobe: NAKED });
   const saddle = 1.32, dt = 1 / 60;

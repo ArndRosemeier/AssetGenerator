@@ -3,9 +3,12 @@ import { floatOf } from '@futuremagic/core';
 import assert from 'node:assert/strict';
 import { BENCH_SEAT, Footprints, looseBoxes, type Fixture, buildingEntrance, buildingMesh, distToPoly, fixtureBlocks, fixtureClear, fixtureBoxes, fixtureMesh, fixtureSight, fixtureStand, planTown, pointInPoly, wayRound, type FixtureKind } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const site = (seed: number) => ({ seed, x: 0, z: 0, radius: 120, height: (x: number, z: number) => 10 + Math.sin(x * 0.02) * 2 + Math.cos(z * 0.03) });
 
-test('fixtures: every kind a town plans is drawn on its ground, near and far, and the solid ones stop a walker', () => {
+test('fixtures: every kind a town plans is drawn on its ground, near and far, and the solid ones stop a walker', SLOW, () => {
   const t = planTown(site(3)), h = site(3).height;
   const kinds = new Set<FixtureKind>(t.fixtures.map((f) => f.kind));
   for (const k of ['well', 'stall', 'bench', 'table', 'barrel', 'anvil', 'oven', 'woodpile', 'grave'] as FixtureKind[]) assert.ok(kinds.has(k), `the town has a ${k}`);
@@ -32,7 +35,7 @@ test('fixtures: every kind a town plans is drawn on its ground, near and far, an
   assert.ok(half.index.length > 0 && half.index.length < all.index.length);
 });
 
-test('fixtures: the seat of rule has towers at its front corners (solid) and a broad landing', () => {
+test('fixtures: the seat of rule has towers at its front corners (solid) and a broad landing', SLOW, () => {
   const t = planTown({ ...site(3), radius: 260, size: 'capital' });
   const seat = t.buildings.find((b) => b.trade === 'ruler')!;
   const e = buildingEntrance(seat);
@@ -43,7 +46,7 @@ test('fixtures: the seat of rule has towers at its front corners (solid) and a b
   assert.ok(buildingMesh(seat, [0, 0, 0]).index.length > buildingMesh(plain, [0, 0, 0]).index.length);
 });
 
-test('fixtures: none stands in a wall, nor its users (the inn table drinkers stood in its front wall)', () => {
+test('fixtures: none stands in a wall, nor its users (the inn table drinkers stood in its front wall)', SLOW, () => {
   for (const size of ['hamlet', 'town', 'capital'] as const) for (const seed of [1, 2, 3]) {
     const t = planTown({ ...site(seed), size });
     const polys = t.buildings.map((b) => b.poly);
@@ -57,7 +60,7 @@ test('fixtures: none stands in a wall, nor its users (the inn table drinkers sto
   }
 });
 
-test('fixtures: a way round the houses, never through one', () => {
+test('fixtures: a way round the houses, never through one', SLOW, () => {
   const t = planTown(site(3));
   const foot = new Footprints(t.buildings.map((b) => b.poly));
   // From the front of one row to the back of it: straight through the houses.
@@ -78,7 +81,7 @@ test('fixtures: a way round the houses, never through one', () => {
   assert.deepEqual(wayRound([fx, fz, fx - b.vx * 2, fz - b.vz * 2], foot), [fx, fz, fx - b.vx * 2, fz - b.vz * 2]);
 });
 
-test('fixtures: a long way through a house (a walk out to someone far off) is gone round in pieces, quickly', () => {
+test('fixtures: a long way through a house (a walk out to someone far off) is gone round in pieces, quickly', SLOW, () => {
   const t = planTown(site(3));
   const foot = new Footprints(t.buildings.map((b) => b.poly));
   const b = t.buildings.find((x) => x.kind === 'house' && x.attached) ?? t.buildings[0];
@@ -97,7 +100,7 @@ test('fixtures: a long way through a house (a walk out to someone far off) is go
   }
 });
 
-test('fixtures: a stall\'s awning and a well\'s roof stand in the eye\'s way, a bench does not', () => {
+test('fixtures: a stall\'s awning and a well\'s roof stand in the eye\'s way, a bench does not', SLOW, () => {
   const t = planTown(site(3)), h = site(3).height;
   const stall = t.fixtures.find((f) => f.kind === 'stall')!, well = t.fixtures.find((f) => f.kind === 'well')!, bench = t.fixtures.find((f) => f.kind === 'bench')!;
   const g = (f: { x: number; z: number }) => h(f.x, f.z);
@@ -110,7 +113,7 @@ test('fixtures: a stall\'s awning and a well\'s roof stand in the eye\'s way, a 
   assert.equal(fixtureSight(bench, g(bench), bench.x, g(bench) + 0.5, bench.z), Infinity);
 });
 
-test('fixtures: no box of a fixture hangs in the air, and stacked cargo rests fully on what is under it', () => {
+test('fixtures: no box of a fixture hangs in the air, and stacked cargo rests fully on what is under it', SLOW, () => {
   const t = planTown({ ...site(3), radius: 260, size: 'capital' });
   for (let seed = 1; seed <= 40; seed++) {
     for (const detail of [true, false]) {
@@ -127,7 +130,7 @@ test('fixtures: no box of a fixture hangs in the air, and stacked cargo rests fu
   }
 });
 
-test('fixtures: a bench by a door keeps clear of the steps before it', () => {
+test('fixtures: a bench by a door keeps clear of the steps before it', SLOW, () => {
   let benches = 0;
   for (const seed of [1, 2, 3]) {
     const t = planTown(site(seed));

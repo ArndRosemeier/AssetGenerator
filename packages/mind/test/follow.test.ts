@@ -9,6 +9,9 @@ import { hashString } from '@futuremagic/core';
 import { Community, audit, keyOf, valueOf } from '../src/index';
 import { TOWN, VILLAGE, expand, makeTown, play, schedule } from './town';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const SEED = 20261130;
 const DAYS = 6;
 const END = DAYS * 1440;
@@ -50,7 +53,7 @@ function runMoved(config = {}): Community {
   return c;
 }
 
-test('the follow test: watched, unwatched and moved between tiers, the town ends the same', () => {
+test('the follow test: watched, unwatched and moved between tiers, the town ends the same', SLOW, () => {
   const far = JSON.stringify(runFar().snapshot(END));
   assert.equal(JSON.stringify(runNear().snapshot(END)), far, 'watched every few minutes');
   assert.equal(JSON.stringify(runMoved().snapshot(END)), far, 'saved and restored every six hours');
@@ -58,7 +61,7 @@ test('the follow test: watched, unwatched and moved between tiers, the town ends
   assert.equal(hashString(far), PINNED);
 });
 
-test('the follow test holds when memories are full and forgetting is fast', () => {
+test('the follow test holds when memories are full and forgetting is fast', SLOW, () => {
   const tight = { evidenceCapacity: 10, episodeCapacity: 5, evidenceHalfLife: 600, episodeHalfLife: 900 };
   const farTown = runFar(tight);
   const far = JSON.stringify(farTown.snapshot(END));
@@ -91,7 +94,7 @@ test('the audit catches a mind that knows what it could not', () => {
   assert.match(problems, /priest:forged.*never met/);
 });
 
-test('news reaches the far village late, and sometimes wrong (the plan\'s check for word spreading)', () => {
+test('news reaches the far village late, and sometimes wrong (the plan\'s check for word spreading)', SLOW, () => {
   let townLate = 0;
   let villageLate = 0;
   let villageKnew = 0;

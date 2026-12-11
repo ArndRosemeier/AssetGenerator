@@ -1,8 +1,7 @@
 name: slow
 # The slow suite: tests too slow for the 2 minute CI budget of every push
-# (see "Tests and the CI budget" in AGENTS.md). It never starts on its own:
-# only by hand ("Run workflow"). Start it when you change a generator, the kit
-# or the Blender backend.
+# (see "Tests and the CI budget" in AGENTS.md): every test over 100 ms. It never
+# starts on its own: only by hand ("Run workflow"), when Arnd starts or approves it.
 on:
   workflow_dispatch:
 jobs:
@@ -16,6 +15,19 @@ jobs:
           python-version: '3.11'
       - run: pip install -q numpy manifold3d==4.0.0
       - run: python tools/test.py --slow
+  # The TypeScript packages' slow tests (the SLOW option), with the fast ones.
+  packages-slow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+        env:
+          AG_SLOW: '1'
   # The same specs on the oldest and the newest supported Blender must give the same assets (about 30 minutes).
   backend-matrix:
     runs-on: ubuntu-latest

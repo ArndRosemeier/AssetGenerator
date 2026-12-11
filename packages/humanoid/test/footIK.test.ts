@@ -6,6 +6,9 @@ import * as THREE from 'three/webgpu';
 import { randomAppearance, setHumanAssetBase } from '../src/index';
 import { Humanoid, type Wardrobe } from '../src/three/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 // The assets come from disk: fetch of file:// URLs, which node's fetch does not do.
 const base = new URL('../assets/', import.meta.url);
 const realFetch = globalThis.fetch;
@@ -27,7 +30,7 @@ function knee(h: Humanoid, s: 'L' | 'R', yaw: number): [number, number] {
   return [(Math.PI - Math.acos(Math.max(-1, Math.min(1, u.dot(v))))) * (180 / Math.PI), b.clone().sub(a.clone().add(c).multiplyScalar(0.5)).dot(fwd)];
 }
 
-test('standing and turning on uneven ground, the knees never fold backwards or jump', async () => {
+test('standing and turning on uneven ground, the knees never fold backwards or jump', SLOW, async () => {
   const h = await Humanoid.create(randomAppearance('human', 3), { wardrobe: NAKED });
   for (const [name, ground] of [
     ['bumpy', (x: number, _y: number, z: number) => 0.06 * Math.sin(x * 9) * Math.cos(z * 7)],
@@ -47,7 +50,7 @@ test('standing and turning on uneven ground, the knees never fold backwards or j
   }
 });
 
-test('running on bumpy ground, turned any way, both knees bend forward (the right one too)', async () => {
+test('running on bumpy ground, turned any way, both knees bend forward (the right one too)', SLOW, async () => {
   const h = await Humanoid.create(randomAppearance('human', 5), { wardrobe: NAKED });
   const ground = (x: number, _y: number, z: number) => 0.08 * Math.sin(x * 5) * Math.cos(z * 4);
   const dt = 1 / 60;

@@ -189,6 +189,7 @@ def _kit_specs(every: bool) -> list:
 class KitGeneratorTests(unittest.TestCase):
     """Every spec of every kit generator builds without Blender into closed, outward shells."""
 
+    @slow  # 3970 ms here: over the 100 ms fast-test limit
     def test_kit_specs_build_without_blender(self) -> None:
         """Fast suite: every spec of the quick generators, one sample of the slow ones."""
         self._build(_kit_specs(every=False))

@@ -2,9 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BUILDING_MAT_COUNT, BuildingMat, STEP_RISE, STEP_TREAD, buildingEntrance, buildingMesh, doorFace, houseShape, planTown } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const town = planTown({ seed: 3, x: 500, z: 200, height: (x, z) => 20 + 3 * Math.sin(x / 60) + 2 * Math.cos(z / 45) });
 
-test('building mesh: sound buffers for every kind, near and far', () => {
+test('building mesh: sound buffers for every kind, near and far', SLOW, () => {
   const kinds = new Set<string>();
   for (const b of town.buildings) {
     for (const detail of [true, false]) {
@@ -33,13 +36,13 @@ test('building mesh: sound buffers for every kind, near and far', () => {
   assert.deepEqual(buildingMesh(town.buildings[5], [0, 0, 0]), buildingMesh(town.buildings[5], [0, 0, 0]), 'deterministic');
 });
 
-test('building mesh: the far version is much lighter', () => {
+test('building mesh: the far version is much lighter', SLOW, () => {
   let near = 0, far = 0;
   for (const b of town.buildings) { near += buildingMesh(b, [0, 0, 0]).index.length; far += buildingMesh(b, [0, 0, 0], false).index.length; }
   assert.ok(far < near * 0.45, `far ${far / 3} vs near ${near / 3} triangles`);
 });
 
-test('building entrance: steps climb evenly from the ground to the door, the temple porch has its columns', () => {
+test('building entrance: steps climb evenly from the ground to the door, the temple porch has its columns', SLOW, () => {
   const plan = planTown({ seed: 7, x: 0, z: 0, radius: 130, height: (x, z) => 10 + x * 0.06 + z * 0.03 });
   let stepped = 0;
   for (const b of plan.buildings) {

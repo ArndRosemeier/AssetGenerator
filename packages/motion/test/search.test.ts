@@ -4,6 +4,9 @@ import { Rng } from '@futuremagic/core';
 import { cpuSearch, fullScan, tagMask, type SearchQuery } from '../src/index';
 import { testDatabase } from './rig';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 function queries(count: number, seed: number): SearchQuery[] {
   const db = testDatabase(), rng = new Rng(seed), out: SearchQuery[] = [];
   const still = tagMask(db, ['still']), run = tagMask(db, ['run']);
@@ -23,7 +26,7 @@ function queries(count: number, seed: number): SearchQuery[] {
   return out;
 }
 
-test('the pruned CPU search returns exactly what a full scan returns', () => {
+test('the pruned CPU search returns exactly what a full scan returns', SLOW, () => {
   const db = testDatabase(), search = cpuSearch(db);
   for (const q of queries(400, 3)) {
     const a = search.find(q), b = fullScan(db, q);
@@ -32,14 +35,14 @@ test('the pruned CPU search returns exactly what a full scan returns', () => {
   }
 });
 
-test('the batch call gives the same results (the contract a GPU backend keeps)', async () => {
+test('the batch call gives the same results (the contract a GPU backend keeps)', SLOW, async () => {
   const db = testDatabase(), search = cpuSearch(db), qs = queries(64, 5);
   const many = await search.findMany(qs);
   qs.forEach((q, i) => assert.deepEqual(many[i], search.find(q)));
   assert.equal(search.backend, 'cpu');
 });
 
-test('a frame searched for by its own features is found, unless it is too near the one playing', () => {
+test('a frame searched for by its own features is found, unless it is too near the one playing', SLOW, () => {
   const db = testDatabase(), search = cpuSearch(db);
   const walk = db.clips.find((c) => c.name === 'walk')!;
   const f = walk.start + 40, features = db.features.slice(f * db.size, (f + 1) * db.size);
@@ -48,7 +51,7 @@ test('a frame searched for by its own features is found, unless it is too near t
   assert.notEqual(db.clipOf[r.frame] === db.clipOf[f] && Math.abs(r.frame - f - 3) <= 12, true, 'never a frame next to the playing one');
 });
 
-test('tags: required and excluded frames are honoured, ends of clips are never jumped to', () => {
+test('tags: required and excluded frames are honoured, ends of clips are never jumped to', SLOW, () => {
   const db = testDatabase(), search = cpuSearch(db);
   const still = tagMask(db, ['still']), run = tagMask(db, ['run']);
   for (const q of queries(200, 9)) {

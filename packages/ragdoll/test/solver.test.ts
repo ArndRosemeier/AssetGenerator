@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { World, STATE, S_Q } from '../src/world';
 import { stepCpu } from '../src/cpu';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const DT = 1 / 60;
 const run = (w: World, secs: number) => { for (let t = 0; t < secs; t += DT) stepCpu(w, DT); };
 const pos = (w: World, i: number) => [w.state[i * STATE], w.state[i * STATE + 1], w.state[i * STATE + 2]];
@@ -22,7 +25,7 @@ test('a capsule dropped on the ground comes to rest lying on it', () => {
   assert.ok(Math.abs(ay) < 0.05, `lies flat (axis y ${ay})`);
 });
 
-test('a chain hung from a fixed body keeps its joints together and hangs straight down', () => {
+test('a chain hung from a fixed body keeps its joints together and hangs straight down', SLOW, () => {
   const w = new World();
   const top = w.addBody({ mass: 0, radius: 0.05, half: 0.1, at: [0, 3, 0] });
   let prev = top;

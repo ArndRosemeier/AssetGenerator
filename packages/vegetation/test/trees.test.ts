@@ -2,7 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TREE_SPECIES, shrubModel, treeModel } from '../src/index';
 
-test('vegetation: every species builds wood, leaves and a far hull, deterministically', () => {
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
+test('vegetation: every species builds wood, leaves and a far hull, deterministically', SLOW, () => {
   for (const sp of TREE_SPECIES) {
     const m = treeModel(sp, 3);
     assert.ok(m.wood.getAttribute('position').count > 100, `${sp} wood`);
@@ -16,7 +19,7 @@ test('vegetation: every species builds wood, leaves and a far hull, deterministi
   assert.equal(treeModel('oak', 1), treeModel('oak', 1));
 });
 
-test('vegetation: a far hull\'s trunk reaches well into its crown, so no bare post shows below it', () => {
+test('vegetation: a far hull\'s trunk reaches well into its crown, so no bare post shows below it', SLOW, () => {
   for (const sp of TREE_SPECIES) {
     if (sp === 'palm') continue; // fronds, no crown hull
     for (const v of [0, 3]) {

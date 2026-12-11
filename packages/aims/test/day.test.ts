@@ -6,6 +6,9 @@ import assert from 'node:assert/strict';
 import { Person, hourOf } from '../src/index';
 import { Smithy, household, smithSpec } from './smithy';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 /** What he is doing every ten minutes (activity@place, or walking). */
 function day(p: { now(t: number): { activity: string; place: string; walking: boolean } }, advance: (t: number) => void, from: number, to: number) {
   const out: { t: number; what: string; walking: boolean }[] = [];
@@ -19,7 +22,7 @@ function day(p: { now(t: number): { activity: string; place: string; walking: bo
 
 const within = <T extends { t: number }>(xs: T[], h0: number, h1: number): T[] => xs.filter((x) => hourOf(x.t) >= h0 && hourOf(x.t) < h1);
 
-test("the smith's day: sleep, breakfast, work, dinner, work, supper, the inn, bed", () => {
+test("the smith's day: sleep, breakfast, work, dinner, work, supper, the inn, bed", SLOW, () => {
   for (const seed of [1, 2, 3, 4, 5]) {
     const { people } = household(seed, { ore: 40 });
     const smith = people.get('brannoc');

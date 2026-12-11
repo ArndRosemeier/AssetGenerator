@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { roadProfile, routeRoad, type RouteSite } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 /** A ridge across x = 0 with a saddle at z = 300, and a river along x = 400 with a ford at z = -200. */
 const land = (seed: number): RouteSite => ({
   seed,
@@ -9,7 +12,7 @@ const land = (seed: number): RouteSite => ({
   water: (x, z) => (Math.abs(x - 400) < 10 ? (Math.abs(z + 200) < 30 ? 0.4 : 2) : 0),
 });
 
-test('route: the same land gives the same road, another seed another one', () => {
+test('route: the same land gives the same road, another seed another one', SLOW, () => {
   const a = routeRoad(land(1), [-500, 0], [300, 0]);
   assert.ok(a);
   assert.deepEqual(a, routeRoad(land(1), [-500, 0], [300, 0]));
@@ -51,7 +54,7 @@ test('route: the profile eases over bumps and meets the ground at both ends', ()
   assert.ok(top > 10 && top < 11.5, `bump flattened to ${top}`);
 });
 
-test('route: a 3 km road is found quickly', () => {
+test('route: a 3 km road is found quickly', SLOW, () => {
   const t0 = performance.now();
   const r = routeRoad(land(5), [-1500, -1000], [1500, 800]);
   assert.ok(r);

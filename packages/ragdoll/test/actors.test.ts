@@ -7,6 +7,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Ragdoll, SEG, humanTemplate, len, sub, type Pose } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const A = JSON.parse(readFileSync(new URL('./actors.json', import.meta.url), 'utf8')) as Record<'bind' | 'idle' | 'fight stance', Pose>;
 const DT = 1 / 60;
 const GROUND = Math.min(A.bind.ball_l.p[1], A.bind.foot_l.p[1]) - 0.03;
@@ -22,7 +25,7 @@ function run(r: Ragdoll, pose: Pose, secs: number, each?: () => void): void {
 }
 
 for (const clip of ['idle', 'fight stance'] as const) {
-  test(`${clip}: struck, it steps, catches itself and is the animation's again within 4 s`, () => {
+  test(`${clip}: struck, it steps, catches itself and is the animation's again within 4 s`, SLOW, () => {
     const r = body(A[clip]);
     r.hit('chest', [0, 0, -45], undefined, { keepFeet: true });
     let low = 9;
@@ -32,7 +35,7 @@ for (const clip of ['idle', 'fight stance'] as const) {
   });
 }
 
-test('a real skeleton falls guarding its head, lies and comes to rest', () => {
+test('a real skeleton falls guarding its head, lies and comes to rest', SLOW, () => {
   const r = body(A['fight stance']);
   r.fall(false);
   let near = 9;
@@ -46,7 +49,7 @@ test('a real skeleton falls guarding its head, lies and comes to rest', () => {
   assert.equal(r.awake, false, 'still, it sleeps');
 });
 
-test('a real skeleton falls dead, limp, and comes to rest', () => {
+test('a real skeleton falls dead, limp, and comes to rest', SLOW, () => {
   const r = body(A.idle);
   r.fall(true);
   run(r, A.idle, 6);
@@ -54,7 +57,7 @@ test('a real skeleton falls dead, limp, and comes to rest', () => {
   assert.equal(r.awake, false);
 });
 
-test('kept on their feet, however hard the blow, the body never runs away and comes back to its stance', () => {
+test('kept on their feet, however hard the blow, the body never runs away and comes back to its stance', SLOW, () => {
   const r = body(A.idle);
   r.hit('chest', [0, 0, -150], undefined, { keepFeet: true });
   let far = 0;
@@ -63,7 +66,7 @@ test('kept on their feet, however hard the blow, the body never runs away and co
   assert.equal(r.mode, 'still');
 });
 
-test('kept on their feet, blow upon blow never carries the body off: it stays near its stance and comes back', () => {
+test('kept on their feet, blow upon blow never carries the body off: it stays near its stance and comes back', SLOW, () => {
   const r = body(A['fight stance']);
   let far = 0, low = 9;
   for (let i = 0; i < 6; i++) {

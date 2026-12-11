@@ -36,6 +36,8 @@ BARK = {
     ]
 }
 
+from suites import slow  # noqa: E402
+
 
 class ParsingTests(unittest.TestCase):
     def test_a_full_pattern_parses_with_defaults_filled_in(self) -> None:
@@ -78,6 +80,7 @@ class ParsingTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "numpy is not installed")
 class SurfaceTests(unittest.TestCase):
+    @slow  # 440 ms here: over the 100 ms fast-test limit
     def test_a_sphere_bends_by_one_over_its_radius(self) -> None:
         from assetkit import sdf
         from assetkit.material import Surface
@@ -149,6 +152,7 @@ class BakeTests(unittest.TestCase):
         # Spots of 4 cm every 8 cm on the surface, all present: pi/16 of it, less where they overlap.
         self.assertAlmostEqual(spots, np.pi / 16, delta=0.04)
 
+    @slow  # 610 ms here: over the 100 ms fast-test limit
     def test_a_baked_texture_shows_what_the_pattern_says(self) -> None:
         """Bake on a UV layout, sample the texture as a glTF viewer would, compare to the pattern."""
         from assetkit import sdf
@@ -178,6 +182,7 @@ class BakeTests(unittest.TestCase):
         error = np.abs(shipped.colors(tri, bary) - kit.colors(tri, bary)).max(axis=1)
         self.assertLess(float(np.median(error)), 0.02)
 
+    @slow  # 490 ms here: over the 100 ms fast-test limit
     def test_baking_is_reproducible(self) -> None:
         from assetkit import sdf
         from assetkit.texbake import SlotLook, bake
@@ -229,6 +234,7 @@ class BakeTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "numpy is not installed")
 class NormalMapTests(unittest.TestCase):
+    @slow  # 440 ms here: over the 100 ms fast-test limit
     def test_the_exact_shape_and_relief_give_the_normals(self) -> None:
         from assetkit import sdf
         from assetkit.material import Surface, detail_normals
@@ -333,6 +339,7 @@ class AssetTests(unittest.TestCase):
         self.assertIn("Unwrap", str(caught.exception))
         Part("crate", builder.build(), {"wood": material}, (ShadeFlat(), Unwrap()))
 
+    @slow  # 450 ms here: over the 100 ms fast-test limit
     def test_the_example_specs_report_their_layers(self) -> None:
         import importlib
 

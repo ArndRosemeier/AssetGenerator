@@ -10,6 +10,9 @@ import { hashString } from '@futuremagic/core';
 import { type Smithy, happenings, household } from './smithy';
 import type { People } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const SEED = 20261130;
 const DAYS = 6;
 const END = DAYS * 1440;
@@ -63,7 +66,7 @@ function moved(): string {
   return state(world, people);
 }
 
-test('the follow test: every frame, once an hour, saved and restored: the same household', () => {
+test('the follow test: every frame, once an hour, saved and restored: the same household', SLOW, () => {
   const far = moved();
   assert.equal(hourly(), far, 'advanced once an hour');
   assert.equal(everyFrame(), far, 'advanced and looked at every frame');

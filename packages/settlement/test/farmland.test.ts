@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BUILDING_MAT_COUNT, CROPS, farmlandReach, intersection, planTown, pointInPoly, polyCentroid, propMesh, shapeArea, strokePolylines, shapesToPolys, type TownSite } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const site = (seed: number, radius: number, river = false): TownSite => ({
   seed, x: 1000, z: -500, radius,
   height: (x, z) => 40 + 3 * Math.sin(x / 60) + 2 * Math.cos(z / 45),
@@ -9,7 +12,7 @@ const site = (seed: number, radius: number, river = false): TownSite => ({
 });
 const area = (polys: number[][]) => polys.reduce((s, p) => s + shapeArea({ outer: p, holes: [] }), 0);
 
-test('farmland: a bigger town tills more land and has more farms', () => {
+test('farmland: a bigger town tills more land and has more farms', SLOW, () => {
   const hamlet = planTown(site(3, 45)), town = planTown(site(3, 140));
   assert.ok(farmlandReach(140) > farmlandReach(45));
   assert.ok(town.farms.length > hamlet.farms.length, `farms ${hamlet.farms.length} vs ${town.farms.length}`);
@@ -18,7 +21,7 @@ test('farmland: a bigger town tills more land and has more farms', () => {
   assert.equal(planTown({ ...site(3, 45), farmland: false }).fields.length, 0, 'farmland can be left out');
 });
 
-test('farmland: every farm has its house, barn, stable, paddock, fields and the work spots of a farm', () => {
+test('farmland: every farm has its house, barn, stable, paddock, fields and the work spots of a farm', SLOW, () => {
   for (const seed of [1, 2, 3]) {
     const plan = planTown(site(seed, 72));
     assert.ok(plan.farms.length >= 2, `seed ${seed}: ${plan.farms.length} farms`);
@@ -47,7 +50,7 @@ test('farmland: every farm has its house, barn, stable, paddock, fields and the 
   }
 });
 
-test('farmland: fields keep off the town, the roads, the buildings, each other and the water', () => {
+test('farmland: fields keep off the town, the roads, the buildings, each other and the water', SLOW, () => {
   for (const seed of [1, 2]) {
     const plan = planTown(site(seed, 72, true));
     const roads = shapesToPolys(strokePolylines(plan.streets.filter((s) => s.kind === 'road').map((s) => s.pts), 2.5));
@@ -65,7 +68,7 @@ test('farmland: fields keep off the town, the roads, the buildings, each other a
   }
 });
 
-test('farmland: fences and haystacks mesh soundly, the far ones lighter', () => {
+test('farmland: fences and haystacks mesh soundly, the far ones lighter', SLOW, () => {
   const plan = planTown(site(2, 72));
   assert.ok(plan.props.some((p) => p.kind === 'fence') && plan.props.some((p) => p.kind === 'haystack'));
   for (const p of plan.props) {
@@ -78,7 +81,7 @@ test('farmland: fences and haystacks mesh soundly, the far ones lighter', () => 
   }
 });
 
-test('farmland: no street runs through a farmstead, the edge track round the town included', () => {
+test('farmland: no street runs through a farmstead, the edge track round the town included', SLOW, () => {
   for (const seed of [1, 2, 3, 4, 5, 6]) {
     const plan = planTown(site(seed, 60 + seed * 12));
     // Every street but the farms' own tracks into their yards, at its own width.

@@ -4,6 +4,9 @@ import type { Things } from '../src/index';
 import { boxInPolygon, boxesOverlap, dress, offerSpots, pointBoxDistance, toWorld, walkGrid } from '../src/index';
 import { SMITHY, TAPROOM, world } from './inn';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 function dressed(seed: number): { w: Things; r: ReturnType<typeof dress> } {
   const w = world();
   const r = dress(w, 'taproom', TAPROOM, { seed });
@@ -11,7 +14,7 @@ function dressed(seed: number): { w: Things; r: ReturnType<typeof dress> } {
   return { w, r };
 }
 
-test('a taproom dresses itself from the list, and a forge has no place in it', () => {
+test('a taproom dresses itself from the list, and a forge has no place in it', SLOW, () => {
   const { w, r } = dressed(11);
   assert.deepEqual(r.missed.filter((m) => m.reason !== 'room'), [{ kind: 'forge', reason: 'area' }]);
   assert.deepEqual(r.missed, [{ kind: 'forge', reason: 'area' }], 'everything else fits');
@@ -24,7 +27,7 @@ test('a taproom dresses itself from the list, and a forge has no place in it', (
   assert.equal(w.find({ area: 'smithy', tags: 'forge' }).length, 1);
 });
 
-test('nothing overlaps, everything is in the room and under the ceiling', () => {
+test('nothing overlaps, everything is in the room and under the ceiling', SLOW, () => {
   for (const seed of [1, 2, 3, 4, 5]) {
     const { w } = dressed(seed);
     for (const area of w.areas()) {
@@ -44,7 +47,7 @@ test('nothing overlaps, everything is in the room and under the ceiling', () => 
   }
 });
 
-test('things keep their rules: chairs face their table, mugs stand on tops, the board hangs by a door', () => {
+test('things keep their rules: chairs face their table, mugs stand on tops, the board hangs by a door', SLOW, () => {
   const { w } = dressed(7);
   for (const chair of w.find({ tags: 'chair' })) {
     const table = w.find({ area: 'taproom', tags: 'table' }).sort((a, b) => w.distance(chair, a) - w.distance(chair, b))[0];
@@ -66,7 +69,7 @@ test('things keep their rules: chairs face their table, mugs stand on tops, the 
   for (const d of w.area('taproom').doors) assert.ok(pointBoxDistance(w.box(hearth), d.x, d.z) >= 1.5, 'the hearth away from doors');
 });
 
-test('the room stays walkable: doors reach each other and every used thing can be walked up to', () => {
+test('the room stays walkable: doors reach each other and every used thing can be walked up to', SLOW, () => {
   for (const seed of [1, 2, 3, 4, 5, 6]) {
     const { w } = dressed(seed);
     for (const area of w.areas()) {
@@ -85,13 +88,13 @@ test('the room stays walkable: doors reach each other and every used thing can b
   }
 });
 
-test('the same seed dresses the same room; another seed another', () => {
+test('the same seed dresses the same room; another seed another', SLOW, () => {
   const a = JSON.stringify(dressed(42).w.snapshot());
   assert.equal(JSON.stringify(dressed(42).w.snapshot()), a);
   assert.notEqual(JSON.stringify(dressed(43).w.snapshot()), a);
 });
 
-test('adding a kind at the end of the list moves nothing placed before it', () => {
+test('adding a kind at the end of the list moves nothing placed before it', SLOW, () => {
   const a = world();
   dress(a, 'taproom', TAPROOM, { seed: 5 });
   const b = world();
@@ -99,7 +102,7 @@ test('adding a kind at the end of the list moves nothing placed before it', () =
   for (const t of a.find()) assert.deepEqual(b.get(t.id), t);
 });
 
-test('things laid by hand stay, and the rest fits round them', () => {
+test('things laid by hand stay, and the rest fits round them', SLOW, () => {
   const w = world();
   const hearth = w.create('hearth', { id: 'the_hearth', x: 0.301, y: 0, z: 4, yaw: Math.PI / 2, area: 'taproom' });
   const r = dress(w, 'taproom', TAPROOM.filter((i) => i.kind !== 'hearth'), { seed: 3 });

@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cyclicGraph, layoutDungeon, LayoutGrid, pace, PATTERNS, type GraphSpec } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const ALL = PATTERNS.map((p) => p.id);
 const spec: GraphSpec = { main: ALL, inserts: ALL, insertCount: [1, 2], maxRooms: 14, minLevel: -1 };
 
@@ -30,7 +33,7 @@ test('dungeon: tension rises from a calm entrance to the climax, with a safe spo
   assert.ok(safe === 40, `safe spots in ${safe}/40`);
 });
 
-test('dungeon: layouts place every room without overlap and route every link', () => {
+test('dungeon: layouts place every room without overlap and route every link', SLOW, () => {
   for (let s = 0; s < 30; s++) {
     const g = cyclicGraph(spec, s);
     const L = layoutDungeon(g, s, { entrance: { x: -2, z: -2, w: 4, d: 5 } });
@@ -69,7 +72,7 @@ test('dungeon: the same seed gives the same dungeon', () => {
   assert.deepEqual(layoutDungeon(a, 7), layoutDungeon(b, 7));
 });
 
-test('dungeon: every pattern, as the main cycle, lays out', () => {
+test('dungeon: every pattern, as the main cycle, lays out', SLOW, () => {
   for (const id of ALL) {
     let ok = 0;
     for (let s = 0; s < 8; s++) {

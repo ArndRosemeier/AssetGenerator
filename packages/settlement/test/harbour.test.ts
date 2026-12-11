@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { planTown, harbourMesh, pierDist, intersection, shapeArea, distToPoly, type TownSite } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 /** A coast along z = 0 (the sea to the south, +z), the land rising gently inland; the town's middle 60 m in. */
 const height = (x: number, z: number) => -z * 0.06 + 1.2 * Math.sin(x / 70);
 const water = (x: number, z: number) => Math.max(0, -height(x, z));
@@ -9,7 +12,7 @@ const site = (seed: number, size: TownSite['size'] = 'village'): TownSite => ({
   seed, x: 0, z: -60, size, height, water, harbour: { x: 0, z: 0, dx: 0, dz: 1 },
 });
 
-test('harbour: a town by the sea gets a quay standing in the water, piers out to deep water and berths', () => {
+test('harbour: a town by the sea gets a quay standing in the water, piers out to deep water and berths', SLOW, () => {
   for (const seed of [1, 2, 3]) for (const size of ['village', 'town'] as const) {
     const t = planTown(site(seed, size)), h = t.harbour;
     assert.ok(h, `seed ${seed} ${size}: no harbour`);
@@ -41,7 +44,7 @@ test('harbour: a town by the sea gets a quay standing in the water, piers out to
   }
 });
 
-test('harbour: the same site gives the same harbour; its mesh is whole', () => {
+test('harbour: the same site gives the same harbour; its mesh is whole', SLOW, () => {
   assert.deepEqual(planTown(site(4)).harbour, planTown(site(4)).harbour);
   const h = planTown(site(4)).harbour!;
   const m = harbourMesh(h, height, [0, 0, -100]);
@@ -50,7 +53,7 @@ test('harbour: the same site gives the same harbour; its mesh is whole', () => {
   assert.ok(Math.max(...m.index) < m.position.length / 3);
 });
 
-test('harbour: no shore near the site, no harbour', () => {
+test('harbour: no shore near the site, no harbour', SLOW, () => {
   const t = planTown({ ...site(1), water: () => 0 });
   assert.equal(t.harbour, undefined);
 });

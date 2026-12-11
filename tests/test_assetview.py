@@ -26,6 +26,8 @@ from blender.lib.spec import MaterialSpec  # noqa: E402
 WOOD = MaterialSpec(base_color=(0.4, 0.25, 0.1, 1.0), roughness=0.8, metallic=0.0)
 IRON = MaterialSpec(base_color=(0.05, 0.05, 0.06, 1.0), roughness=0.5, metallic=1.0)
 
+from suites import slow  # noqa: E402
+
 
 def _asset(builder: MeshBuilder) -> Asset:
     materials = {slot: (WOOD if slot == "wood" else IRON) for slot in builder.slots}
@@ -101,6 +103,7 @@ class MeasureTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "assetview needs numpy")
 class SheetTests(unittest.TestCase):
+    @slow  # 220 ms here: over the 100 ms fast-test limit
     def test_sheet_shows_the_asset_and_marks_inside_out_faces(self) -> None:
         from assetview import from_asset, render_sheet, write_png
         from assetview.sheet import HEADER, TILE

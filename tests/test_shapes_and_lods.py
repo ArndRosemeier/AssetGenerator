@@ -22,6 +22,8 @@ try:
 except ImportError:  # pragma: no cover - CI installs numpy
     np = None
 
+from suites import slow  # noqa: E402
+
 
 @unittest.skipIf(np is None, "needs numpy")
 class ShapeTests(unittest.TestCase):
@@ -148,6 +150,7 @@ class LodTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "needs numpy")
 class RigCheckTests(unittest.TestCase):
+    @slow  # 830 ms here: over the 100 ms fast-test limit
     def test_an_arm_fused_down_the_side_is_found(self) -> None:
         from assetkit import sdf
         from assetkit.rig import Bone

@@ -3,10 +3,13 @@ import assert from 'node:assert/strict';
 import { forward, layout, samplePose, createPose } from '../src/index';
 import { SKELETON, bone, testDatabase } from './rig';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const clipNamed = (name: string) => { const db = testDatabase(); return db.clips.find((c) => c.name === name)!; };
 const mean = (from: number, to: number, f: (i: number) => number) => { let s = 0; for (let i = from; i < to; i++) s += f(i); return s / (to - from); };
 
-test('the database holds every clip and its mirror image at 60 fps', () => {
+test('the database holds every clip and its mirror image at 60 fps', SLOW, () => {
   const db = testDatabase();
   assert.equal(db.fps, 60);
   assert.equal(db.clips.length, 16);
@@ -18,7 +21,7 @@ test('the database holds every clip and its mirror image at 60 fps', () => {
   assert.equal(db.next[clipNamed('stop').end - 1], -1);
 });
 
-test('features are normalized: every dimension averages 0, each term spreads by 1/weight', () => {
+test('features are normalized: every dimension averages 0, each term spreads by 1/weight', SLOW, () => {
   const db = testDatabase();
   const { starts } = layout(db.schema);
   for (let d = 0; d < db.size; d++) assert.ok(Math.abs(mean(0, db.frames, (f) => db.features[f * db.size + d])) < 1e-4, `dim ${d}`);
@@ -30,7 +33,7 @@ test('features are normalized: every dimension averages 0, each term spreads by 
   });
 });
 
-test('travel and turning come from the root motion, mirrored turns turn the other way', () => {
+test('travel and turning come from the root motion, mirrored turns turn the other way', SLOW, () => {
   const db = testDatabase();
   const walk = clipNamed('walk'), idle = clipNamed('idle'), left = clipNamed('turn left'), right = clipNamed('turn left (mirrored)');
   assert.ok(Math.abs(mean(walk.start, walk.end, (f) => db.travel[f * 3 + 2]) - 1.4) < 0.01, 'walks forward at 1.4 m/s');
@@ -41,7 +44,7 @@ test('travel and turning come from the root motion, mirrored turns turn the othe
   assert.ok(Math.abs(turned(right) + Math.PI / 2) < 0.05, 'its mirror turns right');
 });
 
-test('poses are stored relative to the place on the ground: the hips stay over it facing +z', () => {
+test('poses are stored relative to the place on the ground: the hips stay over it facing +z', SLOW, () => {
   const db = testDatabase();
   const nb = db.bones, wr = new Float64Array(nb * 4), wp = new Float64Array(nb * 3), pose = createPose(SKELETON);
   for (const c of [clipNamed('walk curving left'), clipNamed('run'), clipNamed('stop')]) {
@@ -57,7 +60,7 @@ test('poses are stored relative to the place on the ground: the hips stay over i
   }
 });
 
-test('feet are planted while still and low, lifted while they swing', () => {
+test('feet are planted while still and low, lifted while they swing', SLOW, () => {
   const db = testDatabase(), nf = db.feet.length;
   const idle = clipNamed('idle'), walk = clipNamed('walk'), run = clipNamed('run');
   assert.equal(mean(idle.start, idle.end, (f) => db.contacts[f * nf] & db.contacts[f * nf + 1]), 1, 'standing: both down');
