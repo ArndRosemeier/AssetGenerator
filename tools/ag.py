@@ -456,6 +456,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     look.add_argument("target", help="spec id or path to a .glb")
     look.add_argument("--glb", action="store_true", help="look at the shipped .glb even for a kit asset")
+    look.add_argument(
+        "--json",
+        action="store_true",
+        default=argparse.SUPPRESS,
+        help="print structured JSON summary (bounds, tris, parts, watertightness, flags)",
+    )
     look.set_defaults(func=cmd_look)
 
     pack = subparsers.add_parser(

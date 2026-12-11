@@ -26,7 +26,7 @@ animation, materials, the inspection sheet).
 | --- | --- | --- |
 | Rocks, stumps, creatures, any organic form | an `organic.sculpt` spec: a JSON tree of shapes | "Sculpting organic forms" in ASSETKIT.md, `assets/specs/sculpt_*.json`, `creature_*.json` |
 | It moves | a `rig` in that spec: bones, skin, clips (gait, limps, turns, keys) | "Rigging and animating a sculpt", `creature_gloom_crawler.json` (six legs), `creature_crypt_husk.json` (biped, limp) |
-| Lanterns, chests, tools, furniture: turned, cut and bent parts | a `prop.assembly` spec: exact pieces, repeated and mirrored | "Hard-surface props in JSON", `prop_crypt_lantern.json` |
+| Lanterns, chests, tools, furniture, pierced doors: turned, cut, holed and stacked parts | a `prop.assembly` spec: exact pieces, `boolean`/`cut` CSG, holed `extrude`, `on`/`align` placement, repeated and mirrored | "Hard-surface props in JSON", `prop_crypt_lantern.json`, `prop_arched_iron_door.json` |
 | Bark, rust, moss, chitin, worn edges, dirt, glass, grooves and bumps | a `pattern` (or `alpha`; `relief` for a normal map) on the spec's material | "Materials", `sculpt_tree_stump.json`, `prop_crypt_lantern.json` |
 | Weapons, tools, shields, instruments: things a hand holds | `blade` and `loft` pieces in a `prop.assembly` spec, and `marks` (`grip`, `grip2`, `tip`, `sheath`, `mouth`) that become .glb nodes; `tools/weapons/kit.py` writes the weapon set, `instruments.py` the bards' instruments | "Held items: grips and marks", `weapon_short_sword_t1.json` |
 | Wheels, doors, cranks; cloth, banners, sails | a `rig` in a `prop.assembly` spec: pieces tied to a `bone` (rigid) or `bones` (bending); `spin`, `wave` | "Moving parts", `prop_mill_waterwheel.json`, `prop_hanging_banner.json` |

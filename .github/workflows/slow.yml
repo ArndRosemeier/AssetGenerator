@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -q numpy
+      - run: pip install -q numpy manifold3d
       - run: python tools/test.py --slow
   # The same specs on the oldest and the newest supported Blender must give the same assets (about 30 minutes).
   backend-matrix:
@@ -34,6 +34,6 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
       - name: Blender 4.5 LTS and 5.2 as Python modules
         run: |
-          python3.11 -m venv bpy45 && bpy45/bin/pip install -q "bpy==4.5.*" numpy
-          python3.13 -m venv bpy52 && bpy52/bin/pip install -q "bpy==5.2.*" numpy
+          python3.11 -m venv bpy45 && bpy45/bin/pip install -q "bpy==4.5.*" numpy manifold3d
+          python3.13 -m venv bpy52 && bpy52/bin/pip install -q "bpy==5.2.*" numpy manifold3d
       - run: python3.11 tools/backend_matrix.py --python bpy45/bin/python --python bpy52/bin/python

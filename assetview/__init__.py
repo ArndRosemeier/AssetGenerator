@@ -24,18 +24,23 @@ def look(model: ViewModel, title: str, out: Path) -> dict[str, object]:
     image, report = render_sheet(model, title)
     write_png(out, image)
     report["sheet"] = str(out)
-    report["summary"] = [*summary(report), *_pattern_lines(model, report)]
+    pattern_flags = _collect_pattern_flags(model, report)
+    flags = list(report.get("flags") or ())  # type: ignore[arg-type]
+    if pattern_flags:
+        flags.extend(pattern_flags)
+        report["flags"] = flags
+    report["summary"] = summary(report)
     return report
 
 
-def _pattern_lines(model: ViewModel, report: dict[str, object]) -> list[str]:
-    """For a kit asset with material patterns: how much each layer paints, per material."""
+def _collect_pattern_flags(model: ViewModel, report: dict[str, object]) -> list[str]:
+    """Evaluate pattern coverage into report['patterns'] and return actionable flags only."""
     if not hasattr(model.paint, "report"):
         return []
     patterns = model.paint.report(model.slots)  # type: ignore[union-attr]
     report["patterns"] = patterns
-    lines = []
+    flags: list[str] = []
     for p in patterns:
-        layers = ", ".join(f"{d['layer']} {d['covers']:.0%}" for d in p["layers"])
-        lines.append(f"pattern {p['slot']}: {layers}" + ("; " + "; ".join(p["flags"]) if p["flags"] else ""))
-    return lines
+        for flag in p["flags"]:
+            flags.append(f"pattern {p['slot']}: {flag}")
+    return flags

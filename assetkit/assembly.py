@@ -40,13 +40,23 @@ Shapes (metres; Z up; front is -Y):
               their own material (a polished bevel); `curl` bends it across its width round a
               line that far off toward +X (a shield's dished board). Swords, daggers, axe bits,
               spears, shield boards
+    boolean   {"op": "cut" | "union" | "intersect", "base": <piece_or_list>, "tools": <piece_or_list>}
+              manifold CSG boolean (backed by `manifold3d`); preserves per-face material slots
+              when tools carry their own slot, or inherits the boolean's slot
 
 Every piece also takes:
 
-    "slot"     its material (required, except in a group, whose pieces carry their own)
+    "name"     optional name so later pieces can stack or align against this piece's evaluated bounds
+    "slot"     its material (required, except in a group/boolean whose children carry their own)
     "scale"    a number or [x, y, z], about the origin       applied first
     "rotate"   [x, y, z] degrees, X then Y then Z            then
+    "align"    "<target>" (center X & Y) or {"to": "<target>", "x"|"y"|"z": "min"|"center"|"max",
+               "offset": [dx, dy, dz]?}                      then
+    "on"       "<target>" (with optional sibling "side"/"gap") or {"to": "<target>",
+               "side": "top"|"bottom"|"left"|"right"|"front"|"back", "gap": float}
+               stacks flush against target's bounds along the stack axis          then
     "at"       [x, y, z] metres                              then
+    "cut"      a piece or list of pieces subtracted from this placed piece via manifold CSG
     "repeat"   {"count": n, "step": [dx, dy, dz]} or {"around": n, "start": degrees}  (round Z)
     "mirror"   "x" | "y": add the mirror image across that plane
     "segments" round shapes: sides of the circle (default from the size: 8..64, and at least 12
@@ -57,7 +67,8 @@ Every piece also takes:
     "bones"    with a rig: a chain of bones it bends along, blended by distance (cloth, rope)
 
 A `group` is a list of pieces moved, repeated and mirrored together; `{"ref": "name"}` uses
-a piece from the spec's `parts`. Standard library only.
+a piece from the spec's `parts`. Standard library only except when `boolean`, `cut`, or
+`extrude.holes` invokes `assetkit.csg` (`manifold3d`).
 """
 
 from __future__ import annotations
@@ -78,6 +89,7 @@ class AssemblyError(ValueError):
 Binding = str | tuple[str, ...] | None  # one bone (rigid), a chain (blended), or none
 # A closed shell, its slot (or one per face), whether to bevel it, its bones.
 Piece = tuple[Shell, str | tuple[str, ...], bool, Binding]
+Bounds = tuple[Vec, Vec]
 
 
 def build_pieces(
@@ -90,10 +102,8 @@ def build_pieces(
     opts = (detail, bevel)
     if not isinstance(pieces, list) or not pieces:
         raise AssemblyError(f"{path}: expected a non-empty list of pieces")
-    out: list[Piece] = []
-    for i, node in enumerate(pieces):
-        out += _piece(node, parts, f"{path}[{i}]", None, opts, depth=0)
-    return out
+    named: dict[str, Bounds] = {}
+    return _piece_list(pieces, parts, path, None, opts, depth=0, named=named)
 
 
 _SHAPES = (
@@ -107,10 +117,58 @@ _SHAPES = (
     "sheet",
     "loft",
     "blade",
+    "boolean",
     "group",
     "ref",
 )
-_COMMON = ("slot", "scale", "rotate", "at", "repeat", "mirror", "segments", "bevel", "bone", "bones")
+_COMMON = (
+    "name",
+    "slot",
+    "scale",
+    "rotate",
+    "align",
+    "on",
+    "side",
+    "gap",
+    "at",
+    "cut",
+    "repeat",
+    "mirror",
+    "segments",
+    "bevel",
+    "bone",
+    "bones",
+)
+
+
+def _piece_list(
+    nodes: list[object],
+    parts: Mapping[str, object],
+    path: str,
+    slot: str | None,
+    opts: tuple[float, float],
+    depth: int,
+    bevel: bool | None = None,
+    binding: Binding = None,
+    named: dict[str, Bounds] | None = None,
+) -> list[Piece]:
+    if named is None:
+        named = {}
+    out: list[Piece] = []
+    # Pre-scan sibling names so forward/circular references get a clear diagnostic.
+    sibling_names = [
+        n["name"] for n in nodes if isinstance(n, dict) and isinstance(n.get("name"), str) and n["name"]
+    ]
+    seen_here: set[str] = set()
+    for i, node in enumerate(nodes):
+        own = node.get("name") if isinstance(node, dict) else None
+        future = {s for s in sibling_names if s not in seen_here and s != own}
+        out += _piece(
+            node, parts, f"{path}[{i}]", slot, opts, depth, bevel, binding, named=named, future=future
+        )
+        if isinstance(own, str) and own:
+            seen_here.add(own)
+    return out
 
 
 def _piece(
@@ -122,11 +180,17 @@ def _piece(
     depth: int,
     bevel: bool | None = None,
     binding: Binding = None,
+    named: dict[str, Bounds] | None = None,
+    future: set[str] | None = None,
 ) -> list[Piece]:
     if depth > 16:
         raise AssemblyError(f"{path}: groups and refs nest too deep (a ref to itself?)")
     if not isinstance(node, dict):
         raise AssemblyError(f"{path}: expected a piece object")
+    if named is None:
+        named = {}
+    if future is None:
+        future = set()
     kinds = [k for k in node if k in _SHAPES]
     if len(kinds) != 1:
         raise AssemblyError(
@@ -137,6 +201,19 @@ def _piece(
     if unknown:
         raise AssemblyError(f"{path}: unknown key(s) {unknown}; a piece takes {list(_COMMON)}")
     here = f"{path}.{kind}"
+
+    piece_name: str | None = None
+    if "name" in node:
+        raw_name = node["name"]
+        if not isinstance(raw_name, str) or not raw_name:
+            raise AssemblyError(f"{path}.name: expected a non-empty string")
+        if raw_name in named:
+            raise AssemblyError(f"{path}.name: duplicate piece name {raw_name!r}")
+        piece_name = raw_name
+
+    if ("side" in node or "gap" in node) and "on" not in node:
+        raise AssemblyError(f"{path}: `side` and `gap` require `on`")
+
     if "slot" in node:
         if not isinstance(node["slot"], str) or not node["slot"]:
             raise AssemblyError(f"{path}.slot: expected a material slot name")
@@ -157,17 +234,31 @@ def _piece(
             raise AssemblyError(f"{path}.bones: expected a list of bone names")
         binding = tuple(chain)
 
+    auto_bevel = False
     if kind == "group":
         if not isinstance(node["group"], list) or not node["group"]:
             raise AssemblyError(f"{here}: expected a non-empty list of pieces")
-        shells: list[Piece] = []
-        for i, child in enumerate(node["group"]):
-            shells += _piece(child, parts, f"{here}[{i}]", slot, opts, depth + 1, bevel, binding)
+        shells = _piece_list(
+            node["group"], parts, here, slot, opts, depth + 1, bevel, binding, named=dict(named)
+        )
     elif kind == "ref":
-        name = node["ref"]
-        if not isinstance(name, str) or name not in parts:
-            raise AssemblyError(f"{here}: no part named {name!r} in params.parts ({sorted(parts)})")
-        shells = _piece(parts[name], parts, f"params.parts.{name}", slot, opts, depth + 1, bevel, binding)
+        ref_name = node["ref"]
+        if not isinstance(ref_name, str) or ref_name not in parts:
+            raise AssemblyError(f"{here}: no part named {ref_name!r} in params.parts ({sorted(parts)})")
+        shells = _piece(
+            parts[ref_name],
+            parts,
+            f"params.parts.{ref_name}",
+            slot,
+            opts,
+            depth + 1,
+            bevel,
+            binding,
+            named=dict(named),
+        )
+    elif kind == "boolean":
+        shells = _boolean_piece(node[kind], parts, here, slot, opts, depth, bevel, binding, dict(named))
+        auto_bevel = bevel is None
     else:
         if slot is None:
             raise AssemblyError(f"{path}: missing 'slot' (the piece's material)")
@@ -181,21 +272,141 @@ def _piece(
             raise AssemblyError(f"{here}: expected an object")
         made = _shape(kind, body, here, segments, opts)
         tags = made[2] if len(made) == 3 else None  # type: ignore[misc]
-        shape = _transform((made[0], made[1]), node, path)
-        if bevel is None:
-            lower = [min(v[k] for v in shape[0]) for k in range(3)]
-            upper = [max(v[k] for v in shape[0]) for k in range(3)]
-            bevel = min(u - lo for lo, u in zip(lower, upper, strict=True)) >= BEVEL_ROOM * opts[1]
+        shape: Shell = (made[0], made[1])
         if tags is not None:  # per-face slots (a blade's ground edges)
             edge_slot = body["edge_slot"]
             if not isinstance(edge_slot, str) or not edge_slot:
                 raise AssemblyError(f"{here}.edge_slot: expected a material slot name")
-            faces_slots = tuple(edge_slot if t else slot for t in tags)
-            return _arrange([(shape, faces_slots, bevel, binding)], node, path)
-        return _arrange([(shape, slot, bevel, binding)], node, path)
+            piece_slot: str | tuple[str, ...] = tuple(edge_slot if t else slot for t in tags)
+        else:
+            piece_slot = slot
+        auto_bevel = bevel is None
+        shells = [(shape, piece_slot, bool(bevel), binding)]
 
-    shells = [(_transform(shell, node, path), s, b, w) for shell, s, b, w in shells]
-    return _arrange(shells, node, path)
+    shells = _place_pieces(shells, node, path, named, future, piece_name)
+
+    if "cut" in node:
+        shells = _apply_inline_cut(
+            shells, node["cut"], parts, f"{path}.cut", slot, opts, depth, bevel, binding, named
+        )
+        if bevel is None:
+            auto_bevel = True
+
+    if auto_bevel:
+        shells = [
+            (sh, sl, _auto_bevel(sh, opts[1]), bn) for sh, sl, _, bn in shells
+        ]
+
+    shells = _arrange(shells, node, path)
+
+    if piece_name is not None:
+        named[piece_name] = _shells_bounds(shells)
+
+    return shells
+
+
+def _auto_bevel(shell: Shell, bevel_width: float) -> bool:
+    verts = shell[0]
+    lower = [min(v[k] for v in verts) for k in range(3)]
+    upper = [max(v[k] for v in verts) for k in range(3)]
+    return min(u - lo for lo, u in zip(lower, upper, strict=True)) >= BEVEL_ROOM * bevel_width
+
+
+def _normalize_piece_nodes(raw: object, path: str) -> list[object]:
+    if isinstance(raw, dict):
+        return [raw]
+    if isinstance(raw, list) and raw:
+        return raw
+    raise AssemblyError(f"{path}: expected a piece object or a non-empty list of pieces")
+
+
+def _boolean_piece(
+    body: object,
+    parts: Mapping[str, object],
+    path: str,
+    slot: str | None,
+    opts: tuple[float, float],
+    depth: int,
+    bevel: bool | None,
+    binding: Binding,
+    local_named: dict[str, Bounds],
+) -> list[Piece]:
+    if not isinstance(body, dict):
+        raise AssemblyError(f"{path}: expected an object with 'op', 'base', and 'tools'")
+    _only(body, ("op", "base", "tools"), path)
+    op = body.get("op")
+    if op not in ("cut", "union", "intersect"):
+        raise AssemblyError(f"{path}.op: expected 'cut', 'union', or 'intersect', got {op!r}")
+    if "base" not in body:
+        raise AssemblyError(f"{path}: missing 'base'")
+    if "tools" not in body:
+        raise AssemblyError(f"{path}: missing 'tools'")
+    base_nodes = _normalize_piece_nodes(body["base"], f"{path}.base")
+    tool_nodes = _normalize_piece_nodes(body["tools"], f"{path}.tools")
+    base_pieces = _piece_list(
+        base_nodes, parts, f"{path}.base", slot, opts, depth + 1, bevel, binding, named=local_named
+    )
+    # Tools inherit the boolean's slot (or base's first slot) when they do not specify their own.
+    tool_default_slot = slot
+    if tool_default_slot is None and base_pieces:
+        first_slot = base_pieces[0][1]
+        tool_default_slot = first_slot if isinstance(first_slot, str) else first_slot[0]
+    tool_pieces = _piece_list(
+        tool_nodes,
+        parts,
+        f"{path}.tools",
+        tool_default_slot,
+        opts,
+        depth + 1,
+        bevel,
+        binding,
+        named=local_named,
+    )
+    from assetkit.csg import boolean_shells
+
+    try:
+        shell, out_slot = boolean_shells(
+            op,
+            [(sh, sl) for sh, sl, _, _ in base_pieces],
+            [(sh, sl) for sh, sl, _, _ in tool_pieces],
+        )
+    except (ValueError, ImportError) as exc:
+        raise AssemblyError(f"{path}: {exc}") from exc
+    return [(shell, out_slot, bool(bevel), binding)]
+
+
+def _apply_inline_cut(
+    bases: list[Piece],
+    raw_cut: object,
+    parts: Mapping[str, object],
+    path: str,
+    slot: str | None,
+    opts: tuple[float, float],
+    depth: int,
+    bevel: bool | None,
+    binding: Binding,
+    named: dict[str, Bounds],
+) -> list[Piece]:
+    tool_nodes = _normalize_piece_nodes(raw_cut, path)
+    tool_default_slot = slot
+    if tool_default_slot is None and bases:
+        first_slot = bases[0][1]
+        tool_default_slot = first_slot if isinstance(first_slot, str) else first_slot[0]
+    tool_pieces = _piece_list(
+        tool_nodes, parts, path, tool_default_slot, opts, depth + 1, bevel, binding, named=dict(named)
+    )
+    from assetkit.csg import boolean_shells
+
+    try:
+        shell, out_slot = boolean_shells(
+            "cut",
+            [(sh, sl) for sh, sl, _, _ in bases],
+            [(sh, sl) for sh, sl, _, _ in tool_pieces],
+        )
+    except (ValueError, ImportError) as exc:
+        raise AssemblyError(f"{path}: {exc}") from exc
+    out_bevel = bases[0][2] if bevel is None and bases else bool(bevel)
+    return [(shell, out_slot, out_bevel, binding)]
 
 
 def _arrange(shells: list[Piece], node: dict, path: str) -> list[Piece]:
@@ -355,12 +566,33 @@ def _shape(kind: str, f: dict, path: str, segments: int | None, opts: tuple[floa
         _only(f, keys, path)
         return _blade(f, path)
     if kind == "extrude":
-        _only(f, ("outline", "height"), path)
+        _only(f, ("outline", "height", "holes", "bevel"), path)
         raw = f.get("outline")
         if not isinstance(raw, list) or len(raw) < 3:
             raise AssemblyError(f"{path}.outline: expected [[x, y], ...], three points or more")
         outline = [_pair(p, f"{path}.outline[{i}]") for i, p in enumerate(raw)]
         h = _num(f, "height", path, positive=True)
+        holes: list[list[tuple[float, float]]] = []
+        if "holes" in f:
+            raw_holes = f["holes"]
+            if not isinstance(raw_holes, list):
+                raise AssemblyError(f"{path}.holes: expected a list of 2D polygon outlines")
+            for hi, raw_hole in enumerate(raw_holes):
+                if not isinstance(raw_hole, list) or len(raw_hole) < 3:
+                    raise AssemblyError(
+                        f"{path}.holes[{hi}]: expected [[x, y], ...], three points or more"
+                    )
+                holes.append([_pair(p, f"{path}.holes[{hi}][{pi}]") for pi, p in enumerate(raw_hole)])
+        ex_bevel = _num(f, "bevel", path, positive=False) if "bevel" in f else 0.0
+        if ex_bevel < 0:
+            raise AssemblyError(f"{path}.bevel: must not be negative")
+        if holes or ex_bevel > 0.0:
+            from assetkit.csg import extrude_shell_with_holes
+
+            try:
+                return extrude_shell_with_holes(outline, holes, h, bevel=ex_bevel)
+            except (ValueError, ImportError) as exc:
+                raise AssemblyError(f"{path}: {exc}") from exc
         return _extrude(outline, h)
     raise AssertionError(kind)
 
@@ -716,7 +948,35 @@ def _outward(verts: list[Vec], faces: list[list[int]]) -> Shell:
 # --------------------------------------------------------------------------------------------
 
 
-def _transform(shell: Shell, node: dict, path: str) -> Shell:
+_SIDE_SPEC: dict[str, tuple[int, int]] = {
+    "right": (0, 1),
+    "left": (0, -1),
+    "back": (1, 1),
+    "front": (1, -1),
+    "top": (2, 1),
+    "bottom": (2, -1),
+}
+_ALIGN_MODES = ("min", "center", "centre", "max")
+
+
+def _shells_bounds(shells: Sequence[Piece]) -> Bounds:
+    xs = [v[0] for sh, _, _, _ in shells for v in sh[0]]
+    ys = [v[1] for sh, _, _, _ in shells for v in sh[0]]
+    zs = [v[2] for sh, _, _, _ in shells for v in sh[0]]
+    return (min(xs), min(ys), min(zs)), (max(xs), max(ys), max(zs))
+
+
+def _translate_pieces(shells: list[Piece], delta: Vec) -> list[Piece]:
+    dx, dy, dz = delta
+    if dx == 0.0 and dy == 0.0 and dz == 0.0:
+        return shells
+    return [
+        (([(x + dx, y + dy, z + dz) for x, y, z in verts], faces), s, b, w)
+        for (verts, faces), s, b, w in shells
+    ]
+
+
+def _scale_rotate(shell: Shell, node: dict, path: str) -> Shell:
     verts, faces = shell
     flip = False
     if "scale" in node:
@@ -732,12 +992,143 @@ def _transform(shell: Shell, node: dict, path: str) -> Shell:
     if "rotate" in node:
         rx, ry, rz = (math.radians(v) for v in _vec(node, "rotate", path))
         verts = [_rot(v, rx, ry, rz) for v in verts]
-    if "at" in node:
-        ox, oy, oz = _vec(node, "at", path)
-        verts = [(x + ox, y + oy, z + oz) for x, y, z in verts]
     if flip:
         faces = [list(reversed(face)) for face in faces]
     return verts, faces
+
+
+def _resolve_target(
+    target: object,
+    path: str,
+    named: Mapping[str, Bounds],
+    future: set[str],
+    own_name: str | None,
+) -> Bounds:
+    if not isinstance(target, str) or not target:
+        raise AssemblyError(f"{path}: expected a target piece name")
+    if own_name is not None and target == own_name:
+        raise AssemblyError(f"{path}: piece {target!r} cannot reference itself (circular reference)")
+    if target in future:
+        raise AssemblyError(
+            f"{path}: target {target!r} is defined later in the list "
+            "(define it before referencing it; forward/circular reference)"
+        )
+    if target not in named:
+        raise AssemblyError(f"{path}: unknown target {target!r}; named pieces so far: {sorted(named)}")
+    return named[target]
+
+
+def _align_delta(
+    raw: object,
+    piece_bounds: Bounds,
+    path: str,
+    named: Mapping[str, Bounds],
+    future: set[str],
+    own_name: str | None,
+) -> Vec:
+    if isinstance(raw, str):
+        target_bounds = _resolve_target(raw, path, named, future, own_name)
+        axes: dict[str, str] = {"x": "center", "y": "center"}
+        offset: Vec = (0.0, 0.0, 0.0)
+    elif isinstance(raw, dict):
+        _only(raw, ("to", "x", "y", "z", "offset"), path)
+        if "to" not in raw:
+            raise AssemblyError(f"{path}: missing 'to' (the target piece name)")
+        target_bounds = _resolve_target(raw["to"], f"{path}.to", named, future, own_name)
+        axes = {}
+        for axis in ("x", "y", "z"):
+            if axis in raw:
+                mode = raw[axis]
+                if mode not in _ALIGN_MODES:
+                    raise AssemblyError(f"{path}.{axis}: expected 'min', 'center', or 'max', got {mode!r}")
+                axes[axis] = mode
+        if not axes:
+            axes = {"x": "center", "y": "center"}
+        offset = _vec(raw, "offset", path) if "offset" in raw else (0.0, 0.0, 0.0)
+    else:
+        raise AssemblyError(f"{path}: expected a target name or {{'to', 'x'|'y'|'z', 'offset'?}}")
+
+    p_lo, p_hi = piece_bounds
+    t_lo, t_hi = target_bounds
+    delta = [0.0, 0.0, 0.0]
+    for k, axis in enumerate(("x", "y", "z")):
+        mode = axes.get(axis)
+        if mode == "min":
+            delta[k] = t_lo[k] - p_lo[k]
+        elif mode in ("center", "centre"):
+            delta[k] = 0.5 * (t_lo[k] + t_hi[k]) - 0.5 * (p_lo[k] + p_hi[k])
+        elif mode == "max":
+            delta[k] = t_hi[k] - p_hi[k]
+        delta[k] += offset[k]
+    return (delta[0], delta[1], delta[2])
+
+
+def _on_delta(
+    node: dict,
+    piece_bounds: Bounds,
+    path: str,
+    named: Mapping[str, Bounds],
+    future: set[str],
+    own_name: str | None,
+) -> Vec:
+    raw = node["on"]
+    if isinstance(raw, str):
+        target_bounds = _resolve_target(raw, f"{path}.on", named, future, own_name)
+        side = node.get("side", "top")
+        side_path = f"{path}.side"
+        gap = _num(node, "gap", path, positive=False) if "gap" in node else 0.0
+    elif isinstance(raw, dict):
+        _only(raw, ("to", "side", "gap"), f"{path}.on")
+        if "to" not in raw:
+            raise AssemblyError(f"{path}.on: missing 'to' (the target piece name)")
+        if "side" in node and "side" in raw:
+            raise AssemblyError(f"{path}: give `side` either inside `on` or beside it, not both")
+        if "gap" in node and "gap" in raw:
+            raise AssemblyError(f"{path}: give `gap` either inside `on` or beside it, not both")
+        target_bounds = _resolve_target(raw["to"], f"{path}.on.to", named, future, own_name)
+        side = raw.get("side", node.get("side", "top"))
+        side_path = f"{path}.on.side" if "side" in raw else f"{path}.side"
+        if "gap" in raw:
+            gap = _num(raw, "gap", f"{path}.on", positive=False)
+        elif "gap" in node:
+            gap = _num(node, "gap", path, positive=False)
+        else:
+            gap = 0.0
+    else:
+        raise AssemblyError(f"{path}.on: expected a target name or {{'to', 'side'?, 'gap'?}}")
+
+    if not isinstance(side, str) or side not in _SIDE_SPEC:
+        raise AssemblyError(f"{side_path}: expected one of {list(_SIDE_SPEC)}, got {side!r}")
+    axis, direction = _SIDE_SPEC[side]
+    p_lo, p_hi = piece_bounds
+    t_lo, t_hi = target_bounds
+    delta = [0.0, 0.0, 0.0]
+    if direction > 0:
+        delta[axis] = (t_hi[axis] + gap) - p_lo[axis]
+    else:
+        delta[axis] = (t_lo[axis] - gap) - p_hi[axis]
+    return (delta[0], delta[1], delta[2])
+
+
+def _place_pieces(
+    shells: list[Piece],
+    node: dict,
+    path: str,
+    named: Mapping[str, Bounds],
+    future: set[str],
+    own_name: str | None,
+) -> list[Piece]:
+    if "scale" in node or "rotate" in node:
+        shells = [(_scale_rotate(sh, node, path), s, b, w) for sh, s, b, w in shells]
+    if "align" in node:
+        delta = _align_delta(node["align"], _shells_bounds(shells), f"{path}.align", named, future, own_name)
+        shells = _translate_pieces(shells, delta)
+    if "on" in node:
+        delta = _on_delta(node, _shells_bounds(shells), path, named, future, own_name)
+        shells = _translate_pieces(shells, delta)
+    if "at" in node:
+        shells = _translate_pieces(shells, _vec(node, "at", path))
+    return shells
 
 
 def _rot(v: Vec, rx: float, ry: float, rz: float) -> Vec:

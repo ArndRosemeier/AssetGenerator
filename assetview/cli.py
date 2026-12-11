@@ -49,7 +49,11 @@ def look_target(target: str, out_dir: Path, from_shipped: bool) -> dict[str, obj
     report = look(model, spec.asset_id, out_dir / "look" / f"{spec.asset_id}.png")
     report["asset_id"] = spec.asset_id
     if asset is not None and asset.skeleton is not None:
-        report.update(look_rig(asset, spec.asset_id, out_dir))
+        rig = look_rig(asset, spec.asset_id, out_dir)
+        report.update(rig)
+        rig_flags = rig.get("rig_flags", [])
+        if rig_flags:
+            report["flags"] = [*list(report.get("flags") or ()), *rig_flags]  # type: ignore[arg-type, misc]
     return report
 
 
@@ -72,14 +76,23 @@ def look_kit(target: str, out_dir: Path, from_shipped: bool) -> dict[str, object
 
 
 def look_rig(asset: object, asset_id: str, out_dir: Path) -> dict[str, object]:
-    """The rig sheet of a rigged kit asset, and the lines it adds to the report."""
+    """The rig sheet of a rigged kit asset, and compact lines it adds to the report."""
     image, clips, warnings = render_rig_sheet(asset, asset_id)  # type: ignore[arg-type]
     path = out_dir / "look" / f"{asset_id}_rig.png"
     write_png(path, image)
-    lines = [f"rig: {len(asset.skeleton.bones)} bones, sheet {path.name}"]  # type: ignore[attr-defined]
-    lines += [f"rig: {w}" for w in warnings]
+    rig_flags: list[str] = [f"rig: {w}" for w in warnings]
     for c in clips:
-        lines.append(
-            f"clip {c['clip']}: {c['seconds']} s, " + ("; ".join(c["flags"]) if c["flags"] else "ok")
-        )  # type: ignore[arg-type]
-    return {"rig_sheet": str(path), "clips": clips, "rig_warnings": warnings, "rig_summary": lines}
+        if c["flags"]:
+            rig_flags.append(f"clip {c['clip']} ({c['seconds']} s): " + "; ".join(c["flags"]))  # type: ignore[arg-type]
+    bone_count = len(asset.skeleton.bones)  # type: ignore[attr-defined]
+    if not rig_flags:
+        lines = [f"rig: {bone_count} bones, {len(clips)} clips ok"]
+    else:
+        lines = [f"rig: {bone_count} bones", *(f"flag: {f}" for f in rig_flags)]
+    return {
+        "rig_sheet": str(path),
+        "clips": clips,
+        "rig_warnings": warnings,
+        "rig_flags": rig_flags,
+        "rig_summary": lines,
+    }

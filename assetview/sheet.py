@@ -99,12 +99,13 @@ def render_sheet(model: ViewModel, title: str) -> tuple[np.ndarray, dict[str, ob
         sheet[y, x : x + TILE] = BACKGROUND * 0.6
 
     draw_text(sheet, title, 6, 6, LABEL, scale=2)
-    first, second = summary(report)
-    draw_text(sheet, first, 6 + text_width(title, 2) + 12, 6, DIM)
-    alarming = any(
-        word in second for word in ("floating", "open edge", "inside-out", "tips over", "z-fighting")
-    )
-    draw_text(sheet, second, 6 + text_width(title, 2) + 12, 18, FLAG if alarming else DIM)
+    lines = summary(report)
+    draw_text(sheet, lines[0], 6 + text_width(title, 2) + 12, 6, DIM)
+    if len(lines) > 1:
+        second = "; ".join(line.removeprefix("flag: ") for line in lines[1:])
+        draw_text(sheet, second, 6 + text_width(title, 2) + 12, 18, FLAG)
+    else:
+        draw_text(sheet, "clean", 6 + text_width(title, 2) + 12, 18, DIM)
     draw_text(sheet, model.source, 6 + text_width(title, 2) + 12, 30, DIM)
     return sheet, report
 
