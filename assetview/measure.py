@@ -65,27 +65,43 @@ def measure(model: ViewModel) -> dict[str, object]:
                 "size_m": _round(verts.max(axis=0) - verts.min(axis=0)),
             }
 
-    return {
+    balance = _balance(parts, p, float(lower[2]), footing)
+    overlap = _coplanar_overlap(p, t, islands)
+    floating_list = [
+        {
+            "triangles": parts[i]["triangles"],
+            "lower": _round(parts[i]["lower"]),
+            "upper": _round(parts[i]["upper"]),
+        }
+        for i in floating
+    ]
+    report: dict[str, object] = {
         "source": model.source,
         "size_m": _round(upper - lower),
+        "bounds_m": {"lower": _round(lower), "upper": _round(upper)},
         "base_z": round(float(lower[2]), 4),
         "footprint_centre": _round((lower[:2] + upper[:2]) / 2),
         "triangles": int(len(t)),
         "materials": per_slot,
         "parts": count,
-        "floating_parts": [
+        "part_list": [
             {
-                "triangles": parts[i]["triangles"],
-                "lower": _round(parts[i]["lower"]),
-                "upper": _round(parts[i]["upper"]),
+                "triangles": part["triangles"],
+                "lower": _round(part["lower"]),
+                "upper": _round(part["upper"]),
+                "volume_m3": round(float(part["volume"]), 6),
             }
-            for i in floating
+            for part in parts
         ],
+        "watertight": holes == 0 and inverted == 0,
+        "floating_parts": floating_list,
         "open_edges": holes,
         "inverted_parts": inverted,
-        "balance": _balance(parts, p, float(lower[2]), footing),
-        "coplanar_overlap": _coplanar_overlap(p, t, islands),
+        "balance": balance,
+        "coplanar_overlap": overlap,
     }
+    report["flags"] = _collect_flags(report)
+    return report
 
 
 COPLANAR = 0.0005  # metres: faces this close in one plane, facing the same way, flicker (z-fight)
@@ -317,13 +333,9 @@ def _round(values: np.ndarray) -> list[float]:
     return [round(float(v), 4) for v in values]
 
 
-def summary(report: dict[str, object]) -> list[str]:
-    """The report as a few short lines, for the console and the sheet's header."""
-    w, d, h = report["size_m"]  # type: ignore[misc]
-    lines = [
-        f"size {w:.3f} x {d:.3f} x {h:.3f} m (w x d x h), {report['triangles']} tris, {report['parts']} parts"
-    ]
-    flags = []
+def _collect_flags(report: dict[str, object]) -> list[str]:
+    """Actionable defects only; empty when the mesh is clean."""
+    flags: list[str] = []
     if report["floating_parts"]:
         flags.append(f"{len(report['floating_parts'])} floating part(s)")  # type: ignore[arg-type]
     if report["open_edges"]:
@@ -332,19 +344,37 @@ def summary(report: dict[str, object]) -> list[str]:
         flags.append(f"{report['inverted_parts']} inside-out part(s)")
     balance = report["balance"]
     verdict = balance["verdict"]  # type: ignore[index]
-    if verdict in ("stands", "tips over"):
+    if verdict == "tips over":
         margin = abs(balance["margin_m"]) * 100  # type: ignore[index]
-        where = "inside" if verdict == "stands" else "outside"
         share = balance["footing_share"] * 100  # type: ignore[index]
         flags.append(
-            f"{verdict} (centre of mass {margin:.1f} cm {where} its footing, {share:.0f}% of footprint)"
+            f"tips over (centre of mass {margin:.1f} cm outside its footing, {share:.0f}% of footprint)"
         )
-    else:
+    elif verdict != "stands":
         flags.append(str(verdict))
     overlap = report.get("coplanar_overlap")
     if overlap:
         x, y, z = overlap["at"]  # type: ignore[index]
-        # Faces of two parts in one plane, facing the same way: they flicker where they overlap.
         flags.append(f"z-fighting {overlap['area_m2'] * 1e4:.1f} cm2 at ({x:.2f}, {y:.2f}, {z:.2f})")  # type: ignore[index]
-    lines.append(", ".join(flags))
+    return flags
+
+
+def summary(report: dict[str, object]) -> list[str]:
+    """Compact 1-line measurement summary followed only by actionable flags (zero noise when clean)."""
+    w, d, h = report["size_m"]  # type: ignore[misc]
+    if report.get("open_edges"):
+        mesh_state = "open"
+    elif report.get("inverted_parts"):
+        mesh_state = "inside-out"
+    else:
+        mesh_state = "watertight"
+    lines = [
+        f"{w:.3f} x {d:.3f} x {h:.3f} m (w x d x h), {report['triangles']} tris, "
+        f"{report['parts']} parts, {mesh_state}"
+    ]
+    flags = report.get("flags")
+    if flags is None:
+        flags = _collect_flags(report)
+    for flag in flags:  # type: ignore[union-attr]
+        lines.append(f"flag: {flag}")
     return lines

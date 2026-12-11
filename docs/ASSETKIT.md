@@ -237,24 +237,46 @@ with its own material slot, placed, repeated, mirrored and grouped. A new prop i
 | `torus` | `centre`, `radius`, `thickness`, `axis` x, y or z: rings, hoops, handles. `section` [[out, up], ...] in place of `thickness` turns any closed section about the ring (out from `radius`, up the axis): a wheel's flat rim, a cask's hoop, a moulded collar |
 | `lathe` | `profile` [[r, z], ...] turned about Z (open ends close to the axis): caps, bases, bottles |
 | `tube` | `path` [[x, y, z], ...], `radius`, `smooth` (default true): bent rods, bails, wires |
-| `extrude` | `outline` [[x, y], ...] raised `height` from z = 0: plates, blades, brackets. Any simple outline, concave too (its caps are cut into triangles) |
+| `extrude` | `outline` [[x, y], ...] raised `height` from z = 0: plates, blades, brackets. Any simple outline, concave too (its caps are cut into triangles). Optional `holes` (list of 2D cutout loops) and `bevel` (chamfer width in metres) use `assetkit.csg` (`manifold3d`) for watertight holed plates, frames and keyholes |
 | `sheet` | `size` [w, h], `thickness` (4 mm), `divisions` [nx, nz] (about 6 cm squares): a thin panel facing -Y, centred on the origin: cloth, banners, sails, paper. Divided so it can bend when rigged |
 | `loft` | `sections` [[z, half_y, half_x, y?, x?], ...] stacked up Z, `power` (2 an ellipse, 4 or more a rounded box; a half size of 0 closes to a point): grips, pommels, axe heads, stocks, guards. `flat`: `front` or `back` cuts every section flat through its middle on the -Y or +Y side: a lute's bowl, a neck |
 | `blade` | `stations` [[z, front, back, thick, y?], ...] up Z, sharp toward -Y; `edge` (0.8 mm), `back` `edge` or `spine`, `grind` (share of each half that is ground to the edge: 1 a diamond, 0.3 flat with ground edges), `round` (a lens), `fuller` {`from`, `to`, `width`, `depth`, `at`?}, `edge_slot` (the ground edges take this material: a polished bevel), `curl` (bends it across its width, for a dished shield board). Front + back 0 at a station is a point. Swords, daggers, axe bits, spear heads |
+| `boolean` | `op` (`cut`, `union`, or `intersect`), `base` (a piece or list of pieces), and `tools` (a piece or list of pieces): real watertight manifold CSG backed by `manifold3d` (`assetkit/csg.py`). Tool pieces without their own `slot` inherit the boolean's slot; a tool with its own `slot` paints the newly cut inner faces with that material |
 
-Every piece takes `slot`, `scale`, `rotate` (degrees, X then Y then Z), `at`, `repeat`
-(`{"count", "step"}` or `{"around", "start"}`), `mirror` (`x` or `y`), `segments` and
-`bevel`, applied in that order; a `group` (a list of pieces) takes them too, and `ref` uses a
-named piece from `parts`. Round shapes get their sides from their size (rods, tubes and rings
-at least 12, so they shade round). Pieces may overlap (a post through a cap); each stays
-closed, so QA holds. The reference is at the top of `assetkit/assembly.py`.
+Every piece takes `name`, `slot`, `scale`, `rotate` (degrees, X then Y then Z), `align`, `on`
+(with optional `side` and `gap`), `at`, `cut`, `repeat` (`{"count", "step"}` or
+`{"around", "start"}`), `mirror` (`x` or `y`), `segments` and `bevel`, applied in that order;
+a `group` (a list of pieces) and `boolean` take them too, and `ref` uses a named piece from
+`parts`. Round shapes get their sides from their size (rods, tubes and rings at least 12, so
+they shade round). Pieces may overlap (a post through a cap); each stays closed, so QA holds.
+The reference is at the top of `assetkit/assembly.py`.
+
+**CSG booleans & inline cuts:** use a `boolean` piece for `cut`, `union`, or `intersect`, or add
+an inline `"cut": [<piece>, ...]` modifier directly on any piece to carve openings, grooves or
+recesses in its placed space before `repeat`/`mirror`. Both require `manifold3d` (Apache-2.0) and
+output guaranteed watertight, outward-wound meshes that flow straight into pattern baking, rigs,
+LODs and Blender QA.
+
+**Relational placement (`name`, `on`, `align`):** give a piece `"name": "door_leaf"` so later
+pieces can stack against its exact evaluated bounds without manual Z-stack math:
+
+- `"on": "door_leaf"` (optional `"side": "top"|"bottom"|"left"|"right"|"front"|"back"`, default
+  `"top"`, and `"gap": 0.0`, or `"on": {"to": "door_leaf", "side": "front", "gap": -0.004}`):
+  translates the piece along the stack axis so it sits flush against the target (`gap > 0` leaves
+  clearance; `gap < 0` embeds slightly to avoid floating gaps or z-fighting).
+- `"align": "door_leaf"` (centres X and Y on the target's bounds) or
+  `"align": {"to": "door_leaf", "x": "min"|"center"|"max", "y": ..., "z": ..., "offset": [dx, dy, dz]}`.
+
+Unknown targets, duplicate names, and forward/circular references raise a clear `AssemblyError`.
 
 `bevel` (metres) rounds the edges of pieces at least 8 bevels thick (caps, posts, plates) and
 leaves thinner ones alone (rivets, wires, thin hoops), where a bevel would collapse or bloat
 them; `"bevel": true | false` on a piece decides instead. The generator checks the triangle
 count the bevel will produce against `qa.max_triangles` before Blender starts.
 
-Example: `prop_crypt_lantern` (rusted iron, see-through glass, a candle).
+Examples: `prop_crypt_lantern` (rusted iron, see-through glass, a candle),
+`prop_arched_iron_door` (CSG-cut arched viewing grille with iron-clad reveal, holed keyhole
+escutcheon and arch rim, strap hinges and bronze drop-ring placed with `on`/`align`).
 
 ### Held items: grips and marks
 
@@ -686,7 +708,14 @@ generator in about a second:
 ```bash
 python tools/ag.py look prop_shovel          # kit: from the generator, before bevel and unwrap
 python tools/ag.py look prop_shovel --glb    # any asset: from the shipped .glb
+python tools/ag.py look prop_shovel --json   # structured JSON: bounds, tris, part_list, watertight, flags
 ```
+
+The console report stays compact (one summary line of dimensions, triangles, parts and
+watertightness when clean, followed only by `flag: ...` lines when something is wrong: floating
+parts, open edges, inside-out shells, tipping balance, z-fighting, or invisible pattern layers).
+Pass `--json` for the full machine-readable breakdown (`bounds_m`, `part_list`, `patterns`,
+`balance`, `flags`).
 
 The colour views are lit as the asset ships: smooth where its shading is smooth, hard at
 creases and on flat parts (a kit asset by its shading steps, a shipped file by its own
