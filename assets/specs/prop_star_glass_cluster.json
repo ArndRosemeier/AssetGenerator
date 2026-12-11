@@ -1,0 +1,386 @@
+{
+  "spec_version": 1,
+  "id": "prop_star_glass_cluster",
+  "generator": "prop.assembly",
+  "textures": {
+    "texels_per_metre": 512,
+    "max_size": 2048
+  },
+  "params": {
+    "pieces": [
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.56, 0.62, 0.0, 0.0],
+            [0.09, 0.52, 0.58, 0.01, -0.01],
+            [0.19, 0.41, 0.46, -0.02, 0.02],
+            [0.25, 0.28, 0.31, -0.02, 0.02]
+          ],
+          "power": 2.2
+        },
+        "segments": 7,
+        "slot": "alkali_stone",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.012, 0.30, 0.34, 0.0, 0.0],
+            [0.09, 0.27, 0.31, 0.01, 0.01],
+            [0.17, 0.18, 0.20, 0.02, -0.01]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [0, 0, 24],
+        "at": [0.34, -0.18, 0.0],
+        "slot": "alkali_stone",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.018, 0.28, 0.32, 0.0, 0.0],
+            [0.09, 0.25, 0.29, -0.01, 0.01],
+            [0.16, 0.16, 0.18, -0.02, 0.01]
+          ],
+          "power": 2.0
+        },
+        "segments": 5,
+        "rotate": [0, 0, -40],
+        "at": [-0.32, 0.22, 0.0],
+        "slot": "alkali_stone",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.024, 0.24, 0.26, 0.0, 0.0],
+            [0.08, 0.21, 0.23, 0.01, -0.01],
+            [0.14, 0.12, 0.14, 0.01, -0.01]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [0, 0, 12],
+        "at": [-0.26, -0.26, 0.0],
+        "slot": "alkali_stone",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.030, 0.22, 0.25, 0.0, 0.0],
+            [0.08, 0.19, 0.21, -0.01, -0.01],
+            [0.13, 0.11, 0.13, -0.01, 0.0]
+          ],
+          "power": 2.0
+        },
+        "segments": 5,
+        "rotate": [0, 0, 58],
+        "at": [0.22, 0.28, 0.0],
+        "slot": "alkali_stone",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.175, 0.142, 0.0, 0.0],
+            [0.64, 0.164, 0.132, 0.01, -0.005],
+            [1.20, 0.148, 0.118, 0.015, -0.008],
+            [1.28, 0.128, 0.105, 0.008, -0.002],
+            [1.80, 0.106, 0.086, 0.018, 0.006],
+            [2.22, 0.0, 0.0, 0.036, 0.014]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [11, 10, 18],
+        "at": [0.02, -0.02, 0.07],
+        "slot": "star_glass",
+        "bevel": false
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.138, 0.112, 0.0, 0.0],
+            [0.52, 0.130, 0.104, -0.008, 0.005],
+            [0.98, 0.112, 0.088, -0.014, 0.010],
+            [1.34, 0.086, 0.070, -0.006, 0.014],
+            [1.68, 0.0, 0.0, 0.012, 0.024]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [-18, -22, 55],
+        "at": [-0.18, 0.12, 0.08],
+        "slot": "star_glass",
+        "bevel": false
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.118, 0.094, 0.0, 0.0],
+            [0.44, 0.110, 0.088, 0.006, 0.006],
+            [0.86, 0.094, 0.074, 0.012, 0.012],
+            [1.14, 0.070, 0.056, 0.018, 0.008],
+            [1.42, 0.0, 0.0, 0.028, 0.002]
+          ],
+          "power": 2.0
+        },
+        "segments": 5,
+        "rotate": [26, 22, -45],
+        "at": [0.22, -0.14, 0.08],
+        "slot": "star_glass_violet",
+        "bevel": false
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.110, 0.095, 0.0, 0.0],
+            [0.42, 0.102, 0.088, -0.006, -0.004],
+            [0.82, 0.084, 0.074, -0.012, -0.008],
+            [1.14, 0.0, 0.0, -0.022, -0.014]
+          ],
+          "power": 2.0
+        },
+        "segments": 7,
+        "rotate": [-26, 18, 115],
+        "at": [0.16, 0.22, 0.08],
+        "slot": "star_glass",
+        "bevel": false
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.094, 0.076, 0.0, 0.0],
+            [0.34, 0.086, 0.068, 0.006, -0.006],
+            [0.64, 0.068, 0.054, 0.010, -0.010],
+            [0.90, 0.0, 0.0, 0.018, -0.018]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [30, -24, -125],
+        "at": [-0.24, -0.18, 0.08],
+        "slot": "star_glass_violet",
+        "bevel": false
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.084, 0.068, 0.0, 0.0],
+            [0.28, 0.075, 0.060, -0.004, 0.004],
+            [0.50, 0.056, 0.046, -0.008, 0.008],
+            [0.72, 0.0, 0.0, -0.014, 0.012]
+          ],
+          "power": 2.0
+        },
+        "segments": 5,
+        "rotate": [-14, 34, 155],
+        "at": [0.28, 0.04, 0.08],
+        "slot": "star_glass",
+        "bevel": false
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.074, 0.060, 0.0, 0.0],
+            [0.26, 0.065, 0.052, 0.005, 0.005],
+            [0.44, 0.046, 0.038, 0.008, 0.008],
+            [0.64, 0.0, 0.0, 0.014, 0.014]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [36, -8, 28],
+        "at": [-0.04, -0.28, 0.08],
+        "slot": "star_glass_violet",
+        "bevel": false
+      }
+    ],
+    "bevel": 0.0,
+    "sharp_angle": 18
+  },
+  "materials": {
+    "star_glass": {
+      "base_color": [0.78, 0.82, 0.89, 1.0],
+      "roughness": 0.10,
+      "metallic": 0.24,
+      "alpha": 0.72,
+      "pattern": {
+        "layers": [
+          {
+            "gradient": {
+              "color": [0.30, 0.32, 0.40],
+              "axis": "z",
+              "from": 0.05,
+              "to": 0.95,
+              "breakup": 0.45,
+              "amount": 0.65,
+              "roughness": 0.22
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.64, 0.58, 0.78],
+              "scale": 2.6,
+              "stretch": [1, 1, 3.0],
+              "coverage": 0.36,
+              "contrast": 2.4,
+              "amount": 0.50,
+              "roughness": 0.14,
+              "relief": -0.0008,
+              "seed": 5
+            }
+          },
+          {
+            "cells": {
+              "size": 0.24,
+              "width": 0.008,
+              "color": [0.92, 0.94, 1.0],
+              "fill": 0.08,
+              "amount": 0.65,
+              "roughness": 0.05,
+              "relief": -0.0014,
+              "seed": 11
+            }
+          },
+          {
+            "edges": {
+              "color": [0.97, 0.98, 1.0],
+              "radius": 0.028,
+              "breakup": 0.28,
+              "amount": 0.82,
+              "roughness": 0.04
+            }
+          }
+        ]
+      }
+    },
+    "star_glass_violet": {
+      "base_color": [0.68, 0.60, 0.82, 1.0],
+      "roughness": 0.11,
+      "metallic": 0.22,
+      "alpha": 0.74,
+      "pattern": {
+        "layers": [
+          {
+            "gradient": {
+              "color": [0.26, 0.21, 0.36],
+              "axis": "z",
+              "from": 0.05,
+              "to": 0.80,
+              "breakup": 0.45,
+              "amount": 0.64,
+              "roughness": 0.22
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.84, 0.86, 0.94],
+              "scale": 3.2,
+              "stretch": [1, 1, 3.0],
+              "coverage": 0.34,
+              "contrast": 2.6,
+              "amount": 0.54,
+              "roughness": 0.10,
+              "relief": -0.0008,
+              "seed": 17
+            }
+          },
+          {
+            "cells": {
+              "size": 0.20,
+              "width": 0.007,
+              "color": [0.94, 0.90, 1.0],
+              "fill": 0.08,
+              "amount": 0.64,
+              "roughness": 0.05,
+              "relief": -0.0012,
+              "seed": 23
+            }
+          },
+          {
+            "edges": {
+              "color": [0.96, 0.94, 1.0],
+              "radius": 0.025,
+              "breakup": 0.28,
+              "amount": 0.82,
+              "roughness": 0.04
+            }
+          }
+        ]
+      }
+    },
+    "alkali_stone": {
+      "base_color": [0.72, 0.69, 0.62, 1.0],
+      "roughness": 0.90,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [0.54, 0.48, 0.40],
+              "scale": 5.5,
+              "coverage": 0.42,
+              "contrast": 2.4,
+              "amount": 0.65,
+              "relief": -0.0022,
+              "seed": 4
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.36, 0.32, 0.27],
+              "scale": 16.0,
+              "coverage": 0.26,
+              "contrast": 2.8,
+              "amount": 0.50,
+              "relief": -0.0016,
+              "seed": 19
+            }
+          },
+          {
+            "cells": {
+              "size": 0.16,
+              "width": 0.008,
+              "color": [0.24, 0.21, 0.18],
+              "fill": 0.06,
+              "amount": 0.78,
+              "relief": -0.0030,
+              "seed": 9
+            }
+          },
+          {
+            "facing": {
+              "color": [0.85, 0.83, 0.77],
+              "direction": [0, 0, 1],
+              "angle": 48,
+              "soft": 24,
+              "breakup": 0.55,
+              "scale": 8.0,
+              "amount": 0.62,
+              "roughness": 0.94
+            }
+          },
+          {
+            "edges": {
+              "color": [0.88, 0.86, 0.80],
+              "radius": 0.024,
+              "breakup": 0.45,
+              "amount": 0.55
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 4000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 2.8
+  }
+}
