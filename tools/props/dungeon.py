@@ -270,7 +270,8 @@ def wall_grille() -> dict:
 
 def chest() -> dict:
     """An iron-bound strongbox: a barrel lid (a block cut to a curve), banded body and lid,
-    a keyhole plate and hasp on the front, ring handles on the ends, a plinth of skids."""
+    a keyhole plate and hasp on the front, ring handles on the ends, a plinth of skids. Its boards
+    run across (`oak_boards`: the door's oak with the grain turned and no moss)."""
     W, D, Hb = 0.9, 0.55, 0.4
     R = 0.31
     cz = Hb + 0.2 - R
@@ -281,7 +282,7 @@ def chest() -> dict:
             "base": box([W, D, Hb], [0, 0, 0.04 + Hb / 2]),
             "tools": [box([W + 0.02, 0.008, 0.006], [0, y, z]) for y in (-D / 2, D / 2) for z in (0.17, 0.3)],
         },
-        "slot": "oak",
+        "slot": "oak_boards",
     }
     lid = {
         "name": "lid",
@@ -293,7 +294,7 @@ def chest() -> dict:
                 "segments": 48,
             },
         },
-        "slot": "oak",
+        "slot": "oak_boards",
     }
 
     def lid_band(x: float) -> dict:
@@ -358,10 +359,10 @@ def chest() -> dict:
         }
         for side in ("left", "right")
     ]
-    skids = [box([W - 0.04, 0.08, 0.04], [0, y, 0.02], "oak") for y in (-0.18, 0.18)]
+    skids = [box([W - 0.04, 0.08, 0.04], [0, y, 0.02], "oak_boards") for y in (-0.18, 0.18)]
     return {
         "pieces": [body, lid, rim, *bands, *lbands, plate, hasp, *handles, *skids],
-        "slots": ["oak", "iron", "bronze"],
+        "slots": ["oak_boards", "iron", "bronze"],
         "qa": 8000,
         "dim": 1.1,
     }
