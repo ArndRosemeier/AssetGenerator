@@ -4,11 +4,14 @@ import { parseSeed } from '@futuremagic/core';
 import { Land, alongLine, drawnOutline, emptySample, lineDistance, peninsula, type WaterHere } from '../src';
 import { SMALL, TEMPERATE } from './temperate';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const seed = parseSeed('masterworld');
 /** The land without brooks (their 32 km tiles take a while to trace), as most tests here need. */
 const wild = (): Land => new Land(seed, TEMPERATE, { hydro: SMALL, brooks: null });
 
-test('land: the same seed gives the same land, whatever order it is asked in', () => {
+test('land: the same seed gives the same land, whatever order it is asked in', SLOW, () => {
   const a = wild(), b = wild();
   // b looks somewhere else first, so its caches (drainage tiles, landform cells) fill in another order.
   b.height(-80_000, 60_000);
@@ -18,7 +21,7 @@ test('land: the same seed gives the same land, whatever order it is asked in', (
   }
 });
 
-test('land: pinned heights (a change here changes every world built from a seed)', () => {
+test('land: pinned heights (a change here changes every world built from a seed)', SLOW, () => {
   const land = wild();
   const pins: [number, number, number, number][] = [
     [-32_000, 32_000, 63.03776292429529, 4],
@@ -34,7 +37,7 @@ test('land: pinned heights (a change here changes every world built from a seed)
   }
 });
 
-test('outline: a world with a drawn coast never takes the water traced for another of the same seed', () => {
+test('outline: a world with a drawn coast never takes the water traced for another of the same seed', SLOW, () => {
   // The noise world traces its rivers first; a river of it lies far out in the drawn world's sea.
   const land = wild();
   let river: [number, number] | null = null;
@@ -49,7 +52,7 @@ test('outline: a world with a drawn coast never takes the water traced for anoth
   assert.equal(drawn.hydro.riverEdge(x, z, 300, false), Infinity, `the drawn world has the noise world's river at (${x}, ${z})`);
 });
 
-test('outline: a drawn island is land inside its line and sea outside, its shore where it was drawn', () => {
+test('outline: a drawn island is land inside its line and sea outside, its shore where it was drawn', SLOW, () => {
   const sq: [number, number][] = [[-5_000, -5_000], [5_000, -5_000], [5_000, 5_000], [-5_000, 5_000]];
   const outline = drawnOutline(3, { land: [{ polygon: sq }], wander: 0, reach: 4_000 });
   const land = new Land(3, { ...TEMPERATE, islands: undefined }, { hydro: SMALL, brooks: null, outline });
@@ -63,7 +66,7 @@ test('outline: a drawn island is land inside its line and sea outside, its shore
   }
 });
 
-test('peninsula: sea on three sides of the map, one neck to the mainland beyond it, and a saddle across the neck', () => {
+test('peninsula: sea on three sides of the map, one neck to the mainland beyond it, and a saddle across the neck', SLOW, () => {
   const pen = peninsula(11);
   const land = new Land(11, { ...TEMPERATE, islands: undefined }, { hydro: SMALL, brooks: null, outline: drawnOutline(11, pen) });
   const h = pen.size / 2;
@@ -120,7 +123,7 @@ function drySpot(land: Land, x0: number, z0: number): { x: number; z: number } {
   throw new Error(`no dry land near (${x0}, ${z0})`);
 }
 
-test('land: a settlement calms its ground and levels its middle', () => {
+test('land: a settlement calms its ground and levels its middle', SLOW, () => {
   const land = wild(), { x, z } = drySpot(land, -40_000, 30_000), before = land.height(x, z);
   land.calmAround([{ x, z, radius: 80, level: before + 7 }]);
   assert.ok(Math.abs(land.height(x, z) - (before + 7)) < 1e-9, 'the middle stands at its level');
@@ -130,7 +133,7 @@ test('land: a settlement calms its ground and levels its middle', () => {
   assert.equal(land.height(x, z), before);
 });
 
-test('land: a game lays its own ground after the water, and everything reads the height through it', () => {
+test('land: a game lays its own ground after the water, and everything reads the height through it', SLOW, () => {
   class Raised extends Land {
     protected override shapeBuilt(_x: number, _z: number, level: number, _r: WaterHere, _bk: WaterHere): number {
       return level + 2;
@@ -143,7 +146,7 @@ test('land: a game lays its own ground after the water, and everything reads the
   }
 });
 
-test('land: brooks run on the land: running water lies within 400 m of much of it', () => {
+test('land: brooks run on the land: running water lies within 400 m of much of it', SLOW, () => {
   const land = new Land(seed, TEMPERATE, { hydro: SMALL });
   let wet = 0, n = 0;
   for (let j = 0; j < 12; j++) {

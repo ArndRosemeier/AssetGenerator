@@ -27,6 +27,8 @@ from blender.lib.spec import MaterialSpec  # noqa: E402
 
 GREY = MaterialSpec(base_color=(0.5, 0.5, 0.5, 1.0), roughness=0.8, metallic=0.0)
 
+from suites import slow  # noqa: E402
+
 
 def _boxes(*boxes: tuple[tuple, tuple]) -> object:
     from assetview import from_asset
@@ -39,6 +41,7 @@ def _boxes(*boxes: tuple[tuple, tuple]) -> object:
 
 @unittest.skipIf(np is None, "assetview needs numpy")
 class CullTest(unittest.TestCase):
+    @slow  # up to 70 ms here: too close to the 100 ms fast-test limit
     def test_a_box_inside_a_box_is_never_seen(self) -> None:
         from assetview.cull import seen_faces
 
@@ -49,6 +52,7 @@ class CullTest(unittest.TestCase):
         self.assertTrue(seen[outer].all(), "every outer face is seen")
         self.assertFalse(seen[~outer].any(), "no inner face is seen")
 
+    @slow  # 730 ms here: over the 100 ms fast-test limit
     def test_a_small_part_on_top_stays_and_only_its_hidden_side_goes(self) -> None:
         from assetview.cull import proof, seen_faces
 
@@ -63,6 +67,7 @@ class CullTest(unittest.TestCase):
         _, differ = proof(model, seen, size=96)
         self.assertEqual(differ, 0)
 
+    @slow  # up to 80 ms here: too close to the 100 ms fast-test limit
     def test_upper_only_drops_the_bottom(self) -> None:
         from assetview.cull import seen_faces
 

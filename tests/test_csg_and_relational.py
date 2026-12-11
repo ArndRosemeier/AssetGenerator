@@ -33,6 +33,8 @@ try:
 except ImportError:  # pragma: no cover
     _HAS_MANIFOLD = False
 
+from suites import slow  # noqa: E402
+
 
 def _closed_outward(test: unittest.TestCase, verts: tuple | list, faces: tuple | list) -> float:
     """Assert every edge is shared by two oppositely directed faces and return signed volume."""
@@ -413,6 +415,7 @@ class CompactLookDiagnosticsTests(unittest.TestCase):
         self.assertGreater(len(bad_lines), 1)
         self.assertTrue(any("floating part" in line for line in bad_lines[1:]))
 
+    @slow  # 140 ms here: over the 100 ms fast-test limit
     @unittest.skipUnless(_HAS_MANIFOLD, "showcase door requires manifold3d")
     def test_showcase_door_builds_cleanly_within_budget(self) -> None:
         from assetview import from_asset, measure
@@ -434,6 +437,7 @@ class CompactLookDiagnosticsTests(unittest.TestCase):
         self.assertEqual(report["floating_parts"], [])
         self.assertIsNone(report["coplanar_overlap"])
 
+    @slow  # 190 ms here: over the 100 ms fast-test limit
     def test_ag_look_json_cli_subcommand(self) -> None:
         import tempfile
 

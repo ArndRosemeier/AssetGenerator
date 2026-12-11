@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { Ragdoll, SEG, humanTemplate, len, sub } from '../src/index';
 import { standing } from './rig';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const DT = 1 / 60;
 const body = () => { const r = new Ragdoll(humanTemplate(standing())); r.pose(standing(), DT); r.update(DT, 0); return r; };
 /** Runs for `secs`, the animation standing still; calls `each` every frame. */
@@ -18,7 +21,7 @@ test('untouched, the body is the animation\'s and nothing is simulated', () => {
   assert.equal(r.awake, false);
 });
 
-test('struck, it staggers, catches itself, steps back and hands the body back', () => {
+test('struck, it staggers, catches itself, steps back and hands the body back', SLOW, () => {
   const r = body();
   r.hit('chest', [0, 0, -45]);
   let lowest = 9, furthest = 0, steps = 0, mode = '';
@@ -44,7 +47,7 @@ test('a light blow sways it without a step', () => {
   assert.equal(r.mode, 'still');
 });
 
-test('struck too hard, it falls, the hands come up to the head, and it comes to rest', () => {
+test('struck too hard, it falls, the hands come up to the head, and it comes to rest', SLOW, () => {
   const r = body();
   r.hit('chest', [0, 0, -110]);
   let fell = false, handsAtLanding = -1, headLow = 9;
@@ -71,7 +74,7 @@ test('one who must stay up catches even a hard blow', () => {
   assert.ok(!modes.has('fall'), [...modes].join());
 });
 
-test('fallen dead, the body is limp and lies still; rising hands it back', () => {
+test('fallen dead, the body is limp and lies still; rising hands it back', SLOW, () => {
   const r = body();
   r.fall(true);
   run(r, 4);
@@ -82,13 +85,13 @@ test('fallen dead, the body is limp and lies still; rising hands it back', () =>
   assert.equal(r.mode, 'still');
 });
 
-test('the same blows give the same body', () => {
+test('the same blows give the same body', SLOW, () => {
   const a = body(), b = body();
   for (const r of [a, b]) { r.hit('belly', [8, 0, -20]); run(r, 1); }
   assert.deepEqual(Array.from(a.world.state), Array.from(b.world.state));
 });
 
-test('a blow from any side, on a body facing any way, is caught', () => {
+test('a blow from any side, on a body facing any way, is caught', SLOW, () => {
   for (const yaw of [0, 2.2]) for (let k = 0; k < 8; k++) {
     const a = (k * Math.PI) / 4, pose = standing(3, -1, yaw);
     const r = new Ragdoll(humanTemplate(standing()));
@@ -101,7 +104,7 @@ test('a blow from any side, on a body facing any way, is caught', () => {
   }
 });
 
-test('a game that moves the person takes the drift, and the body does not walk back', () => {
+test('a game that moves the person takes the drift, and the body does not walk back', SLOW, () => {
   const r = body();
   r.hit('chest', [0, 0, -50]);
   let moved: number[] | null = null, x = 0, z = 0;

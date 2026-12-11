@@ -5,7 +5,8 @@
     python tools/test.py --slow    every test, the slow ones too (no budget)
     python tools/test.py -k rig    only tests whose name contains "rig"
 
-The fast suite is what CI runs on every push. All of it together must finish
+The fast suite is what CI runs on every push. Each fast test finishes in 100 ms
+or less (Arnd's first rule; a test over it fails the run), and all of it together must finish
 within 2 minutes (the CI test budget of every repo in the project); installing
 does not count. Never raise the budget to fit a test: make the test faster or
 mark it `@slow` (tests/suites.py). The slowest tests are listed after every run.
@@ -22,6 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BUDGET_S = 120.0
+# Arnd (2026-12-11), before the budget: a fast test finishes in 100 ms or less; others are @slow.
+LIMIT_S = 0.100
 
 
 class _Timed(unittest.TextTestResult):
@@ -60,6 +63,13 @@ def main() -> int:
         print()
     else:
         print(f" of the {BUDGET_S:.0f} s CI budget; {len(result.skipped)} skipped (slow: --slow)")
+    too_slow = [] if args.slow else [(s, n) for s, n in _Timed.times if s > LIMIT_S]
+    for seconds, name in sorted(too_slow, reverse=True):
+        print(
+            f"test: {name} took {seconds * 1000:.0f} ms, over the 100 ms fast-test limit. "
+            "Make it lighter or mark it @slow (tests/suites.py).",
+            file=sys.stderr,
+        )
     over = not args.slow and not args.pattern and wall > BUDGET_S
     if over:
         print(
@@ -67,7 +77,7 @@ def main() -> int:
             "Make the slowest tests faster or mark them @slow (tests/suites.py).",
             file=sys.stderr,
         )
-    return 0 if result.wasSuccessful() and not over else 1
+    return 0 if result.wasSuccessful() and not over and not too_slow else 1
 
 
 if __name__ == "__main__":

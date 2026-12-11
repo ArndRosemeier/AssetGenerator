@@ -4,6 +4,9 @@ import type { User } from '../src/index';
 import { begin, chances, dress, finish } from '../src/index';
 import { KINDS, SMITHY, TAPROOM, world } from './inn';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 function town() {
   const w = world();
   dress(w, 'taproom', TAPROOM, { seed: 9 });
@@ -13,7 +16,7 @@ function town() {
 const brannoc: User = { id: 'brannoc', tags: ['smith', 'adult'], groups: ['household:brannoc'], x: 23, z: 2.5, needs: { work: 0.8, rest: 0.2 } };
 const stranger: User = { id: 'tam', tags: ['adult'], x: 23, z: 2.5, needs: { work: 0.8, rest: 0.9 } };
 
-test('read from tags alone: the forge offers work to a smith, and only once it is lit', () => {
+test('read from tags alone: the forge offers work to a smith, and only once it is lit', SLOW, () => {
   const w = town();
   const forge = w.find({ tags: 'forge' })[0];
   const first = chances(w, brannoc, { t: 0, among: [forge.id] });
@@ -26,7 +29,7 @@ test('read from tags alone: the forge offers work to a smith, and only once it i
   assert.deepEqual(chances(w, brannoc, { t: 15, among: [forge.id] }).map((c) => c.activity), ['smith']);
 });
 
-test('a bench offers a rest to anyone, weighed by need and by the walk', () => {
+test('a bench offers a rest to anyone, weighed by need and by the walk', SLOW, () => {
   const w = town();
   const tired: User = { id: 'ann', x: 2, z: 4, needs: { rest: 0.9, thirst: 0.1 } };
   const thirsty: User = { ...tired, id: 'bo', needs: { rest: 0.1, thirst: 0.9 } };
@@ -38,7 +41,7 @@ test('a bench offers a rest to anyone, weighed by need and by the walk', () => {
   assert.equal(seats[0].posture, 'sit');
 });
 
-test('one user per spot while it is in use', () => {
+test('one user per spot while it is in use', SLOW, () => {
   const w = town();
   const ann: User = { id: 'ann', x: 2, z: 4, needs: { rest: 1 } };
   const bo: User = { id: 'bo', x: 2, z: 4, needs: { rest: 1 } };
@@ -52,7 +55,7 @@ test('one user per spot while it is in use', () => {
   assert.ok(begin(w, bo, best, 21));
 });
 
-test('a thing that is someone\'s is theirs and their household\'s to use; others only trespass', () => {
+test('a thing that is someone\'s is theirs and their household\'s to use; others only trespass', SLOW, () => {
   const w = town();
   const bench = w.find({ tags: 'workbench' })[0];
   assert.equal(bench.owner, 'household:brannoc', 'from the area');
@@ -71,7 +74,7 @@ test('a thing that is someone\'s is theirs and their household\'s to use; others
   assert.ok(chances(w, { id: 'innkeeper', tags: ['innkeeper'], x: 5, z: 5, needs: { work: 1 } }, { t: 0, among: [bar.id] })[0].activity === 'tend the bar');
 });
 
-test('a drink at the bar leaves a mug behind, on a table or the bar near the drinker, the same each time', () => {
+test('a drink at the bar leaves a mug behind, on a table or the bar near the drinker, the same each time', SLOW, () => {
   const run = () => {
     const w = town();
     const bar = w.find({ tags: 'bar' })[0];

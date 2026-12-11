@@ -5,6 +5,9 @@ import {
 } from '../src/index';
 import { SKELETON, testDatabase } from './rig';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const DT = 1 / 60;
 
 /** Runs a body for `seconds`, its wishes from `wish(t, mover)`; records the clip played and the world joints each frame. */
@@ -34,14 +37,14 @@ function run(seconds: number, wish: (t: number, m: Mover) => MoveGoal, opts: { e
 
 const share = (frames: { clip: string }[], test: (c: string) => boolean) => frames.filter((f) => test(f.clip)).length / frames.length;
 
-test('a body told to stand stands: an idle frame, in place', () => {
+test('a body told to stand stands: an idle frame, in place', SLOW, () => {
   const { frames } = run(3, (_, m) => ({ vx: 0, vz: 0, yaw: m.yaw }));
   assert.ok(share(frames, (c) => c.startsWith('idle')) > 0.9, 'plays idle');
   const last = frames.at(-1)!;
   assert.ok(Math.hypot(last.x, last.z) < 0.05, `drifted to ${last.x}, ${last.z}`);
 });
 
-test('a body told to walk walks: walking frames at walking speed, keeping with where it should be', () => {
+test('a body told to walk walks: walking frames at walking speed, keeping with where it should be', SLOW, () => {
   const { frames, mm } = run(5, () => ({ vx: 0, vz: 1.4, yaw: 0 }));
   const late = frames.slice(120);
   assert.ok(share(late, (c) => c.startsWith('walk') || c.startsWith('start')) > 0.9, `walks: ${[...new Set(late.map((f) => f.clip))]}`);
@@ -52,7 +55,7 @@ test('a body told to walk walks: walking frames at walking speed, keeping with w
   assert.ok(Math.abs(mm.yaw) < 0.15, `faces ahead: ${mm.yaw}`);
 });
 
-test('a body walks off from a stand and stops on its spot, through starts and stops', () => {
+test('a body walks off from a stand and stops on its spot, through starts and stops', SLOW, () => {
   const target = 4;
   const { frames } = run(9, (t, m) => (t < 0.5 ? { vx: 0, vz: 0, yaw: 0 } : arriveGoal(m, 0, target, 1.4, 0)));
   const last = frames.at(-1)!;
@@ -62,7 +65,7 @@ test('a body walks off from a stand and stops on its spot, through starts and st
   assert.ok(used.has('start') || used.has('stop'), `uses a start or stop: ${[...used]}`);
 });
 
-test('a body turns on the spot with the turn clips and turns its whole facing', () => {
+test('a body turns on the spot with the turn clips and turns its whole facing', SLOW, () => {
   const { frames, mm } = run(4, (t) => ({ vx: 0, vz: 0, yaw: t < 0.3 ? 0 : Math.PI / 2 }));
   assert.ok(Math.abs(mm.yaw - Math.PI / 2) < 0.2, `faces ${mm.yaw}`);
   assert.ok(frames.some((f) => f.clip.startsWith('turn left')), 'uses the turn');
@@ -70,7 +73,7 @@ test('a body turns on the spot with the turn clips and turns its whole facing', 
   assert.ok(Math.hypot(last.x, last.z) < 0.3, 'stays about where it was');
 });
 
-test('nothing snaps: no joint jumps between frames, whatever the wishes do', () => {
+test('nothing snaps: no joint jumps between frames, whatever the wishes do', SLOW, () => {
   // A restless wish: walk, run, swerve, stop, turn back.
   const wish = (t: number): MoveGoal => {
     const phase = Math.floor(t / 1.3) % 6;
@@ -94,7 +97,7 @@ test('nothing snaps: no joint jumps between frames, whatever the wishes do', () 
   assert.ok(raw > 2 * smooth, `the test sees snaps: ${raw} without inertialization`);
 });
 
-test('the same wishes give the same body, bit for bit, whatever the frame rate', () => {
+test('the same wishes give the same body, bit for bit, whatever the frame rate', SLOW, () => {
   const wish = (t: number): MoveGoal => ({ vx: Math.sin(t) * 1.2, vz: Math.cos(t * 0.7) * 1.2, yaw: Math.sin(t * 0.5) });
   const a = run(3, wish), b = run(3, wish);
   assert.deepEqual(a.frames.at(-1)!.joints, b.frames.at(-1)!.joints);
@@ -104,14 +107,14 @@ test('the same wishes give the same body, bit for bit, whatever the frame rate',
   assert.ok(Math.hypot(pa.x - pc.x, pa.z - pc.z) < 0.35, `60 vs 30 fps: ${Math.hypot(pa.x - pc.x, pa.z - pc.z)}`);
 });
 
-test('tags keep frames out: a body that may not run walks fast instead', () => {
+test('tags keep frames out: a body that may not run walks fast instead', SLOW, () => {
   const { frames } = run(4, () => ({ vx: 0, vz: 3.5, yaw: 0 }), { exclude: ['run'] });
   assert.equal(frames.filter((f) => f.clip.startsWith('run')).length, 0);
   const free = run(4, () => ({ vx: 0, vz: 3.5, yaw: 0 }));
   assert.ok(share(free.frames.slice(90), (c) => c.startsWith('run')) > 0.8, 'without the tag it runs');
 });
 
-test('a transition is inertialized: the pose right after a jump is the pose right before it', () => {
+test('a transition is inertialized: the pose right after a jump is the pose right before it', SLOW, () => {
   const { frames } = run(6, (t) => (t < 2 ? { vx: 0, vz: 1.4, yaw: 0 } : { vx: 0, vz: 3.5, yaw: 0 }));
   const i = frames.findIndex((f, k) => k > 0 && f.clip.startsWith('run') && !frames[k - 1].clip.startsWith('run'));
   assert.ok(i > 0, 'switched to running');
@@ -121,7 +124,7 @@ test('a transition is inertialized: the pose right after a jump is the pose righ
   assert.ok(worst < 0.1, `at the jump: ${worst}`);
 });
 
-test('a steady walk goes on with what it plays: no jumping between near twins (the continuing bias)', () => {
+test('a steady walk goes on with what it plays: no jumping between near twins (the continuing bias)', SLOW, () => {
   const steady = (options: { stay?: number; stayMargin?: number }) => {
     const db = testDatabase(), mm = new MotionMatcher(db, cpuSearch(db), options), mover = createMover();
     mm.place(0, 0, 0);

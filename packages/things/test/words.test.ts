@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { describe, dress, resolve } from '../src/index';
 import { SMITHY, TAPROOM, world } from './inn';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const NAMES: Record<string, string> = { brannoc: 'Brannoc', 'household:brannoc': 'Brannoc', innkeeper: 'Mara' };
 const names = (o: string) => NAMES[o];
 
@@ -13,13 +16,13 @@ function town(seed = 9) {
   return w;
 }
 
-test('a thing alone of its kind is just "the" noun', () => {
+test('a thing alone of its kind is just "the" noun', SLOW, () => {
   const w = town();
   assert.equal(describe(w, w.find({ tags: 'hearth' })[0].id).text, 'the hearth');
   assert.equal(describe(w, w.find({ tags: 'ledger' })[0].id).text, 'the ledger');
 });
 
-test('only the words that rule something out: state, then what it stands on, then what it is by', () => {
+test('only the words that rule something out: state, then what it stands on, then what it is by', SLOW, () => {
   const w = town();
   const mugs = w.find({ tags: 'mug' });
   const onBar = mugs.find((m) => w.is(m.on!, 'bar'))!;
@@ -32,7 +35,7 @@ test('only the words that rule something out: state, then what it stands on, the
   assert.match(describe(w, onTable.id).text, /mug on (the|a) table/);
 });
 
-test('whose it is, when that tells it apart, and a state word for the forge', () => {
+test('whose it is, when that tells it apart, and a state word for the forge', SLOW, () => {
   const w = town();
   const forge = w.find({ tags: 'forge' })[0];
   assert.equal(describe(w, forge.id).text, 'the forge');
@@ -48,7 +51,7 @@ test('whose it is, when that tells it apart, and a state word for the forge', ()
   assert.deepEqual(resolve(w, "Brannoc's hammer", { names, among: w.find({ area: 'yard' }).map((t) => t.id) })[0].thing, hammer.id);
 });
 
-test('what is said is understood: every thing\'s description resolves back to it first', () => {
+test('what is said is understood: every thing\'s description resolves back to it first', SLOW, () => {
   for (const seed of [3, 9, 21]) {
     const w = town(seed);
     for (const area of w.areas()) {
@@ -64,7 +67,7 @@ test('what is said is understood: every thing\'s description resolves back to it
   }
 });
 
-test('other words for the same thing, plurals and "next to"', () => {
+test('other words for the same thing, plurals and "next to"', SLOW, () => {
   const w = town();
   const hearth = w.find({ tags: 'hearth' })[0].id;
   assert.equal(resolve(w, 'the fire')[0].thing, hearth);

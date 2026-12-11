@@ -6,6 +6,9 @@ import * as THREE from 'three/webgpu';
 import { bandPlane, bandY, buildBody, loadHumanAssets, planeToModel, randomAppearance, setHumanAssetBase, skullAt, toSocket } from '../src/index';
 import { sharedGraph } from '../src/three/nodes/sharedGraph';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const base = new URL('../assets/', import.meta.url);
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (u: string | URL) => {
@@ -15,7 +18,7 @@ globalThis.fetch = (async (u: string | URL) => {
 }) as typeof fetch;
 setHumanAssetBase(base.href);
 
-test('the head map reaches every skull vertex, on a child and an adult; a band plane is level and maps to model space', async () => {
+test('the head map reaches every skull vertex, on a child and an adult; a band plane is level and maps to model space', SLOW, async () => {
   const as = await loadHumanAssets();
   for (const app of [randomAppearance('human', 1, { gender: 0.9, age: 0.5 }), randomAppearance('human', 2, { gender: 0.1, age: 0.1 })]) {
     const b = buildBody(as, app), h = b.fit.head!;

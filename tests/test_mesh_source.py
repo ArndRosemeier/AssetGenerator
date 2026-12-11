@@ -22,6 +22,8 @@ from blender.lib.spec import load_spec  # noqa: E402
 SPEC = REPO_ROOT / "assets" / "specs" / "creature_murkwatcher.json"
 PNG = b"\x89PNG\r\n\x1a\n"
 
+from suites import slow  # noqa: E402
+
 
 @unittest.skipIf(np is None, "needs numpy")
 class MeshSourceTests(unittest.TestCase):
@@ -114,6 +116,7 @@ class MeshSourceTests(unittest.TestCase):
         )
         self.assertIn("feeler_upper.R", asset.skeleton)
 
+    @slow  # 340 ms here: over the 100 ms fast-test limit
     def test_apart_cuts_the_faces_between_two_bones(self) -> None:
         """`apart` cuts the triangles that join two bones' flesh (a hand fused to a thigh), so
         they move apart without a sheet of stretched skin; the rest of the mesh stays."""
@@ -138,6 +141,7 @@ class MeshSourceTests(unittest.TestCase):
         self.assertTrue(all(len(p) == 2 for p in pairs))
         self.assertEqual(len(pairs), 3)
 
+    @slow  # 340 ms here: over the 100 ms fast-test limit
     def test_drop_removes_a_stray_piece(self) -> None:
         """`drop` takes out the triangles inside a box, and the vertices only they used."""
         from dataclasses import replace
@@ -157,6 +161,7 @@ class MeshSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(SpecError, "no triangle"):
             generator.build(replace(self.spec, params=dict(self.spec.params, drop=[[[5, 5, 5], [6, 6, 6]]])))
 
+    @slow  # up to 110 ms here: too close to the 100 ms fast-test limit
     def test_apart_names_real_bones(self) -> None:
         from dataclasses import replace
 

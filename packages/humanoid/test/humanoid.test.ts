@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseHumanAssets, buildCharacter, randomAppearance, type HumanManifest, type ConformManifest } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const dir = fileURLToPath(new URL('../assets/human/', import.meta.url));
 const buf = (f: string) => { const b = readFileSync(dir + f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer; };
 const manifest = JSON.parse(readFileSync(dir + 'manifest.json', 'utf8')) as HumanManifest;
@@ -16,7 +19,7 @@ test('the assets load with the Woman/Man conform data', () => {
   assert.ok(assets.boneByName.has('root'));
 });
 
-test('a character builds deterministically from its appearance', () => {
+test('a character builds deterministically from its appearance', SLOW, () => {
   const a = buildCharacter(assets, randomAppearance('human', 42));
   const b = buildCharacter(assets, randomAppearance('human', 42));
   assert.deepEqual(a.renderPos, b.renderPos);
@@ -25,7 +28,7 @@ test('a character builds deterministically from its appearance', () => {
   assert.notDeepEqual(a.renderPos, c.renderPos);
 });
 
-test('humans stand on y = 0 and are human sized; races differ', () => {
+test('humans stand on y = 0 and are human sized; races differ', SLOW, () => {
   for (const seed of [1, 2, 3]) {
     const h = buildCharacter(assets, randomAppearance('human', seed)).body;
     assert.ok(h.height > 1.4 && h.height < 2.1, `height ${h.height}`);
@@ -37,14 +40,14 @@ test('humans stand on y = 0 and are human sized; races differ', () => {
   assert.ok(dwarf.height < 1.5, `dwarf ${dwarf.height}`);
 });
 
-test('a skin mesh needs at most 8 vertex buffers (the WebGPU limit)', async () => {
+test('a skin mesh needs at most 8 vertex buffers (the WebGPU limit)', SLOW, async () => {
   const { getHumanStatic } = await import('../src/three/staticData');
   const { CharacterGeometry } = await import('../src/three/Character');
   const geo = new CharacterGeometry(getHumanStatic(assets), buildCharacter(assets, randomAppearance('human', 7)));
   for (const g of [...geo.body, geo.lashes, geo.teeth, geo.tongue]) assert.ok(Object.keys(g.attributes).length <= 8, Object.keys(g.attributes).join(' '));
 });
 
-test('a skeleton lies on its own rest skeleton, inside the body, the same for the same seed', async () => {
+test('a skeleton lies on its own rest skeleton, inside the body, the same for the same seed', SLOW, async () => {
   const { getHumanStatic } = await import('../src/three/staticData');
   const { CharacterGeometry, Character } = await import('../src/three/Character');
   const { boneGeometry } = await import('../src/three/skeletal');

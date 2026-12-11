@@ -5,6 +5,9 @@ import {
   generateGroundLayer, generateMedievalLayer, generateNaturalLayer,
 } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const N = 64;
 
 /** Mean albedo difference across the wrap seam vs between neighbouring interior rows/columns. */
@@ -29,7 +32,7 @@ test('natural layers: names, tile sizes and count agree', () => {
 });
 
 for (let i = 0; i < NATURAL_LAYER_COUNT; i++) {
-  test(`natural layer ${NATURAL_NAMES[i]}: size, determinism, seamless wrap, not flat`, () => {
+  test(`natural layer ${NATURAL_NAMES[i]}: size, determinism, seamless wrap, not flat`, SLOW, () => {
     const a = generateNaturalLayer(i, N), b = generateNaturalLayer(i, N);
     assert.equal(a.albedo.length, N * N * 4);
     assert.equal(a.normal.length, N * N * 4);

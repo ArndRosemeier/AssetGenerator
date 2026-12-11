@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { townWall, intersection, planTown, pointInPoly, shapeArea, strokePolylines, shapesToPolys, type SettlementSize, type TownSite, wallBlocks, wallMesh, gateLeaves, sizeRules, SETTLEMENT_SIZES, SIZE_SCALE, tooSteep, riseUnder, houseShape } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 /** Gently rolling ground, a river along z = 140 to the south-east of the market. */
 const site = (seed: number, river = false): TownSite => ({
   seed, x: 1000, z: -500,
@@ -9,12 +12,12 @@ const site = (seed: number, river = false): TownSite => ({
   water: river ? (_x, z) => (Math.abs(z - (-500 + 140)) < 12 ? 1 : 0) : undefined,
 });
 
-test('settlement: the same site gives the same town', () => {
+test('settlement: the same site gives the same town', SLOW, () => {
   assert.deepEqual(planTown(site(7)), planTown(site(7)));
   assert.notDeepEqual(planTown(site(7)).buildings.map((b) => b.cx), planTown(site(8)).buildings.map((b) => b.cx));
 });
 
-test('settlement: a small town has its houses, temple, hall, inn, smithy and well', () => {
+test('settlement: a small town has its houses, temple, hall, inn, smithy and well', SLOW, () => {
   for (const seed of [1, 2, 3, 4, 5]) {
     const t0 = performance.now();
     const town = planTown(site(seed));
@@ -28,7 +31,7 @@ test('settlement: a small town has its houses, temple, hall, inn, smithy and wel
   }
 });
 
-test('settlement: buildings stand clear of each other, of the streets and of the market', () => {
+test('settlement: buildings stand clear of each other, of the streets and of the market', SLOW, () => {
   for (const [seed, size] of [[1, 'town'], [2, 'town'], [3, 'town'], [1, 'hamlet'], [2, 'village']] as const) {
     const town = planTown({ ...site(seed), size });
     const bs = town.buildings;
@@ -47,7 +50,7 @@ test('settlement: buildings stand clear of each other, of the streets and of the
   }
 });
 
-test('settlement: nothing is built in the water, and a mill stands by it', () => {
+test('settlement: nothing is built in the water, and a mill stands by it', SLOW, () => {
   let mills = 0;
   for (const seed of [1, 2, 3, 4]) {
     const town = planTown(site(seed, true));
@@ -57,7 +60,7 @@ test('settlement: nothing is built in the water, and a mill stands by it', () =>
   assert.ok(mills >= 2, `mills in ${mills} of 4 towns`);
 });
 
-test('settlement: a narrow brook between the rays: edge, wall, towers, gates, plots and fixtures all keep dry', () => {
+test('settlement: a narrow brook between the rays: edge, wall, towers, gates, plots and fixtures all keep dry', SLOW, () => {
   // A 2.4 m brook winding across the site a little off the middle: the outline's rays step over such water, and the
   // wall stands outside the edge, so both used to cross it (a capital's gate tower and wall stood in a brook).
   const brookZ = (x: number) => -500 + 70 + 25 * Math.sin((x - 1000) / 40);
@@ -89,7 +92,7 @@ test('settlement: a narrow brook between the rays: edge, wall, towers, gates, pl
   }
 });
 
-test('settlement: a river along one side: the wall, its towers and gates stand on the bank, no gate opens on the water', () => {
+test('settlement: a river along one side: the wall, its towers and gates stand on the bank, no gate opens on the water', SLOW, () => {
   // A 16 m river bending along the town's north, about 200 m out: it ran under a long stretch of a capital's wall and a
   // gate opened onto it, as drawing back one wet spot a round never came dry (Arnd).
   const riverZ = (x: number) => -500 + 200 + 40 * Math.sin((x - 1000) / 90);
@@ -114,7 +117,7 @@ test('settlement: a river along one side: the wall, its towers and gates stand o
   }
 });
 
-test('settlement: one planner makes every size, from a hamlet round its green to a capital', () => {
+test('settlement: one planner makes every size, from a hamlet round its green to a capital', SLOW, () => {
   const kinds = (size: SettlementSize, seed: number) => {
     const t = planTown({ ...site(seed), size });
     return { t, has: new Set(t.buildings.map((b) => b.kind)), people: t.buildings.reduce((n, b) => n + b.household, 0) };
@@ -138,7 +141,7 @@ test('settlement: one planner makes every size, from a hamlet round its green to
   assert.ok(capital.t.streets.filter((s) => s.kind === 'road').length >= 5);
 });
 
-test('settlement: a capital has a wall with a gate on every road, a seat of rule, quarters and more of each trade', () => {
+test('settlement: a capital has a wall with a gate on every road, a seat of rule, quarters and more of each trade', SLOW, () => {
   for (const seed of [3, 4]) {
     const t = planTown({ ...site(seed), size: 'capital' }), w = t.wall!;
     const roads = t.streets.filter((s) => s.kind === 'road');
@@ -188,7 +191,7 @@ test('settlement: a capital has a wall with a gate on every road, a seat of rule
   assert.ok(!town.wall && !town.quarters && !town.buildings.some((b) => b.trade === 'ruler'));
 });
 
-test('settlement: a capital gate has an arch over its road and two oak leaves that swing into the town; its houses are tall', () => {
+test('settlement: a capital gate has an arch over its road and two oak leaves that swing into the town; its houses are tall', SLOW, () => {
   const t = planTown({ ...site(3), size: 'capital' }), w = t.wall!;
   for (const g of w.gates) {
     // The gate's frame: s across the road, d along it (+d into the town).
@@ -225,7 +228,7 @@ test('settlement: a capital gate has an arch over its road and two oak leaves th
   assert.ok(planTown(site(3)).buildings.every((b) => b.floors <= 3 || b.kind === 'temple'), 'a town keeps its heights');
 });
 
-test('settlement: one planner, any size: the named sizes are points on one scale, sizes between and past them blend and grow', () => {
+test('settlement: one planner, any size: the named sizes are points on one scale, sizes between and past them blend and grow', SLOW, () => {
   // At each name, its own rules exactly.
   for (const [i, k] of SIZE_SCALE.entries()) assert.equal(sizeRules(i), SETTLEMENT_SIZES[k]);
   assert.equal(sizeRules('village'), SETTLEMENT_SIZES.village);
@@ -248,7 +251,7 @@ test('settlement: one planner, any size: the named sizes are points on one scale
 
 const nearest = (pts: number[], x: number, z: number) => { let m = Infinity; for (let i = 0; i < pts.length; i += 2) m = Math.min(m, Math.hypot(pts[i] - x, pts[i + 1] - z)); return m; };
 
-test('settlement: a waystation is an inn and a stable facing each other across the road through it', () => {
+test('settlement: a waystation is an inn and a stable facing each other across the road through it', SLOW, () => {
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
     const t = planTown({ ...site(seed), size: 'waystation', farmland: false });
     assert.deepEqual(t.buildings.map((b) => b.kind).sort(), ['inn', 'stable'], `seed ${seed}`);
@@ -279,7 +282,7 @@ test('settlement: two roads leaving side by side go out through one gate, whose 
   }
 });
 
-test('settlement: no building climbs a cliff or a steep hillside; the town stops at the cliff foot, at every size', () => {
+test('settlement: no building climbs a cliff or a steep hillside; the town stops at the cliff foot, at every size', SLOW, () => {
   // Level ground with a cliff 40 m high starting 30 m east of the market, and a steep hill to the north.
   const cliff = (x: number, z: number) => 40 + 40 * Math.min(1, Math.max(0, (x - 1030) / 8)) + Math.max(0, (-560 - z) * 0.6);
   for (const size of ['hamlet', 'village', 'town', 'capital'] as const) for (const seed of [1, 2]) {
@@ -293,7 +296,7 @@ test('settlement: no building climbs a cliff or a steep hillside; the town stops
   }
 });
 
-test('settlement: a smithy is of stone, its forge and anvil out before it, the smith between them looking at the street', () => {
+test('settlement: a smithy is of stone, its forge and anvil out before it, the smith between them looking at the street', SLOW, () => {
   for (const seed of [1, 2, 3]) {
     const town = planTown(site(seed));
     for (const b of town.buildings.filter((x) => x.kind === 'smithy')) {
@@ -316,7 +319,7 @@ test('settlement: a smithy is of stone, its forge and anvil out before it, the s
   }
 });
 
-test('settlement: a grown inn and smithy keep their fronts, stand on their own ground, and plain houses give way to them', () => {
+test('settlement: a grown inn and smithy keep their fronts, stand on their own ground, and plain houses give way to them', SLOW, () => {
   for (const seed of [1, 2, 3]) {
     const plain = planTown(site(seed));
     const grown = planTown({ ...site(seed), grow: { inn: 2, smithy: 1.4 }, growMost: { inn: 20 }, growHeight: { inn: 3.4 } });
@@ -342,7 +345,7 @@ test('settlement: a grown inn and smithy keep their fronts, stand on their own g
   }
 });
 
-test('settlement: the ground never comes up through a floor, not between the corners of a big building either', () => {
+test('settlement: the ground never comes up through a floor, not between the corners of a big building either', SLOW, () => {
   // Short humps (a few metres across) that a building's corners and middle can miss.
   const humpy = (seed: number): TownSite => ({ ...site(seed), height: (x, z) => 40 + 3 * Math.sin(x / 60) + 0.6 * Math.sin(x / 2.3) * Math.cos(z / 2.9) });
   for (const seed of [1, 2]) {

@@ -30,6 +30,8 @@ except ImportError:  # pragma: no cover - CI installs numpy
 
 SPECS = REPO_ROOT / "assets" / "specs"
 
+from suites import slow  # noqa: E402
+
 
 def _build(asset_id: str) -> object:
     from blender.generators import prop_assembly
@@ -168,6 +170,7 @@ class TilingTests(unittest.TestCase):
         n /= np.linalg.norm(n, axis=1)[:, None]
         return p, n, rng.normal(size=20000), lambda radius, outward: np.zeros(len(p))
 
+    @slow  # 420 ms here: over the 100 ms fast-test limit
     def test_every_layer_repeats_after_its_period(self) -> None:
         from assetkit.material import _mask, parse_pattern
 
@@ -231,6 +234,7 @@ class TilingTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "needs numpy")
 class CreaseTests(unittest.TestCase):
+    @slow  # 460 ms here: over the 100 ms fast-test limit
     def test_the_grid_search_matches_brute_force(self) -> None:
         from assetkit.material import Surface, _smoothstep
 
@@ -338,6 +342,7 @@ class KitTests(unittest.TestCase):
             kit.write_text(json.dumps({"place": place}))
             return joints(load_kit(kit, spec_dir, spec_dir))
 
+    @slow  # 160 ms here: over the 100 ms fast-test limit
     def test_the_example_wall_run_meets_cleanly(self) -> None:
         from assetview.kit import STEP_FLAG
 
@@ -349,6 +354,7 @@ class KitTests(unittest.TestCase):
             self.assertEqual(j["gap_m"], 0.0)
             self.assertLess(j["pattern_step"], STEP_FLAG)
 
+    @slow  # 110 ms here: over the 100 ms fast-test limit
     def test_gaps_overlaps_and_unrepeated_patterns_are_reported(self) -> None:
         spec = json.loads((SPECS / "tile_brick_wall.json").read_text())
         for m in spec["materials"].values():

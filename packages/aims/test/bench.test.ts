@@ -7,7 +7,10 @@ import assert from 'node:assert/strict';
 import { People, Person, type World, habitsFor } from '../src/index';
 import { Smithy, daughterSpec, smithSpec } from './smithy';
 
-test('sixty people, one day: milliseconds', () => {
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
+test('sixty people, one day: milliseconds', SLOW, () => {
   const run = () => {
     const base = new Smithy(1, { ore: 1e6 });
     base.state.rain.push({ from: 600, to: 700 });

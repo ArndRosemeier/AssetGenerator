@@ -4,6 +4,9 @@ import { Community, audit } from '@futuremagic/mind';
 import { THING_PREDICATES, Things, absence, dress, sightOf } from '../src/index';
 import { SMITHY, TAPROOM, catalogue, world } from './inn';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 function town() {
   const w = world();
   dress(w, 'taproom', TAPROOM, { seed: 4 });
@@ -11,7 +14,7 @@ function town() {
   return w;
 }
 
-test('saved and restored, a world is the same world, byte for byte', () => {
+test('saved and restored, a world is the same world, byte for byte', SLOW, () => {
   const w = town();
   const user = { id: 'ann', thing: w.find({ tags: 'chair' })[0].id };
   w.reserve(user.thing, 0, user.id, 100, 0);
@@ -22,7 +25,7 @@ test('saved and restored, a world is the same world, byte for byte', () => {
   assert.equal(back.newId('mug'), w.newId('mug'), 'fresh ids go on where they left off');
 });
 
-test('what stands on a thing goes with it, and falls to the floor when it goes', () => {
+test('what stands on a thing goes with it, and falls to the floor when it goes', SLOW, () => {
   const w = town();
   const table = w.find({ tags: 'table' }).find((t) => w.find({ on: t.id }).length > 0)!;
   const mugs = w.find({ on: table.id });
@@ -38,7 +41,7 @@ test('what stands on a thing goes with it, and falls to the floor when it goes',
   assert.throws(() => w.move(fell[0], { x: 1, z: 1, on: fell[0] }), /cannot stand on/);
 });
 
-test('finding things by tag, area, owner and nearness', () => {
+test('finding things by tag, area, owner and nearness', SLOW, () => {
   const w = town();
   const hearth = w.find({ tags: 'hearth' })[0];
   const near = w.find({ near: { x: hearth.x, z: hearth.z, r: 1.5 } });
@@ -48,7 +51,7 @@ test('finding things by tag, area, owner and nearness', () => {
   assert.deepEqual(w.find({ area: 'taproom', tags: 'forge' }), []);
 });
 
-test('beliefs point at real things: seen where it was, believed there after it moved, until seen again', () => {
+test('beliefs point at real things: seen where it was, believed there after it moved, until seen again', SLOW, () => {
   const w = town();
   const c = new Community({ seed: 1, schema: { ...THING_PREDICATES } });
   c.addPerson({ id: 'ann' });

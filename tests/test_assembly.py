@@ -27,6 +27,8 @@ try:
 except ImportError:  # pragma: no cover - CI installs numpy
     np = None
 
+from suites import slow  # noqa: E402
+
 
 def _closed_outward(test: unittest.TestCase, shell: tuple) -> float:
     """Every edge shared by exactly two faces, in opposite directions; returns the volume."""
@@ -219,6 +221,7 @@ class AssemblyTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "numpy is not installed")
 class SculptTests(unittest.TestCase):
+    @slow  # 500 ms here: over the 100 ms fast-test limit
     def test_a_cone_has_the_volume_of_a_frustum(self) -> None:
         from assetkit import sdf
 
@@ -277,6 +280,7 @@ class SculptTests(unittest.TestCase):
         self.assertEqual(len(clusters), 6)
         self.assertTrue(any(np.hypot(*c) < 0.03 for c in clusters))  # the one set `at` the centre
 
+    @slow  # 3090 ms here: over the 100 ms fast-test limit
     def test_batched_simplification_keeps_a_closed_outward_mesh(self) -> None:
         from assetkit import sdf
         from assetkit.simplify import simplify
@@ -292,6 +296,7 @@ class SculptTests(unittest.TestCase):
         a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
         self.assertGreater(float(np.linalg.norm(np.cross(b - a, c - a), axis=1).min()), 1e-9)
 
+    @slow  # 200 ms here: over the 100 ms fast-test limit
     def test_thin_limbs_keep_their_roundness(self) -> None:
         """A 1.2 cm rod on a 16 cm ball: with meshing weighed by thickness and refined, the
         rod has enough sides that its section is near round."""
@@ -409,6 +414,7 @@ class ClipTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "numpy is not installed")
 class LayerTests(unittest.TestCase):
+    @slow  # 560 ms here: over the 100 ms fast-test limit
     def test_facing_and_cells(self) -> None:
         from assetkit import sdf
         from assetkit.material import Surface, coverage, parse_pattern

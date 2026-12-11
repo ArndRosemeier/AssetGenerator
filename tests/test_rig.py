@@ -33,6 +33,8 @@ try:
 except ImportError:  # pragma: no cover - CI installs numpy
     np = None
 
+from suites import slow  # noqa: E402
+
 
 def _close(test: unittest.TestCase, a: tuple, b: tuple, places: int = 9) -> None:
     for x, y in zip(a, b, strict=True):
@@ -298,6 +300,7 @@ class SkinningTests(unittest.TestCase):
         )
         return skeleton, skin, points, tris
 
+    @slow  # 180 ms here: over the 100 ms fast-test limit
     def test_weights_are_whole_and_follow_the_parts(self) -> None:
         _, skin, points, _ = self._bound()
         for w in skin.weights:
@@ -308,6 +311,7 @@ class SkinningTests(unittest.TestCase):
         self.assertEqual(skin.indices[top][int(np.argmax(skin.weights[top]))], low)
         self.assertNotEqual(skin.indices[bottom][int(np.argmax(skin.weights[bottom]))], low)
 
+    @slow  # 180 ms here: over the 100 ms fast-test limit
     def test_rest_motions_move_nothing_and_a_bend_moves_the_tip(self) -> None:
         from assetkit.skinning import deform
 
@@ -322,6 +326,7 @@ class SkinningTests(unittest.TestCase):
         bottom = np.argmin(points[:, 2])
         np.testing.assert_allclose(bent[bottom], points[bottom], atol=1e-9)  # the base stayed
 
+    @slow  # 250 ms here: over the 100 ms fast-test limit
     def test_unrelated_bones_do_not_share_skin(self) -> None:
         from assetkit import sdf
         from assetkit.skinning import bind, shared_skin
@@ -342,6 +347,7 @@ class SkinningTests(unittest.TestCase):
         )
         self.assertEqual(shared_skin(skin, parents), [])
 
+    @slow  # 190 ms here: over the 100 ms fast-test limit
     def test_clip_report_flags_a_clip_that_does_not_move(self) -> None:
         from assetkit.rig import Clip
         from assetkit.skinning import clip_flags, clip_report
@@ -354,6 +360,7 @@ class SkinningTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "rigs need numpy")
 class RigSpecTests(unittest.TestCase):
+    @slow  # 3050 ms here: over the 100 ms fast-test limit
     def test_rigged_sculpts_build_with_skin_skeleton_and_clips(self) -> None:
         from blender.generators import organic_sculpt
         from blender.lib.spec import load_spec

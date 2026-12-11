@@ -8,6 +8,9 @@ import { Humanoid, clipLibraryReady, type AnimState, type Wardrobe } from '../sr
 import { clipSettings } from '../src/three/anim/clips';
 import { SEAT_REACH } from '../src/seating';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 // The assets come from disk: fetch of file:// URLs, which node's fetch does not do.
 const base = new URL('../assets/', import.meta.url);
 const realFetch = globalThis.fetch;
@@ -35,7 +38,7 @@ function run(h: Humanoid, script: (t: number) => AnimState, secs: number, t0 = 0
   return out;
 }
 
-for (const clips of [true, false]) test(`sitting down on a bench, sitting, getting up: smooth, onto the seat and back to standing (clips ${clips ? 'on' : 'off'})`, async () => {
+for (const clips of [true, false]) test(`sitting down on a bench, sitting, getting up: smooth, onto the seat and back to standing (clips ${clips ? 'on' : 'off'})`, SLOW, async () => {
   await clipLibraryReady();
   clipSettings.enabled = clips;
   const h = await Humanoid.create(randomAppearance('human', 7), { wardrobe: NAKED });
@@ -62,7 +65,7 @@ for (const clips of [true, false]) test(`sitting down on a bench, sitting, getti
   clipSettings.enabled = true;
 });
 
-test('lying down on a bed from sitting on its edge, and getting up: on the mattress, the head behind (yaw 0 faces -z), smooth', async () => {
+test('lying down on a bed from sitting on its edge, and getting up: on the mattress, the head behind (yaw 0 faces -z), smooth', SLOW, async () => {
   await clipLibraryReady();
   const h = await Humanoid.create(randomAppearance('human', 11), { wardrobe: NAKED });
   const bed = 0.5;
@@ -87,7 +90,7 @@ test('lying down on a bed from sitting on its edge, and getting up: on the mattr
   assert.ok(rise.at(-1)!.head.y > 1.3, `on their feet (head at ${rise.at(-1)!.head.y.toFixed(2)} m)`);
 });
 
-test('seated and lying, the hands rest on the body (thighs, lap, belly) or the mattress, never up in the air, each character their own way', async () => {
+test('seated and lying, the hands rest on the body (thighs, lap, belly) or the mattress, never up in the air, each character their own way', SLOW, async () => {
   await clipLibraryReady();
   const ways = new Set<string>();
   for (const seed of [3, 7, 11, 19, 23, 31]) {

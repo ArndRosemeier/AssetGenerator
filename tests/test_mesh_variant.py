@@ -22,6 +22,8 @@ from blender.lib.spec import SpecError, load_spec, parse_spec  # noqa: E402
 SPECS = REPO_ROOT / "assets" / "specs"
 BASE = "creature_murkwatcher"
 
+from suites import slow  # noqa: E402
+
 
 def variant_spec(mutate: dict, colour=(0.8, 0.8, 0.8, 1.0)):
     base = json.loads((SPECS / f"{BASE}.json").read_text())
@@ -55,6 +57,7 @@ class MeshVariantTests(unittest.TestCase):
             want = round(b.seconds * math.sqrt(2.0) * b.fps) / b.fps
             self.assertAlmostEqual(v.seconds, want, places=6)
 
+    @slow  # 140 ms here: over the 100 ms fast-test limit
     def test_keyed_poses_keep_their_height_above_the_ground(self) -> None:
         from assetkit.skinning import deform
 
@@ -69,6 +72,7 @@ class MeshVariantTests(unittest.TestCase):
                 low = float(deform(vp, vs, v.frames[fv])[:, 2].min())
                 self.assertAlmostEqual(low, 2.0 * base_low, delta=0.06, msg=f"{b.name} at {t}")
 
+    @slow  # 880 ms here: over the 100 ms fast-test limit
     def test_a_bone_factor_grows_that_bone_and_what_hangs_from_it(self) -> None:
         plain = self.gen.build(variant_spec({"scale": 2.0}))
         length = lambda a, n: math.dist(a.skeleton[n].head, a.skeleton[n].tail)  # noqa: E731
@@ -76,6 +80,7 @@ class MeshVariantTests(unittest.TestCase):
         self.assertAlmostEqual(length(self.big, "feeler_upper.R") / length(plain, "feeler_upper.R"), 1.3, places=2)
         self.assertAlmostEqual(length(self.big, "body") / length(plain, "body"), 1.0, places=3)
 
+    @slow  # 620 ms here: over the 100 ms fast-test limit
     def test_bad_mutations_say_what_is_wrong(self) -> None:
         cases = (
             ({"bones": {"wing9.L": 1.2}}, "no such bone or group"),
@@ -125,6 +130,7 @@ class RecolourTests(unittest.TestCase):
         image = np.random.default_rng(1).random((5, 7, 3))
         np.testing.assert_allclose(png.decode(png.encode(image)), np.round(image * 255) / 255, atol=1e-9)
 
+    @slow  # 2200 ms here: over the 100 ms fast-test limit
     def test_a_variant_recolours_its_texture(self) -> None:
         from assetkit import png
         from assetkit.asset import textures_of

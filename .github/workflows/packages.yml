@@ -2,9 +2,9 @@ name: packages
 on:
   push:
     branches: [main]
-    paths: ['packages/**', 'package.json', 'package-lock.json', 'tsconfig.json', '.github/workflows/packages.yml']
+    paths: ['packages/**', 'package.json', 'package-lock.json', 'tsconfig.json', 'tools/fast-reporter.mjs', '.github/workflows/packages.yml']
   pull_request:
-    paths: ['packages/**', 'package.json', 'package-lock.json', 'tsconfig.json', '.github/workflows/packages.yml']
+    paths: ['packages/**', 'package.json', 'package-lock.json', 'tsconfig.json', 'tools/fast-reporter.mjs', '.github/workflows/packages.yml']
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,7 +16,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      # CI test budget: 2 minutes. A slow test goes to its own script, run by hand.
-      - name: Tests (2 minute budget)
+      # Each test 100 ms or less (tools/fast-reporter.mjs fails any over it; slower tests take
+      # the SLOW option and run in the slow workflow), all within 2 minutes.
+      - name: Fast tests (100 ms each, 2 minutes in all)
         timeout-minutes: 2
         run: npm test

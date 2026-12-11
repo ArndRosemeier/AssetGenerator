@@ -44,16 +44,21 @@ animation, materials, the inspection sheet).
 
 ## Tests and the CI budget
 
+- **A fast test finishes in 100 ms or less** (Arnd, 2026-12-11; this rule comes first). Every
+  other test is slow: `@slow` in Python (`tests/suites.py`), the `SLOW` option in the
+  TypeScript packages (`test(name, SLOW, fn)`, skipped unless `AG_SLOW=1`). `python
+  tools/test.py` and `npm test` (`tools/fast-reporter.mjs`) time each test and fail any fast one
+  over 100 ms. A test that is the first to build a shared fixture pays for it: if the fixture
+  is slow, every test that needs it is slow.
 - **CI test budget: 2 minutes.** The tests CI runs on every push finish within 2 minutes per
   job (the time the tests run; installing doesn't count). `python tools/test.py` is the fast
-  suite and fails past it; `npm test` (packages) has a 2 minute step timeout. Never raise the
-  budget to fit a test: make it faster or move it to the slow suite.
-- **Slow suite:** mark a slow test, or one that grows with the number of assets, `@slow`
-  (`tests/suites.py`); `python tools/test.py --slow` runs everything. On GitHub the `slow`
-  workflow runs it and the Blender version matrix (about 30 minutes). It never starts on its
-  own: start it by hand ("Run workflow", or `gh api -X POST
-  repos/ArndRosemeier/AssetGenerator/actions/workflows/slow.yml/dispatches -f ref=<branch>`)
-  when you change a generator, the kit or the backend.
+  suite and fails past it; `npm test` (packages) has a 2 minute step timeout. Never raise a
+  limit to fit a test: make it faster or move it to the slow suite.
+- **Slow suite:** `python tools/test.py --slow` and `AG_SLOW=1 npm test` run everything. On GitHub the `slow` workflow
+  runs it and the Blender version matrix (about 30 minutes). It never starts on its own, and
+  runs only when Arnd starts it or approves it (a bug hunt): ask him first. To start it once
+  approved: "Run workflow", or `gh api -X POST
+  repos/ArndRosemeier/AssetGenerator/actions/workflows/slow.yml/dispatches -f ref=<branch>`.
 
 ## Rules
 

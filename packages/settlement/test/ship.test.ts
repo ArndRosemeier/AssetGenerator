@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { planShip, shipMesh, shipFloor, shipFloors, hullHalf, shipWall, gangplankMesh, ropeMesh, shipLadders, shipFixtures, shipHold, shipInside, shipRoom } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 test('ship: a sailing ship has castles fore and aft, masts with yards, a hatch, and decks to walk on', () => {
   for (const seed of [1, 2, 3, 4]) {
     const p = planShip(seed, 'ship');
@@ -26,7 +29,7 @@ test('ship: a fishing boat is small and open, one mast; the same seed gives the 
   assert.deepEqual(planShip(7, 'ship'), planShip(7, 'ship'));
 });
 
-test('ship: its mesh is whole, in the given frame, sails set or furled', () => {
+test('ship: its mesh is whole, in the given frame, sails set or furled', SLOW, () => {
   for (const kind of ['ship', 'boat'] as const) {
     const p = planShip(3, kind);
     const furled = shipMesh(p, 100, 200, 0, 1, 0, [100, 0, 200], 'furled');
@@ -45,7 +48,7 @@ test('ship: its mesh is whole, in the given frame, sails set or furled', () => {
   }
 });
 
-test('ship: every face is wound to face its normal, the deck where it narrows to a point at the bow too', () => {
+test('ship: every face is wound to face its normal, the deck where it narrows to a point at the bow too', SLOW, () => {
   for (const seed of [1, 2, 3]) {
     const p = planShip(seed, 'ship', seed === 1 ? 22.72 : undefined), m = shipMesh(p, 0, 0, 1, 0, 0, [0, 0, 0]);
     const P = m.position, N = m.normal;
@@ -72,7 +75,7 @@ test('ship: the lower deck\'s end bulkheads meet its lining all the way up (the 
   }
 });
 
-test('ship: a harbour has ships at its berths and boats along its piers, clear of the piers and in water deep enough', async () => {
+test('ship: a harbour has ships at its berths and boats along its piers, clear of the piers and in water deep enough', SLOW, async () => {
   const { planTown, harbourMoorings, pierDist, freeBerths, berthLength, berthMooring } = await import('../src/index');
   const height = (x: number, z: number) => -z * 0.06 + 1.2 * Math.sin(x / 70);
   const water = (x: number, z: number) => Math.max(0, -height(x, z));

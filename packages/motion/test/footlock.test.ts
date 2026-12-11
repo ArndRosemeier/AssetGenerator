@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { FootLock, type FootLockOptions, MotionMatcher, type MoveGoal, cpuSearch, createMover, forward, moverGoal, stepMover } from '../src/index';
 import { LEGS, SKELETON, bone, testDatabase } from './rig';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const DT = 1 / 60;
 
 /**
@@ -44,7 +47,7 @@ function slide(frames: ReturnType<typeof walk>, held: (f: ReturnType<typeof walk
   return worst;
 }
 
-test('a planted foot stays where it was put down, while the body drifts under it', () => {
+test('a planted foot stays where it was put down, while the body drifts under it', SLOW, () => {
   const free = walk(false), held = walk(true);
   const before = slide(free, (f, k) => f.planted[k]), after = slide(held, (f, k) => f.locked[k]);
   assert.ok(before > 0.004, `without locking the feet slide (${before} m a frame)`);
@@ -55,7 +58,7 @@ test('a planted foot stays where it was put down, while the body drifts under it
   assert.ok(locked / planted > 0.9, `held ${locked} of ${planted}`);
 });
 
-test('a foot let go returns to the animation smoothly', () => {
+test('a foot let go returns to the animation smoothly', SLOW, () => {
   const held = walk(true), free = walk(false);
   let worstGap = 0, worstJolt = 0;
   for (let i = 2; i < held.length; i++) for (let k = 0; k < 2; k++) {
@@ -68,7 +71,7 @@ test('a foot let go returns to the animation smoothly', () => {
   assert.ok(worstJolt < 0.05, `no pop when a foot is let go: ${worstJolt}`);
 });
 
-test('feet stand on sloping ground at their own height above it', () => {
+test('feet stand on sloping ground at their own height above it', SLOW, () => {
   const slope = (x: number, z: number) => 0.15 * z + 0.05 * x;
   const frames = walk(true, slope, () => ({ vx: 0, vz: 1.2, yaw: 0 }));
   // The matcher does not see the ground, so the body plays the same either way: on the slope each held ankle must sit
@@ -86,7 +89,7 @@ test('feet stand on sloping ground at their own height above it', () => {
   assert.ok(worst < 0.003, `an ankle is off its height above the slope by ${worst}`);
 });
 
-test('the hips sink no further than maxDrop: a foot that would need more is let go', () => {
+test('the hips sink no further than maxDrop: a foot that would need more is let go', SLOW, () => {
   // A body pulled hard sideways gets far from its held feet: held to the end, they drag the hips down into a crouch.
   const wish = (t: number): MoveGoal => ({ vx: 1.6 * Math.sin(t * 2.3), vz: 1.2, yaw: 0 });
   const deep = Math.max(...walk(true, undefined, wish, { unlockRadius: 0.5 }).map((f) => f.lowered));
@@ -100,7 +103,7 @@ test('the hips sink no further than maxDrop: a foot that would need more is let 
   assert.ok(locked / planted > 0.5, `held ${locked} of ${planted}`);
 });
 
-test('a foot held out to the side further than unlockAcross is let go', () => {
+test('a foot held out to the side further than unlockAcross is let go', SLOW, () => {
   // Pulled sideways, held feet end up out to the side of where the step has them: a lunge, unless let go sooner.
   const wish = (t: number): MoveGoal => ({ vx: 1.2 * Math.sin(t * 2.3), vz: 1.2, yaw: 0 });
   const across = (frames: ReturnType<typeof walk>) => {

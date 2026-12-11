@@ -21,6 +21,8 @@ try:
 except ImportError:  # pragma: no cover - CI installs numpy
     np = None
 
+from suites import slow  # noqa: E402
+
 
 def _check_closed(test: unittest.TestCase, verts: list, faces: list) -> float:
     """Every edge shared by exactly two faces; returns the signed volume."""
@@ -67,6 +69,7 @@ class PrimitiveTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "sdf needs numpy")
 class MeshTests(unittest.TestCase):
+    @slow  # 440 ms here: over the 100 ms fast-test limit
     def test_sphere_is_closed_outward_and_on_the_surface(self) -> None:
         from assetkit import sdf
 
@@ -77,6 +80,7 @@ class MeshTests(unittest.TestCase):
         self.assertAlmostEqual(volume, 4 / 3 * math.pi * 0.125, delta=0.01)
         self.assertLess(np.abs(shape(np.asarray(verts))).max(), 1e-3)
 
+    @slow  # 380 ms here: over the 100 ms fast-test limit
     def test_rounded_box_keeps_its_volume_at_a_small_budget(self) -> None:
         from assetkit import sdf
 
@@ -84,6 +88,7 @@ class MeshTests(unittest.TestCase):
         self.assertLessEqual(len(faces), 400)
         self.assertAlmostEqual(_check_closed(self, verts, faces), 0.1455, delta=0.004)
 
+    @slow  # 210 ms here: over the 100 ms fast-test limit
     def test_torus_has_a_hole(self) -> None:
         from assetkit import sdf
 
@@ -96,6 +101,7 @@ class MeshTests(unittest.TestCase):
         )
         self.assertEqual(euler, 0, "a torus has Euler characteristic 0")
 
+    @slow  # 1310 ms here: over the 100 ms fast-test limit
     def test_empty_and_unbounded_shapes_are_refused(self) -> None:
         from assetkit import sdf
 
@@ -107,6 +113,7 @@ class MeshTests(unittest.TestCase):
 
 @unittest.skipIf(np is None, "sdf needs numpy")
 class DeterminismTests(unittest.TestCase):
+    @slow  # 250 ms here: over the 100 ms fast-test limit
     def test_the_same_shape_gives_the_same_mesh_bit_for_bit(self) -> None:
         """Same spec, same asset, on every machine: numpy 1.26 (Blender 4.5) and 2.x (Blender 5,
         CI) give this exact mesh. A change here changes every sculpted asset: do it on purpose."""
@@ -179,6 +186,7 @@ class SculptTests(unittest.TestCase):
         with self.assertRaises(SculptError):
             build_shape({"ref": "a"}, {"a": {"union": [{"ref": "a"}]}}, "params.shape")
 
+    @slow  # 460 ms here: over the 100 ms fast-test limit
     def test_paint_marks_regions(self) -> None:
         from assetkit import sdf
 

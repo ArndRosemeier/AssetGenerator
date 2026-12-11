@@ -10,6 +10,9 @@ import { type Chance, type Things, type User, begin, chances, dress, finish, spo
 import { SMITHY, TAPROOM, world as innWorld } from '../../things/test/inn';
 import { type ActivitySpec, type Doing, type Opportunity, People, Person, type World, consider, curves, inputs } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const SEED = 9;
 
 /** A spot of an offer of a thing is a place: `thing:offer:spot`; the door of a room too (`door:smithy`). */
@@ -83,7 +86,7 @@ function setup(traits: Record<string, Record<string, number>> = {}) {
   return { things, town, people };
 }
 
-test("things' offers as opportunities: the smith lights the forge, then smiths at it", () => {
+test("things' offers as opportunities: the smith lights the forge, then smiths at it", SLOW, () => {
   const { things, people } = setup();
   const forge = things.find({ area: 'smithy', tags: 'forge' })[0];
   const atForge = (t: number) => people.get('brannoc').explain(t).filter((o) => o.place.startsWith(`${forge.id}:`)).map((o) => o.activity);
@@ -98,7 +101,7 @@ test("things' offers as opportunities: the smith lights the forge, then smiths a
   for (const id of ['ann', 'bo']) assert.ok(!people.get(id).state.log.some((e) => e.activity === 'smith' || e.activity === 'light the forge'), 'only a smith');
 });
 
-test('one user per spot: begin and finish hold and free them, so nobody shares a chair', () => {
+test('one user per spot: begin and finish hold and free them, so nobody shares a chair', SLOW, () => {
   const { things, people } = setup();
   for (let t = 0; t < 600; t += 1) {
     people.advance(t);
@@ -110,7 +113,7 @@ test('one user per spot: begin and finish hold and free them, so nobody shares a
   assert.ok(things.find({ tags: 'mug' }).length > 0);
 });
 
-test("mind's leanings weight the choice: a careful smith's work counts more than a careless one's", () => {
+test("mind's leanings weight the choice: a careful smith's work counts more than a careless one's", SLOW, () => {
   const { people: careful } = setup({ brannoc: { conscientiousness: 0.95 } });
   const { people: careless } = setup({ brannoc: { conscientiousness: 0.05 } });
   careful.advance(60);

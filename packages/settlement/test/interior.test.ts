@@ -2,10 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AISLE_NARROW, BUILDING_MAT_COUNT, BuildingMat, buildingMesh, doorLeaves, HATCH_RAILS_UP, HATCH_SHAFT, hatchLadderTopMesh, hatchLidMesh, hatchSides, signPlace, chimneyStack, roofAt, houseShape, INSIDE_LIGHT, INSIDE_LEVELS, interiorBlocked, lightInside, interiorMesh, interiorSolids, planInterior, planTown, reachable, roomPath, storeyAt, WALL_THICK } from '../src/index';
 
+// Over 100 ms: the slow suite (AG_SLOW=1 npm test). Arnd: a fast test finishes in 100 ms or less.
+const SLOW = { skip: process.env.AG_SLOW !== '1' && 'slow suite: AG_SLOW=1 npm test' };
+
 const towns = [3, 4, 5, 6, 7, 8].map((seed) => planTown({ seed, x: 500, z: 200, height: () => 20 }));
 const town = { buildings: towns.flatMap((t) => t.buildings) };
 
-test('interior: every building is furnished for what it is, and every spot can be walked to from where one comes in', () => {
+test('interior: every building is furnished for what it is, and every spot can be walked to from where one comes in', SLOW, () => {
   const want: Record<string, string[]> = { inn: ['counter', 'table', 'hearth'], smithy: ['forge', 'anvil'], bakery: ['oven'], temple: ['basin', 'bench'] };
   const uses: Record<string, string[]> = { inn: ['serve', 'drink'], smithy: ['smith', 'stoke'], bakery: ['bake'], temple: ['pray', 'tend'], house: ['sit'] };
   const seen = new Set<string>();
@@ -29,7 +32,7 @@ test('interior: every building is furnished for what it is, and every spot can b
   for (const k of ['inn', 'smithy']) assert.ok(seen.has(k), `the town has a ${k}`);
 });
 
-test('interior: as many storeys inside as outside, stairs up to each, the hearth under the chimney', () => {
+test('interior: as many storeys inside as outside, stairs up to each, the hearth under the chimney', SLOW, () => {
   let stairs = 0;
   for (const b of town.buildings) {
     const S = houseShape(b), p = planInterior(b);
@@ -79,7 +82,7 @@ test('interior: a body walks up the stairs and stands upstairs, walled in by the
   assert.ok(interiorBlocked(p, well.a, well.b, 0.3, 1, true), 'no standing in the hole');
 });
 
-test('interior mesh: sound buffers, inside the building, the windows open, daylight on every inside face', () => {
+test('interior mesh: sound buffers, inside the building, the windows open, daylight on every inside face', SLOW, () => {
   for (const b of town.buildings.filter((x) => ['inn', 'smithy', 'temple', 'house', 'barn'].includes(x.kind)).slice(0, 12)) {
     const p = planInterior(b), S = houseShape(b);
     const m = interiorMesh(p, b, [b.cx, 0, b.cz]);
@@ -113,7 +116,7 @@ test('interior mesh: sound buffers, inside the building, the windows open, dayli
   }
 });
 
-test('open building: no door leaf in its doorway, otherwise as shut', () => {
+test('open building: no door leaf in its doorway, otherwise as shut', SLOW, () => {
   for (const b of town.buildings.slice(0, 10)) {
     const shut = buildingMesh(b, [0, 0, 0]), open = buildingMesh(b, [0, 0, 0], true, { open: true });
     assert.equal(shut.index.length - open.index.length, 6 * houseShape(b).storeys[0].walls.find((w) => w.id === 0)!.opens.filter((q) => q.door).length, 'one quad less per door');
@@ -150,7 +153,7 @@ function segHits(p: number[], q: number[], A: number[], B: number[], C: number[]
 
 void WALL_THICK;
 
-test('interior: a hatch down to a cellar lies on free floor one can walk to, in every kind of building', () => {
+test('interior: a hatch down to a cellar lies on free floor one can walk to, in every kind of building', SLOW, () => {
   for (const b of town.buildings.filter((_, i) => i % 2 === 0)) {
     const p = planInterior(b, { hatch: true }), h = p.fixtures.filter((f) => f.kind === 'hatch');
     assert.equal(h.length, 1, `${b.kind} #${b.id}: one hatch`);
@@ -160,7 +163,7 @@ test('interior: a hatch down to a cellar lies on free floor one can walk to, in 
   }
 });
 
-test('interior: a hall (where fighting is taught) has weapon racks, a practice post with its master\'s place, a bench, no family table, and its master\'s bed only with no storey above', () => {
+test('interior: a hall (where fighting is taught) has weapon racks, a practice post with its master\'s place, a bench, no family table, and its master\'s bed only with no storey above', SLOW, () => {
   const homes = town.buildings.filter((b) => b.kind === 'house' || b.kind === 'cottage');
   let full = 0, far = 0, low = 0;
   for (const b of homes) {
@@ -197,7 +200,7 @@ test('building: a sign over the door adds a shield on the front wall; none witho
   }
 });
 
-test('building: the sign sits on the front wall beside the door, under the roof and clear of the windows and shutters, in hamlets, villages and towns', () => {
+test('building: the sign sits on the front wall beside the door, under the roof and clear of the windows and shutters, in hamlets, villages and towns', SLOW, () => {
   let flat = 0, all = 0;
   for (const size of ['hamlet', 'village', 'town'] as const) {
     for (let seed = 1; seed <= 10; seed++) {
@@ -223,7 +226,7 @@ test('building: the sign sits on the front wall beside the door, under the roof 
   assert.ok(flat >= all * 0.85, `${flat} of ${all} flat on the wall`);
 });
 
-test('chimney: every stack stands on the roof, within the walls, and rises past the ridge', () => {
+test('chimney: every stack stands on the roof, within the walls, and rises past the ridge', SLOW, () => {
   let n = 0;
   for (const b of town.buildings) {
     const S = houseShape(b), k = chimneyStack(b, S);
@@ -250,7 +253,7 @@ test('chimney: every stack stands on the roof, within the walls, and rises past 
   assert.ok(n > 20);
 });
 
-test('interior: a way in from the door to every spot on the ground floor, round the fixtures, and out again', () => {
+test('interior: a way in from the door to every spot on the ground floor, round the fixtures, and out again', SLOW, () => {
   let ways = 0;
   for (const b of town.buildings) {
     const p = planInterior(b), st = p.storeys[0], door: [number, number] = [0, st.b0 - 0.3];
@@ -336,7 +339,7 @@ test('interior: a hatch\'s lid drawn apart leaves a shaft with a ladder under th
   assert.equal(hatchLidMesh(planInterior(b), b, at), null);
 });
 
-test('interior: the front door\'s leaves drawn apart shut the doorway, and opened stand inside the house', () => {
+test('interior: the front door\'s leaves drawn apart shut the doorway, and opened stand inside the house', SLOW, () => {
   let seen = 0;
   for (const b of town.buildings.slice(0, 40)) {
     const p = planInterior(b), at: [number, number, number] = [b.cx, 0, b.cz];
@@ -369,7 +372,7 @@ test('interior: the front door\'s leaves drawn apart shut the doorway, and opene
   assert.ok(seen > 10);
 });
 
-test('interior: a taproom has a walkway round every table (no bench closer than AISLE_NARROW to anything but its own table)', () => {
+test('interior: a taproom has a walkway round every table (no bench closer than AISLE_NARROW to anything but its own table)', SLOW, () => {
   let inns = 0;
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) for (const size of ['village', 'town'] as const) {
     for (const b of planTown({ seed, x: 500, z: 200, height: () => 20, size }).buildings.filter((x) => x.kind === 'inn')) {
@@ -387,7 +390,7 @@ test('interior: a taproom has a walkway round every table (no bench closer than 
   assert.ok(inns >= 8, `${inns} inns checked`);
 });
 
-test('interior: a sleeper faces from the pillow to the foot of the bed, where its chest stands', () => {
+test('interior: a sleeper faces from the pillow to the foot of the bed, where its chest stands', SLOW, () => {
   let beds = 0;
   for (const b of town.buildings) {
     const p = planInterior(b);
@@ -424,7 +427,7 @@ test('interior: every temple has the keeper\'s cot, so its keeper can be found a
   for (const b of temples) assert.ok(planInterior(b).spots.some((s) => s.kind === 'sleep'), `temple #${b.id} has a cot`);
 });
 
-test('interior: every street door clears a 2.1 m hero with a hand to spare (the tallest people MasterWorld plays)', () => {
+test('interior: every street door clears a 2.1 m hero with a hand to spare (the tallest people MasterWorld plays)', SLOW, () => {
   const low: string[] = [];
   for (const seed of [3, 4, 5]) {
     for (const b of planTown({ seed, x: 0, z: 0, radius: 130, height: () => 10 }).buildings) {
