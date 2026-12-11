@@ -12,10 +12,13 @@ animation, materials, the inspection sheet).
 1. An asset is a spec: `assets/specs/<id>.json`. Change the **spec** first; change a
    generator only when no parameter can express what you need.
 2. `python tools/ag.py look <id>`: the inspection sheet `assets/out/look/<id>.png` in seconds,
-   without Blender (kit generators). **Open the PNG and look at it**, and read the report lines:
-   floating parts, holes, inside-out faces, balance, z-fighting, and for rigs and materials
-   their own flags (`<id>_rig.png`; `pattern ...` coverage per layer). Assets that fit
-   together (tiles): `look kit:<name>` measures every joint.
+   without Blender (kit generators). **Open the PNG and look at it**, and read the report: one
+   line of size, triangles, parts and watertightness, then a `flag:` line for each problem
+   (floating parts, holes, inside-out faces, tipping, z-fighting, a pattern layer that does not
+   show, skin tears and sinking per clip; rigs also draw `<id>_rig.png`). No flags means clean.
+   `look <id> --json` gives everything, flags or not: bounds, every part, how much each pattern
+   layer covers, each clip's length and the balance. Assets that fit together (tiles):
+   `look kit:<name>` measures every joint.
 3. `python tools/ag.py generate <id>`: build in Blender, QA gates, export, previews. Exit 0 is
    green. Blender as a Python module: set `BLENDER_PYTHON` (see README).
 4. `python tools/test.py` (the fast suite) must pass. Commit specs and code, never `assets/out/`.

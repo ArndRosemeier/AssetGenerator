@@ -198,7 +198,71 @@ def require_blender() -> BlenderInstall:
             "No Blender found. Run `python tools/bootstrap.py` to install the pinned "
             f"Blender {BLENDER_VERSION}, or set BLENDER_BIN to an existing install."
         )
+    ensure_kit_modules(install)
     return install
+
+
+# Python packages the kit needs inside Blender's own Python, beyond what Blender ships (numpy):
+# `manifold3d` (Apache-2.0) for prop.assembly's CSG `boolean`, `cut` and holed `extrude`.
+# Pinned, so the same spec gives the same mesh everywhere.
+KIT_MODULES: Final[dict[str, str]] = {"manifold3d": "manifold3d==4.0.0"}
+KIT_MODULES_FILE: Final[Path] = TOOLS_DIR / ".blender_modules"
+
+
+def blender_python(install: BlenderInstall) -> Path:
+    """The Python interpreter that runs the generators: BLENDER_PYTHON itself, or the one
+    bundled with a Blender binary (asked from Blender, so every layout and platform works)."""
+    if install.module:
+        return install.executable
+    completed = subprocess.run(
+        [
+            str(install.executable),
+            "--background",
+            "--factory-startup",
+            "-noaudio",
+            "--python-expr",
+            "import sys; print('BLENDER_PYTHON=' + sys.executable)",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    for line in completed.stdout.splitlines():
+        if line.startswith("BLENDER_PYTHON="):
+            return Path(line.removeprefix("BLENDER_PYTHON=").strip())
+    raise BlenderError(
+        f"Could not ask {install.executable} for its Python.\n{completed.stderr.strip()[:500]}"
+    )
+
+
+def _python_ok(python: Path, args: list[str]) -> bool:
+    completed = subprocess.run([str(python), *args], capture_output=True, text=True, timeout=600)
+    return completed.returncode == 0
+
+
+def ensure_kit_modules(install: BlenderInstall) -> None:
+    """Install KIT_MODULES into Blender's Python once (pip; ensurepip first where a venv has
+    no pip). Remembered in tools/.blender_modules, so later runs cost nothing."""
+    want = sorted(KIT_MODULES.values())
+    stamp = json.dumps({"blender": str(install.executable), "modules": want})
+    if KIT_MODULES_FILE.is_file() and KIT_MODULES_FILE.read_text(encoding="utf-8") == stamp:
+        return
+    python = blender_python(install)
+    check = "import " + ", ".join(KIT_MODULES)
+    if not _python_ok(python, ["-c", check]):
+        print(f"Installing {', '.join(want)} into Blender's Python ({python})")
+        if not _python_ok(python, ["-m", "pip", "--version"]):
+            _python_ok(python, ["-m", "ensurepip", "--upgrade"])
+        # --no-deps: Blender's own numpy stays as Blender shipped it.
+        pip = [str(python), "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", *want]
+        completed = subprocess.run(pip, capture_output=True, text=True, timeout=900)
+        if completed.returncode != 0 or not _python_ok(python, ["-c", check]):
+            raise BlenderError(
+                f"Could not install {', '.join(want)} into Blender's Python. Run by hand:\n"
+                f"  \"{python}\" -m pip install --no-deps {' '.join(want)}\n"
+                f"{completed.stdout.strip()[-800:]}\n{completed.stderr.strip()[-800:]}"
+            )
+    KIT_MODULES_FILE.write_text(stamp, encoding="utf-8")
 
 
 def _download(url: str, destination: Path) -> None:
