@@ -81,7 +81,7 @@
       }
      ]
     },
-    "slot": "oak"
+    "slot": "oak_boards"
    },
    {
     "name": "lid",
@@ -118,7 +118,7 @@
       "segments": 48
      }
     },
-    "slot": "oak"
+    "slot": "oak_boards"
    },
    {
     "box": {
@@ -576,7 +576,7 @@
      -0.18,
      0.02
     ],
-    "slot": "oak"
+    "slot": "oak_boards"
    },
    {
     "box": {
@@ -591,14 +591,14 @@
      0.18,
      0.02
     ],
-    "slot": "oak"
+    "slot": "oak_boards"
    }
   ],
   "bevel": 0.003,
   "detail": 1.0
  },
  "materials": {
-  "oak": {
+  "oak_boards": {
    "base_color": [
     0.22,
     0.14,
@@ -616,7 +616,7 @@
         0.068,
         0.036
        ],
-       "axis": "x",
+       "axis": "z",
        "spacing": 0.028,
        "warp": 0.45,
        "sharpness": 2.5,
@@ -643,23 +643,6 @@
        "amount": 0.65,
        "roughness": 0.92,
        "relief": -0.0012
-      }
-     },
-     {
-      "gradient": {
-       "color": [
-        0.1,
-        0.16,
-        0.055
-       ],
-       "axis": "z",
-       "from": 0.0,
-       "to": 0.44,
-       "breakup": 0.7,
-       "seed": 9,
-       "amount": 0.72,
-       "roughness": 0.96,
-       "relief": 0.0014
       }
      },
      {
