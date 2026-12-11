@@ -2,6 +2,10 @@
   "spec_version": 1,
   "id": "prop_concord_column_drum",
   "generator": "organic.sculpt",
+  "textures": {
+    "texels_per_metre": 512,
+    "max_size": 2048
+  },
   "params": {
     "parts": {
       "flute_cuts": {
@@ -10,33 +14,135 @@
           "shape": {
             "capsule": {
               "a": [0.382, 0.0, -0.2],
-              "b": [0.368, 0.0, 2.5],
-              "radius": 0.056
+              "b": [0.366, 0.0, 2.5],
+              "radius": 0.060
             }
           }
         }
       },
       "bottom_shear": {
-        "rotate": {
-          "degrees": [28, 0, 14],
-          "about": [0, 0, 0.25],
+        "displace": {
+          "amount": 0.048,
+          "scale": 4.2,
+          "octaves": 3,
+          "seed": 17,
           "shape": {
-            "box": {
-              "centre": [0, 0, -0.75],
-              "size": [2.2, 2.2, 2.0]
-            }
+            "union": [
+              {
+                "rotate": {
+                  "degrees": [24, -6, 14],
+                  "about": [0, 0, 0.28],
+                  "shape": {
+                    "box": {
+                      "centre": [0, 0, -0.72],
+                      "size": [2.2, 2.2, 2.0]
+                    }
+                  }
+                }
+              },
+              {
+                "rotate": {
+                  "degrees": [10, 14, -18],
+                  "about": [0.12, 0.14, 0.42],
+                  "shape": {
+                    "box": {
+                      "centre": [0.22, 0.20, -0.58],
+                      "size": [0.78, 0.72, 2.0]
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       },
       "top_shear": {
-        "rotate": {
-          "degrees": [-24, 10, -20],
-          "about": [0, 0, 1.98],
+        "displace": {
+          "amount": 0.052,
+          "scale": 4.0,
+          "octaves": 3,
+          "seed": 23,
           "shape": {
-            "box": {
-              "centre": [0, 0, 2.98],
-              "size": [2.2, 2.2, 2.0]
-            }
+            "union": [
+              {
+                "rotate": {
+                  "degrees": [-22, 9, -20],
+                  "about": [0, 0, 1.96],
+                  "shape": {
+                    "box": {
+                      "centre": [0, 0, 2.96],
+                      "size": [2.2, 2.2, 2.0]
+                    }
+                  }
+                }
+              },
+              {
+                "rotate": {
+                  "degrees": [-8, -16, 25],
+                  "about": [-0.14, -0.10, 1.80],
+                  "shape": {
+                    "box": {
+                      "centre": [-0.24, -0.18, 2.80],
+                      "size": [0.76, 0.68, 2.0]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "edge_chips": {
+        "displace": {
+          "amount": 0.018,
+          "scale": 9.0,
+          "octaves": 2,
+          "seed": 31,
+          "shape": {
+            "union": [
+              {
+                "ellipsoid": {
+                  "centre": [0.33, 0.12, 1.88],
+                  "radii": [0.12, 0.10, 0.13]
+                }
+              },
+              {
+                "ellipsoid": {
+                  "centre": [-0.28, 0.24, 2.00],
+                  "radii": [0.11, 0.13, 0.12]
+                }
+              },
+              {
+                "ellipsoid": {
+                  "centre": [0.06, -0.35, 1.76],
+                  "radii": [0.14, 0.10, 0.11]
+                }
+              },
+              {
+                "ellipsoid": {
+                  "centre": [-0.33, -0.14, 0.48],
+                  "radii": [0.09, 0.10, 0.10]
+                }
+              },
+              {
+                "ellipsoid": {
+                  "centre": [0.24, -0.28, 0.34],
+                  "radii": [0.11, 0.10, 0.11]
+                }
+              },
+              {
+                "ellipsoid": {
+                  "centre": [0.35, -0.06, 1.12],
+                  "radii": [0.07, 0.09, 0.08]
+                }
+              },
+              {
+                "ellipsoid": {
+                  "centre": [-0.30, 0.22, 1.13],
+                  "radii": [0.08, 0.07, 0.07]
+                }
+              }
+            ]
           }
         }
       },
@@ -44,7 +150,7 @@
         "torus": {
           "centre": [0, 0, 1.12],
           "radius": 0.372,
-          "thickness": 0.018,
+          "thickness": 0.020,
           "axis": "z"
         }
       }
@@ -55,15 +161,16 @@
           "cone": {
             "a": [0, 0, -0.15],
             "b": [0, 0, 2.45],
-            "radius": 0.375,
-            "radius_b": 0.355
+            "radius": 0.378,
+            "radius_b": 0.358
           }
         },
         "cut": [
           {"ref": "flute_cuts"},
           {"ref": "drum_seam"},
           {"ref": "bottom_shear"},
-          {"ref": "top_shear"}
+          {"ref": "top_shear"},
+          {"ref": "edge_chips"}
         ]
       }
     },
@@ -73,114 +180,160 @@
         "union": [
           {
             "move": {
-              "by": [0, 0, 0.02],
+              "by": [0, 0, 0.025],
               "shape": {"ref": "bottom_shear"}
             }
           },
           {
             "move": {
-              "by": [0, 0, -0.02],
+              "by": [0, 0, -0.025],
               "shape": {"ref": "top_shear"}
+            }
+          },
+          {
+            "round": {
+              "radius": 0.015,
+              "shape": {"ref": "edge_chips"}
             }
           }
         ]
       }
     },
-    "paint_reach": 0.01,
-    "max_triangles": 3400,
-    "detail": 4,
-    "sharp_angle": 36
+    "paint_reach": 0.012,
+    "max_triangles": 4800,
+    "detail": 6,
+    "sharp_angle": 34
   },
   "materials": {
     "marble": {
-      "base_color": [0.66, 0.62, 0.54, 1.0],
-      "roughness": 0.84,
+      "base_color": [0.68, 0.64, 0.55, 1.0],
+      "roughness": 0.85,
       "metallic": 0.0,
       "pattern": {
         "layers": [
           {
             "mottle": {
-              "color": [0.48, 0.44, 0.37],
-              "scale": 3.5,
-              "coverage": 0.42,
-              "contrast": 2.2,
-              "relief": -0.0014
+              "color": [0.48, 0.44, 0.36],
+              "scale": 3.8,
+              "coverage": 0.44,
+              "contrast": 2.3,
+              "relief": -0.0018,
+              "seed": 3
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.54, 0.50, 0.42],
+              "scale": 20.0,
+              "coverage": 0.32,
+              "contrast": 2.6,
+              "amount": 0.45,
+              "relief": -0.0012,
+              "seed": 19
             }
           },
           {
             "grain": {
-              "color": [0.76, 0.72, 0.64],
+              "color": [0.78, 0.74, 0.65],
               "axis": "z",
-              "spacing": 0.09,
-              "warp": 1.6,
-              "sharpness": 5.0,
-              "amount": 0.52,
-              "relief": -0.0008,
+              "spacing": 0.085,
+              "warp": 1.8,
+              "sharpness": 4.8,
+              "amount": 0.48,
+              "relief": -0.0010,
               "seed": 4
             }
           },
           {
             "cells": {
-              "size": 0.28,
+              "size": 0.26,
               "width": 0.007,
-              "color": [0.24, 0.22, 0.19],
+              "color": [0.25, 0.23, 0.19],
               "fill": 0.08,
-              "amount": 0.55,
-              "relief": -0.0016,
+              "amount": 0.58,
+              "relief": -0.0020,
               "seed": 11
             }
           },
           {
+            "gradient": {
+              "color": [0.20, 0.26, 0.11],
+              "axis": "z",
+              "from": 2.10,
+              "to": 1.45,
+              "breakup": 0.78,
+              "amount": 0.55,
+              "roughness": 0.95,
+              "relief": 0.0014
+            }
+          },
+          {
             "cavities": {
-              "color": [0.24, 0.22, 0.18],
-              "radius": 0.045,
-              "amount": 0.78
+              "color": [0.19, 0.23, 0.13],
+              "radius": 0.055,
+              "amount": 0.80,
+              "roughness": 0.94
             }
           },
           {
             "edges": {
-              "color": [0.82, 0.79, 0.72],
-              "radius": 0.025,
+              "color": [0.85, 0.82, 0.74],
+              "radius": 0.024,
               "breakup": 0.45,
-              "amount": 0.52
+              "amount": 0.55
             }
           }
         ]
       }
     },
     "fracture": {
-      "base_color": [0.76, 0.74, 0.68, 1.0],
-      "roughness": 0.76,
-      "metallic": 0.05,
+      "base_color": [0.75, 0.72, 0.65, 1.0],
+      "roughness": 0.78,
+      "metallic": 0.04,
       "pattern": {
         "layers": [
           {
             "mottle": {
-              "color": [0.56, 0.54, 0.49],
-              "scale": 8,
-              "coverage": 0.42,
-              "contrast": 2.6,
-              "relief": -0.0022
+              "color": [0.54, 0.51, 0.45],
+              "scale": 9.5,
+              "coverage": 0.44,
+              "contrast": 2.8,
+              "relief": -0.0032,
+              "seed": 5
             }
           },
           {
             "cells": {
               "size": 0.14,
               "width": 0.009,
-              "color": [0.36, 0.48, 0.62],
+              "color": [0.38, 0.49, 0.62],
               "fill": 0.0,
-              "amount": 0.78,
-              "roughness": 0.35,
-              "relief": -0.0025,
+              "amount": 0.72,
+              "roughness": 0.38,
+              "relief": -0.0028,
               "seed": 7
             }
           },
           {
+            "facing": {
+              "color": [0.20, 0.27, 0.10],
+              "direction": [0, 0, 1],
+              "angle": 44,
+              "soft": 24,
+              "breakup": 0.68,
+              "scale": 10.0,
+              "amount": 0.56,
+              "roughness": 0.95,
+              "relief": 0.0014,
+              "seed": 33
+            }
+          },
+          {
             "edges": {
-              "color": [0.88, 0.86, 0.82],
-              "radius": 0.025,
+              "color": [0.89, 0.86, 0.80],
+              "radius": 0.026,
               "breakup": 0.35,
-              "amount": 0.6
+              "amount": 0.62
             }
           }
         ]
@@ -188,7 +341,7 @@
     }
   },
   "qa": {
-    "max_triangles": 5500,
+    "max_triangles": 6500,
     "require_uvs": true,
     "require_manifold": true,
     "require_origin_at_base": true,

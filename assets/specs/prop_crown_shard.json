@@ -1,0 +1,291 @@
+{
+  "spec_version": 1,
+  "id": "prop_crown_shard",
+  "generator": "prop.assembly",
+  "textures": {
+    "texels_per_metre": 256,
+    "max_size": 2048
+  },
+  "params": {
+    "pieces": [
+      {
+        "loft": {
+          "sections": [
+            [0.0, 1.38, 1.46, 0.0, 0.0],
+            [0.24, 1.32, 1.38, 0.02, -0.02],
+            [0.52, 1.12, 1.18, 0.04, -0.03],
+            [0.72, 0.82, 0.88, 0.02, -0.02]
+          ],
+          "power": 2.2
+        },
+        "segments": 7,
+        "rotate": [0, 0, 22],
+        "at": [0.0, 0.0, 0.0],
+        "slot": "crown_core",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.88, 0.74, 0.0, 0.0],
+            [1.25, 0.90, 0.75, 0.04, -0.02],
+            [2.45, 0.82, 0.67, 0.08, -0.04],
+            [2.58, 0.74, 0.60, 0.04, -0.01],
+            [3.92, 0.62, 0.48, 0.09, 0.03],
+            [4.70, 0.36, 0.28, 0.14, 0.06],
+            [5.48, 0.0, 0.0, 0.22, 0.10]
+          ],
+          "power": 2.0
+        },
+        "segments": 7,
+        "rotate": [10, 15, 14],
+        "at": [-0.20, -0.08, 0.34],
+        "slot": "crown_crystal",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.56, 0.46, 0.0, 0.0],
+            [1.35, 0.54, 0.44, -0.03, 0.02],
+            [2.60, 0.45, 0.36, -0.05, 0.04],
+            [3.25, 0.27, 0.21, -0.02, 0.06],
+            [3.74, 0.0, 0.0, 0.05, 0.10]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [6, 20, -22],
+        "at": [0.46, 0.24, 0.28],
+        "slot": "crown_core",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.48, 0.40, 0.0, 0.0],
+            [1.08, 0.45, 0.37, 0.02, -0.02],
+            [2.10, 0.36, 0.29, 0.05, -0.03],
+            [2.75, 0.19, 0.15, 0.08, -0.01],
+            [3.18, 0.0, 0.0, 0.12, 0.02]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [20, -14, 48],
+        "at": [-0.66, 0.34, 0.26],
+        "slot": "crown_core",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.44, 0.36, 0.0, 0.0],
+            [0.92, 0.40, 0.32, -0.02, -0.02],
+            [1.76, 0.30, 0.24, -0.05, -0.04],
+            [2.42, 0.0, 0.0, -0.09, -0.06]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [-20, 26, -58],
+        "at": [0.68, -0.44, 0.28],
+        "slot": "crown_crystal",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.38, 0.30, 0.0, 0.0],
+            [0.80, 0.34, 0.27, 0.02, 0.02],
+            [1.48, 0.23, 0.18, 0.04, 0.03],
+            [1.96, 0.0, 0.0, 0.07, 0.05]
+          ],
+          "power": 2.0
+        },
+        "segments": 5,
+        "rotate": [26, -20, 118],
+        "at": [-0.62, -0.56, 0.26],
+        "slot": "crown_crystal",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.34, 0.27, 0.0, 0.0],
+            [0.64, 0.29, 0.24, -0.02, 0.02],
+            [1.16, 0.18, 0.15, -0.04, 0.03],
+            [1.56, 0.0, 0.0, -0.06, 0.05]
+          ],
+          "power": 2.0
+        },
+        "segments": 6,
+        "rotate": [-28, -16, 165],
+        "at": [-0.08, 0.80, 0.24],
+        "slot": "crown_core",
+        "bevel": true
+      },
+      {
+        "loft": {
+          "sections": [
+            [0.0, 0.28, 0.22, 0.0, 0.0],
+            [0.52, 0.24, 0.19, 0.01, -0.01],
+            [0.94, 0.15, 0.12, 0.02, -0.02],
+            [1.28, 0.0, 0.0, 0.04, -0.03]
+          ],
+          "power": 2.0
+        },
+        "segments": 5,
+        "rotate": [28, 28, -140],
+        "at": [0.84, 0.20, 0.24],
+        "slot": "crown_crystal",
+        "bevel": true
+      }
+    ],
+    "bevel": 0.0,
+    "sharp_angle": 18
+  },
+  "materials": {
+    "crown_crystal": {
+      "base_color": [0.76, 0.81, 0.87, 1.0],
+      "roughness": 0.20,
+      "metallic": 0.14,
+      "pattern": {
+        "layers": [
+          {
+            "gradient": {
+              "color": [0.24, 0.36, 0.50],
+              "axis": "z",
+              "from": 0.0,
+              "to": 2.7,
+              "breakup": 0.50,
+              "amount": 0.72,
+              "roughness": 0.30
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.46, 0.60, 0.75],
+              "scale": 0.9,
+              "stretch": [1, 1, 3.2],
+              "coverage": 0.42,
+              "contrast": 2.4,
+              "amount": 0.58,
+              "roughness": 0.16,
+              "relief": -0.0030,
+              "seed": 7
+            }
+          },
+          {
+            "grain": {
+              "color": [0.86, 0.90, 0.96],
+              "axis": "z",
+              "spacing": 0.24,
+              "warp": 1.4,
+              "sharpness": 5.0,
+              "amount": 0.44,
+              "roughness": 0.12,
+              "relief": -0.0022,
+              "seed": 11
+            }
+          },
+          {
+            "cells": {
+              "size": 0.62,
+              "width": 0.018,
+              "color": [0.92, 0.95, 0.99],
+              "fill": 0.12,
+              "amount": 0.65,
+              "roughness": 0.10,
+              "relief": -0.0055,
+              "seed": 13
+            }
+          },
+          {
+            "edges": {
+              "color": [0.96, 0.97, 1.0],
+              "radius": 0.10,
+              "breakup": 0.35,
+              "amount": 0.74,
+              "roughness": 0.08
+            }
+          }
+        ]
+      }
+    },
+    "crown_core": {
+      "base_color": [0.56, 0.68, 0.80, 1.0],
+      "roughness": 0.18,
+      "metallic": 0.18,
+      "pattern": {
+        "layers": [
+          {
+            "gradient": {
+              "color": [0.18, 0.28, 0.42],
+              "axis": "z",
+              "from": 0.0,
+              "to": 1.8,
+              "breakup": 0.50,
+              "amount": 0.76,
+              "roughness": 0.34
+            }
+          },
+          {
+            "mottle": {
+              "color": [0.76, 0.82, 0.90],
+              "scale": 1.1,
+              "stretch": [1, 1, 3.0],
+              "coverage": 0.38,
+              "contrast": 2.5,
+              "amount": 0.55,
+              "roughness": 0.14,
+              "relief": -0.0028,
+              "seed": 19
+            }
+          },
+          {
+            "grain": {
+              "color": [0.22, 0.34, 0.50],
+              "axis": "z",
+              "spacing": 0.22,
+              "warp": 1.6,
+              "sharpness": 4.5,
+              "amount": 0.45,
+              "roughness": 0.24,
+              "relief": -0.0020,
+              "seed": 23
+            }
+          },
+          {
+            "cells": {
+              "size": 0.52,
+              "width": 0.016,
+              "color": [0.88, 0.93, 0.99],
+              "fill": 0.10,
+              "amount": 0.68,
+              "roughness": 0.10,
+              "relief": -0.0050,
+              "seed": 29
+            }
+          },
+          {
+            "edges": {
+              "color": [0.92, 0.95, 1.0],
+              "radius": 0.09,
+              "breakup": 0.35,
+              "amount": 0.75,
+              "roughness": 0.08
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 4000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 6.4
+  }
+}
