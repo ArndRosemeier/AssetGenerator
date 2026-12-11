@@ -1,0 +1,342 @@
+{
+ "oak": {
+  "base_color": [
+   0.22,
+   0.14,
+   0.08,
+   1.0
+  ],
+  "roughness": 0.82,
+  "metallic": 0.0,
+  "pattern": {
+   "layers": [
+    {
+     "grain": {
+      "color": [
+       0.11,
+       0.068,
+       0.036
+      ],
+      "axis": "x",
+      "spacing": 0.028,
+      "warp": 0.45,
+      "sharpness": 2.5,
+      "roughness": 0.9,
+      "relief": -0.0018
+     }
+    },
+    {
+     "mottle": {
+      "color": [
+       0.09,
+       0.055,
+       0.03
+      ],
+      "scale": 8.0,
+      "stretch": [
+       1.0,
+       1.0,
+       5.0
+      ],
+      "coverage": 0.35,
+      "contrast": 3.0,
+      "seed": 2,
+      "amount": 0.65,
+      "roughness": 0.92,
+      "relief": -0.0012
+     }
+    },
+    {
+     "gradient": {
+      "color": [
+       0.1,
+       0.16,
+       0.055
+      ],
+      "axis": "z",
+      "from": 0.0,
+      "to": 0.44,
+      "breakup": 0.7,
+      "seed": 9,
+      "amount": 0.72,
+      "roughness": 0.96,
+      "relief": 0.0014
+     }
+    },
+    {
+     "edges": {
+      "color": [
+       0.34,
+       0.24,
+       0.15
+      ],
+      "radius": 0.014,
+      "breakup": 0.5,
+      "amount": 0.45,
+      "roughness": 0.72
+     }
+    }
+   ]
+  }
+ },
+ "iron": {
+  "base_color": [
+   0.068,
+   0.064,
+   0.062,
+   1.0
+  ],
+  "roughness": 0.52,
+  "metallic": 0.65,
+  "pattern": {
+   "layers": [
+    {
+     "mottle": {
+      "color": [
+       0.24,
+       0.095,
+       0.038
+      ],
+      "scale": 12.0,
+      "coverage": 0.32,
+      "contrast": 3.0,
+      "seed": 1,
+      "roughness": 0.92,
+      "relief": 0.001
+     }
+    },
+    {
+     "mottle": {
+      "color": [
+       0.12,
+       0.055,
+       0.028
+      ],
+      "scale": 34.0,
+      "coverage": 0.28,
+      "contrast": 2.8,
+      "seed": 5,
+      "amount": 0.75,
+      "roughness": 0.86,
+      "relief": -0.0007
+     }
+    },
+    {
+     "gradient": {
+      "color": [
+       0.09,
+       0.14,
+       0.055
+      ],
+      "axis": "z",
+      "from": 0.0,
+      "to": 0.34,
+      "breakup": 0.65,
+      "seed": 11,
+      "amount": 0.55,
+      "roughness": 0.94
+     }
+    },
+    {
+     "edges": {
+      "color": [
+       0.34,
+       0.33,
+       0.31
+      ],
+      "radius": 0.008,
+      "breakup": 0.45,
+      "amount": 0.7,
+      "roughness": 0.32
+     }
+    }
+   ]
+  }
+ },
+ "bronze": {
+  "base_color": [
+   0.3,
+   0.21,
+   0.095,
+   1.0
+  ],
+  "roughness": 0.44,
+  "metallic": 0.78,
+  "pattern": {
+   "layers": [
+    {
+     "mottle": {
+      "color": [
+       0.11,
+       0.22,
+       0.16
+      ],
+      "scale": 24.0,
+      "coverage": 0.28,
+      "contrast": 3.0,
+      "seed": 4,
+      "amount": 0.65,
+      "roughness": 0.84,
+      "relief": 0.0005
+     }
+    },
+    {
+     "edges": {
+      "color": [
+       0.52,
+       0.4,
+       0.21
+      ],
+      "radius": 0.006,
+      "breakup": 0.35,
+      "amount": 0.75,
+      "roughness": 0.26
+     }
+    }
+   ]
+  }
+ },
+ "wax": {
+  "base_color": [
+   0.82,
+   0.76,
+   0.6,
+   1
+  ],
+  "roughness": 0.55,
+  "metallic": 0.0,
+  "pattern": {
+   "layers": [
+    {
+     "grain": {
+      "color": [
+       0.9,
+       0.86,
+       0.72
+      ],
+      "axis": "z",
+      "spacing": 0.012,
+      "warp": 2,
+      "sharpness": 3,
+      "amount": 0.5
+     }
+    }
+   ]
+  }
+ },
+ "stone": {
+  "base_color": [
+   0.34,
+   0.33,
+   0.31,
+   1.0
+  ],
+  "roughness": 0.89,
+  "metallic": 0.0,
+  "pattern": {
+   "layers": [
+    {
+     "mottle": {
+      "color": [
+       0.22,
+       0.21,
+       0.2
+      ],
+      "scale": 7,
+      "coverage": 0.45,
+      "contrast": 2.3,
+      "relief": -0.0018
+     }
+    },
+    {
+     "cells": {
+      "size": 0.22,
+      "width": 0.006,
+      "color": [
+       0.2,
+       0.18,
+       0.15
+      ],
+      "fill": 0.14,
+      "amount": 0.55,
+      "relief": -0.0014,
+      "seed": 4
+     }
+    },
+    {
+     "facing": {
+      "color": [
+       0.12,
+       0.17,
+       0.08
+      ],
+      "direction": [
+       0,
+       0,
+       1
+      ],
+      "angle": 48,
+      "soft": 22,
+      "breakup": 0.5,
+      "scale": 14,
+      "amount": 0.65,
+      "roughness": 0.96
+     }
+    },
+    {
+     "gradient": {
+      "color": [
+       0.2,
+       0.18,
+       0.14
+      ],
+      "axis": "z",
+      "from": 0.0,
+      "to": 0.14,
+      "breakup": 0.45,
+      "amount": 0.7
+     }
+    },
+    {
+     "edges": {
+      "color": [
+       0.5,
+       0.48,
+       0.44
+      ],
+      "radius": 0.018,
+      "breakup": 0.4,
+      "amount": 0.55
+     }
+    }
+   ]
+  }
+ },
+ "bone": {
+  "base_color": [
+   0.72,
+   0.66,
+   0.52,
+   1.0
+  ],
+  "roughness": 0.7,
+  "metallic": 0.0,
+  "pattern": {
+   "layers": [
+    {
+     "mottle": {
+      "color": [
+       0.5,
+       0.42,
+       0.3
+      ],
+      "scale": 30,
+      "coverage": 0.35,
+      "contrast": 2.5,
+      "amount": 0.6
+     }
+    }
+   ]
+  }
+ }
+}

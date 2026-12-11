@@ -753,7 +753,10 @@ def arc(cy: float, cz: float, ry: float, rz: float, a0: float, a1: float, n: int
 
 
 def circle(cy: float, cz: float, r: float, n: int = 16) -> list:
-    return [[round(cy + r * math.cos(2 * math.pi * i / n), 4), round(cz + r * math.sin(2 * math.pi * i / n), 4)] for i in range(n)]
+    return [
+        [round(cy + r * math.cos(2 * math.pi * i / n), 4), round(cz + r * math.sin(2 * math.pi * i / n), 4)]
+        for i in range(n)
+    ]
 
 
 def shaped_bit(
@@ -783,7 +786,14 @@ def shaped_bit(
     hi = max(p[1] for p in outline) + z + 0.02
     wedge = {
         "extrude": {
-            "outline": [[-thick, back], [-t, grind_from], [-edge, edge_at], [edge, edge_at], [t, grind_from], [thick, back]],
+            "outline": [
+                [-thick, back],
+                [-t, grind_from],
+                [-edge, edge_at],
+                [edge, edge_at],
+                [t, grind_from],
+                [thick, back],
+            ],
             "height": hi - lo,
         },
         "at": [0, 0, lo],
@@ -979,7 +989,11 @@ def scimitar() -> tuple[list, dict]:
             "outline": outer + inner + [[0.03, 0.052]],
             "height": 0.006,
             "bevel": 0.0012,
-            "holes": [circle(-0.064, 0.03, 0.0032, 10), circle(-0.0645, 0.0, 0.0035, 10), circle(-0.062, -0.03, 0.0032, 10)],
+            "holes": [
+                circle(-0.064, 0.03, 0.0032, 10),
+                circle(-0.0645, 0.0, 0.0035, 10),
+                circle(-0.062, -0.03, 0.0032, 10),
+            ],
         },
         "rotate": [90, 0, 90],
         "at": [-0.003, 0, 0],
@@ -1001,7 +1015,9 @@ def bearded_bit(scale: float, z: float, thick: float, holes: bool = False) -> di
     k = scale
     top = [[-0.018 * k, 0.022 * k], [-0.06 * k, 0.028 * k]]
     edge = arc(-0.08 * k, -0.04 * k, 0.036 * k, 0.085 * k, 75, -85, 12)
-    beard = bezier((-0.077 * k, -0.125 * k), (-0.07 * k, -0.032 * k), (-0.018 * k, -0.026 * k), 9, first=False)
+    beard = bezier(
+        (-0.077 * k, -0.125 * k), (-0.07 * k, -0.032 * k), (-0.018 * k, -0.026 * k), 9, first=False
+    )
     outline = top + edge + beard
     hole = [circle(-0.052 * k, -0.01 * k, 0.008 * k, 12)] if holes else None
     return shaped_bit(outline, z, thick, -0.085 * k, -0.118 * k, holes=hole)
@@ -1015,7 +1031,13 @@ def hand_axe() -> tuple[list, dict]:
         eye_block(0.38, 0.465, 0.03, 0.05),
         {"box": {"size": [0.004, 0.014, 0.08]}, "at": [0.0145, 0, 0.36], "slot": "head", "mirror": "x"},
         bearded_bit(1.0, 0.43, 0.011),
-        loft([[0.0, 0.012, 0.011], [0.03, 0.007, 0.007], [0.04, 0, 0]], "head", 3, rotate=[-90, 0, 0], at=[0, 0.02, 0.43]),
+        loft(
+            [[0.0, 0.012, 0.011], [0.03, 0.007, 0.007], [0.04, 0, 0]],
+            "head",
+            3,
+            rotate=[-90, 0, 0],
+            at=[0, 0.02, 0.43],
+        ),
     ], {**G, "tip": {"at": [0, -0.118, 0.41]}, "sheath": {"at": [0, 0, 0.37]}}
 
 
@@ -1038,9 +1060,13 @@ def crescent_bit(z: float, reach: float, half: float, thick: float, *, holes: bo
     up = bezier((-0.02, 0.045), (-reach * 0.3, half * 0.12), (edge[0][0], edge[0][1]), 10)[:-1]
     outline = up + edge + low
     hole = (
-        [circle(-reach * 0.5, 0.0, reach * 0.075, 18), circle(-reach * 0.62, half * 0.36, reach * 0.035, 12),
-         circle(-reach * 0.62, -half * 0.36, reach * 0.035, 12)]
-        if holes else None
+        [
+            circle(-reach * 0.5, 0.0, reach * 0.075, 18),
+            circle(-reach * 0.62, half * 0.36, reach * 0.035, 12),
+            circle(-reach * 0.62, -half * 0.36, reach * 0.035, 12),
+        ]
+        if holes
+        else None
     )
     return shaped_bit(outline, z, thick, -reach * 0.78, -reach - 0.002, holes=hole)
 
@@ -1162,7 +1188,13 @@ def maul() -> tuple[list, dict]:
         {"cylinder": {"a": [0, -0.1, 0.56], "b": [0, -0.087, 0.56], "radius": 0.036}},
         {"cylinder": {"a": [0, 0.087, 0.56], "b": [0, 0.1, 0.56], "radius": 0.036}},
     ] + [
-        {"boolean": {"op": "cut", "base": b, "tools": {"box": {"size": [0.104, 0.02, 0.104]}, "at": [0, b["at"][1], 0.56]}}}
+        {
+            "boolean": {
+                "op": "cut",
+                "base": b,
+                "tools": {"box": {"size": [0.104, 0.02, 0.104]}, "at": [0, b["at"][1], 0.56]},
+            }
+        }
         for b in bands
     ]
     return [
@@ -1331,8 +1363,10 @@ def halberd_bit(z: float) -> dict:
     top = [[-0.02, 0.07], [-0.1, 0.085], [-0.165, 0.11]]
     edge = arc(-0.16, -0.015, 0.012, 0.125, 82, -80, 12)
     throat = bezier((-0.14, -0.14), (-0.07, -0.06), (-0.02, -0.07), 8, first=False)
-    holes = [circle(-0.085 + dy, 0.02 + dz, 0.011, 12) for dy, dz in ((0.018, 0), (-0.018, 0), (0, 0.018), (0, -0.018))]
-    holes = [circle(-0.085, 0.02, 0.016, 16)] + [circle(-0.085 + dy, 0.02 + dz, 0.007, 10) for dy, dz in ((0.03, 0.0), (-0.03, 0.0), (0, 0.03), (0, -0.03))]
+    holes = [circle(-0.085, 0.02, 0.016, 16)] + [
+        circle(-0.085 + dy, 0.02 + dz, 0.007, 10)
+        for dy, dz in ((0.03, 0.0), (-0.03, 0.0), (0, 0.03), (0, -0.03))
+    ]
     return shaped_bit(top + edge + throat, z, 0.013, -0.12, -0.174, holes=holes)
 
 
