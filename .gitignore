@@ -1,6 +1,7 @@
 # Managed Blender install and the resolved path pointing at it
 tools/blender-bin/
 tools/.blender_path
+tools/.blender_modules
 
 # Generated assets, reports and previews
 assets/out/

@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -q numpy manifold3d
+      - run: pip install -q numpy manifold3d==4.0.0
       - name: Fast suite (2 minute budget)
         timeout-minutes: 3
         run: python tools/test.py

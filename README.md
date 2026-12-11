@@ -22,7 +22,8 @@ On a fresh clone this will:
 1. Verify host prerequisites (Python version, stdlib modules, writable dirs, disk space, network to Blender CDN when needed) and print install hints on failure
 2. Download the pinned Blender 4.5.12 LTS portable build (~400 MB) into `tools/blender-bin/` if missing
 3. Verify its checksum and run a smoke test
-4. Rebuild every asset listed under `assets/specs/` into `assets/out/`
+4. Install `manifold3d` (the CSG cut-outs of `prop.assembly`) into Blender's own Python
+5. Rebuild every asset listed under `assets/specs/` into `assets/out/`
 
 Generated `.glb` files and previews are gitignored on purpose — the specs are the source of
 truth and can always be regenerated. If Blender is already bootstrapped:
@@ -41,10 +42,17 @@ Where the portable Blender cannot be downloaded, install Blender as a Python mod
 `BLENDER_PYTHON` at that interpreter; every command then runs through it:
 
 ```bash
-uv venv -p 3.11 bpyenv && uv pip install -p bpyenv/bin/python "bpy==4.5.*"
+uv venv -p 3.11 bpyenv && uv pip install -p bpyenv/bin/python "bpy==4.5.*" "manifold3d==4.0.0"
 export BLENDER_PYTHON=$PWD/bpyenv/bin/python
 python tools/ag.py generate prop_barrel
 ```
+
+`manifold3d` (Apache-2.0) does the CSG cut-outs of `prop.assembly` (`boolean`, `cut`, holed
+`extrude`). Every command that starts Blender installs it into Blender's own Python when it is
+missing (once; remembered in `tools/.blender_modules`), the portable build's and a
+`BLENDER_PYTHON` alike. Where that cannot write (Blender under Program Files), run
+`"<Blender's python>" -m pip install --no-deps manifold3d==4.0.0` by hand. `ag.py look` and the
+fast tests run in your own Python: `pip install numpy manifold3d==4.0.0` there.
 
 ## Props for vertex-coloured engines (`pack`)
 
@@ -111,7 +119,7 @@ default), `quarry_rat` (`assets/specs/creature_quarry_rat.json`) and `cave_crick
 legs, a body that squashes and stretches, `Body.squash` and `Pose.scales`), and `brine_eel`
 (`assets/specs/creature_brine_eel.json`: a chain of body bones the game lays along its own chain; the
 clips move only the head and jaw). `lean` is the build: bone showing on a dog, fat on a rat, the abdomen on a cricket, the lumps on Murk. A new animal is a body plan, a coat and a clip set in its own files plus a row
-in `SPECIES`. Without a Blender binary, `pip install bpy==4.5.*` (plus numpy) runs the entrypoints directly:
+in `SPECIES`. Without a Blender binary, `pip install bpy==4.5.*` (plus numpy and manifold3d) runs the entrypoints directly:
 `python blender/entrypoints/generate.py -- --payload p.json --result r.json`.
 
 ## Mushroom monsters

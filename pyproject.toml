@@ -7,8 +7,8 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-csg = ["manifold3d"]
-kit = ["numpy", "manifold3d"]
+csg = ["manifold3d==4.0.0"]
+kit = ["numpy", "manifold3d==4.0.0"]
 
 [tool.ruff]
 line-length = 110

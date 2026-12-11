@@ -3,7 +3,8 @@
     python tools/bootstrap.py
 
 Finds a usable Blender or downloads the pinned portable build into the repo,
-verifies its checksum, records the path and proves the whole pipeline works by
+verifies its checksum, records the path, installs the kit's extra Python packages
+(manifold3d) into Blender's own Python and proves the whole pipeline works by
 building, exporting and reimporting a cube. Nothing is installed system-wide and
 no Blender UI is ever opened.
 """
@@ -21,6 +22,7 @@ from tools.blenderctl import (
     BLENDER_VERSION,
     BlenderError,
     BlenderInstall,
+    ensure_kit_modules,
     find_blender,
     install_pinned_blender,
     record_blender_path,
@@ -52,13 +54,14 @@ def ensure_blender(*, smoke: bool = True) -> BlenderInstall:
     install = acquire_blender()
     record_blender_path(install)
     print(f"Using Blender {install.version_str}: {install.executable}")
+    ensure_kit_modules(install)
 
     if not smoke:
         return install
 
     print("\nRunning pipeline smoke test (build -> export glb -> reimport)")
     result = run_entrypoint(install, "smoke", {"out_dir": str(SMOKE_DIR)})
-    report: Report = result.report  # type: ignore[assignment]
+    report = result.report
     print(format_report(report))
     if not report.get("ok"):
         raise BlenderError("Bootstrap smoke test failed. See report above.")
