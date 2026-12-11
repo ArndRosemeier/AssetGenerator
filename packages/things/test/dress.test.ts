@@ -102,7 +102,7 @@ test('adding a kind at the end of the list moves nothing placed before it', SLOW
   for (const t of a.find()) assert.deepEqual(b.get(t.id), t);
 });
 
-test('things laid by hand stay, and the rest fits round them', () => {
+test('things laid by hand stay, and the rest fits round them', SLOW, () => {
   const w = world();
   const hearth = w.create('hearth', { id: 'the_hearth', x: 0.301, y: 0, z: 4, yaw: Math.PI / 2, area: 'taproom' });
   const r = dress(w, 'taproom', TAPROOM.filter((i) => i.kind !== 'hearth'), { seed: 3 });

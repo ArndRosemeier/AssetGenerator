@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "node --import tsx --test --test-reporter=./tools/fast-reporter.mjs --test-reporter-destination=stdout \"packages/*/test/*.test.ts\"",
+    "test": "node --import tsx --test --test-concurrency=1 --test-reporter=./tools/fast-reporter.mjs --test-reporter-destination=stdout \"packages/*/test/*.test.ts\"",
     "test:gpu": "node tools/gpu-page.mjs packages/volume/test/gpu",
     "test:gpu:instances": "node tools/gpu-page.mjs packages/instances/test/gpu",
     "test:gpu:ragdoll": "node tools/gpu-page.mjs packages/ragdoll/test/gpu",
