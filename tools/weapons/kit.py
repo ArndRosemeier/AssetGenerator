@@ -727,6 +727,71 @@ def axe_bit(
     }
 
 
+# ---------------------------------------------------------------------------------------------
+# Shaped heads (CSG: assetkit.csg / manifold3d)
+# ---------------------------------------------------------------------------------------------
+
+
+def bezier(p0: tuple, p1: tuple, p2: tuple, n: int = 8, first: bool = True) -> list:
+    """Points along a quadratic Bezier curve, rounded to 0.1 mm."""
+    out = []
+    for i in range(0 if first else 1, n + 1):
+        t = i / n
+        a, b, c = (1 - t) ** 2, 2 * (1 - t) * t, t * t
+        out.append([round(a * p0[k] + b * p1[k] + c * p2[k], 4) for k in range(2)])
+    return out
+
+
+def arc(cy: float, cz: float, ry: float, rz: float, a0: float, a1: float, n: int = 12) -> list:
+    """Points on an ellipse round (cy, cz) from angle a0 to a1 degrees (0 points to -Y, the
+    front; 90 up +Z)."""
+    out = []
+    for i in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * i / n)
+        out.append([round(cy - ry * math.cos(a), 4), round(cz + rz * math.sin(a), 4)])
+    return out
+
+
+def circle(cy: float, cz: float, r: float, n: int = 16) -> list:
+    return [[round(cy + r * math.cos(2 * math.pi * i / n), 4), round(cz + r * math.sin(2 * math.pi * i / n), 4)] for i in range(n)]
+
+
+def shaped_bit(
+    outline: list,
+    z: float,
+    thick: float,
+    grind_from: float,
+    edge_at: float,
+    *,
+    holes: list | None = None,
+    edge: float = 0.0007,
+    slot: str = "head",
+    edge_slot: str = "edge",
+) -> dict:
+    """An axe bit (or any blade) cut to `outline` [[y, dz], ...] in the plane of the haft (y to
+    the front, -Y; dz up from `z`), `thick` through its flats (X), pierced by `holes`.
+
+    CSG: the outline's prism is intersected with a wedge that keeps the full thickness back
+    of y = `grind_from` and grinds to `edge` at y = `edge_at`, so the edge follows the
+    outline's curve and the ground band takes `edge_slot` (the polished bevel)."""
+    t = thick / 2
+    back = max(p[0] for p in outline) + 0.05
+    prism: dict = {"extrude": {"outline": outline, "height": thick}, "rotate": [90, 0, 90], "at": [-t, 0, z]}
+    if holes:
+        prism["extrude"]["holes"] = holes
+    lo = min(p[1] for p in outline) + z - 0.02
+    hi = max(p[1] for p in outline) + z + 0.02
+    wedge = {
+        "extrude": {
+            "outline": [[-thick, back], [-t, grind_from], [-edge, edge_at], [edge, edge_at], [t, grind_from], [thick, back]],
+            "height": hi - lo,
+        },
+        "at": [0, 0, lo],
+        "slot": edge_slot,
+    }
+    return {"boolean": {"op": "intersect", "base": prism, "tools": wedge}, "slot": slot}
+
+
 def eye_block(z0: float, z1: float, wide: float, deep: float, slot: str = "head") -> dict:
     """The socket round the top of a haft (an axe's or hammer's eye)."""
     return loft(
@@ -900,51 +965,101 @@ def rapier() -> tuple[list, dict]:
 
 
 def scimitar() -> tuple[list, dict]:
-    """80 cm: a curved single-edged blade sweeping back, a knuckle bow."""
-    bow = [[0, -0.018, 0.058], [0, -0.05, 0.04], [0, -0.058, 0.0], [0, -0.042, -0.04], [0, -0.012, -0.052]]
+    """80 cm: a curved single-edged blade sweeping back, a pierced D-shaped knuckle guard."""
+    # The guard in the plane of the blade (y front, z up), one plate round the hand's front:
+    # a quillon to the back, the bow down the edge side to the pommel. Bevelled, pierced.
+    outer = [[0.034, 0.058], [0.038, 0.063], [0.034, 0.068]]
+    outer += bezier((-0.03, 0.069), (-0.07, 0.068), (-0.071, 0.02), 6)
+    outer += bezier((-0.071, 0.02), (-0.072, -0.045), (-0.03, -0.062), 6, first=False)
+    outer += [[-0.006, -0.063], [-0.006, -0.05]]
+    inner = bezier((-0.026, -0.049), (-0.056, -0.04), (-0.057, 0.0), 6)
+    inner += bezier((-0.057, 0.0), (-0.057, 0.05), (-0.028, 0.052), 6, first=False)
+    guard = {
+        "extrude": {
+            "outline": outer + inner + [[0.03, 0.052]],
+            "height": 0.006,
+            "bevel": 0.0012,
+            "holes": [circle(-0.064, 0.03, 0.0032, 10), circle(-0.0645, 0.0, 0.0035, 10), circle(-0.062, -0.03, 0.0032, 10)],
+        },
+        "rotate": [90, 0, 90],
+        "at": [-0.003, 0, 0],
+        "slot": "fitting",
+    }
     return [
         grip(0.1, 0.033, 0.029),
         ring(-0.05, 0.015, 0.004),
-        guard_bar(0.058, 0.12, 0.013, 0.018, droop=0.012),
-        {"tube": {"path": bow, "radius": 0.004}, "slot": "fitting"},
+        guard,
+        loft([[0.06, 0.02, 0.012], [0.068, 0.019, 0.011]], "fitting", 4),
         sword_blade(0.064, 0.66, 0.04, 0.0068, tip=0.14, taper=1.25, fuller=0.0, back="spine", curve=0.11),
         pear_pommel(-0.05, 0.019),
     ], {**G, "tip": {"at": [0, 0.11, 0.724]}, "sheath": {"at": [0, 0, 0.06]}}
 
 
+def bearded_bit(scale: float, z: float, thick: float, holes: bool = False) -> dict:
+    """A bearded axe bit: a straight top, an edge curving down into a long beard hooked back
+    toward the haft. `scale` 1 is a 60 cm hand axe's head."""
+    k = scale
+    top = [[-0.018 * k, 0.022 * k], [-0.06 * k, 0.028 * k]]
+    edge = arc(-0.08 * k, -0.04 * k, 0.036 * k, 0.085 * k, 75, -85, 12)
+    beard = bezier((-0.077 * k, -0.125 * k), (-0.07 * k, -0.032 * k), (-0.018 * k, -0.026 * k), 9, first=False)
+    outline = top + edge + beard
+    hole = [circle(-0.052 * k, -0.01 * k, 0.008 * k, 12)] if holes else None
+    return shaped_bit(outline, z, thick, -0.085 * k, -0.118 * k, holes=hole)
+
+
 def hand_axe() -> tuple[list, dict]:
-    """60 cm: an ash haft, a bearded iron head."""
+    """60 cm: an ash haft, a bearded iron head with a hooked beard, langets down the haft."""
     return [
         haft(-0.12, 0.47, 0.034, 0.027),
         grip(0.11, 0.036, 0.03, z=-0.04),
         eye_block(0.38, 0.465, 0.03, 0.05),
-        axe_bit(0.42, 0.09, 0.15, 0.04, 0.05),
-    ], {**G, "tip": {"at": [0, -0.115, 0.42]}, "sheath": {"at": [0, 0, 0.37]}}
+        {"box": {"size": [0.004, 0.014, 0.08]}, "at": [0.0145, 0, 0.36], "slot": "head", "mirror": "x"},
+        bearded_bit(1.0, 0.43, 0.011),
+        loft([[0.0, 0.012, 0.011], [0.03, 0.007, 0.007], [0.04, 0, 0]], "head", 3, rotate=[-90, 0, 0], at=[0, 0.02, 0.43]),
+    ], {**G, "tip": {"at": [0, -0.118, 0.41]}, "sheath": {"at": [0, 0, 0.37]}}
 
 
 def throwing_axe() -> tuple[list, dict]:
-    """35 cm, light, a small head."""
+    """35 cm, light: a small bearded head, pierced to save weight."""
     return [
         haft(-0.07, 0.29, 0.028, 0.024),
         grip(0.09, 0.03, 0.026, z=-0.02),
         eye_block(0.215, 0.285, 0.026, 0.04),
-        axe_bit(0.25, 0.06, 0.09, 0.02, 0.04, thick=0.009),
-    ], {**G, "tip": {"at": [0, -0.08, 0.25]}, "sheath": {"at": [0, 0, 0.21]}}
+        bearded_bit(0.68, 0.255, 0.008, holes=True),
+    ], {**G, "tip": {"at": [0, -0.08, 0.24]}, "sheath": {"at": [0, 0, 0.21]}}
+
+
+def crescent_bit(z: float, reach: float, half: float, thick: float, *, holes: bool = True) -> dict:
+    """A great axe's crescent bit: a convex edge `reach` to the front between two horns
+    `half` above and below `z`, a concave sweep back to the eye from each horn."""
+    tip_y = -reach * 0.75
+    edge = arc(-reach * 0.66, 0.0, reach * 0.34, half, 78, -78, 16)
+    low = bezier((tip_y, -half), (-reach * 0.3, -half * 0.12), (-0.02, -0.045), 10, first=False)
+    up = bezier((-0.02, 0.045), (-reach * 0.3, half * 0.12), (edge[0][0], edge[0][1]), 10)[:-1]
+    outline = up + edge + low
+    hole = (
+        [circle(-reach * 0.5, 0.0, reach * 0.075, 18), circle(-reach * 0.62, half * 0.36, reach * 0.035, 12),
+         circle(-reach * 0.62, -half * 0.36, reach * 0.035, 12)]
+        if holes else None
+    )
+    return shaped_bit(outline, z, thick, -reach * 0.78, -reach - 0.002, holes=hole)
 
 
 def greataxe() -> tuple[list, dict]:
-    """120 cm two-hander: a long haft and a double-bitted head."""
+    """120 cm two-hander: a long haft and a double-bitted head of two pierced crescents."""
+    bit = crescent_bit(0.59, 0.2, 0.17, 0.014)
     return [
         haft(-0.5, 0.66, 0.038, 0.03),
         grip(0.14, 0.039, 0.032, z=-0.42),
-        grip(0.1, 0.038, 0.031, z=0.0),
-        eye_block(0.53, 0.65, 0.036, 0.06),
-        axe_bit(0.59, 0.15, 0.26, 0.03, 0.06, thick=0.016),
-        {**axe_bit(0.59, 0.15, 0.26, 0.03, 0.06, thick=0.016), "rotate": [90, 0, 180]},
+        grip(0.1, 0.039, 0.032, z=0.0),
+        eye_block(0.5, 0.68, 0.04, 0.062),
+        {"box": {"size": [0.005, 0.016, 0.14]}, "at": [0.0165, 0, 0.45], "slot": "head", "mirror": "x"},
+        {**bit, "mirror": "y"},
+        loft([[0.675, 0.012, 0.012], [0.71, 0.006, 0.006], [0.73, 0, 0]], "head", 3),
     ], {
         "grip": {"at": [0, 0, 0]},
         "grip2": {"at": [0, 0, -0.42]},
-        "tip": {"at": [0, -0.18, 0.59]},
+        "tip": {"at": [0, -0.202, 0.59]},
         "sheath": {"at": [0, 0, 0.2]},
     }
 
@@ -995,19 +1110,36 @@ def scepter() -> tuple[list, dict]:
     ], {**G, "tip": {"at": [0, 0, 0.482]}, "sheath": {"at": [0, 0, 0.35]}}
 
 
+def faceted_head(length: float, side: float, chamfer: float, z: float, slot: str = "head") -> dict:
+    """A square hammer head along Y (`length`), its four long edges chamfered: CSG intersect
+    of a square bar and the same bar turned 45 degrees."""
+    d = side / 2 + (side / 2 - chamfer) if chamfer else side
+    return {
+        "boolean": {
+            "op": "intersect",
+            "base": {"box": {"size": [side, length, side]}},
+            "tools": {"box": {"size": [d, length + 0.01, d]}, "rotate": [0, 45, 0]},
+        },
+        "at": [0, 0, z],
+        "slot": slot,
+    }
+
+
 def warhammer() -> tuple[list, dict]:
-    """65 cm: a square striking face to the front, a back spike, a short top spike."""
+    """65 cm: a faceted head with a waffled striking face to the front, a back spike, a top
+    spike and langets down the haft."""
+    face = faceted_head(0.075, 0.042, 0.008, 0.46)
+    grooves = [
+        {"box": {"size": [0.003, 0.008, 0.06]}, "at": [x, -0.0375, 0.46]} for x in (-0.0075, 0.0075)
+    ] + [{"box": {"size": [0.06, 0.008, 0.003]}, "at": [0, -0.0375, 0.46 + dz]} for dz in (-0.0075, 0.0075)]
+    face["at"] = [0, -0.0125, 0.46]
+    face["boolean"]["base"] = {"box": {"size": [0.042, 0.075, 0.042]}}
     return [
         haft(-0.12, 0.5, 0.033, 0.028),
         grip(0.11, 0.036, 0.031, z=-0.04),
-        eye_block(0.42, 0.5, 0.03, 0.05),
-        loft(
-            [[-0.03, 0.026, 0.024], [0.0, 0.028, 0.026], [0.06, 0.03, 0.028], [0.07, 0.027, 0.025]],
-            "head",
-            6,
-            rotate=[90, 0, 0],
-            at=[0, 0, 0.46],
-        ),
+        eye_block(0.42, 0.5, 0.032, 0.05),
+        {"box": {"size": [0.004, 0.014, 0.1]}, "at": [0.0155, 0, 0.38], "slot": "head", "mirror": "x"},
+        {**face, "cut": grooves},
         loft(
             [[0.0, 0.016, 0.012], [0.05, 0.008, 0.006], [0.09, 0, 0]],
             "head",
@@ -1016,22 +1148,29 @@ def warhammer() -> tuple[list, dict]:
             at=[0, 0.02, 0.46],
         ),
         loft([[0.495, 0.01, 0.01], [0.54, 0, 0]], "head", 2.5),
-    ], {**G, "tip": {"at": [0, -0.07, 0.46]}, "sheath": {"at": [0, 0, 0.41]}}
+    ], {**G, "tip": {"at": [0, -0.05, 0.46]}, "sheath": {"at": [0, 0, 0.41]}}
 
 
 def maul() -> tuple[list, dict]:
-    """110 cm two-hander: a heavy square head."""
+    """110 cm two-hander: a heavy faceted head with dished faces and a band of grooves, and
+    langets strapping it to the haft."""
+    head = faceted_head(0.18, 0.11, 0.022, 0.56)
+    bands = [
+        {"box": {"size": [0.14, 0.006, 0.14]}, "at": [0, y, 0.56], "slot": "head"} for y in (-0.06, 0.06)
+    ]
+    head["cut"] = [
+        {"cylinder": {"a": [0, -0.1, 0.56], "b": [0, -0.087, 0.56], "radius": 0.036}},
+        {"cylinder": {"a": [0, 0.087, 0.56], "b": [0, 0.1, 0.56], "radius": 0.036}},
+    ] + [
+        {"boolean": {"op": "cut", "base": b, "tools": {"box": {"size": [0.104, 0.02, 0.104]}, "at": [0, b["at"][1], 0.56]}}}
+        for b in bands
+    ]
     return [
         haft(-0.42, 0.6, 0.04, 0.034),
         grip(0.14, 0.044, 0.038, z=-0.34),
         grip(0.1, 0.044, 0.038),
-        loft(
-            [[-0.09, 0.055, 0.055], [-0.08, 0.06, 0.06], [0.08, 0.06, 0.06], [0.09, 0.055, 0.055]],
-            "head",
-            6,
-            rotate=[90, 0, 0],
-            at=[0, 0, 0.56],
-        ),
+        head,
+        {"box": {"size": [0.005, 0.018, 0.16]}, "at": [0.019, 0, 0.44], "slot": "head", "mirror": "x"},
         ferrule(0.47, 0.5, 0.021, 0.02),
     ], {
         "grip": {"at": [0, 0, 0]},
@@ -1114,7 +1253,8 @@ def tonfa() -> tuple[list, dict]:
 
 
 def fist_wrap() -> tuple[list, dict]:
-    """A leather wrap round a fist with an iron knuckle plate (one hand; mirror for the other)."""
+    """A leather wrap round a fist with an iron knuckle plate: scalloped over the four
+    knuckles, bevelled, pierced, three short studs (one hand; mirror for the other)."""
     band = {
         "torus": {
             "centre": [0, 0, 0.0],
@@ -1124,6 +1264,37 @@ def fist_wrap() -> tuple[list, dict]:
         },
         "slot": "grip",
         "scale": [0.62, 1.0, 1.0],
+        "name": "band",
+    }
+    # The plate faces the front (-Y): outline in (x across, z along the row of knuckles), a
+    # rounded lobe over each of the four knuckles, the ends rounded.
+    right = []
+    for n in range(33):
+        z = -0.044 + 0.088 * n / 32
+        w = 0.014 + 0.0045 * abs(math.sin(math.pi * z / 0.022))
+        w *= math.sqrt(max(0.0, 1 - (abs(z) / 0.0445) ** 6))
+        right.append([round(max(w, 0.0015), 4), round(z, 4)])
+    outline = right + [[-x, z] for x, z in reversed(right)]
+    plate = {
+        "extrude": {
+            "outline": outline,
+            "height": 0.006,
+            "bevel": 0.0015,
+            "holes": [circle(0.0, zc, 0.0026, 10) for zc in (0.022, 0.0, -0.022)],
+        },
+        "rotate": [90, 0, 0],
+        "slot": "fitting",
+        "name": "plate",
+        "on": {"to": "band", "side": "front", "gap": -0.004},
+        "align": {"to": "band", "x": "center", "z": "center"},
+    }
+    studs = {
+        "loft": {"sections": [[0.0, 0.006, 0.006], [0.006, 0.004, 0.004], [0.009, 0, 0]], "power": 2.0},
+        "rotate": [90, 0, 0],
+        "slot": "fitting",
+        "on": {"to": "plate", "side": "front", "gap": -0.001},
+        "align": {"to": "plate", "x": "center", "z": "max", "offset": [0, 0, -0.005]},
+        "repeat": {"count": 4, "step": [0, 0, -0.022]},
     }
     return [
         band,
@@ -1132,13 +1303,8 @@ def fist_wrap() -> tuple[list, dict]:
             "slot": "grip",
             "scale": [0.72, 1.0, 1.0],
         },
-        loft([[-0.04, 0.012, 0.018], [0.04, 0.012, 0.018]], "fitting", 5, at=[0, -0.046, 0.0]),
-        {
-            "sphere": {"centre": [0, -0.054, 0.0], "radius": 0.008},
-            "slot": "fitting",
-            "repeat": {"count": 4, "step": [0, 0, 0.022]},
-            "at": [0, 0, -0.033],
-        },
+        plate,
+        studs,
     ], {"grip": {"at": [0, 0, 0], "thickness": 0.012, "measure": False}, "sheath": {"at": [0, 0, 0]}}
 
 
@@ -1157,6 +1323,17 @@ def spear() -> tuple[list, dict]:
         "tip": {"at": [0, 0, 1.34]},
         "sheath": {"at": [0, 0, 0.1]},
     }
+
+
+def halberd_bit(z: float) -> dict:
+    """A halberd's broad axe blade: a straight top, a long convex edge dropping to a point
+    below, a concave throat back to the socket, pierced by a quatrefoil of holes."""
+    top = [[-0.02, 0.07], [-0.1, 0.085], [-0.165, 0.11]]
+    edge = arc(-0.16, -0.015, 0.012, 0.125, 82, -80, 12)
+    throat = bezier((-0.14, -0.14), (-0.07, -0.06), (-0.02, -0.07), 8, first=False)
+    holes = [circle(-0.085 + dy, 0.02 + dz, 0.011, 12) for dy, dz in ((0.018, 0), (-0.018, 0), (0, 0.018), (0, -0.018))]
+    holes = [circle(-0.085, 0.02, 0.016, 16)] + [circle(-0.085 + dy, 0.02 + dz, 0.007, 10) for dy, dz in ((0.03, 0.0), (-0.03, 0.0), (0, 0.03), (0, -0.03))]
+    return shaped_bit(top + edge + throat, z, 0.013, -0.12, -0.174, holes=holes)
 
 
 def halberd() -> tuple[list, dict]:
@@ -1182,7 +1359,7 @@ def halberd() -> tuple[list, dict]:
         grip(0.14, 0.036, 0.032, z=-0.55),
         ferrule(-0.97, -0.9, 0.016, 0.017),
         eye_block(1.12, 1.3, 0.034, 0.05),
-        axe_bit(1.22, 0.16, 0.3, 0.06, 0.05, thick=0.014),
+        halberd_bit(1.21),
         hook,
         sword_blade(1.3, 0.3, 0.04, 0.012, tip=0.12, taper=0.8, fuller=0.0, grind=1.0, slot="head"),
         {"box": {"size": [0.006, 0.018, 0.32]}, "at": [0.017, 0, 1.0], "slot": "head", "mirror": "x"},
@@ -1666,6 +1843,11 @@ def _slots(pieces: list) -> list:
             for q in p["group"]:
                 walk({**q, "slot": q.get("slot", p.get("slot"))})
             return
+        if "boolean" in p:  # CSG: the base and tools carry slots of their own (or inherit)
+            for key in ("base", "tools"):
+                part = p["boolean"][key]
+                for q in part if isinstance(part, list) else [part]:
+                    walk({**q, "slot": q.get("slot", p.get("slot"))})
         for key in ("slot",):
             if p.get(key) and p[key] not in out:
                 out.append(p[key])
