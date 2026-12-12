@@ -1,0 +1,34 @@
+{
+  "spec_version": 1,
+  "id": "prop_gallery_picture_light",
+  "generator": "prop.assembly",
+  "params": {
+    "pieces": [
+      {"name": "plate", "box": {"size": [0.1, 0.014, 0.06]}, "at": [0, 0, 0.03], "slot": "brass"},
+      {"lathe": {"profile": [[0.016, 0], [0.016, 0.006], [0.011, 0.012], [0.008, 0.016]]}, "rotate": [90, 0, 0], "at": [0, -0.007, 0.03], "slot": "brass"},
+      {"tube": {"path": [[0, -0.02, 0.03], [0, -0.07, 0.075], [0, -0.13, 0.1], [0, -0.17, 0.098]], "radius": 0.0065}, "slot": "brass"},
+      {"name": "hood", "boolean": {"op": "cut",
+        "base": {"cylinder": {"a": [-0.21, -0.19, 0.085], "b": [0.21, -0.19, 0.085], "radius": 0.034}},
+        "tools": [
+          {"cylinder": {"a": [-0.2, -0.19, 0.085], "b": [0.2, -0.19, 0.085], "radius": 0.029}},
+          {"box": {"lower": [-0.2, -0.23, 0.04], "upper": [0.2, -0.15, 0.072]}, "rotate": [0, 0, 0]}
+        ]}, "slot": "brass", "bevel": false},
+      {"cylinder": {"a": [-0.19, -0.19, 0.083], "b": [0.19, -0.19, 0.083], "radius": 0.011}, "slot": "tube"},
+      {"lathe": {"profile": [[0.036, 0], [0.036, 0.006], [0.03, 0.009]]}, "rotate": [0, 90, 0], "at": [0.21, -0.19, 0.085], "slot": "brass", "mirror": "x"},
+      {"sphere": {"centre": [0, 0, 0], "radius": 0.008}, "at": [0.222, -0.19, 0.085], "slot": "brass", "mirror": "x"},
+      {"cylinder": {"a": [0, -0.17, 0.098], "b": [0, -0.19, 0.115], "radius": 0.007}, "slot": "brass"}
+    ],
+    "bevel": 0.0012,
+    "detail": 0.8
+  },
+  "materials": {
+    "brass": {"base_color": [0.62, 0.43, 0.18, 1], "roughness": 0.32, "metallic": 1.0,
+      "pattern": {"layers": [
+        {"mottle": {"color": [0.44, 0.3, 0.12], "scale": 70, "coverage": 0.3, "contrast": 1.5, "roughness": 0.45}},
+        {"cavities": {"color": [0.12, 0.08, 0.04], "radius": 0.004, "roughness": 0.7}},
+        {"edges": {"color": [0.85, 0.66, 0.36], "radius": 0.003, "breakup": 0.5, "amount": 0.8, "roughness": 0.2}}
+      ]}},
+    "tube": {"base_color": [1.0, 0.92, 0.76, 1], "roughness": 0.3, "metallic": 0.0}
+  },
+  "qa": {"max_triangles": 6000, "require_uvs": true, "require_manifold": true, "require_origin_at_base": true, "max_dimension_m": 0.6}
+}

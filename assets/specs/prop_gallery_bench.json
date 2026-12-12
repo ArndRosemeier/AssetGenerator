@@ -1,0 +1,302 @@
+{
+ "spec_version": 1,
+ "id": "prop_gallery_bench",
+ "generator": "prop.assembly",
+ "params": {
+  "parts": {
+   "leg": {
+    "lathe": {
+     "profile": [
+      [
+       0.022,
+       0
+      ],
+      [
+       0.026,
+       0.012
+      ],
+      [
+       0.02,
+       0.03
+      ],
+      [
+       0.024,
+       0.09
+      ],
+      [
+       0.03,
+       0.16
+      ],
+      [
+       0.026,
+       0.22
+      ],
+      [
+       0.032,
+       0.25
+      ],
+      [
+       0.032,
+       0.33
+      ],
+      [
+       0.03,
+       0.34
+      ]
+     ]
+    },
+    "slot": "oak"
+   }
+  },
+  "pieces": [
+   {
+    "ref": "leg",
+    "at": [
+     0.68,
+     0.17,
+     0
+    ],
+    "mirror": "x"
+   },
+   {
+    "ref": "leg",
+    "at": [
+     0.68,
+     -0.17,
+     0
+    ],
+    "mirror": "x"
+   },
+   {
+    "name": "apron",
+    "box": {
+     "lower": [
+      -0.72,
+      -0.21,
+      0.3
+     ],
+     "upper": [
+      0.72,
+      0.21,
+      0.36
+     ]
+    },
+    "slot": "oak"
+   },
+   {
+    "box": {
+     "lower": [
+      -0.672,
+      -0.011,
+      0.095
+     ],
+     "upper": [
+      0.672,
+      0.011,
+      0.115
+     ]
+    },
+    "slot": "oak"
+   },
+   {
+    "box": {
+     "lower": [
+      -0.69,
+      -0.17,
+      0.09
+     ],
+     "upper": [
+      -0.666,
+      0.17,
+      0.12
+     ]
+    },
+    "slot": "oak",
+    "mirror": "x"
+   },
+   {
+    "name": "cushion",
+    "loft": {
+     "sections": [
+      [
+       0.36,
+       0.215,
+       0.73
+      ],
+      [
+       0.38,
+       0.225,
+       0.74
+      ],
+      [
+       0.43,
+       0.225,
+       0.74
+      ],
+      [
+       0.455,
+       0.212,
+       0.725
+      ],
+      [
+       0.462,
+       0.19,
+       0.7
+      ]
+     ],
+     "power": 6
+    },
+    "slot": "velvet"
+   },
+   {
+    "box": {
+     "lower": [
+      -0.75,
+      -0.235,
+      0.355
+     ],
+     "upper": [
+      0.75,
+      0.235,
+      0.368
+     ]
+    },
+    "slot": "oak"
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.007
+    },
+    "at": [
+     -0.5,
+     -0.226,
+     0.415
+    ],
+    "repeat": {
+     "count": 6,
+     "step": [
+      0.2,
+      0,
+      0
+     ]
+    },
+    "slot": "brass"
+   }
+  ],
+  "bevel": 0.003,
+  "detail": 0.8
+ },
+ "materials": {
+  "oak": {
+   "base_color": [
+    0.2,
+    0.11,
+    0.05,
+    1
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.11,
+        0.06,
+        0.03
+       ],
+       "spacing": 0.006,
+       "axis": "y",
+       "warp": 2,
+       "sharpness": 3,
+       "amount": 0.6,
+       "roughness": 0.55
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.36,
+        0.22,
+        0.11
+       ],
+       "radius": 0.004,
+       "breakup": 0.6,
+       "amount": 0.7,
+       "roughness": 0.35
+      }
+     }
+    ]
+   }
+  },
+  "velvet": {
+   "base_color": [
+    0.22,
+    0.035,
+    0.04,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.32,
+        0.07,
+        0.07
+       ],
+       "scale": 18,
+       "coverage": 0.35,
+       "contrast": 1.6,
+       "amount": 0.6
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.36,
+        0.1,
+        0.09
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 30,
+       "soft": 30,
+       "breakup": 0.5,
+       "scale": 12,
+       "amount": 0.4,
+       "roughness": 0.95
+      }
+     }
+    ]
+   }
+  },
+  "brass": {
+   "base_color": [
+    0.62,
+    0.43,
+    0.18,
+    1
+   ],
+   "roughness": 0.35,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 1.6
+ }
+}
