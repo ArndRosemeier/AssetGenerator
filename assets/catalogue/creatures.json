@@ -51,6 +51,34 @@
       }
     }
   },
+  "creature_air_elemental": {
+    "name": "Air elemental",
+    "height_m": 2.03,
+    "clips": {
+      "Idle": {
+        "seconds": 3.2,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.12,
+        "loop": true,
+        "speed_mps": 1.258
+      },
+      "Run": {
+        "seconds": 0.64,
+        "loop": true,
+        "speed_mps": 4.688
+      },
+      "Attack": {
+        "seconds": 0.96,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.8,
+        "loop": false
+      }
+    }
+  },
   "creature_blight_ash_spire": {
     "name": "Blight ash spire",
     "height_m": 2.4,
@@ -448,6 +476,34 @@
       }
     }
   },
+  "creature_earth_elemental": {
+    "name": "Earth elemental",
+    "height_m": 2.12,
+    "clips": {
+      "Idle": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.16,
+        "loop": true,
+        "speed_mps": 0.918
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 3.627
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
   "creature_farm_pig": {
     "name": "Farm pig",
     "height_m": 0.85,
@@ -712,6 +768,34 @@
       },
       "GetUp": {
         "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
+  "creature_fire_elemental": {
+    "name": "Fire elemental",
+    "height_m": 1.94,
+    "clips": {
+      "Idle": {
+        "seconds": 2.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 1.25
+      },
+      "Run": {
+        "seconds": 0.48,
+        "loop": true,
+        "speed_mps": 4.647
+      },
+      "Attack": {
+        "seconds": 0.8,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.28,
         "loop": false
       }
     }
@@ -2198,6 +2282,34 @@
       },
       "Death": {
         "seconds": 2.033,
+        "loop": false
+      }
+    }
+  },
+  "creature_water_elemental": {
+    "name": "Water elemental",
+    "height_m": 1.9,
+    "clips": {
+      "Idle": {
+        "seconds": 2.8,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.08,
+        "loop": true,
+        "speed_mps": 1.111
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 4.0
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
         "loop": false
       }
     }
