@@ -1,6 +1,7 @@
 """The feral dog's body: its skeleton and the shapes sculpted round it.
 
-Blender axes, metres: +Y is forward (the nose), +Z up, +X the dog's left. Every
+Blender axes, metres: +Y is forward (the nose), +Z up, +X the dog's left, while it is
+built; the finished creature is turned round to the kit's front, -Y (skin.face_front). Every
 shape names the bone that carries it, which is where its skin weights come from.
 Side parts are written once, for the left, and mirrored.
 

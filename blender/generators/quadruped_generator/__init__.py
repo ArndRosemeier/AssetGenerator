@@ -31,7 +31,7 @@ from blender.generators.quadruped_generator.sculpt import (
     thin,
 )
 from blender.generators.quadruped_generator.sdf import surface_nets
-from blender.generators.quadruped_generator.skin import armature_for, bind, skin_weights
+from blender.generators.quadruped_generator.skin import armature_for, bind, face_front, skin_weights
 from blender.generators.quadruped_generator.species import SPECIES, Species
 from blender.generators.quadruped_generator.texture import bake, coat_material, light_material
 from blender.lib.scene import activate, unwrap
@@ -176,6 +176,7 @@ def build(spec: AssetSpec) -> list[bpy.types.Object]:
     bind(light, armature, names, weights, fixed)
     activate(armature)
     bake_clips(armature, Rig(armature, body), animal.clips)
+    face_front(light, armature)
     armature.data.pose_position = "REST"
     bpy.context.scene.frame_set(1)
     return [light, armature]
