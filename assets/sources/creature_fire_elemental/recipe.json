@@ -1,0 +1,31 @@
+{
+  "about": "Solvane Fire Elemental. Front, left and back packed from a single Meta Muse turnaround. Solvane #276.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "cost_usd": {
+      "turnaround": 0.01,
+      "mesh": 0.675
+    },
+    "date": "2026-12-12",
+    "triangles_raw": 500000
+  },
+  "turnaround": {
+    "model": "meta/muse-image",
+    "prompt": "A professional 3D character modelling turnaround for one original high fantasy MMORPG summon in a richly hand-painted heroic fantasy style. Three equally sized orthographic depictions in a single wide horizontal row on a flat pure white background. EXACTLY THREE views, from left to right full body straight-on FRONT, full body exact LEFT PROFILE facing left, full body straight BACK. Each centered in its own third. All the same scale, ground line and lighting, no overlap. Include the whole figure with space above, below and between figures. No labels, lettering, other objects, ground, shadows or effects. Precisely the same anatomy in each view. Neutral symmetrical A-pose for rigging, legs slightly apart with white between them from crotch to ground, both arms angled out and down 30 degrees from the torso with white space between hands and thighs. Both feet flat facing forward. Solid connected sculptural forms, strong silhouette, crisp bevels, lovingly painted weathering and readable saturated local colors. No clothing, armor, wings, horns, tail, props, weapons, humans or base. FIRE. A fierce lithe athletic biped made of cooled volcanic obsidian crust around a brilliant orange-gold molten lava core. Ember-like eye slits in a compact charred stone mask. Its head crowned with a swept-back solid sculpted yellow and orange flame, sculpted fire licking up its arms, hooked basalt pauldrons, two fists of white-hot magma covered in cracks. Bright inner lava, very dark jagged outer edges, hard strong graphic silhouette. Planted feet with black volcanic toes. No smoke, no wisps in the air."
+  }
+}
