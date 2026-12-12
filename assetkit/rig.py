@@ -391,11 +391,12 @@ def _solve_leg(
     cos_a = max(-1.0, min(1.0, (a * a + distance * distance - b * b) / (2 * a * distance)))
     knee = add(hip, add(scale(axis, a * cos_a), scale(side, a * math.sqrt(1 - cos_a * cos_a))))
     ankle = add(hip, scale(axis, distance))
-    # The leg's plane turns as a whole: its normal is the bones' sideways axis.
-    normal0 = cross(sub(rest_knee, rest_hip), bend0)
-    if length(normal0) < 1e-12:
-        normal0 = cross(line, bend0)
-    normal = cross(sub(knee, hip), side)
+    # The leg's plane turns as a whole: its normal is the bones' sideways axis. Taken from the
+    # hip-ankle line and the bend, never from the thigh: a thigh folded past 90 degrees from that
+    # line (a spider's leg up over its knee) would turn the normal over and twist both bones
+    # half a turn in that frame (the forest spider's jittering legs).
+    normal0 = cross(line, unit(bend0))
+    normal = cross(axis, side)
     out = {
         upper.name: _aim(rest_hip, rest_knee, normal0, hip, knee, normal),
         lower.name: _aim(lower.head, rest_ankle, normal0, knee, ankle, normal),
