@@ -1,0 +1,31 @@
+{
+  "about": "Solvane Air Elemental. Front, left and back packed from a single Meta Muse turnaround. Solvane #276.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024
+  },
+  "made": {
+    "cost_usd": {
+      "turnaround": 0.01,
+      "mesh": 0.675
+    },
+    "date": "2026-12-12",
+    "triangles_raw": 500000
+  },
+  "turnaround": {
+    "model": "meta/muse-image",
+    "prompt": "A professional 3D character modelling turnaround for one original high fantasy MMORPG summon in a richly hand-painted heroic fantasy style. Three equally sized orthographic depictions in a single wide horizontal row on a flat pure white background. EXACTLY THREE views, from left to right full body straight-on FRONT, full body exact LEFT PROFILE facing left, full body straight BACK. Each centered in its own third. All the same scale, ground line and lighting, no overlap. Include the whole figure with space above, below and between figures. No labels, lettering, other objects, ground, shadows or effects. Precisely the same anatomy in each view. Neutral symmetrical A-pose for rigging, legs slightly apart with white between them from crotch to ground, both arms angled out and down 30 degrees from the torso with white space between hands and thighs. Both feet flat facing forward. Solid connected sculptural forms, strong silhouette, crisp bevels, lovingly painted weathering and readable saturated local colors. No clothing, armor, wings, horns, tail, props, weapons, humans or base. AIR. Tall slender graceful bipedal storm sylph, a living cyclone of tightly twisted solid nacreous pearly white wind ribbons and pale blue lilac storm clouds wrapped around a dark indigo lightning core. Streamlined head with two vivid bright violet eye slits, long swept-back white crest like a wind vane. Swept layered shoulders and tapered finned forearms terminating in closed fists, two long separate legs, little tapering wind-spiral boots. White, periwinkle, amethyst, bright silver ridges, deep midnight accents. No hovering parts, no feathers."
+  }
+}
