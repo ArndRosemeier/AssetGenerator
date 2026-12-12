@@ -8,8 +8,11 @@ opens cleanly along its slit and the ears move on their own.
 
 from __future__ import annotations
 
+import math
+
 import bpy
 import numpy as np
+from mathutils import Matrix
 
 from blender.generators.crawler_generator.rig import bind_mesh, build_armature
 from blender.generators.quadruped_generator.anatomy import Body
@@ -18,6 +21,17 @@ from blender.generators.quadruped_generator.anatomy import Body
 SOFTNESS = {"jaw": 0.0025, "head": 0.006, "ear.L": 0.004, "ear.R": 0.004}
 DEFAULT_SOFTNESS = 0.014
 MAX_INFLUENCES = 4
+
+
+def face_front(mesh: bpy.types.Object, armature: bpy.types.Object) -> None:
+    """Turn a finished creature, built nose to +Y, round to face -Y: the kit's front (ASSETKIT.md), so its
+    .glb faces +Z like every other creature and a game walking it forward does not see it run backwards.
+
+    The mesh and the rest bones turn; the clips' keys are in each bone's own rest frame, so they turn with it.
+    """
+    turn = Matrix.Rotation(math.pi, 4, "Z")
+    mesh.data.transform(turn)
+    armature.data.transform(turn)
 
 
 def armature_for(name: str, body: Body) -> bpy.types.Object:

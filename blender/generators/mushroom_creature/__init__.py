@@ -25,7 +25,7 @@ from blender.generators.mushroom_creature.parts import Plan
 from blender.generators.quadruped_generator import plain_material
 from blender.generators.quadruped_generator.clips import Clip, bake_clips
 from blender.generators.quadruped_generator.pose import Rig
-from blender.generators.quadruped_generator.skin import MAX_INFLUENCES, armature_for, bind
+from blender.generators.quadruped_generator.skin import MAX_INFLUENCES, armature_for, bind, face_front
 from blender.lib.mushroom import CAP_SHAPES, Mushroom
 from blender.lib.scene import activate, unwrap
 from blender.lib.spec import AssetSpec, SpecError, as_float, as_int, as_str, require_materials
@@ -173,6 +173,7 @@ def build(spec: AssetSpec) -> list[bpy.types.Object]:
     bind(obj, armature, names, _weights(plan, names, verts))
     activate(armature)
     bake_clips(armature, Rig(armature, plan.body), kind.clips)
+    face_front(obj, armature)
     armature.data.pose_position = "REST"
     bpy.context.scene.frame_set(1)
     obj.matrix_world = Matrix.Identity(4)
