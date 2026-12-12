@@ -134,6 +134,26 @@ class PoseTests(unittest.TestCase):
         self.assertLess(knee[1], 0.1)
         self.assertLess(rest_knee[1], 0.1)
 
+    def test_ik_never_twists_a_leg_folded_past_its_knee(self) -> None:
+        # A spider's leg: a short femur up and out to a high knee, a long tibia down to the
+        # ground. Reaching in under the body folds the femur past 90 degrees from the hip-ankle
+        # line; the bones must still turn smoothly, never half a turn in one step.
+        skeleton = Skeleton([
+            Bone("body", (0.0, 0.0, 0.3), (0.0, -0.2, 0.3)),
+            Bone("femur.L", (0.05, 0.0, 0.3), (0.2, 0.0, 0.45), "body"),
+            Bone("tibia.L", (0.2, 0.0, 0.45), (0.45, 0.0, 0.0), "femur.L"),
+        ])
+        leg = Leg("femur.L", "tibia.L")
+        previous = None
+        for i in range(41):
+            target = (0.45 - 0.4 * i / 40, 0.0, 0.0)  # sweeps in until right under the hip
+            m = solve(skeleton, Pose(reach={"femur.L": target}), {"femur.L": leg})
+            if previous is not None:
+                for name in ("femur.L", "tibia.L"):
+                    d = abs(sum(x * y for x, y in zip(m[name].rotation, previous[name].rotation, strict=True)))
+                    self.assertGreater(d, 0.99, f"{name} jumped at step {i}")
+            previous = m
+
 
 class ClipTests(unittest.TestCase):
     def test_a_loop_ends_where_it_begins(self) -> None:
