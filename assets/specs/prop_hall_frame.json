@@ -1,0 +1,201 @@
+{
+ "spec_version": 1,
+ "id": "prop_hall_frame",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "extrude": {
+     "outline": [
+      [
+       -0.45,
+       -0.35
+      ],
+      [
+       0.45,
+       -0.35
+      ],
+      [
+       0.45,
+       0.35
+      ],
+      [
+       -0.45,
+       0.35
+      ]
+     ],
+     "height": 0.04,
+     "holes": [
+      [
+       [
+        -0.38,
+        -0.27999999999999997
+       ],
+       [
+        0.38,
+        -0.27999999999999997
+       ],
+       [
+        0.38,
+        0.27999999999999997
+       ],
+       [
+        -0.38,
+        0.27999999999999997
+       ]
+      ]
+     ],
+     "bevel": 0.01
+    },
+    "rotate": [
+     90,
+     0,
+     0
+    ],
+    "slot": "gilt"
+   },
+   {
+    "box": {
+     "lower": [
+      -0.4,
+      -0.015,
+      -0.3
+     ],
+     "upper": [
+      0.4,
+      -0.005,
+      0.3
+     ]
+    },
+    "slot": "map",
+    "bevel": false
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8,
+  "settle": false
+ },
+ "materials": {
+  "gilt": {
+   "base_color": [
+    0.62,
+    0.46,
+    0.2,
+    1
+   ],
+   "roughness": 0.4,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.01,
+       "axis": "x",
+       "sharpness": 4,
+       "color": [
+        0.3,
+        0.2,
+        0.08
+       ],
+       "amount": 0.5
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.12,
+        0.08,
+        0.03
+       ],
+       "radius": 0.012
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.9,
+        0.72,
+        0.4
+       ],
+       "radius": 0.004,
+       "breakup": 0.5,
+       "amount": 0.8
+      }
+     }
+    ]
+   }
+  },
+  "map": {
+   "base_color": [
+    0.8,
+    0.7,
+    0.5,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.36,
+        0.42,
+        0.44
+       ],
+       "scale": 3,
+       "coverage": 0.45,
+       "contrast": 4,
+       "seed": 31
+      }
+     },
+     {
+      "grain": {
+       "spacing": 0.03,
+       "axis": "x",
+       "sharpness": 6,
+       "color": [
+        0.45,
+        0.36,
+        0.22
+       ],
+       "amount": 0.35
+      }
+     },
+     {
+      "grain": {
+       "spacing": 0.03,
+       "axis": "z",
+       "sharpness": 6,
+       "color": [
+        0.45,
+        0.36,
+        0.22
+       ],
+       "amount": 0.35
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.55,
+        0.42,
+        0.25
+       ],
+       "scale": 12,
+       "coverage": 0.25,
+       "seed": 32
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 20000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.0
+ }
+}

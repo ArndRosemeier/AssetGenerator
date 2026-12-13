@@ -1,0 +1,372 @@
+{
+ "spec_version": 1,
+ "id": "prop_hall_palm",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.15,
+       0
+      ],
+      [
+       0.17,
+       0.03
+      ],
+      [
+       0.2,
+       0.08
+      ],
+      [
+       0.22,
+       0.38
+      ],
+      [
+       0.24,
+       0.4
+      ],
+      [
+       0.2,
+       0.4
+      ]
+     ]
+    },
+    "slot": "brass"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      0.33
+     ],
+     "b": [
+      0,
+      0,
+      0.37
+     ],
+     "radius": 0.2
+    },
+    "slot": "soil"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      0.3
+     ],
+     "b": [
+      0,
+      0,
+      0.75
+     ],
+     "radius": 0.03,
+     "radius_b": 0.02
+    },
+    "slot": "leaf"
+   },
+   {
+    "blade": {
+     "stations": [
+      [
+       0.0,
+       0.006,
+       0.006,
+       0.006
+      ],
+      [
+       0.25,
+       0.06,
+       0.06,
+       0.004
+      ],
+      [
+       0.7,
+       0.07,
+       0.07,
+       0.003
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.002
+      ]
+     ],
+     "grind": 0.9,
+     "edge": 0.001
+    },
+    "slot": "leaf",
+    "bevel": false,
+    "rotate": [
+     -55,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0,
+     0.62
+    ],
+    "repeat": {
+     "around": 7
+    }
+   },
+   {
+    "blade": {
+     "stations": [
+      [
+       0.0,
+       0.006,
+       0.006,
+       0.006
+      ],
+      [
+       0.25,
+       0.06,
+       0.06,
+       0.004
+      ],
+      [
+       0.7,
+       0.07,
+       0.07,
+       0.003
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.002
+      ]
+     ],
+     "grind": 0.9,
+     "edge": 0.001
+    },
+    "slot": "leaf",
+    "bevel": false,
+    "rotate": [
+     -30,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0,
+     0.72
+    ],
+    "scale": 0.85,
+    "repeat": {
+     "around": 6,
+     "start": 25
+    }
+   },
+   {
+    "blade": {
+     "stations": [
+      [
+       0.0,
+       0.006,
+       0.006,
+       0.006
+      ],
+      [
+       0.25,
+       0.06,
+       0.06,
+       0.004
+      ],
+      [
+       0.7,
+       0.07,
+       0.07,
+       0.003
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.002
+      ]
+     ],
+     "grind": 0.9,
+     "edge": 0.001
+    },
+    "slot": "leaf",
+    "bevel": false,
+    "rotate": [
+     -12,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0,
+     0.74
+    ],
+    "scale": 0.7,
+    "repeat": {
+     "around": 4,
+     "start": 50
+    }
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "brass": {
+   "base_color": [
+    0.6,
+    0.42,
+    0.17,
+    1
+   ],
+   "roughness": 0.34,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.46,
+        0.31,
+        0.12
+       ],
+       "scale": 60,
+       "coverage": 0.28,
+       "contrast": 1.3,
+       "roughness": 0.48
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.3,
+        0.36,
+        0.24
+       ],
+       "scale": 45,
+       "coverage": 0.015,
+       "contrast": 3,
+       "roughness": 0.8,
+       "seed": 5
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.1,
+        0.07,
+        0.035
+       ],
+       "radius": 0.015,
+       "roughness": 0.75
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.86,
+        0.67,
+        0.38
+       ],
+       "radius": 0.004,
+       "breakup": 0.55,
+       "amount": 0.85,
+       "roughness": 0.18
+      }
+     }
+    ]
+   }
+  },
+  "soil": {
+   "base_color": [
+    0.08,
+    0.055,
+    0.04,
+    1
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "spots": {
+       "size": 0.006,
+       "spacing": 0.012,
+       "density": 0.5,
+       "color": [
+        0.16,
+        0.12,
+        0.08
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "leaf": {
+   "base_color": [
+    0.1,
+    0.24,
+    0.07,
+    1
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.008,
+       "axis": "z",
+       "sharpness": 3,
+       "color": [
+        0.05,
+        0.13,
+        0.03
+       ],
+       "amount": 0.6
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.3,
+        0.32,
+        0.1
+       ],
+       "scale": 8,
+       "coverage": 0.2,
+       "contrast": 2,
+       "seed": 9
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.28,
+        0.24,
+        0.1
+       ],
+       "radius": 0.004,
+       "breakup": 0.5,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 70000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.2
+ }
+}
