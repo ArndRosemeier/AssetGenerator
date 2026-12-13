@@ -1,0 +1,475 @@
+{
+ "spec_version": 1,
+ "id": "prop_hall_orrery",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.26,
+       0
+      ],
+      [
+       0.26,
+       0.05
+      ],
+      [
+       0.2,
+       0.08
+      ],
+      [
+       0.11,
+       0.12
+      ],
+      [
+       0.09,
+       0.5
+      ],
+      [
+       0.12,
+       0.85
+      ],
+      [
+       0.2,
+       0.9
+      ],
+      [
+       0.2,
+       0.95
+      ]
+     ]
+    },
+    "slot": "walnut"
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.18,
+       0
+      ],
+      [
+       0.18,
+       0.02
+      ],
+      [
+       0.05,
+       0.05
+      ],
+      [
+       0.03,
+       0.12
+      ],
+      [
+       0.02,
+       0.3
+      ]
+     ]
+    },
+    "at": [
+     0,
+     0,
+     0.95
+    ],
+    "slot": "brass"
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      1.33
+     ],
+     "radius": 0.09
+    },
+    "slot": "brass"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      1.33
+     ],
+     "radius": 0.32,
+     "thickness": 0.008,
+     "axis": "z"
+    },
+    "slot": "brass",
+    "rotate": [
+     12,
+     0,
+     0
+    ]
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.3,
+     "thickness": 0.008,
+     "axis": "z"
+    },
+    "slot": "brass",
+    "rotate": [
+     70,
+     0,
+     30
+    ],
+    "at": [
+     0,
+     0,
+     1.33
+    ]
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0,
+       0,
+       1.25
+      ],
+      [
+       0.12,
+       0,
+       1.25
+      ],
+      [
+       0.2,
+       0,
+       1.3
+      ],
+      [
+       0.2,
+       0,
+       1.36
+      ]
+     ],
+     "radius": 0.006
+    },
+    "slot": "brass",
+    "repeat": {
+     "around": 3
+    }
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.2,
+      0,
+      1.39
+     ],
+     "radius": 0.03
+    },
+    "slot": "ocean",
+    "repeat": {
+     "around": 3
+    }
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0,
+       0,
+       1.2
+      ],
+      [
+       0.25,
+       0,
+       1.2
+      ],
+      [
+       0.36,
+       0,
+       1.24
+      ],
+      [
+       0.36,
+       0,
+       1.3
+      ]
+     ],
+     "radius": 0.006
+    },
+    "slot": "brass",
+    "repeat": {
+     "around": 2,
+     "start": 60
+    }
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.36,
+      0,
+      1.34
+     ],
+     "radius": 0.045
+    },
+    "slot": "copper",
+    "repeat": {
+     "around": 2,
+     "start": 60
+    }
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      1.18
+     ],
+     "b": [
+      0,
+      0,
+      1.25
+     ],
+     "radius": 0.02
+    },
+    "slot": "brass"
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "walnut": {
+   "base_color": [
+    0.2,
+    0.11,
+    0.06,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.006,
+       "axis": "x",
+       "warp": 2,
+       "color": [
+        0.11,
+        0.06,
+        0.03
+       ],
+       "amount": 0.7
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.05,
+        0.03,
+        0.015
+       ],
+       "radius": 0.012
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.34,
+        0.22,
+        0.13
+       ],
+       "radius": 0.004,
+       "breakup": 0.5,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "brass": {
+   "base_color": [
+    0.6,
+    0.42,
+    0.17,
+    1
+   ],
+   "roughness": 0.34,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.46,
+        0.31,
+        0.12
+       ],
+       "scale": 60,
+       "coverage": 0.28,
+       "contrast": 1.3,
+       "roughness": 0.48
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.3,
+        0.36,
+        0.24
+       ],
+       "scale": 45,
+       "coverage": 0.015,
+       "contrast": 3,
+       "roughness": 0.8,
+       "seed": 5
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.1,
+        0.07,
+        0.035
+       ],
+       "radius": 0.015,
+       "roughness": 0.75
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.86,
+        0.67,
+        0.38
+       ],
+       "radius": 0.004,
+       "breakup": 0.55,
+       "amount": 0.85,
+       "roughness": 0.18
+      }
+     }
+    ]
+   }
+  },
+  "ocean": {
+   "base_color": [
+    0.08,
+    0.2,
+    0.32,
+    1
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.55,
+        0.45,
+        0.25
+       ],
+       "scale": 9,
+       "coverage": 0.36,
+       "contrast": 3.5,
+       "seed": 21
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.3,
+        0.38,
+        0.18
+       ],
+       "scale": 14,
+       "coverage": 0.12,
+       "contrast": 3,
+       "seed": 22
+      }
+     }
+    ]
+   }
+  },
+  "copper": {
+   "base_color": [
+    0.55,
+    0.26,
+    0.15,
+    1
+   ],
+   "roughness": 0.42,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.32,
+        0.14,
+        0.08
+       ],
+       "scale": 9,
+       "coverage": 0.45,
+       "contrast": 1.8,
+       "roughness": 0.55
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.24,
+        0.42,
+        0.34
+       ],
+       "scale": 22,
+       "stretch": [
+        1,
+        1,
+        5
+       ],
+       "coverage": 0.06,
+       "contrast": 2.4,
+       "roughness": 0.85,
+       "seed": 3
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.08,
+        0.05,
+        0.03
+       ],
+       "radius": 0.015,
+       "roughness": 0.8
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.78,
+        0.45,
+        0.28
+       ],
+       "radius": 0.005,
+       "breakup": 0.6,
+       "amount": 0.7,
+       "roughness": 0.25
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 40000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 1.7
+ }
+}
