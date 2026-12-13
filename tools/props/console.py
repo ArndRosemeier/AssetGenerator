@@ -228,8 +228,84 @@ def emblem_month() -> dict:
                 max_tri=30000, max_dim=0.9, base=False, parts={"rivet": RIVET})
 
 
+GRANITE = {"base_color": [0.24, 0.22, 0.21, 1], "roughness": 0.45, "metallic": 0.0,
+           "pattern": {"layers": [
+               {"spots": {"size": 0.012, "spacing": 0.02, "density": 0.6, "softness": 0.2, "color": [0.55, 0.5, 0.46], "amount": 0.7}},
+               {"spots": {"size": 0.008, "spacing": 0.016, "density": 0.5, "softness": 0.2, "color": [0.08, 0.07, 0.07], "seed": 4}},
+               {"mottle": {"color": [0.16, 0.14, 0.13], "scale": 2, "coverage": 0.4, "contrast": 1.4}},
+               {"cavities": {"color": [0.06, 0.05, 0.05], "radius": 0.03}},
+               {"edges": {"color": [0.42, 0.4, 0.38], "radius": 0.02, "breakup": 0.6, "amount": 0.6}}]}}
+OAK = {"base_color": [0.3, 0.18, 0.09, 1], "roughness": 0.55, "metallic": 0.0,
+       "pattern": {"layers": [
+           {"grain": {"spacing": 0.012, "axis": "x", "warp": 2, "color": [0.17, 0.1, 0.05], "amount": 0.7}},
+           {"cells": {"size": 0.28, "width": 0.01, "color": [0.08, 0.05, 0.03]}},
+           {"edges": {"color": [0.45, 0.3, 0.17], "radius": 0.01, "breakup": 0.5, "amount": 0.6}}]}}
+OCEAN = {"base_color": [0.08, 0.2, 0.32, 1], "roughness": 0.3, "metallic": 0.0,
+         "pattern": {"layers": [
+             {"mottle": {"color": [0.55, 0.45, 0.25], "scale": 9, "coverage": 0.36, "contrast": 3.5, "seed": 21}},
+             {"mottle": {"color": [0.3, 0.38, 0.18], "scale": 14, "coverage": 0.12, "contrast": 3, "seed": 22}}]}}
+
+
+def obelisk() -> dict:
+    """A granite obelisk with a doorway: a door of the map hall. The portal stands
+    in the doorway's back plane (y = -0.2, 1.7 m by 2.7 m from z = 0.45)."""
+    sill = 0.45
+    p = [
+        {"box": {"lower": [-1.45, -1.0, 0.0], "upper": [1.45, 1.0, 0.22]}, "slot": "granite"},
+        {"box": {"lower": [-1.32, -0.9, 0.22], "upper": [1.32, 0.9, sill]}, "slot": "granite"},
+        {"loft": {"sections": [[sill, 0.8, 1.25], [5.6, 0.52, 0.82]], "power": 8}, "slot": "granite", "bevel": False,
+         "cut": [
+             {"box": {"lower": [-0.85, -1.2, sill - 0.01], "upper": [0.85, -0.2, sill + 2.7]}},
+             {"cylinder": {"a": [0, -1.2, sill + 2.7], "b": [0, -0.2, sill + 2.7], "radius": 0.85}},
+         ]},
+        {"loft": {"sections": [[5.58, 0.55, 0.86], [6.5, 0.0, 0.0]], "power": 8}, "slot": "brass", "bevel": False},
+        {"loft": {"sections": [[5.5, 0.56, 0.87], [5.62, 0.56, 0.87]], "power": 8}, "slot": "brass"},
+        # A brass surround round the doorway's mouth, and a fan in its arch.
+        {"box": {"lower": [-1.02, -0.86, sill], "upper": [-0.83, -0.7, sill + 2.7]}, "slot": "brass", "mirror": "x"},
+        {"torus": {"centre": [0, -0.78, sill + 2.7], "radius": 0.91, "section": [[-0.075, -0.08], [0.075, -0.08], [0.075, 0.08], [-0.075, 0.08]], "axis": "y"},
+         "slot": "brass", "cut": [{"box": {"lower": [-1.2, -1.0, 0.0], "upper": [1.2, 0.0, sill + 2.7]}}]},
+        {"cylinder": {"a": [0, -0.24, sill + 2.7], "b": [0, -0.205, sill + 2.7], "radius": 0.86}, "slot": "brass",
+         "cut": [{"box": {"lower": [-1.0, -0.3, 0.0], "upper": [1.0, -0.1, sill + 2.7]}}]},
+        {"box": {"lower": [-0.9, -0.26, sill - 0.02], "upper": [0.9, -0.19, sill + 2.69]}, "slot": "iron"},
+        # Brass rings round the shaft, high up.
+        {"loft": {"sections": [[4.2, 0.6, 0.94], [4.3, 0.6, 0.94]], "power": 8}, "slot": "brass"},
+        {"loft": {"sections": [[4.5, 0.585, 0.92], [4.56, 0.585, 0.92]], "power": 8}, "slot": "brass"},
+    ]
+    return spec("prop_map_obelisk", p, {"granite": GRANITE, "brass": BRASS, "iron": IRON}, max_tri=60000, max_dim=7.0, bevel=0.004)
+
+
+def door_leaf() -> dict:
+    """The obelisk's door: oak with brass studs, hinged on its left edge (the origin)."""
+    p = [
+        {"box": {"lower": [0.0, -0.035, 0.0], "upper": [1.7, 0.035, 2.7]}, "slot": "oak"},
+        {"box": {"lower": [0.02, -0.05, 0.25], "upper": [1.68, -0.035, 0.33]}, "slot": "iron"},
+        {"box": {"lower": [0.02, -0.05, 2.35], "upper": [1.68, -0.035, 2.43]}, "slot": "iron"},
+        {"sphere": {"centre": [0, 0, 0], "radius": 0.016}, "at": [0.15, -0.035, 0.6], "slot": "brass", "segments": 8,
+         "repeat": {"count": 8, "step": [0.2, 0, 0]}},
+        {"sphere": {"centre": [0, 0, 0], "radius": 0.016}, "at": [0.15, -0.035, 1.35], "slot": "brass", "segments": 8,
+         "repeat": {"count": 8, "step": [0.2, 0, 0]}},
+        {"sphere": {"centre": [0, 0, 0], "radius": 0.016}, "at": [0.15, -0.035, 2.1], "slot": "brass", "segments": 8,
+         "repeat": {"count": 8, "step": [0.2, 0, 0]}},
+        {"cylinder": {"a": [1.45, -0.035, 1.3], "b": [1.45, -0.07, 1.3], "radius": 0.06}, "slot": "brass"},
+        {"torus": {"centre": [1.45, -0.075, 1.235], "radius": 0.07, "thickness": 0.014, "axis": "y"}, "slot": "brass"},
+    ]
+    return spec("prop_map_door", p, {"oak": OAK, "brass": BRASS, "iron": IRON}, max_tri=20000, max_dim=3.0, base=False)
+
+
+def emblem_globe() -> dict:
+    """A globe on a brass stand: the wing of places."""
+    p = SHELF + [
+        {"lathe": {"profile": [[0.12, 0], [0.12, 0.02], [0.08, 0.04], [0.03, 0.06], [0.025, 0.12]]}, "slot": "brass"},
+        {"sphere": {"centre": [0, 0, 0.3], "radius": 0.16}, "slot": "ocean", "segments": 32},
+        {"torus": {"centre": [0, 0, 0.3], "radius": 0.18, "thickness": 0.012, "axis": "x"}, "slot": "brass", "rotate": [0, 23, 0], "at": [0, 0, 0]},
+        {"cylinder": {"a": [0, 0, 0.11], "b": [0, 0, 0.13], "radius": 0.03}, "slot": "brass"},
+        {"tube": {"path": [[0, 0, 0.12], [0.0, 0.0, 0.13], [0.07, 0, 0.13], [0.15, 0, 0.17]], "radius": 0.012}, "slot": "brass"},
+    ]
+    return spec("prop_emblem_globe", p, {"brass": BRASS, "ocean": OCEAN}, max_tri=30000, max_dim=0.9, base=False, parts={"rivet": RIVET})
+
+
 def main() -> None:
-    for s in (desk(), drum(), crank(), lever(), emblem_folder(), emblem_month()):
+    for s in (desk(), drum(), crank(), lever(), emblem_folder(), emblem_month(), obelisk(), door_leaf(), emblem_globe()):
         path = SPECS / f"{s['id']}.json"
         path.write_text(json.dumps(s, indent=1) + "\n", encoding="utf-8")
         print(path.relative_to(SPECS.parents[1]))
