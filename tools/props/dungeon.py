@@ -2,6 +2,11 @@
 
     python tools/props/dungeon.py            # writes assets/specs/prop_dungeon_*.json, prop_shrine_*.json
 
+Props with moving parts also get one spec per part (`<prop>_<part>`): the chest's and the
+reliquary's `base` and `lid` (a lid has its hinge line at the origin, so a turn about X opens
+it), the floor grate's `slab` and `grate` (the grate lifts out). The whole props stay as they
+are, for dressing that never opens.
+
 They show off the kit's CSG (`boolean`, `cut`, holed and bevelled `extrude`, assetkit/csg.py)
 and relational placement (`name`, `on`, `align`): windows and slots cut through planks, a
 keyhole plate, a pierced reliquary, a basin cut into an altar. Materials are shared with
@@ -229,13 +234,22 @@ def floor_grate() -> dict:
         rect(x, 0, 0.034, 2 * math.sqrt(max(0.0, 0.29**2 - x * x)) - 0.04)
         for x in [-0.24 + 0.06 * i for i in range(9)]
     ]
-    grate = {
+    loose = {
         "extrude": {"outline": circle(0, 0, 0.365, 40), "holes": slots, "height": 0.03, "bevel": 0.004},
         "slot": "iron",
-        "on": {"to": "slab", "side": "top", "gap": -0.042},
-        "align": "slab",
     }
-    return {"pieces": [slab, grate], "slots": ["stone", "iron"], "qa": 6000, "dim": 1.1}
+    grate = {**loose, "on": {"to": "slab", "side": "top", "gap": -0.042}, "align": "slab"}
+    return {
+        "pieces": [slab, grate],
+        "slots": ["stone", "iron"],
+        "qa": 6000,
+        "dim": 1.1,
+        # The grate lifts out of its seat (0.098 m up the slab): two models a game moves apart.
+        "parts": {
+            "slab": {"pieces": [slab], "slots": ["stone"], "qa": 3000},
+            "grate": {"pieces": [loose], "slots": ["iron"], "qa": 4000},
+        },
+    }
 
 
 def wall_grille() -> dict:
@@ -360,11 +374,24 @@ def chest() -> dict:
         for side in ("left", "right")
     ]
     skids = [box([W - 0.04, 0.08, 0.04], [0, y, 0.02], "oak_boards") for y in (-0.18, 0.18)]
+    base = [body, rim, *bands, plate, *handles, *skids]
+    top = [lid, *lbands, hasp]
     return {
         "pieces": [body, lid, rim, *bands, *lbands, plate, hasp, *handles, *skids],
         "slots": ["oak_boards", "iron", "bronze"],
         "qa": 8000,
         "dim": 1.1,
+        # The lid opens on a hinge along the body's back top edge: its model has that line at
+        # the origin (along X), the base keeps the whole chest's origin.
+        "parts": {
+            "base": {"pieces": base, "slots": ["oak_boards", "iron", "bronze"], "qa": 6000, "fixed": True},
+            "lid": {
+                "pieces": top,
+                "slots": ["oak_boards", "iron"],
+                "qa": 4000,
+                "hinge": [0, D / 2, 0.04 + Hb],
+            },
+        },
     }
 
 
@@ -519,11 +546,27 @@ def reliquary() -> dict:
         "on": "lid",
         "align": "lid",
     }
+    # Standing alone, the lid sits where `on: body` puts it: on the body's top.
+    lid_alone = {k: v for k, v in lid.items() if k != "on"} | {"at": [0, 0, 0.05 + H]}
     return {
         "pieces": [body, relic, cushion, lid, feet, feet2, finial],
         "slots": ["bronze", "bone", "oak"],
         "qa": 9000,
         "dim": 0.6,
+        # The gabled lid opens on a hinge along the body's back top edge (origin of its model).
+        "parts": {
+            "base": {
+                "pieces": [body, relic, cushion, feet, feet2],
+                "slots": ["bronze", "bone", "oak"],
+                "qa": 6000,
+            },
+            "lid": {
+                "pieces": [lid_alone, finial],
+                "slots": ["bronze"],
+                "qa": 4000,
+                "hinge": [0, D / 2, 0.05 + H],
+            },
+        },
     }
 
 
@@ -538,8 +581,27 @@ PROPS = {
 }
 
 
+def part_ids() -> dict[str, tuple[str, str]]:
+    """The moving parts' own models: `<prop>_<part>` -> (prop, part)."""
+    return {f"{a}_{name}": (a, name) for a, make in PROPS.items() for name in make().get("parts", {})}
+
+
 def spec(asset_id: str) -> dict:
-    p = PROPS[asset_id]()
+    """A whole prop's spec, or one moving part's (`<prop>_<part>`, see `part_ids`). A part with a
+    `hinge` is built with that line at its origin (`settle` off), so turning it opens it; a
+    `fixed` part keeps the whole prop's frame so its hinge lines up; any other part settles."""
+    parts = part_ids()
+    if asset_id in parts:
+        whole, name = parts[asset_id]
+        full = PROPS[whole]()
+        p = {**full["parts"][name], "dim": full["dim"]}
+        if "hinge" in p:
+            p["pieces"] = [{"group": p["pieces"], "at": [-v for v in p["hinge"]]}]
+            p["settle"] = False
+        elif p.get("fixed"):
+            p["settle"] = False
+    else:
+        p = PROPS[asset_id]()
     params: dict = {"pieces": p["pieces"], "bevel": 0.003, "detail": 1.0}
     if p.get("settle") is False:
         params["settle"] = False
@@ -553,14 +615,14 @@ def spec(asset_id: str) -> dict:
             "max_triangles": p["qa"],
             "require_uvs": True,
             "require_manifold": True,
-            "require_origin_at_base": True,
+            "require_origin_at_base": p.get("settle") is not False,
             "max_dimension_m": p["dim"],
         },
     }
 
 
 def main() -> None:
-    for asset_id in sys.argv[1:] or list(PROPS):
+    for asset_id in sys.argv[1:] or [*PROPS, *part_ids()]:
         path = ROOT / "assets/specs" / f"{asset_id}.json"
         path.write_text(json.dumps(spec(asset_id), indent=1) + "\n", encoding="utf-8")
         print(path.relative_to(ROOT))

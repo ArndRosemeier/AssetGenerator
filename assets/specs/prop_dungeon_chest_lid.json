@@ -1,0 +1,367 @@
+{
+ "spec_version": 1,
+ "id": "prop_dungeon_chest_lid",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "group": [
+     {
+      "name": "lid",
+      "boolean": {
+       "op": "intersect",
+       "base": {
+        "box": {
+         "size": [
+          0.9,
+          0.55,
+          0.2
+         ]
+        },
+        "at": [
+         0,
+         0,
+         0.54
+        ]
+       },
+       "tools": {
+        "cylinder": {
+         "a": [
+          -0.5,
+          0,
+          0.33000000000000007
+         ],
+         "b": [
+          0.5,
+          0,
+          0.33000000000000007
+         ],
+         "radius": 0.31
+        },
+        "segments": 48
+       }
+      },
+      "slot": "oak_boards"
+     },
+     {
+      "boolean": {
+       "op": "intersect",
+       "base": {
+        "boolean": {
+         "op": "cut",
+         "base": {
+          "cylinder": {
+           "a": [
+            -0.37,
+            0,
+            0.33000000000000007
+           ],
+           "b": [
+            -0.31000000000000005,
+            0,
+            0.33000000000000007
+           ],
+           "radius": 0.318
+          },
+          "segments": 48
+         },
+         "tools": {
+          "cylinder": {
+           "a": [
+            -0.38,
+            0,
+            0.33000000000000007
+           ],
+           "b": [
+            -0.30000000000000004,
+            0,
+            0.33000000000000007
+           ],
+           "radius": 0.306
+          },
+          "segments": 48
+         }
+        }
+       },
+       "tools": {
+        "box": {
+         "size": [
+          0.08,
+          0.5900000000000001,
+          0.21
+         ]
+        },
+        "at": [
+         -0.34,
+         0,
+         0.545
+        ]
+       }
+      },
+      "slot": "iron"
+     },
+     {
+      "boolean": {
+       "op": "intersect",
+       "base": {
+        "boolean": {
+         "op": "cut",
+         "base": {
+          "cylinder": {
+           "a": [
+            0.31000000000000005,
+            0,
+            0.33000000000000007
+           ],
+           "b": [
+            0.37,
+            0,
+            0.33000000000000007
+           ],
+           "radius": 0.318
+          },
+          "segments": 48
+         },
+         "tools": {
+          "cylinder": {
+           "a": [
+            0.30000000000000004,
+            0,
+            0.33000000000000007
+           ],
+           "b": [
+            0.38,
+            0,
+            0.33000000000000007
+           ],
+           "radius": 0.306
+          },
+          "segments": 48
+         }
+        }
+       },
+       "tools": {
+        "box": {
+         "size": [
+          0.08,
+          0.5900000000000001,
+          0.21
+         ]
+        },
+        "at": [
+         0.34,
+         0,
+         0.545
+        ]
+       }
+      },
+      "slot": "iron"
+     },
+     {
+      "extrude": {
+       "outline": [
+        [
+         -0.025,
+         0
+        ],
+        [
+         0.025,
+         0
+        ],
+        [
+         0.025,
+         0.1
+        ],
+        [
+         0,
+         0.12
+        ],
+        [
+         -0.025,
+         0.1
+        ]
+       ],
+       "height": 0.008,
+       "bevel": 0.002
+      },
+      "rotate": [
+       90,
+       0,
+       0
+      ],
+      "slot": "iron",
+      "on": {
+       "to": "lid",
+       "side": "front",
+       "gap": -0.022
+      },
+      "align": {
+       "to": "lid",
+       "x": "center",
+       "z": "min",
+       "offset": [
+        0,
+        0,
+        -0.06
+       ]
+      }
+     }
+    ],
+    "at": [
+     0,
+     -0.275,
+     -0.44
+    ]
+   }
+  ],
+  "bevel": 0.003,
+  "detail": 1.0,
+  "settle": false
+ },
+ "materials": {
+  "oak_boards": {
+   "base_color": [
+    0.22,
+    0.14,
+    0.08,
+    1.0
+   ],
+   "roughness": 0.82,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.11,
+        0.068,
+        0.036
+       ],
+       "axis": "z",
+       "spacing": 0.028,
+       "warp": 0.45,
+       "sharpness": 2.5,
+       "roughness": 0.9,
+       "relief": -0.0018
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.09,
+        0.055,
+        0.03
+       ],
+       "scale": 8.0,
+       "stretch": [
+        1.0,
+        1.0,
+        5.0
+       ],
+       "coverage": 0.35,
+       "contrast": 3.0,
+       "seed": 2,
+       "amount": 0.65,
+       "roughness": 0.92,
+       "relief": -0.0012
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.34,
+        0.24,
+        0.15
+       ],
+       "radius": 0.014,
+       "breakup": 0.5,
+       "amount": 0.45,
+       "roughness": 0.72
+      }
+     }
+    ]
+   }
+  },
+  "iron": {
+   "base_color": [
+    0.068,
+    0.064,
+    0.062,
+    1.0
+   ],
+   "roughness": 0.52,
+   "metallic": 0.65,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.24,
+        0.095,
+        0.038
+       ],
+       "scale": 12.0,
+       "coverage": 0.32,
+       "contrast": 3.0,
+       "seed": 1,
+       "roughness": 0.92,
+       "relief": 0.001
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.12,
+        0.055,
+        0.028
+       ],
+       "scale": 34.0,
+       "coverage": 0.28,
+       "contrast": 2.8,
+       "seed": 5,
+       "amount": 0.75,
+       "roughness": 0.86,
+       "relief": -0.0007
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.09,
+        0.14,
+        0.055
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.34,
+       "breakup": 0.65,
+       "seed": 11,
+       "amount": 0.55,
+       "roughness": 0.94
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.34,
+        0.33,
+        0.31
+       ],
+       "radius": 0.008,
+       "breakup": 0.45,
+       "amount": 0.7,
+       "roughness": 0.32
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 4000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.1
+ }
+}

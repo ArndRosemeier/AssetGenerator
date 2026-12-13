@@ -1,0 +1,161 @@
+{
+ "spec_version": 1,
+ "id": "prop_dungeon_floor_grate_slab",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "name": "slab",
+    "boolean": {
+     "op": "cut",
+     "base": {
+      "box": {
+       "size": [
+        1.0,
+        1.0,
+        0.14
+       ]
+      },
+      "at": [
+       0,
+       0,
+       0.07
+      ]
+     },
+     "tools": [
+      {
+       "cylinder": {
+        "a": [
+         0,
+         0,
+         0.1
+        ],
+        "b": [
+         0,
+         0,
+         0.2
+        ],
+        "radius": 0.37
+       }
+      },
+      {
+       "cylinder": {
+        "a": [
+         0,
+         0,
+         0.03
+        ],
+        "b": [
+         0,
+         0,
+         0.2
+        ],
+        "radius": 0.3
+       }
+      }
+     ]
+    },
+    "slot": "stone"
+   }
+  ],
+  "bevel": 0.003,
+  "detail": 1.0
+ },
+ "materials": {
+  "stone": {
+   "base_color": [
+    0.34,
+    0.33,
+    0.31,
+    1.0
+   ],
+   "roughness": 0.89,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.22,
+        0.21,
+        0.2
+       ],
+       "scale": 7,
+       "coverage": 0.45,
+       "contrast": 2.3,
+       "relief": -0.0018
+      }
+     },
+     {
+      "cells": {
+       "size": 0.22,
+       "width": 0.006,
+       "color": [
+        0.2,
+        0.18,
+        0.15
+       ],
+       "fill": 0.14,
+       "amount": 0.55,
+       "relief": -0.0014,
+       "seed": 4
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.12,
+        0.17,
+        0.08
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 48,
+       "soft": 22,
+       "breakup": 0.5,
+       "scale": 14,
+       "amount": 0.65,
+       "roughness": 0.96
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.2,
+        0.18,
+        0.14
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.14,
+       "breakup": 0.45,
+       "amount": 0.7
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.5,
+        0.48,
+        0.44
+       ],
+       "radius": 0.018,
+       "breakup": 0.4,
+       "amount": 0.55
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 3000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 1.1
+ }
+}
