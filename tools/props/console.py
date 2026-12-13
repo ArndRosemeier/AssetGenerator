@@ -140,7 +140,7 @@ def drum() -> dict:
         {"cylinder": {"a": [0, 0, -0.004], "b": [0, 0, 0.018], "radius": 0.05}, "slot": "iron"},
     ], "rotate": [0, 90, 0]}
     p = [
-        {"cylinder": {"a": [-0.265, 0, 0], "b": [0.265, 0, 0], "radius": 0.148}, "slot": "iron"},
+        {"cylinder": {"a": [-0.25, 0, 0], "b": [0.25, 0, 0], "radius": 0.148}, "slot": "iron"},
         {"cylinder": {"a": [-0.268, 0, 0], "b": [-0.235, 0, 0], "radius": 0.157}, "slot": "brass", "mirror": "x"},
         dict(gear, at=[-0.29, 0, 0]),
         dict(gear, at=[0.276, 0, 0]),
@@ -185,7 +185,7 @@ def emblem_folder() -> dict:
     """A filing cabinet: the wing of folders."""
     drawer = {"group": [
         {"box": {"lower": [-0.13, -0.02, 0], "upper": [0.13, 0.0, 0.17]}, "slot": "walnut"},
-        {"box": {"size": [0.07, 0.006, 0.035]}, "at": [0, -0.023, 0.115], "slot": "brass"},
+        {"box": {"size": [0.07, 0.012, 0.035]}, "at": [0, -0.026, 0.115], "slot": "brass"},
         {"torus": {"centre": [0, -0.023, 0.07], "radius": 0.028, "thickness": 0.006, "axis": "y"}, "slot": "brass",
          "cut": [{"box": {"lower": [-0.05, -0.05, 0.07], "upper": [0.05, 0.0, 0.12]}}]},
     ]}
@@ -197,7 +197,7 @@ def emblem_folder() -> dict:
         {"box": {"lower": [-0.125, -0.32, 0.2], "upper": [0.125, -0.14, 0.33]}, "slot": "walnut",
          "cut": [{"box": {"lower": [-0.11, -0.3, 0.215], "upper": [0.11, -0.13, 0.34]}}]},
         dict(drawer, at=[0, -0.32, 0.2]),
-        {"box": {"size": [0.2, 0.0025, 0.13]}, "at": [0, -0.28, 0.275], "slot": "paper", "repeat": {"count": 14, "step": [0, 0.011, 0]}},
+        {"box": {"size": [0.2, 0.0025, 0.13]}, "at": [0, -0.28, 0.275], "slot": "paper", "repeat": {"count": 12, "step": [0, 0.011, 0]}},
         {"box": {"size": [0.04, 0.0035, 0.03]}, "at": [-0.06, -0.247, 0.35], "slot": "paper", "repeat": {"count": 4, "step": [0.04, 0.033, 0]}},
     ]
     return spec("prop_emblem_folder", p, {"brass": BRASS, "walnut": WALNUT, "paper": PAPER}, max_tri=30000, max_dim=0.9,
@@ -217,10 +217,10 @@ def emblem_month() -> dict:
         {"box": {"size": [0.3, 0.003, 0.14]}, "rotate": [-120, 0, 0], "at": [0, 0.08, 0.36], "slot": "paper", "bevel": False},
         {"torus": {"centre": [-0.12, 0.035, 0.375], "radius": 0.016, "thickness": 0.005, "axis": "x"}, "slot": "brass", "repeat": {"count": 7, "step": [0.04, 0, 0]}},
         # A brass plaque with a red month band.
-        {"box": {"size": [0.3, 0.006, 0.06]}, "rotate": [-10, 0, 0], "at": [0, -0.002, 0.27], "slot": "red"},
-        {"box": {"size": [0.03, 0.005, 0.03]}, "rotate": [-10, 0, 0], "at": [-0.1, -0.0105, 0.22], "slot": "ink", "repeat": {"count": 5, "step": [0.05, 0, 0]}},
-        {"box": {"size": [0.03, 0.005, 0.03]}, "rotate": [-10, 0, 0], "at": [-0.1, -0.019, 0.17], "slot": "ink", "repeat": {"count": 5, "step": [0.05, 0, 0]}},
-        {"box": {"size": [0.03, 0.005, 0.03]}, "rotate": [-10, 0, 0], "at": [-0.1, -0.028, 0.12], "slot": "ink", "repeat": {"count": 4, "step": [0.05, 0, 0]}},
+        {"box": {"size": [0.28, 0.006, 0.06]}, "rotate": [-10, 0, 0], "at": [0, -0.014, 0.27], "slot": "red"},
+        {"box": {"size": [0.03, 0.005, 0.03]}, "rotate": [-10, 0, 0], "at": [-0.1, -0.0165, 0.22], "slot": "ink", "repeat": {"count": 5, "step": [0.05, 0, 0]}},
+        {"box": {"size": [0.03, 0.005, 0.03]}, "rotate": [-10, 0, 0], "at": [-0.1, -0.025, 0.17], "slot": "ink", "repeat": {"count": 5, "step": [0.05, 0, 0]}},
+        {"box": {"size": [0.03, 0.005, 0.03]}, "rotate": [-10, 0, 0], "at": [-0.1, -0.034, 0.12], "slot": "ink", "repeat": {"count": 4, "step": [0.05, 0, 0]}},
     ]
     red = {"base_color": [0.42, 0.06, 0.05, 1], "roughness": 0.7, "metallic": 0.0}
     ink = {"base_color": [0.12, 0.1, 0.09, 1], "roughness": 0.8, "metallic": 0.0}
@@ -297,7 +297,7 @@ def emblem_globe() -> dict:
     p = SHELF + [
         {"lathe": {"profile": [[0.12, 0], [0.12, 0.02], [0.08, 0.04], [0.03, 0.06], [0.025, 0.12]]}, "slot": "brass"},
         {"sphere": {"centre": [0, 0, 0.3], "radius": 0.16}, "slot": "ocean", "segments": 32},
-        {"torus": {"centre": [0, 0, 0.3], "radius": 0.18, "thickness": 0.012, "axis": "x"}, "slot": "brass", "rotate": [0, 23, 0], "at": [0, 0, 0]},
+        {"torus": {"centre": [0, 0, 0], "radius": 0.18, "thickness": 0.012, "axis": "x"}, "slot": "brass", "rotate": [0, 23, 0], "at": [0, 0, 0.3]},
         {"cylinder": {"a": [0, 0, 0.11], "b": [0, 0, 0.13], "radius": 0.03}, "slot": "brass"},
         {"tube": {"path": [[0, 0, 0.12], [0.0, 0.0, 0.13], [0.07, 0, 0.13], [0.15, 0, 0.17]], "radius": 0.012}, "slot": "brass"},
     ]

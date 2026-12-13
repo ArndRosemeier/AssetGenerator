@@ -69,7 +69,7 @@ GILT = {"base_color": [0.62, 0.46, 0.2, 1], "roughness": 0.4, "metallic": 1.0,
 
 
 def book_row(x0: float, x1: float, z: float, y_back: float, depth: float, seed: int) -> list:
-    """Books standing on a shelf from x0 to x1, of mixed heights and colours, a few leaning."""
+    """Books standing on a shelf from x0 to x1, of mixed heights and colours."""
     slots = list(BOOKS)
     pieces = []
     x = x0
@@ -84,12 +84,6 @@ def book_row(x0: float, x1: float, z: float, y_back: float, depth: float, seed: 
         pieces.append({"box": {"lower": [x, y_back - d, z], "upper": [x + w - 0.002, y_back - 0.01, z + h]},
                        "slot": slots[(k >> 3) % len(slots)]})
         x += w
-        if (k >> 12) % 9 == 0 and x + 0.12 < x1:
-            # A gap with a book leaning into it.
-            pieces.append({"box": {"size": [0.03, d - 0.01, h]}, "rotate": [0, 18, 0],
-                           "at": [x + 0.028 + h * 0.15, y_back - 0.01 - (d - 0.01) / 2, z + h / 2 - 0.012],
-                           "slot": slots[(k >> 6) % len(slots)]})
-            x += 0.11
     return pieces
 
 
@@ -129,7 +123,7 @@ def cabinet() -> dict:
     w, d = 1.0, 0.5
     p = [
         {"box": {"lower": [-w / 2, -d, 0], "upper": [w / 2, 0, 0.85]}, "slot": "walnut"},
-        {"box": {"lower": [-w / 2 - 0.02, -d - 0.02, 0.85], "upper": [w / 2 + 0.02, 0, 0.88]}, "slot": "walnut"},
+        {"box": {"lower": [-w / 2 - 0.02, -d - 0.02, 0.85], "upper": [w / 2 + 0.02, -0.012, 0.88]}, "slot": "walnut"},
         # Drawer fronts and their pulls.
         {"box": {"lower": [-0.45, -d - 0.01, 0.5], "upper": [-0.01, -d, 0.8]}, "slot": "walnut", "mirror": "x"},
         {"box": {"lower": [-0.45, -d - 0.01, 0.08], "upper": [0.45, -d, 0.45]}, "slot": "walnut"},
@@ -137,21 +131,21 @@ def cabinet() -> dict:
         {"torus": {"centre": [0, -d - 0.015, 0.25], "radius": 0.03, "thickness": 0.007, "axis": "y"}, "slot": "brass"},
         # The glass case: brass posts, a walnut top, glass on three sides.
         {"box": {"lower": [-w / 2, -d, 0.88], "upper": [-w / 2 + 0.03, -d + 0.03, 2.0]}, "slot": "brass", "mirror": "x"},
-        {"box": {"lower": [-w / 2, -0.03, 0.88], "upper": [-w / 2 + 0.03, 0, 2.0]}, "slot": "brass", "mirror": "x"},
-        {"box": {"lower": [-w / 2, -0.02, 0.88], "upper": [w / 2, 0, 2.0]}, "slot": "walnut"},
-        {"box": {"lower": [-w / 2 - 0.02, -d - 0.02, 2.0], "upper": [w / 2 + 0.02, 0, 2.08]}, "slot": "walnut"},
-        {"box": {"lower": [-w / 2 - 0.04, -d - 0.04, 2.08], "upper": [w / 2 + 0.04, 0, 2.12]}, "slot": "walnut"},
-        {"box": {"lower": [-w / 2 + 0.03, -d + 0.01, 0.88], "upper": [w / 2 - 0.03, -d + 0.02, 2.0]}, "slot": "clear", "bevel": False},
-        {"box": {"lower": [-w / 2 + 0.01, -d + 0.03, 0.88], "upper": [-w / 2 + 0.02, -0.03, 2.0]}, "slot": "clear", "bevel": False, "mirror": "x"},
+        {"box": {"lower": [-w / 2, -0.04, 0.88], "upper": [-w / 2 + 0.03, 0, 2.0]}, "slot": "brass", "mirror": "x"},
+        {"box": {"lower": [-w / 2 + 0.014, -0.025, 0.88], "upper": [w / 2 - 0.014, -0.012, 2.0]}, "slot": "walnut"},
+        {"box": {"lower": [-w / 2 - 0.02, -d - 0.02, 2.0], "upper": [w / 2 + 0.02, -0.006, 2.08]}, "slot": "walnut"},
+        {"box": {"lower": [-w / 2 - 0.04, -d - 0.04, 2.08], "upper": [w / 2 + 0.04, -0.012, 2.12]}, "slot": "walnut"},
+        {"box": {"lower": [-w / 2 + 0.03, -d + 0.01, 0.875], "upper": [w / 2 - 0.03, -d + 0.02, 2.0]}, "slot": "clear", "bevel": False},
+        {"box": {"lower": [-w / 2 + 0.01, -d + 0.03, 0.875], "upper": [-w / 2 + 0.02, -0.04, 2.0]}, "slot": "clear", "bevel": False, "mirror": "x"},
         # Glass shelves.
-        {"box": {"lower": [-w / 2 + 0.03, -d + 0.02, 1.25], "upper": [w / 2 - 0.03, -0.02, 1.26]}, "slot": "clear", "bevel": False},
-        {"box": {"lower": [-w / 2 + 0.03, -d + 0.02, 1.62], "upper": [w / 2 - 0.03, -0.02, 1.63]}, "slot": "clear", "bevel": False},
+        {"box": {"lower": [-w / 2 + 0.03, -d + 0.02, 1.25], "upper": [w / 2 - 0.03, -0.028, 1.26]}, "slot": "clear", "bevel": False},
+        {"box": {"lower": [-w / 2 + 0.03, -d + 0.02, 1.62], "upper": [w / 2 - 0.03, -0.028, 1.63]}, "slot": "clear", "bevel": False},
         # Curiosities: a brass globe on a stand, an ammonite, bottles, a skull-like bone, a sextant ring.
         {"sphere": {"centre": [-0.25, -0.25, 1.02], "radius": 0.08}, "slot": "brass"},
-        {"lathe": {"profile": [[0.05, 0], [0.05, 0.015], [0.015, 0.03], [0.015, 0.06]]}, "at": [-0.25, -0.25, 0.88], "slot": "walnut"},
+        {"lathe": {"profile": [[0.05, 0], [0.05, 0.02], [0.015, 0.035], [0.015, 0.065]]}, "at": [-0.25, -0.25, 0.875], "slot": "walnut"},
         {"torus": {"centre": [0.15, -0.25, 0.96], "radius": 0.06, "thickness": 0.03, "axis": "y"}, "slot": "bone"},
         {"torus": {"centre": [0.15, -0.25, 0.96], "radius": 0.025, "thickness": 0.018, "axis": "y"}, "slot": "bone"},
-        {"box": {"lower": [0.05, -0.32, 0.88], "upper": [0.25, -0.18, 0.9]}, "slot": "walnut"},
+        {"box": {"lower": [0.05, -0.32, 0.875], "upper": [0.25, -0.18, 0.9]}, "slot": "walnut"},
         {"lathe": {"profile": [[0.035, 0], [0.035, 0.12], [0.012, 0.16], [0.012, 0.19]]}, "at": [-0.3, -0.25, 1.26], "slot": "glass"},
         {"lathe": {"profile": [[0.03, 0], [0.03, 0.09], [0.01, 0.12], [0.01, 0.14]]}, "at": [-0.18, -0.2, 1.26], "slot": "clear"},
         {"sphere": {"centre": [0.05, -0.25, 1.34], "radius": 0.075}, "slot": "bone"},
@@ -314,7 +308,7 @@ def frame() -> dict:
                      "holes": [[[-w / 2 + 0.07, -h / 2 + 0.07], [w / 2 - 0.07, -h / 2 + 0.07], [w / 2 - 0.07, h / 2 - 0.07], [-w / 2 + 0.07, h / 2 - 0.07]]],
                      "bevel": 0.01},
          "rotate": [90, 0, 0], "slot": "gilt"},
-        {"box": {"lower": [-w / 2 + 0.05, -0.015, -h / 2 + 0.05], "upper": [w / 2 - 0.05, -0.005, h / 2 - 0.05]}, "slot": "map", "bevel": False},
+        {"box": {"lower": [-w / 2 + 0.064, -0.03, -h / 2 + 0.064], "upper": [w / 2 - 0.064, -0.02, h / 2 - 0.064]}, "slot": "map", "bevel": False},
     ]
     return spec("prop_hall_frame", p, {"gilt": GILT, "map": MAP}, max_tri=20000, max_dim=1.0, base=False)
 
