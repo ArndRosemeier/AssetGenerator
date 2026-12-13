@@ -1205,6 +1205,487 @@
               }
             }
           ]
+        },
+        "Perch": {
+          "hold": true,
+          "seconds": 1.0,
+          "loop": true,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0,
+                    "move": [
+                      0,
+                      0.1,
+                      -0.38
+                    ],
+                    "feet": {
+                      "leg.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "hips": {
+                        "pitch": 38.0
+                      },
+                      "chest": {
+                        "pitch": -69.0
+                      },
+                      "upper_arm.*": {
+                        "pitch": 27,
+                        "roll": 3
+                      },
+                      "forearm.*": {
+                        "pitch": 17
+                      }
+                    }
+                  },
+                  {
+                    "t": 1,
+                    "move": [
+                      0,
+                      0.1,
+                      -0.38
+                    ],
+                    "feet": {
+                      "leg.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "hips": {
+                        "pitch": 38.0
+                      },
+                      "chest": {
+                        "pitch": -69.0
+                      },
+                      "upper_arm.*": {
+                        "pitch": 27,
+                        "roll": 3
+                      },
+                      "forearm.*": {
+                        "pitch": 17
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0,
+                    "turns": {
+                      "neck": {
+                        "pitch": -11
+                      },
+                      "head": {
+                        "pitch": -19,
+                        "yaw": 0
+                      }
+                    }
+                  },
+                  {
+                    "t": 1,
+                    "turns": {
+                      "neck": {
+                        "pitch": -11
+                      },
+                      "head": {
+                        "pitch": -19,
+                        "yaw": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0,
+                    "turns": {
+                      "wing1.*": {
+                        "yaw": 52
+                      },
+                      "wing2.*": {
+                        "yaw": 31
+                      },
+                      "wing3.*": {
+                        "yaw": 9
+                      }
+                    }
+                  },
+                  {
+                    "t": 1,
+                    "turns": {
+                      "wing1.*": {
+                        "yaw": 52
+                      },
+                      "wing2.*": {
+                        "yaw": 31
+                      },
+                      "wing3.*": {
+                        "yaw": 9
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0,
+                    "turns": {
+                      "wing1.*": {
+                        "pitch": 37,
+                        "roll": -14
+                      }
+                    }
+                  },
+                  {
+                    "t": 1,
+                    "turns": {
+                      "wing1.*": {
+                        "pitch": 37,
+                        "roll": -14
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Wake": {
+          "seconds": 1.4,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0,
+                    "move": [
+                      0,
+                      0.1,
+                      -0.38
+                    ],
+                    "feet": {
+                      "leg.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "hips": {
+                        "pitch": 38.0
+                      },
+                      "chest": {
+                        "pitch": -69.0
+                      },
+                      "upper_arm.*": {
+                        "pitch": 27,
+                        "roll": 3
+                      },
+                      "forearm.*": {
+                        "pitch": 17
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.14,
+                    "move": [
+                      0,
+                      0.1,
+                      -0.38
+                    ],
+                    "feet": {
+                      "leg.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "hips": {
+                        "pitch": 38.0
+                      },
+                      "chest": {
+                        "pitch": -69.0
+                      },
+                      "upper_arm.*": {
+                        "pitch": 27,
+                        "roll": 3
+                      },
+                      "forearm.*": {
+                        "pitch": 17
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.31,
+                    "move": [
+                      0,
+                      0.11,
+                      -0.39
+                    ],
+                    "feet": {
+                      "leg.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "hips": {
+                        "pitch": 39.0
+                      },
+                      "chest": {
+                        "pitch": -71.0
+                      },
+                      "upper_arm.*": {
+                        "pitch": 23,
+                        "roll": 3
+                      },
+                      "forearm.*": {
+                        "pitch": 20
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.76,
+                    "move": [
+                      0,
+                      -0.008,
+                      -0.005
+                    ],
+                    "feet": {
+                      "leg.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "hips": {
+                        "pitch": 0.5
+                      },
+                      "chest": {
+                        "pitch": 4.5
+                      },
+                      "upper_arm.*": {
+                        "pitch": -12,
+                        "roll": 12
+                      },
+                      "forearm.*": {
+                        "pitch": 6
+                      }
+                    }
+                  },
+                  {
+                    "t": 1,
+                    "move": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "feet": {
+                      "leg.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "hips": {
+                        "pitch": 0
+                      },
+                      "chest": {
+                        "pitch": 0
+                      },
+                      "upper_arm.*": {
+                        "pitch": 0,
+                        "roll": 0
+                      },
+                      "forearm.*": {
+                        "pitch": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0,
+                    "turns": {
+                      "neck": {
+                        "pitch": -11
+                      },
+                      "head": {
+                        "pitch": -19,
+                        "yaw": 0
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.29,
+                    "turns": {
+                      "neck": {
+                        "pitch": 12
+                      },
+                      "head": {
+                        "pitch": 22,
+                        "yaw": 5
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.72,
+                    "turns": {
+                      "neck": {
+                        "pitch": 5
+                      },
+                      "head": {
+                        "pitch": 12,
+                        "yaw": 0
+                      }
+                    }
+                  },
+                  {
+                    "t": 1,
+                    "turns": {
+                      "neck": {
+                        "pitch": 0
+                      },
+                      "head": {
+                        "pitch": 3.804226,
+                        "yaw": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0,
+                    "turns": {
+                      "wing1.*": {
+                        "yaw": 52
+                      },
+                      "wing2.*": {
+                        "yaw": 31
+                      },
+                      "wing3.*": {
+                        "yaw": 9
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.21,
+                    "turns": {
+                      "wing1.*": {
+                        "yaw": 52
+                      },
+                      "wing2.*": {
+                        "yaw": 31
+                      },
+                      "wing3.*": {
+                        "yaw": 9
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.68,
+                    "turns": {
+                      "wing1.*": {
+                        "yaw": 4
+                      },
+                      "wing2.*": {
+                        "yaw": 9
+                      },
+                      "wing3.*": {
+                        "yaw": 10
+                      }
+                    }
+                  },
+                  {
+                    "t": 1,
+                    "turns": {
+                      "wing1.*": {
+                        "yaw": 35
+                      },
+                      "wing2.*": {
+                        "yaw": 30
+                      },
+                      "wing3.*": {
+                        "yaw": 20
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0,
+                    "turns": {
+                      "wing1.*": {
+                        "pitch": 37,
+                        "roll": -14
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.25,
+                    "turns": {
+                      "wing1.*": {
+                        "pitch": 37,
+                        "roll": -14
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.66,
+                    "turns": {
+                      "wing1.*": {
+                        "pitch": 6,
+                        "roll": 12
+                      }
+                    }
+                  },
+                  {
+                    "t": 1,
+                    "turns": {
+                      "wing1.*": {
+                        "pitch": 0,
+                        "roll": -20
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
         }
       }
     }

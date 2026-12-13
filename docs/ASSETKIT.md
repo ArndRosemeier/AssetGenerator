@@ -442,7 +442,9 @@ A **tail that wraps round the feet** (a sitting cat) cannot be one yaw on a rais
 Every clip lasts exactly its `seconds`: without an `fps` the rig picks the first of 24, 30, 25,
 60, ... at which every clip is a whole number of frames (3.0, 1.2 and 0.9 s give 30), and
 `generate` reads the clips back from the shipped file (`roundtrip_clips_match`: names, lengths,
-loops that end where they start).
+loops that end where they start). For an intentionally motionless statue, add `"hold": true`
+to its clip (see Perch on `creature_slate_gargoyle`). Every solved frame must agree and the
+exported channels must hold a pose distinct from the bind pose. Other clips must move.
 
 ### What the checks mean
 

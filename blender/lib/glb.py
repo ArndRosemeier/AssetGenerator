@@ -13,6 +13,26 @@ _COMPONENTS = {5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}
 _WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 
+def motion_errors(clips: list[dict[str, object]], holds: set[str]) -> list[str]:
+    """Only an explicitly held, posed clip may be still. A frozen bind pose always fails."""
+    errors = []
+    for clip in clips:
+        name = str(clip["name"])
+        if name in holds:
+            if clip["moves"] or not clip["posed"]:
+                errors.append(f"{name} must hold a pose distinct from rest")
+        elif not clip["moves"]:
+            errors.append(f"still: {name}")
+    return errors
+
+
+def _delta(a: tuple, b: tuple) -> float:
+    diff = max(abs(x - y) for x, y in zip(a, b, strict=True))
+    if len(a) == 4:  # Both signs of a unit quaternion give the same rotation.
+        diff = min(diff, max(abs(x + y) for x, y in zip(a, b, strict=True)))
+    return diff
+
+
 class Glb:
     def __init__(self, path: Path) -> None:
         data = path.read_bytes()
@@ -40,18 +60,24 @@ class Glb:
         a rotation and its negative are the same turn)."""
         out = []
         for anim in self.doc.get("animations", []):
-            end, moves, closed = 0.0, False, True
-            for sampler in anim["samplers"]:
+            end, moves, closed, posed = 0.0, False, True, False
+            defaults = {"translation": (0, 0, 0), "rotation": (0, 0, 0, 1), "scale": (1, 1, 1)}
+            for channel in anim["channels"]:
+                sampler = anim["samplers"][channel["sampler"]]
                 times = self.values(sampler["input"])
                 end = max(end, times[-1][0])
                 values = self.values(sampler["output"])
                 first, last = values[0], values[-1]
-                moves |= any(abs(v[d] - first[d]) > 1e-5 for v in values for d in range(len(v)))
-                same = max(abs(a - b) for a, b in zip(first, last, strict=True))
-                if len(first) == 4:  # a quaternion
-                    same = min(same, max(abs(a + b) for a, b in zip(first, last, strict=True)))
-                closed &= same < 1e-4
-            out.append({"name": anim.get("name", "?"), "seconds": end, "moves": moves, "closed": closed})
+                target = channel["target"]
+                path = target["path"]
+                if path in defaults:
+                    node = self.doc["nodes"][target["node"]]
+                    posed |= _delta(first, node.get(path, defaults[path])) > 1e-4
+                moves |= any(_delta(v, first) > 1e-5 for v in values)
+                closed &= _delta(first, last) < 1e-4
+            out.append(
+                {"name": anim.get("name", "?"), "seconds": end, "moves": moves, "closed": closed, "posed": posed}
+            )
         return out
 
 
