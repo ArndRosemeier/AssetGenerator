@@ -423,6 +423,7 @@ class Clip:
     fps: int
     loop: bool
     frames: tuple[dict[str, Motion], ...]
+    hold: bool = False  # Explicitly authored statue pose, checked on export.
 
     @property
     def seconds(self) -> float:

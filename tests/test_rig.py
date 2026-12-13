@@ -395,6 +395,42 @@ class RigSpecTests(unittest.TestCase):
                 # Bones taken `from` a part sit where the part is, moved by the same settling.
                 self.assertTrue(any(b.name.endswith(".R") for b in asset.skeleton.bones))
 
+    def test_gargoyle_wakes_from_stone_to_idle_with_planted_feet(self) -> None:
+        import json
+
+        from assetkit.rigspec import build_rig
+        from assetkit.sculpt import build_shape
+
+        path = REPO_ROOT / "assets/specs/creature_slate_gargoyle.json"
+        params = json.loads(path.read_text(encoding="utf-8"))["params"]
+        spec, parts = params["rig"], params["parts"]
+        # Exercise the actual rig and IK without generating a mesh or the unrelated actions.
+        spec["clips"] = {name: spec["clips"][name] for name in ("Idle", "Perch", "Wake")}
+        rig = build_rig(
+            spec, parts, lambda name: build_shape({"ref": name}, parts, name), params["height"], (0, 0, 0), "rig"
+        )
+        idle, perch, wake = rig.clips
+        self.assertTrue(perch.hold and perch.loop)
+        self.assertFalse(wake.hold or wake.loop)
+        self.assertAlmostEqual(wake.seconds, 1.4)
+        self.assertEqual(perch.frames[0], wake.frames[0])
+        for name, end in wake.frames[-1].items():
+            _close(self, end.rotation, idle.frames[0][name].rotation, places=6)
+            _close(self, end.translation, idle.frames[0][name].translation, places=6)
+        hips = rig.skeleton["hips"].tail
+        self.assertLess(perch.frames[0]["hips"].apply(hips)[2], hips[2] - 0.3)
+        for side in ("L", "R"):
+            wing, foot = f"wing3.{side}", f"foot.{side}"
+            spans = [abs(f[wing].apply(rig.skeleton[wing].tail)[0]) for f in wake.frames]
+            self.assertLess(spans[0], 0.5)
+            self.assertGreater(max(spans), 1.6)
+            for f in wake.frames:
+                toe = rig.skeleton[foot].tail
+                _close(self, f[foot].apply(toe), toe)
+        spec["clips"]["Wake"]["hold"] = True
+        with self.assertRaisesRegex(MotionError, "must stay still"):
+            build_clip("Wake", spec["clips"]["Wake"], rig.skeleton, rig.legs, wake.fps, "Wake")
+
     def test_rig_errors_name_the_path(self) -> None:
         from assetkit import sdf
         from assetkit.rigspec import RigError, build_rig

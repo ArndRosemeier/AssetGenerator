@@ -13,7 +13,8 @@ from pathlib import Path
 
 import bpy
 
-from blender.lib.glb import Glb
+from assetkit.rig import Clip
+from blender.lib.glb import Glb, motion_errors
 from blender.lib.report import CheckResult, MeshStats, check
 from blender.lib.scene import activate, reset_scene
 
@@ -160,21 +161,18 @@ def still_clips(source: Path) -> list[str]:
     return [c["name"] for c in Glb(source).clips() if not c["moves"]]  # type: ignore[misc]
 
 
-def clip_checks(source: Path, expected: Sequence[tuple[str, float, bool]] = ()) -> list[CheckResult]:
-    """Read back from the shipped file: every clip moves; with `expected` (name, seconds, loop)
-    from the kit, the file has exactly those clips, each as long as asked, and loops end where
-    they start."""
+def clip_checks(source: Path, expected: Sequence[Clip] = ()) -> list[CheckResult]:
+    """Compare motion, duration and loop closure in the shipped file to the authored clips."""
     clips = Glb(source).clips()
-    still = [c["name"] for c in clips if not c["moves"]]
+    errors = motion_errors(clips, {c.name for c in expected if c.hold})
     checks = [
-        check(
-            "roundtrip_clips_move", not still, f"still: {', '.join(still)}" if still else "every clip moves"
-        )
-    ]  # type: ignore[arg-type]
+        check("roundtrip_clips_move", not errors, "; ".join(errors) or "motion and held poses verified")
+    ]
     if expected:
         found = {str(c["name"]): c for c in clips}
         wrong = []
-        for name, seconds, loop in expected:
+        for clip in expected:
+            name, seconds, loop = clip.name, clip.seconds, clip.loop
             c = found.get(name)
             if c is None:
                 wrong.append(f"{name} missing")
@@ -182,7 +180,7 @@ def clip_checks(source: Path, expected: Sequence[tuple[str, float, bool]] = ()) 
                 wrong.append(f"{name} lasts {float(c['seconds']):.3f} s, not {seconds:.3f} s")  # type: ignore[arg-type]
             elif loop and not c["closed"]:
                 wrong.append(f"{name} does not end where it starts")
-        extra = sorted(set(found) - {name for name, _, _ in expected})
+        extra = sorted(set(found) - {c.name for c in expected})
         wrong += [f"unexpected clip {name}" for name in extra]
         listed = ", ".join(
             f"{c['name']} {float(c['seconds']):.3f} s" + (" closed" if c["closed"] else "") for c in clips

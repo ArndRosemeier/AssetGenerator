@@ -398,6 +398,22 @@ class ClipTests(unittest.TestCase):
             speeds["L"][len(speeds["L"]) // 2], speeds["R"][len(speeds["R"]) // 2], places=5
         )
 
+    def test_only_declared_poses_away_from_bind_can_hold_still(self) -> None:
+        from blender.lib.glb import Glb, motion_errors
+
+        times = [0.0, 0.5, 1.0]
+        bind = [(0.0, 0.0, 0.0, sign) for sign in (1.0, -1.0, 1.0)]
+        pose = [(0.0, 0.2, 0.0)] * 3
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "held.glb"
+            _write_glb(path, times, bind, pose)
+            rest, held = Glb(path).clips()
+            self.assertTrue(motion_errors([rest], {"Turn"}))
+            self.assertTrue(motion_errors([held], set()))
+            self.assertFalse(motion_errors([held], {"Slide"}))
+            _write_glb(path, times, bind, [pose[0], (0, 0, 0), pose[0]])
+            self.assertTrue(motion_errors(Glb(path).clips()[1:], {"Slide"}))
+
     def test_clips_read_back_from_a_glb(self) -> None:
         from blender.lib.glb import Glb
 

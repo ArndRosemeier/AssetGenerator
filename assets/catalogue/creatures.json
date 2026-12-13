@@ -2104,6 +2104,14 @@
       "Fly": {
         "seconds": 0.9,
         "loop": true
+      },
+      "Perch": {
+        "seconds": 1.0,
+        "loop": true
+      },
+      "Wake": {
+        "seconds": 1.4,
+        "loop": false
       }
     }
   },
@@ -2137,6 +2145,14 @@
       "Fly": {
         "seconds": 0.867,
         "loop": true
+      },
+      "Perch": {
+        "seconds": 0.967,
+        "loop": true
+      },
+      "Wake": {
+        "seconds": 1.367,
+        "loop": false
       }
     }
   },
