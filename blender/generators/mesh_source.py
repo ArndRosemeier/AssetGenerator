@@ -23,7 +23,11 @@ footprint is centred on the origin and the lowest point put on z = 0, then moved
 middle is at x = 0 and the left side mirrors onto the right; such a spec sets
 `qa.require_origin_at_base` false, as the origin is then the body's middle, not the footprint's),
 and `parts` and `rig` are written in that final frame. The slot's material in the spec multiplies the textures (white,
-roughness and metallic 1 keep them as they are). Optional `smooth` (default true).
+roughness and metallic 1 keep them as they are). Optional `smooth` (default true). `tilt`
+(degrees about X, first of all) lays down a model made upright from a top-down picture (a rug:
+-90); `height` is then measured after the tilt. `flatten` (a factor) then scales heights
+only: a lying hide whose model came out wavier than its size allows. A `pattern` on the slot's material paints its
+layers over the model's own colour map (`assetkit/weather.py`: grime, soot, dust; no `relief`).
 
 A generated model often fuses parts that must move apart: a hand resting on a thigh, a tail
 lying on a leg. `apart` (with a `rig`) lists pairs of bones whose flesh the model joined,
@@ -52,6 +56,7 @@ from assetkit import Asset, Mesh, Part, ShadeFlat, ShadeSmooth, Textures
 from assetkit.rigspec import RigError, build_rig
 from assetkit.sculpt import SculptError, build_shape
 from assetkit.skinning import bind
+from assetkit.weather import WeatherError, weather
 from assetkit.rig import Skin, twin_name
 from blender.lib.glb import Glb
 from blender.lib.spec import (
@@ -69,7 +74,7 @@ from blender.lib.spec import (
 
 MATERIAL_SLOTS: tuple[str, ...] = ()  # from the spec: `slot`
 
-_KEYS = ("source", "slot", "height", "turn", "shift", "smooth", "drop", "parts", "rig", "apart")
+_KEYS = ("source", "slot", "height", "tilt", "flatten", "turn", "shift", "smooth", "drop", "parts", "rig", "apart")
 WELD = 1e-6  # metres: glTF splits vertices along UV seams; the skin treats them as one
 
 
@@ -100,6 +105,11 @@ def build(spec: AssetSpec) -> Asset:
     require_materials(spec.materials, (slot,), spec.generator)
     points, triangles, uvs, textures = _prepare(spec)
     m = spec.materials[slot]
+    if m.pattern is not None:  # grime, soot, dust painted over the model's own colour map
+        try:
+            textures = weather(points, triangles, uvs, textures, m.pattern)
+        except WeatherError as exc:
+            raise SpecError(f"materials.{slot}.pattern: {exc}") from exc
     materials = {slot: SourceMaterial(m.base_color, m.roughness, m.metallic, textures)}
     finish = (ShadeSmooth(),) if as_bool(raw.get("smooth", True), "params.smooth") else (ShadeFlat(),)
     if "rig" not in raw:
@@ -114,15 +124,25 @@ def build(spec: AssetSpec) -> Asset:
 def _prepare(spec: AssetSpec) -> tuple[np.ndarray, np.ndarray, np.ndarray, Textures]:
     """The source read, placed in the kit's frame and size, and cut by `drop`."""
     raw = spec.params
-    root = spec.source_path.resolve().parents[2]
-    path = root / as_str(require_key(raw, "source", "params"), "params.source")
+    source_rel = as_str(require_key(raw, "source", "params"), "params.source")
+    # The repo root holds the source: two levels above assets/specs/<id>.json, deeper for a
+    # spec written elsewhere (a LOD level's spec under assets/out/).
+    parents = spec.source_path.resolve().parents
+    path = next((d / source_rel for d in parents if (d / source_rel).is_file()), parents[2] / source_rel)
     if not path.is_file():
         raise SpecError(f"params.source: no file {path}; make it with `python tools/fal3d.py {spec.asset_id}`")
     source = read_source(path)
 
     height = positive_float(require_key(raw, "height", "params"), "params.height")
     turn = math.radians(as_float(raw.get("turn", 0.0), "params.turn"))
-    points = _placed(source.vertices, height, turn, _shift(raw.get("shift", (0.0, 0.0))))
+    vertices = source.vertices
+    tilt = math.radians(as_float(raw.get("tilt", 0.0), "params.tilt"))
+    if tilt:  # about X before anything else: a model made upright from a top-down picture lies down
+        c, s = math.cos(tilt), math.sin(tilt)
+        vertices = vertices @ np.array([[1.0, 0.0, 0.0], [0.0, c, s], [0.0, -s, c]])
+    points = _placed(vertices, height, turn, _shift(raw.get("shift", (0.0, 0.0))))
+    if "flatten" in raw:  # heights only, after sizing: a rug or a hide whose model came out wavy
+        points = points * np.array([1.0, 1.0, positive_float(raw["flatten"], "params.flatten")])
     if len(source.triangles) > spec.qa.max_triangles:
         raise SpecError(
             f"params.source: {len(source.triangles)} triangles, over qa.max_triangles "
@@ -130,7 +150,7 @@ def _prepare(spec: AssetSpec) -> tuple[np.ndarray, np.ndarray, np.ndarray, Textu
         )
 
     triangles, uvs = source.triangles, source.uvs
-    if "drop" in raw:
+    if raw.get("drop"):  # an empty list (a LOD level of a model cut by `drop`) cuts nothing
         points, triangles, uvs = _drop(points, triangles, uvs, raw["drop"])
     return points, triangles, uvs, source.textures
 

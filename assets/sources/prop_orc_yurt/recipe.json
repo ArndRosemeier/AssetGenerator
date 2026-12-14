@@ -1,0 +1,30 @@
+{
+  "about": "Iron Tusk nomad yurt for the Nomad Caravan Oasis (Solvane). The concept is the review reference picture (Meta Muse product shot, assets/reviews/prop_orc_yurt.json).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 30000,
+    "texture_size": 2048,
+    "lods": [
+      {
+        "max_triangles": 10000
+      },
+      {
+        "max_triangles": 3000
+      }
+    ]
+  },
+  "made": {
+    "date": "2026-12-14",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 496828
+  }
+}

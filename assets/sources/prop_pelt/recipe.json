@@ -1,0 +1,30 @@
+{
+  "about": "prop_pelt for the Iron Tusk caravan at Nomad Caravan Oasis (Solvane). The concept is the review reference picture (Meta Muse product shot, assets/reviews/prop_pelt/).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 12000,
+    "texture_size": 1024,
+    "lods": [
+      {
+        "max_triangles": 4000
+      },
+      {
+        "max_triangles": 2400
+      }
+    ]
+  },
+  "made": {
+    "date": "2026-12-14",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499858
+  }
+}

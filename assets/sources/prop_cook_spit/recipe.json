@@ -1,0 +1,30 @@
+{
+  "about": "prop_cook_spit for the Iron Tusk caravan at Nomad Caravan Oasis (Solvane). The concept is the review reference picture (Meta Muse product shot, assets/reviews/prop_cook_spit/).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024,
+    "lods": [
+      {
+        "max_triangles": 5333
+      },
+      {
+        "max_triangles": 2666
+      }
+    ]
+  },
+  "made": {
+    "date": "2026-12-14",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 497570
+  }
+}

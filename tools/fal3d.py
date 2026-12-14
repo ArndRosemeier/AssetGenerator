@@ -14,7 +14,12 @@ The recipe is `assets/sources/<id>/recipe.json`:
      "mesh":    {"model": "fal-ai/hunyuan3d-v3/image-to-3d", "image_arg": "input_image_url",
                  "args": {"generate_type": "Normal", "enable_pbr": true},
                  "views": {"left_image_url": "concept_left.jpg", "back_image_url": "concept_back.jpg"}},
-     "reduce":  {"max_triangles": 12000, "texture_size": 1024}}
+     "reduce":  {"max_triangles": 12000, "texture_size": 1024,
+                 "lods": [{"max_triangles": 4000}, {"max_triangles": 1200}]}}
+
+`reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large
+per level unless a level gives `texture_size`); the spec's `lods` name them with
+`"params": {"source": ".../mesh_lod1.glb"}`.
 
 `views` (optional) sends more pictures of the same creature, such as a turnaround's side and back
 (Hunyuan3D v3: left_image_url, right_image_url, back_image_url); a concept you made elsewhere is
@@ -161,6 +166,23 @@ def reduce(folder: Path, recipe: dict) -> None:
     stats = report["stats"]
     recipe.setdefault("made", {})["triangles_raw"] = stats["triangles_before"]
     print(f"  {stats['triangles_before']} -> {stats['triangles']} triangles; {'; '.join(stats['images'])}")
+    # Distance versions, each reduced from the raw model (not from the level before), so a
+    # spec's `lods` can name them: {"max_triangles": N, "params": {"source": ".../mesh_lod1.glb"}}.
+    for level, lod in enumerate(step.get("lods", []), start=1):
+        out = folder / f"mesh_lod{level}.glb"
+        report = blenderctl.run_entrypoint(
+            blenderctl.require_blender(),
+            "reduce_source",
+            {
+                "in": str(raw),
+                "out": str(out),
+                "max_triangles": int(lod["max_triangles"]),
+                "texture_size": int(lod.get("texture_size", max(256, int(step.get("texture_size", 1024)) // 2**level))),
+            },
+        ).report
+        if not report.get("ok"):
+            raise SystemExit(f"reduce of LOD {level} failed: {json.dumps(report, indent=2)[:2000]}")
+        print(f"  LOD {level}: {report['stats']['triangles']} triangles -> {out.name}")
 
 
 def _note(recipe: dict, step: str, usd: float) -> None:
