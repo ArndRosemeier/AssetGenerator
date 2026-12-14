@@ -182,7 +182,9 @@ def catalogue() -> dict:
     their numbers follow from the base and `mutate` (the height is the base's times `scale`; bone
     factors change it by a few per cent)."""
     out: dict[str, dict] = {}
-    specs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(SPECS.glob("*.json"))}
+    texts = {p.stem: p.read_text(encoding="utf-8") for p in sorted(SPECS.glob("*.json"))}
+    # Only mesh.source specs are parsed: the rest are most of the folder and never listed here.
+    specs = {aid: json.loads(t) for aid, t in texts.items() if '"mesh.source"' in t}
     for aid, spec in specs.items():
         if spec.get("generator") != "mesh.source":
             continue

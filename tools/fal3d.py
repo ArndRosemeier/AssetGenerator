@@ -17,7 +17,7 @@ The recipe is `assets/sources/<id>/recipe.json`:
      "reduce":  {"max_triangles": 12000, "texture_size": 1024,
                  "lods": [{"max_triangles": 4000}, {"max_triangles": 1200}]}}
 
-`reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large
+`reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large, at least 128 px,
 per level unless a level gives `texture_size`); the spec's `lods` name them with
 `"params": {"source": ".../mesh_lod1.glb"}`.
 
@@ -177,7 +177,7 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "in": str(raw),
                 "out": str(out),
                 "max_triangles": int(lod["max_triangles"]),
-                "texture_size": int(lod.get("texture_size", max(256, int(step.get("texture_size", 1024)) // 2**level))),
+                "texture_size": int(lod.get("texture_size", max(128, int(step.get("texture_size", 1024)) // 2**level))),
             },
         ).report
         if not report.get("ok"):

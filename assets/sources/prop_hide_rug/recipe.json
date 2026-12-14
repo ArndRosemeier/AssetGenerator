@@ -10,13 +10,15 @@
   },
   "reduce": {
     "max_triangles": 8000,
-    "texture_size": 2048,
+    "texture_size": 512,
     "lods": [
       {
-        "max_triangles": 4000
+        "max_triangles": 4000,
+        "texture_size": 256
       },
       {
-        "max_triangles": 2600
+        "max_triangles": 2600,
+        "texture_size": 128
       }
     ]
   },
@@ -25,6 +27,6 @@
     "cost_usd": {
       "mesh": 0.525
     },
-    "triangles_raw": 499966
+    "triangles_raw": 8000
   }
 }
