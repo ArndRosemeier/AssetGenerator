@@ -1,0 +1,101 @@
+{
+  "spec_version": 1,
+  "id": "prop_cook_spit",
+  "generator": "mesh.source",
+  "materials": {
+    "skin": {
+      "base_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.1,
+                0.08,
+                0.06
+              ],
+              "scale": 3,
+              "coverage": 0.4,
+              "contrast": 2.2,
+              "seed": 4,
+              "amount": 0.35
+            }
+          },
+          {
+            "gradient": {
+              "color": [
+                0.045,
+                0.04,
+                0.037
+              ],
+              "axis": "z",
+              "from": 0.0,
+              "to": 0.16,
+              "breakup": 0.3,
+              "amount": 0.95
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.3,
+                0.28,
+                0.26
+              ],
+              "scale": 12,
+              "coverage": 0.3,
+              "contrast": 3,
+              "seed": 9,
+              "amount": 0.3
+            }
+          },
+          {
+            "cavities": {
+              "color": [
+                0.03,
+                0.025,
+                0.02
+              ],
+              "radius": 0.02,
+              "amount": 0.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  "params": {
+    "source": "assets/sources/prop_cook_spit/mesh.glb",
+    "slot": "skin",
+    "height": 1.6,
+    "turn": 0
+  },
+  "qa": {
+    "max_triangles": 17000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 6.0
+  },
+  "lods": [
+    {
+      "max_triangles": 5383,
+      "params": {
+        "source": "assets/sources/prop_cook_spit/mesh_lod1.glb"
+      }
+    },
+    {
+      "max_triangles": 2716,
+      "params": {
+        "source": "assets/sources/prop_cook_spit/mesh_lod2.glb"
+      }
+    }
+  ]
+}

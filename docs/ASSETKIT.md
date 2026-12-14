@@ -496,6 +496,19 @@ vertices split along a UV seam move as one. A reduced model also has seams whose
 sculpt's. `creature_murkwatcher` is the example: six bones (body, a three-bone skirt, two feelers)
 and Idle, Drift, Lunge, Recoil, Death.
 
+Props made this way (the Nomad Caravan Oasis set: `prop_orc_yurt`, `prop_caravan_cart`,
+`prop_hide_rug`, `prop_pelt`, `prop_firewood_heap`, `prop_cook_spit`) use three more things:
+- A `pattern` on the slot's material paints its layers over the model's own colour map
+  (`assetkit/weather.py`), at the 3D point each texel maps to: a `gradient` of dirt up the
+  bottom 60 cm, soot under a crown, dust on tops, stains by `mottle`. No `relief` (a source has
+  no exact shape).
+- `tilt` (degrees about X) lays down a model made upright from a top-down picture (a rug), and
+  `flatten` scales its heights only.
+- Distance versions: the recipe's `reduce.lods` writes `mesh_lod1.glb`, ... from the raw model,
+  and the spec's `lods` name them: `{"max_triangles": N, "params": {"source": ".../mesh_lod1.glb"}}`.
+  A level below a few thousand triangles may miss its budget (UV seams hold the decimation):
+  raise it. Maps stay at 512 px or less (Arnd, 2026-12-14), the levels at 256 and 128.
+
 What a generated model brings with it:
 - It is open (thin strands, UV seams), so its spec sets `qa.require_manifold: false`, and `look`
   reports open edges and many parts: expected.

@@ -1,0 +1,90 @@
+{
+  "spec_version": 1,
+  "id": "prop_hide_rug",
+  "generator": "mesh.source",
+  "materials": {
+    "skin": {
+      "base_color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.3,
+                0.24,
+                0.17
+              ],
+              "scale": 2.5,
+              "coverage": 0.35,
+              "contrast": 2.2,
+              "seed": 4,
+              "amount": 0.35
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.42,
+                0.36,
+                0.28
+              ],
+              "size": 0.04,
+              "density": 0.25,
+              "softness": 0.6,
+              "seed": 6,
+              "amount": 0.35
+            }
+          },
+          {
+            "edges": {
+              "color": [
+                0.12,
+                0.08,
+                0.05
+              ],
+              "radius": 0.01,
+              "breakup": 0.5,
+              "amount": 0.4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "params": {
+    "source": "assets/sources/prop_hide_rug/mesh.glb",
+    "slot": "skin",
+    "height": 0.2,
+    "turn": 0,
+    "tilt": -90,
+    "flatten": 0.25
+  },
+  "qa": {
+    "max_triangles": 9000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 6.0
+  },
+  "lods": [
+    {
+      "max_triangles": 4050,
+      "params": {
+        "source": "assets/sources/prop_hide_rug/mesh_lod1.glb"
+      }
+    },
+    {
+      "max_triangles": 2650,
+      "params": {
+        "source": "assets/sources/prop_hide_rug/mesh_lod2.glb"
+      }
+    }
+  ]
+}

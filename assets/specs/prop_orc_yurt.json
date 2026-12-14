@@ -1,0 +1,140 @@
+{
+  "spec_version": 1,
+  "id": "prop_orc_yurt",
+  "generator": "mesh.source",
+  "materials": {
+    "felt": {
+      "base_color": [
+        0.88,
+        0.86,
+        0.84,
+        1
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.16,
+                0.13,
+                0.1
+              ],
+              "scale": 1.6,
+              "coverage": 0.42,
+              "contrast": 2.2,
+              "seed": 3,
+              "amount": 0.45
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.42,
+                0.38,
+                0.33
+              ],
+              "scale": 5,
+              "coverage": 0.35,
+              "contrast": 2.5,
+              "seed": 9,
+              "amount": 0.35
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.1,
+                0.08,
+                0.06
+              ],
+              "scale": 3,
+              "stretch": [
+                1,
+                1,
+                5
+              ],
+              "coverage": 0.3,
+              "seed": 5,
+              "amount": 0.4
+            }
+          },
+          {
+            "gradient": {
+              "color": [
+                0.2,
+                0.15,
+                0.1
+              ],
+              "axis": "z",
+              "from": 0.0,
+              "to": 0.7,
+              "breakup": 0.6,
+              "amount": 0.8
+            }
+          },
+          {
+            "gradient": {
+              "color": [
+                0.05,
+                0.045,
+                0.04
+              ],
+              "axis": "z",
+              "from": 3.7,
+              "to": 3.0,
+              "breakup": 0.5,
+              "amount": 0.7
+            }
+          },
+          {
+            "facing": {
+              "color": [
+                0.45,
+                0.4,
+                0.33
+              ],
+              "direction": [
+                0,
+                0,
+                1
+              ],
+              "angle": 35,
+              "breakup": 0.6,
+              "scale": 4,
+              "amount": 0.3
+            }
+          }
+        ]
+      }
+    }
+  },
+  "params": {
+    "source": "assets/sources/prop_orc_yurt/mesh.glb",
+    "slot": "felt",
+    "height": 3.7,
+    "turn": 0
+  },
+  "qa": {
+    "max_triangles": 32000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 8.0
+  },
+  "lods": [
+    {
+      "max_triangles": 10050,
+      "params": {
+        "source": "assets/sources/prop_orc_yurt/mesh_lod1.glb"
+      }
+    },
+    {
+      "max_triangles": 3650,
+      "params": {
+        "source": "assets/sources/prop_orc_yurt/mesh_lod2.glb"
+      }
+    }
+  ]
+}
