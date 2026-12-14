@@ -1,0 +1,29 @@
+{
+ "spec_version": 1,
+ "id": "prop_plague_sign",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_plague_sign/mesh.glb",
+  "slot": "surface",
+  "height": 2.4
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 22000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 3.0
+ }
+}

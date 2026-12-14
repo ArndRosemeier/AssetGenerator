@@ -66,6 +66,14 @@ def handle(payload: Mapping[str, object]) -> Report:
         bpy.ops.object.modifier_apply(modifier=modifier.name)
     after = _triangles([mesh])
 
+    # Generated models put a few UVs a hair outside the unit square (seen: -0.0002), which
+    # the generate gate refuses; pull those (less than a texel at 4096) back onto the edge.
+    for layer in mesh.data.uv_layers:
+        for loop_uv in layer.data:
+            u, v = loop_uv.uv
+            if -1e-3 < u < 0.0 or 1.0 < u < 1.001 or -1e-3 < v < 0.0 or 1.0 < v < 1.001:
+                loop_uv.uv = (min(1.0, max(0.0, u)), min(1.0, max(0.0, v)))
+
     resized = []
     for image in bpy.data.images:
         if image.size[0] == 0:

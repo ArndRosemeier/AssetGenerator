@@ -1,0 +1,22 @@
+{
+  "about": "Solvane map landmark prop, from the review reference assets/reviews/prop_gate_brazier/reference.webp (Meta Muse). Round 2 of the fresh review failed the hand-built prop.assembly version (3-5/10), so the form now comes from the picture.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 13800,
+    "texture_size": 512
+  },
+  "made": {
+    "date": "2026-12-14",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499766
+  }
+}
