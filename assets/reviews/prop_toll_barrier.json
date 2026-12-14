@@ -1,0 +1,38 @@
+{
+  "feel": "A toll barrier on a road at the end of an old stone bridge: a 6 m pole painted in faded red and white bands, pivoting on a timber post with a counterweight box of stones, resting in a forked post. Seen from 3 to 40 m in daylight. Stylised-realistic game art: weathered paint, old timber, iron fittings.",
+  "reference": [
+    "assets/reviews/prop_toll_barrier/reference.webp"
+  ],
+  "reference_note": "The reference shows the intended look and level of finish, not a design to copy.",
+  "criteria": [
+    {
+      "name": "silhouette",
+      "question": "Does the outline read as the thing at a glance, with believable proportions?"
+    },
+    {
+      "name": "form",
+      "question": "Do the parts have weight, thickness and sensible joins, or do they look thin, pasted on or floating?"
+    },
+    {
+      "name": "material",
+      "question": "Do the surfaces read as their materials (wood, iron, stone, cloth), with wear where use and weather would put it?"
+    },
+    {
+      "name": "detail",
+      "question": "Is the detail where the eye goes, at a level that matches the reference, without noise or clutter?"
+    },
+    {
+      "name": "finish",
+      "question": "Taken as a whole, how close is it to the reference's level of finish?"
+    }
+  ],
+  "pass": {
+    "judges": 2,
+    "overall": 7,
+    "criterion": 6
+  },
+  "reference_source": {
+    "model": "meta/muse-image (OpenRouter, 2026-12-14)",
+    "prompt": "Product shot of a single 3D game prop: a medieval road toll barrier, a long 6 m wooden pole painted in faded red and white bands pivoting on a heavy timber post with an iron pin, a slatted counterweight box of stones on the short end, the long end resting in a forked post, flaking paint, weathered grey timber, rusty iron straps. Three-quarter view from slightly above, whole object in frame, plain neutral grey background, soft even studio light, high-quality stylised-realistic game art, no text, no logos."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "feel": "A town gate's portcullis, 5.4 m wide and 7 m tall: a heavy lattice of oak beams clad in riveted iron straps with pointed iron feet, hanging half raised in a stone gate arch of a grim quarantine wall. Seen from 5 to 40 m in daylight. Stylised-realistic game art: old, rust streaked, dark weathered oak.",
+  "reference": [
+    "assets/reviews/prop_gate_portcullis/reference.webp"
+  ],
+  "reference_note": "The reference shows the intended look and level of finish, not a design to copy.",
+  "criteria": [
+    {
+      "name": "silhouette",
+      "question": "Does the outline read as the thing at a glance, with believable proportions?"
+    },
+    {
+      "name": "form",
+      "question": "Do the parts have weight, thickness and sensible joins, or do they look thin, pasted on or floating?"
+    },
+    {
+      "name": "material",
+      "question": "Do the surfaces read as their materials (wood, iron, stone, cloth), with wear where use and weather would put it?"
+    },
+    {
+      "name": "detail",
+      "question": "Is the detail where the eye goes, at a level that matches the reference, without noise or clutter?"
+    },
+    {
+      "name": "finish",
+      "question": "Taken as a whole, how close is it to the reference's level of finish?"
+    }
+  ],
+  "pass": {
+    "judges": 2,
+    "overall": 7,
+    "criterion": 6
+  },
+  "reference_source": {
+    "model": "meta/muse-image (OpenRouter, 2026-12-14)",
+    "prompt": "Product shot of a single 3D game prop: a heavy medieval portcullis, 5.4 m wide and 7 m tall, a square lattice of thick dark oak beams clad with riveted iron straps, pointed iron spikes along the bottom edge, rust streaks, weathered grey-brown oak, dents and worn edges. Three-quarter view from slightly above, whole object in frame, plain neutral grey background, soft even studio light, high-quality stylised-realistic game art, no text, no logos."
+  }
+}
