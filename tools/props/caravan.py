@@ -150,3 +150,52 @@ spec("prop_cook_spit", {"pieces": spit, "bevel": 0.004},
      {"wood": WOOD, "iron": mat([0.06, 0.055, 0.05], 0.55, [], 0.5), "meat": MEAT},
      {"max_triangles": 6000, "max_dimension_m": 2.5})
 print("written more")
+
+# --- A two-wheeled caravan cart: a plank bed on big spoked wheels, shafts out front, a hooped
+# hide cover over the load, bundles and a rope lashing.
+CANVAS = mat([0.48, 0.40, 0.28], 0.95, [
+    {"mottle": {"color": [0.26, 0.2, 0.13], "scale": 4, "coverage": 0.45, "contrast": 2.5}},
+    {"grain": {"color": [0.3, 0.24, 0.16], "spacing": 0.35, "axis": "x", "sharpness": 6, "amount": 0.6}},
+    {"facing": {"color": [0.62, 0.55, 0.42], "direction": [0, 0, 1], "angle": 40, "breakup": 0.6, "scale": 5, "amount": 0.4}},
+    {"gradient": {"color": [0.2, 0.15, 0.1], "axis": "z", "from": 1.0, "to": 1.5, "breakup": 0.6}},
+])
+WL, BW, BED_Z, WR = 2.4, 1.3, 0.75, 0.72   # bed length (along y), width, height, wheel radius
+cart = [
+    {"box": {"lower": [-BW / 2, -WL / 2, BED_Z], "upper": [BW / 2, WL / 2, BED_Z + 0.08]}, "slot": "wood"},
+    {"box": {"lower": [-BW / 2, -WL / 2, BED_Z + 0.08], "upper": [-BW / 2 + 0.05, WL / 2, BED_Z + 0.4]}, "slot": "wood", "mirror": "x"},
+    {"box": {"lower": [-BW / 2, WL / 2 - 0.05, BED_Z + 0.08], "upper": [BW / 2, WL / 2, BED_Z + 0.4]}, "slot": "wood"},
+    # axle and wheels: rim, hub, spokes
+    {"cylinder": {"a": [-BW / 2 - 0.2, 0.1, WR], "b": [BW / 2 + 0.2, 0.1, WR], "radius": 0.05}, "slot": "wood"},
+    {"torus": {"centre": [BW / 2 + 0.14, 0.1, WR], "radius": WR - 0.04, "section": [[-0.04, -0.05], [0.04, -0.05], [0.04, 0.05], [-0.04, 0.05]], "axis": "x"},
+     "slot": "wood", "mirror": "x"},
+    {"cylinder": {"a": [BW / 2 + 0.05, 0.1, WR], "b": [BW / 2 + 0.25, 0.1, WR], "radius": 0.11}, "slot": "wood", "mirror": "x"},
+    {"cylinder": {"a": [0, 0, 0.08], "b": [0, 0, WR - 0.06], "radius": 0.025}, "slot": "wood",
+     "rotate": [0, 0, 0], "repeat": {"around": 10}, "at": [BW / 2 + 0.14, 0.1, WR], "segments": 6, "group_axis": None},
+]
+cart = [c for c in cart if "group_axis" not in c]
+# spokes in the wheel plane (y-z), each a rod from the hub outwards
+for side in (-1, 1):
+    for k in range(10):
+        a = math.tau * k / 10
+        cart.append({"cylinder": {"a": [side * (BW / 2 + 0.14), 0.1 + 0.1 * math.cos(a), WR + 0.1 * math.sin(a)],
+                                  "b": [side * (BW / 2 + 0.14), 0.1 + (WR - 0.08) * math.cos(a), WR + (WR - 0.08) * math.sin(a)],
+                                  "radius": 0.022}, "slot": "wood", "segments": 6})
+cart += [
+    # shafts out front (-y), resting on a prop stick
+    {"cylinder": {"a": [-0.42, -WL / 2 + 0.3, BED_Z - 0.02], "b": [-0.36, -WL / 2 - 1.7, 0.35], "radius": 0.045}, "slot": "wood", "mirror": "x"},
+    {"cylinder": {"a": [0, -WL / 2 - 1.5, 0.0], "b": [0, -WL / 2 - 1.5, 0.42], "radius": 0.035}, "slot": "wood"},
+    {"cylinder": {"a": [-0.4, -WL / 2 - 1.5, 0.4], "b": [0.4, -WL / 2 - 1.5, 0.4], "radius": 0.03}, "slot": "wood"},
+    # the hooped cover: a half-round hide roof over the back two thirds of the bed
+    {"boolean": {"op": "intersect",
+                 "base": {"cylinder": {"a": [0, -0.55, BED_Z + 0.35], "b": [0, WL / 2 + 0.02, BED_Z + 0.35], "radius": BW / 2 + 0.06}},
+                 "tools": {"box": {"lower": [-1, -1, BED_Z + 0.35], "upper": [1, 2, BED_Z + 1.2]}}}, "slot": "canvas"},
+    {"torus": {"centre": [0, -0.5, BED_Z + 0.35], "radius": BW / 2 + 0.07, "thickness": 0.025, "axis": "y"}, "slot": "wood"},
+    # bundles and sacks heaped in the open front of the bed
+    {"sphere": {"centre": [0, 0, 0], "radius": 0.26}, "slot": "canvas", "scale": [1.2, 0.9, 0.75], "at": [-0.25, -0.8, BED_Z + 0.25]},
+    {"sphere": {"centre": [0, 0, 0], "radius": 0.22}, "slot": "hide", "scale": [0.9, 1.1, 0.8], "at": [0.28, -0.75, BED_Z + 0.22]},
+    {"cylinder": {"a": [-0.62, -0.92, BED_Z + 0.36], "b": [0.62, -0.92, BED_Z + 0.36], "radius": 0.014}, "slot": "rope"},
+]
+spec("prop_caravan_cart", {"pieces": cart, "bevel": 0.006},
+     {"wood": WOOD, "canvas": CANVAS, "hide": dict(HIDE, pattern={"layers": [l for l in HIDE["pattern"]["layers"] if "gradient" not in l]}), "rope": ROPE},
+     {"max_triangles": 16000, "max_dimension_m": 5.0})
+print("written cart")
