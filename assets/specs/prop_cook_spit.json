@@ -1,0 +1,271 @@
+{
+ "spec_version": 1,
+ "id": "prop_cook_spit",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "cylinder": {
+     "a": [
+      -0.75,
+      0,
+      -0.1
+     ],
+     "b": [
+      -0.75,
+      0,
+      0.82
+     ],
+     "radius": 0.035
+    },
+    "slot": "wood"
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.75,
+      0,
+      0.78
+     ],
+     "b": [
+      -0.75,
+      0.1,
+      0.97
+     ],
+     "radius": 0.025,
+     "radius_b": 0.015
+    },
+    "slot": "wood"
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.75,
+      0,
+      0.78
+     ],
+     "b": [
+      -0.75,
+      -0.1,
+      0.97
+     ],
+     "radius": 0.025,
+     "radius_b": 0.015
+    },
+    "slot": "wood"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.75,
+      0,
+      -0.1
+     ],
+     "b": [
+      0.75,
+      0,
+      0.82
+     ],
+     "radius": 0.035
+    },
+    "slot": "wood"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.75,
+      0,
+      0.78
+     ],
+     "b": [
+      0.75,
+      0.1,
+      0.97
+     ],
+     "radius": 0.025,
+     "radius_b": 0.015
+    },
+    "slot": "wood"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.75,
+      0,
+      0.78
+     ],
+     "b": [
+      0.75,
+      -0.1,
+      0.97
+     ],
+     "radius": 0.025,
+     "radius_b": 0.015
+    },
+    "slot": "wood"
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.95,
+      0,
+      0.88
+     ],
+     "b": [
+      0.95,
+      0,
+      0.88
+     ],
+     "radius": 0.018
+    },
+    "slot": "iron"
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.95,
+       0,
+       0.88
+      ],
+      [
+       1.05,
+       0,
+       0.88
+      ],
+      [
+       1.05,
+       0,
+       0.72
+      ]
+     ],
+     "radius": 0.014,
+     "smooth": false
+    },
+    "slot": "iron"
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.2
+    },
+    "slot": "meat",
+    "scale": [
+     1.6,
+     0.9,
+     0.8
+    ],
+    "at": [
+     0,
+     0,
+     0.86
+    ]
+   }
+  ],
+  "bevel": 0.004
+ },
+ "materials": {
+  "wood": {
+   "base_color": [
+    0.17,
+    0.11,
+    0.06,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.08,
+        0.05,
+        0.03
+       ],
+       "spacing": 0.02,
+       "axis": "x",
+       "sharpness": 3
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.3,
+        0.22,
+        0.14
+       ],
+       "radius": 0.01,
+       "breakup": 0.5,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "iron": {
+   "base_color": [
+    0.06,
+    0.055,
+    0.05,
+    1
+   ],
+   "roughness": 0.55,
+   "metallic": 0.5
+  },
+  "meat": {
+   "base_color": [
+    0.28,
+    0.1,
+    0.05,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.1,
+        0.04,
+        0.02
+       ],
+       "scale": 14,
+       "coverage": 0.5,
+       "contrast": 3,
+       "relief": 0.002
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.05,
+        0.025,
+        0.015
+       ],
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "angle": 70,
+       "amount": 0.8
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "max_dimension_m": 2.5,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true
+ }
+}

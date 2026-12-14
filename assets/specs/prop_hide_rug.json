@@ -1,0 +1,169 @@
+{
+ "spec_version": 1,
+ "id": "prop_hide_rug",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "box": {
+     "lower": [
+      -1.1,
+      -0.7,
+      0
+     ],
+     "upper": [
+      1.1,
+      0.7,
+      0.012
+     ]
+    },
+    "slot": "rug"
+   },
+   {
+    "cylinder": {
+     "a": [
+      1.1,
+      0,
+      0.006
+     ],
+     "b": [
+      1.2,
+      0,
+      0.004
+     ],
+     "radius": 0.006
+    },
+    "slot": "rope",
+    "repeat": {
+     "count": 14,
+     "step": [
+      0,
+      0.1,
+      0
+     ]
+    },
+    "at": [
+     0,
+     -0.65,
+     0
+    ],
+    "mirror": "x"
+   }
+  ],
+  "bevel": 0.002
+ },
+ "materials": {
+  "rug": {
+   "base_color": [
+    0.34,
+    0.08,
+    0.05,
+    1
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.55,
+        0.36,
+        0.12
+       ],
+       "spacing": 0.18,
+       "axis": "y",
+       "sharpness": 5,
+       "warp": 0.05
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.08,
+        0.05,
+        0.04
+       ],
+       "spacing": 0.09,
+       "axis": "x",
+       "sharpness": 8,
+       "warp": 0.1,
+       "seed": 3,
+       "amount": 0.7
+      }
+     },
+     {
+      "cells": {
+       "color": [
+        0.6,
+        0.5,
+        0.32
+       ],
+       "size": 0.22,
+       "width": 0.05,
+       "amount": 0.35
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.3,
+        0.22,
+        0.14
+       ],
+       "scale": 5,
+       "coverage": 0.35,
+       "amount": 0.8,
+       "roughness": 1.0
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.45,
+        0.38,
+        0.26
+       ],
+       "radius": 0.006,
+       "breakup": 0.7,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "rope": {
+   "base_color": [
+    0.33,
+    0.27,
+    0.17,
+    1
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.18,
+        0.14,
+        0.08
+       ],
+       "spacing": 0.01,
+       "axis": "z",
+       "sharpness": 4
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "max_dimension_m": 3.0,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true
+ }
+}
