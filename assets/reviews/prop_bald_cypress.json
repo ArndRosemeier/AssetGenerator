@@ -1,0 +1,38 @@
+{
+  "feel": "A tall old bald cypress tree from a haunted swamp: about 15 m tall, a hugely flared buttressed trunk base with fluted ridges, fibrous grey-brown peeling bark, a sparse flat-topped crown of feathery olive needles on crooked horizontal limbs, long ragged curtains of grey Spanish moss hanging from every branch, dark wet waterline stain and green slime on the lower trunk. Part of the sunken village of Vane's Crossing in Duskhollow Fen, seen from 3 to 120 m in fen mist. Stylised-realistic AAA game art: weathered, wet, mud-stained.",
+  "reference": [
+    "assets/reviews/prop_bald_cypress/reference.webp"
+  ],
+  "reference_note": "The reference shows the intended look and level of finish, not a design to copy.",
+  "criteria": [
+    {
+      "name": "silhouette",
+      "question": "Does the outline read as the thing at a glance, with believable proportions?"
+    },
+    {
+      "name": "form",
+      "question": "Do the parts have weight, thickness and sensible joins, or do they look thin, pasted on or floating?"
+    },
+    {
+      "name": "material",
+      "question": "Do the surfaces read as their materials (wood, iron, stone, cloth), with wear where use and weather would put it?"
+    },
+    {
+      "name": "detail",
+      "question": "Is the detail where the eye goes, at a level that matches the reference, without noise or clutter?"
+    },
+    {
+      "name": "finish",
+      "question": "Taken as a whole, how close is it to the reference's level of finish?"
+    }
+  ],
+  "pass": {
+    "judges": 2,
+    "overall": 7,
+    "criterion": 6
+  },
+  "reference_source": {
+    "model": "meta/muse-image (OpenRouter, 2026-12-14)",
+    "prompt": "see the Solvane villages thread: product shot prompt for prop_caravan_cart (three-quarter view, grey background, AAA stylised-realistic game art)"
+  }
+}
