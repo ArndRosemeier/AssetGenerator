@@ -1,0 +1,275 @@
+{
+  "spec_version": 1,
+  "id": "prop_thornwall_grave_cross",
+  "generator": "organic.sculpt",
+  "textures": {
+    "max_size": 512
+  },
+  "params": {
+    "parts": {
+      "shaft": {
+        "box": {
+          "centre": [
+            0,
+            0,
+            0.55
+          ],
+          "size": [
+            0.16,
+            0.12,
+            1.1
+          ],
+          "radius": 0.012
+        }
+      },
+      "arm": {
+        "box": {
+          "centre": [
+            0,
+            0,
+            0.82
+          ],
+          "size": [
+            0.62,
+            0.12,
+            0.16
+          ],
+          "radius": 0.012
+        }
+      },
+      "ring": {
+        "rotate": {
+          "degrees": [
+            90,
+            0,
+            0
+          ],
+          "about": [
+            0,
+            0,
+            0.82
+          ],
+          "shape": {
+            "torus": {
+              "centre": [
+                0,
+                0,
+                0.82
+              ],
+              "radius": 0.19,
+              "thickness": 0.035,
+              "axis": "z"
+            }
+          }
+        }
+      },
+      "foot": {
+        "box": {
+          "centre": [
+            0,
+            0,
+            0.08
+          ],
+          "size": [
+            0.4,
+            0.26,
+            0.16
+          ],
+          "radius": 0.012
+        }
+      }
+    },
+    "shape": {
+      "subtract": {
+        "from": {
+          "smooth_union": {
+            "k": 0.015,
+            "shapes": [
+              {
+                "ref": "shaft"
+              },
+              {
+                "ref": "arm"
+              },
+              {
+                "ref": "ring"
+              },
+              {
+                "ref": "foot"
+              }
+            ]
+          }
+        },
+        "cut": [
+          {
+            "sphere": {
+              "centre": [
+                0.31,
+                0,
+                0.86
+              ],
+              "radius": 0.06
+            }
+          }
+        ],
+        "k": 0.01
+      }
+    },
+    "base_slot": "stone",
+    "max_triangles": 4000
+  },
+  "materials": {
+    "stone": {
+      "base_color": [
+        0.6,
+        0.59,
+        0.55,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.46799999999999997,
+                0.4602,
+                0.41800000000000004
+              ],
+              "scale": 5,
+              "coverage": 0.5,
+              "contrast": 2.0,
+              "seed": 484
+            }
+          },
+          {
+            "grain": {
+              "color": [
+                0.648,
+                0.6313,
+                0.5720000000000001
+              ],
+              "axis": "z",
+              "spacing": 0.03,
+              "warp": 1.2,
+              "sharpness": 5,
+              "amount": 0.35,
+              "seed": 485
+            }
+          },
+          {
+            "cells": {
+              "color": [
+                0.32,
+                0.31,
+                0.29
+              ],
+              "size": 0.12,
+              "width": 0.003,
+              "amount": 0.35,
+              "seed": 486
+            }
+          },
+          {
+            "cavities": {
+              "color": [
+                0.12,
+                0.12,
+                0.1
+              ],
+              "radius": 0.03,
+              "amount": 0.85
+            }
+          },
+          {
+            "gradient": {
+              "color": [
+                0.2,
+                0.21,
+                0.15
+              ],
+              "axis": "z",
+              "from": 0.0,
+              "to": 0.25,
+              "breakup": 0.6,
+              "amount": 0.7
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.72,
+                0.72,
+                0.55
+              ],
+              "size": 0.04,
+              "spacing": 0.09,
+              "density": 0.35,
+              "softness": 0.4,
+              "amount": 0.8,
+              "seed": 487
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.78,
+                0.5,
+                0.18
+              ],
+              "size": 0.025,
+              "spacing": 0.12,
+              "density": 0.18,
+              "softness": 0.3,
+              "amount": 0.8,
+              "seed": 488
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.24,
+                0.32,
+                0.13
+              ],
+              "size": 0.05,
+              "spacing": 0.12,
+              "density": 0.3,
+              "softness": 0.7,
+              "amount": 0.7,
+              "seed": 489
+            }
+          },
+          {
+            "edges": {
+              "color": [
+                0.69,
+                0.6784999999999999,
+                0.6160000000000001
+              ],
+              "radius": 0.01,
+              "amount": 0.5,
+              "breakup": 0.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  "lods": [
+    {
+      "max_triangles": 1333
+    },
+    {
+      "max_triangles": 400
+    }
+  ],
+  "qa": {
+    "max_triangles": 4000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.2
+  }
+}

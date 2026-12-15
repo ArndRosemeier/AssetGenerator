@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_thornwall_orangery",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_thornwall_orangery/mesh.glb",
+  "slot": "skin",
+  "height": 15.75,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 30050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 26
+ },
+ "lods": [
+  {
+   "max_triangles": 8049,
+   "params": {
+    "source": "assets/sources/prop_thornwall_orangery/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 2550,
+   "params": {
+    "source": "assets/sources/prop_thornwall_orangery/mesh_lod2.glb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+  "spec_version": 1,
+  "id": "prop_thornwall_headstone_shoulder",
+  "generator": "organic.sculpt",
+  "textures": {
+    "max_size": 512
+  },
+  "params": {
+    "parts": {
+      "slab": {
+        "box": {
+          "centre": [
+            0,
+            0,
+            0.42
+          ],
+          "size": [
+            0.56,
+            0.12,
+            0.84
+          ],
+          "radius": 0.012
+        }
+      },
+      "cap": {
+        "box": {
+          "centre": [
+            0,
+            0,
+            0.88
+          ],
+          "size": [
+            0.36,
+            0.12,
+            0.12
+          ],
+          "radius": 0.012
+        }
+      },
+      "peak": {
+        "rotate": {
+          "degrees": [
+            0,
+            45,
+            0
+          ],
+          "about": [
+            0,
+            0,
+            0.94
+          ],
+          "shape": {
+            "box": {
+              "centre": [
+                0,
+                0,
+                0.94
+              ],
+              "size": [
+                0.2,
+                0.12,
+                0.2
+              ],
+              "radius": 0.012
+            }
+          }
+        }
+      },
+      "line0": {
+        "box": {
+          "centre": [
+            0,
+            -0.05,
+            0.62
+          ],
+          "size": [
+            0.34,
+            0.014,
+            0.022
+          ]
+        }
+      },
+      "line1": {
+        "box": {
+          "centre": [
+            0,
+            -0.05,
+            0.53
+          ],
+          "size": [
+            0.30000000000000004,
+            0.014,
+            0.022
+          ]
+        }
+      },
+      "line2": {
+        "box": {
+          "centre": [
+            0,
+            -0.05,
+            0.44
+          ],
+          "size": [
+            0.26,
+            0.014,
+            0.022
+          ]
+        }
+      },
+      "line3": {
+        "box": {
+          "centre": [
+            0,
+            -0.05,
+            0.35
+          ],
+          "size": [
+            0.22000000000000003,
+            0.014,
+            0.022
+          ]
+        }
+      }
+    },
+    "shape": {
+      "displace": {
+        "amount": 0.003,
+        "scale": 16.0,
+        "seed": 483,
+        "shape": {
+          "subtract": {
+            "from": {
+              "union": [
+                {
+                  "ref": "slab"
+                },
+                {
+                  "ref": "cap"
+                },
+                {
+                  "ref": "peak"
+                }
+              ]
+            },
+            "cut": [
+              {
+                "sphere": {
+                  "centre": [
+                    -0.28,
+                    0,
+                    0.84
+                  ],
+                  "radius": 0.07
+                }
+              },
+              {
+                "ref": "line0"
+              },
+              {
+                "ref": "line1"
+              },
+              {
+                "ref": "line2"
+              },
+              {
+                "ref": "line3"
+              }
+            ],
+            "k": 0.004
+          }
+        }
+      }
+    },
+    "base_slot": "stone",
+    "max_triangles": 5000
+  },
+  "materials": {
+    "stone": {
+      "base_color": [
+        0.6,
+        0.59,
+        0.55,
+        1
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.46799999999999997,
+                0.4602,
+                0.41800000000000004
+              ],
+              "scale": 5,
+              "coverage": 0.5,
+              "contrast": 2.0,
+              "seed": 483
+            }
+          },
+          {
+            "grain": {
+              "color": [
+                0.648,
+                0.6313,
+                0.5720000000000001
+              ],
+              "axis": "z",
+              "spacing": 0.03,
+              "warp": 1.2,
+              "sharpness": 5,
+              "amount": 0.35,
+              "seed": 484
+            }
+          },
+          {
+            "cells": {
+              "color": [
+                0.32,
+                0.31,
+                0.29
+              ],
+              "size": 0.12,
+              "width": 0.003,
+              "amount": 0.35,
+              "seed": 485
+            }
+          },
+          {
+            "cavities": {
+              "color": [
+                0.12,
+                0.12,
+                0.1
+              ],
+              "radius": 0.03,
+              "amount": 0.85
+            }
+          },
+          {
+            "inside": {
+              "shape": {
+                "union": [
+                  {
+                    "ref": "line0"
+                  },
+                  {
+                    "ref": "line1"
+                  },
+                  {
+                    "ref": "line2"
+                  },
+                  {
+                    "ref": "line3"
+                  }
+                ]
+              },
+              "color": [
+                0.15,
+                0.15,
+                0.13
+              ],
+              "soft": 0.002
+            }
+          },
+          {
+            "gradient": {
+              "color": [
+                0.2,
+                0.21,
+                0.15
+              ],
+              "axis": "z",
+              "from": 0.0,
+              "to": 0.25,
+              "breakup": 0.6,
+              "amount": 0.7
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.72,
+                0.72,
+                0.55
+              ],
+              "size": 0.04,
+              "spacing": 0.09,
+              "density": 0.35,
+              "softness": 0.4,
+              "amount": 0.8,
+              "seed": 486
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.78,
+                0.5,
+                0.18
+              ],
+              "size": 0.025,
+              "spacing": 0.12,
+              "density": 0.18,
+              "softness": 0.3,
+              "amount": 0.8,
+              "seed": 487
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.24,
+                0.32,
+                0.13
+              ],
+              "size": 0.05,
+              "spacing": 0.12,
+              "density": 0.3,
+              "softness": 0.7,
+              "amount": 0.7,
+              "seed": 488
+            }
+          },
+          {
+            "edges": {
+              "color": [
+                0.69,
+                0.6784999999999999,
+                0.6160000000000001
+              ],
+              "radius": 0.01,
+              "amount": 0.5,
+              "breakup": 0.6
+            }
+          }
+        ]
+      }
+    }
+  },
+  "lods": [
+    {
+      "max_triangles": 1666
+    },
+    {
+      "max_triangles": 500
+    }
+  ],
+  "qa": {
+    "max_triangles": 5000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.2
+  }
+}
