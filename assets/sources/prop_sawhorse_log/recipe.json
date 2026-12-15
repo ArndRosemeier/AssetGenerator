@@ -1,0 +1,32 @@
+{
+  "about": "prop_sawhorse_log for the rebuilt first-pass pockets of Veridia (Solvane #514). The concept is a Meta Muse product shot drawn with the pocket's concept view as reference (Solvane calibration/pockets/concept/first_pass/).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 9000,
+    "texture_size": 512,
+    "lods": [
+      {
+        "max_triangles": 5000,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 3000,
+        "texture_size": 128
+      }
+    ]
+  },
+  "made": {
+    "date": "2026-12-15",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499226
+  }
+}

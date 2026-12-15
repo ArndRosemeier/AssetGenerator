@@ -1,0 +1,105 @@
+{
+ "spec_version": 1,
+ "id": "prop_flour_sacks",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.16,
+        0.11
+       ],
+       "scale": 3,
+       "coverage": 0.45,
+       "contrast": 2.3,
+       "seed": 4,
+       "amount": 0.35
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.3,
+        0.24,
+        0.17
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.25,
+       "breakup": 0.6,
+       "amount": 0.6
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.06,
+        0.05,
+        0.04
+       ],
+       "radius": 0.02,
+       "amount": 0.5
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.55,
+        0.5,
+        0.42
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 35,
+       "breakup": 0.6,
+       "scale": 5,
+       "amount": 0.25
+      }
+     }
+    ]
+   }
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_flour_sacks/mesh.glb",
+  "slot": "skin",
+  "height": 0.6,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 9050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 9.0
+ },
+ "lods": [
+  {
+   "max_triangles": 5050,
+   "params": {
+    "source": "assets/sources/prop_flour_sacks/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 3050,
+   "params": {
+    "source": "assets/sources/prop_flour_sacks/mesh_lod2.glb"
+   }
+  }
+ ]
+}
