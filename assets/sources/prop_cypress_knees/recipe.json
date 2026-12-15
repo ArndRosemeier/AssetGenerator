@@ -1,0 +1,32 @@
+{
+  "about": "prop_cypress_knees for the sunken village of Vane's Crossing in Duskhollow Fen (Solvane #464). The concept is the review reference picture (Meta Muse product shot, assets/reviews/prop_cypress_knees/).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 8000,
+    "texture_size": 512,
+    "lods": [
+      {
+        "max_triangles": 3500,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 2700,
+        "texture_size": 128
+      }
+    ]
+  },
+  "made": {
+    "date": "2026-12-15",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499578
+  }
+}

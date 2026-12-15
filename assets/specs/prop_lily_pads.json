@@ -1,0 +1,72 @@
+{
+ "spec_version": 1,
+ "id": "prop_lily_pads",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    0.62,
+    0.62,
+    0.62,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "cavities": {
+       "color": [
+        0.04,
+        0.03,
+        0.02
+       ],
+       "radius": 0.03,
+       "amount": 0.6
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.5,
+        0.44,
+        0.36
+       ],
+       "radius": 0.015,
+       "breakup": 0.6,
+       "amount": 0.35
+      }
+     }
+    ]
+   }
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_lily_pads/mesh.glb",
+  "slot": "skin",
+  "height": 0.29,
+  "turn": 0,
+  "flatten": 0.4
+ },
+ "qa": {
+  "max_triangles": 8210,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 4.0
+ },
+ "lods": [
+  {
+   "max_triangles": 2906,
+   "params": {
+    "source": "assets/sources/prop_lily_pads/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 2090,
+   "params": {
+    "source": "assets/sources/prop_lily_pads/mesh_lod2.glb"
+   }
+  }
+ ]
+}
