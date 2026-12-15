@@ -1,0 +1,33 @@
+{
+  "about": "prop_thornwall_orangery for Thornwall Estate (Solvane #481): the round orangery on the upper terrace, glass long gone, iron dome over an arcaded limestone drum (The Orangery at Dusk). The concept is a Meta Muse product shot.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 30000,
+    "texture_size": 512,
+    "lods": [
+      {
+        "max_triangles": 8000,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 2500,
+        "texture_size": 128
+      }
+    ]
+  },
+  "made": {
+    "date": "2026-12-15",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 497206
+  },
+  "after": "door.py cut a door through the drum wall below the arch on the glTF +Z side (run on mesh, mesh_lod1, mesh_lod2 with bpy)"
+}

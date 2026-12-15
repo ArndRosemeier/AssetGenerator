@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_thornwall_fountain",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_thornwall_fountain/mesh.glb",
+  "slot": "skin",
+  "height": 8.0,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 24050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 12
+ },
+ "lods": [
+  {
+   "max_triangles": 8049,
+   "params": {
+    "source": "assets/sources/prop_thornwall_fountain/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 2550,
+   "params": {
+    "source": "assets/sources/prop_thornwall_fountain/mesh_lod2.glb"
+   }
+  }
+ ]
+}
