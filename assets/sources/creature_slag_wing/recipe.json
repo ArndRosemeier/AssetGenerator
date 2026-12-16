@@ -1,0 +1,33 @@
+{
+  "about": "Original Slag-wing for Solvane #563. OpenAI image generation, single three-quarter study.",
+  "prompt": "Create one original creature for an AAA fantasy RPG game asset, full body isolated 3D sculpt with meticulous natural hand-painted PBR textures against plain light grey studio background. A single majestic adult quadrupedal volcanic dragon, the Slag-wing of Solvane. Wide landscape. Three-quarter side view looking LEFT, only 20 degrees towards viewer from pure side so jaws legs and tail are readable. Center entire figure, full tail and wing tips in frame. A proud alert predatory standing neutral pose for rigging. Long powerful reptile neck, distinctive broad elegant wedge-shaped head with two swept backward copper horns, sharp angular cheeks, bright molten amber eyes, closed jaws, black basalt plated scales edged in burnished metallic copper and a glowing ember-red throat, copper dorsal ridge that continues into long thick tapering tail held back almost straight JUST off the floor. Four well separated muscular digitigrade legs, each with a large taloned foot planted flat on ground. ONE PAIR of distinctive bat wings growing out of the shoulders, neatly half FOLDED UP like swept sails over the back, bold burnt orange and deep red patagium with visible darker ribs, separate from the legs and tail, clear negative spaces, rest pose. Membranes have natural patterns like the cracked surface of cooling lava. Readable powerful silhouette, massive but athletic. No fire, no particles, no smoke, no scenery, no props, no labels, no border, no contact shadow. Sole single subject. Beautiful production-ready monster reference for image-to-3D.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 20000,
+    "texture_size": 512,
+    "lods": [
+      {
+        "max_triangles": 8500,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 4200,
+        "texture_size": 128
+      }
+    ]
+  },
+  "made": {
+    "date": "2026-12-16",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 500000
+  }
+}
