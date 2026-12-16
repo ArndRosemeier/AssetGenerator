@@ -889,6 +889,35 @@
       }
     }
   },
+  "creature_frost_drake": {
+    "name": "Frost drake",
+    "height_m": 2.0,
+    "base": "creature_slag_wing",
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.738
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.65
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
   "creature_gnoll_grizzak": {
     "name": "Gnoll grizzak",
     "height_m": 1.85,
@@ -2072,6 +2101,34 @@
       "Watch": {
         "seconds": 9.233,
         "loop": true
+      }
+    }
+  },
+  "creature_slag_wing": {
+    "name": "Slag wing",
+    "height_m": 2.0,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.738
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.65
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
       }
     }
   },
