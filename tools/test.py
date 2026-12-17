@@ -62,7 +62,7 @@ def main() -> int:
     if args.slow:
         print()
     else:
-        print(f" of the {BUDGET_S:.0f} s CI budget; {len(result.skipped)} skipped (slow: --slow)")
+        print(f" of the {BUDGET_S:.0f} s budget; {len(result.skipped)} skipped (slow: --slow)")
     too_slow = [] if args.slow else [(s, n) for s, n in _Timed.times if s > LIMIT_S]
     for seconds, name in sorted(too_slow, reverse=True):
         print(
@@ -73,7 +73,7 @@ def main() -> int:
     over = not args.slow and not args.pattern and wall > BUDGET_S
     if over:
         print(
-            f"test: the fast suite ran {wall:.0f} s, over the CI budget of {BUDGET_S:.0f} s. "
+            f"test: the fast suite ran {wall:.0f} s, over the budget of {BUDGET_S:.0f} s. "
             "Make the slowest tests faster or mark them @slow (tests/suites.py).",
             file=sys.stderr,
         )
