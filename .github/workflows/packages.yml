@@ -1,10 +1,9 @@
 name: packages
+# By hand only ("Run workflow"). Since 2026-12-17 (Arnd: GitHub is congested at times, and we run
+# the tests anyway) nothing runs here on push or pull request: `python tools/check.py` runs the
+# same before every merge, where the work is done.
 on:
-  push:
-    branches: [main]
-    paths: ['packages/**', 'package.json', 'package-lock.json', 'tsconfig.json', 'tools/fast-reporter.mjs', '.github/workflows/packages.yml']
-  pull_request:
-    paths: ['packages/**', 'package.json', 'package-lock.json', 'tsconfig.json', 'tools/fast-reporter.mjs', '.github/workflows/packages.yml']
+  workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest

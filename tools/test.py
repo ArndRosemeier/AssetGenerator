@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Run the tests: the fast suite (every push, CI) or everything (--slow).
+"""Run the tests: the fast suite (in tools/check.py, before every merge) or everything (--slow).
 
-    python tools/test.py           fast suite, fails past the CI budget of 2 minutes
+    python tools/test.py           fast suite, fails past the budget of 2 minutes
     python tools/test.py --slow    every test, the slow ones too (no budget)
     python tools/test.py -k rig    only tests whose name contains "rig"
 
-The fast suite is what CI runs on every push. Each fast test finishes in 100 ms
+The fast suite runs before every merge (tools/check.py). Each fast test finishes in 100 ms
 or less (Arnd's first rule; a test over it fails the run), and all of it together must finish
-within 2 minutes (the CI test budget of every repo in the project); installing
+within 2 minutes (the test budget of every repo in the project); installing
 does not count. Never raise the budget to fit a test: make the test faster or
 mark it `@slow` (tests/suites.py). The slowest tests are listed after every run.
 """

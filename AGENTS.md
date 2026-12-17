@@ -21,7 +21,8 @@ animation, materials, the inspection sheet).
    `look kit:<name>` measures every joint.
 3. `python tools/ag.py generate <id>`: build in Blender, QA gates, export, previews. Exit 0 is
    green. Blender as a Python module: set `BLENDER_PYTHON` (see README).
-4. `python tools/test.py` (the fast suite) must pass. Commit specs and code, never `assets/out/`.
+4. `python tools/check.py` (the fast suites, kit and packages) must be green before every merge to
+   main: tests run here, not on GitHub. Commit specs and code, never `assets/out/`.
 
 ## What exists, and where to start
 
@@ -42,7 +43,13 @@ animation, materials, the inspection sheet).
 | A verdict on how good it looks, from an agent that did not build it | a brief `assets/reviews/<id>.json` with a reference image (OpenRouter skill), then `ag.py review <id>` and two fresh subagents; `--snapshot`/`--against` for a blind before/after | [`docs/REVIEW.md`](docs/REVIEW.md), `assets/reviews/prop_crypt_lantern.json` |
 | Fewer triangles where nobody looks | `ag.py cull <id>` measures the faces no view shows, with a proof picture (opt-in, changes nothing) | "Faces nobody can see" in [`docs/REVIEW.md`](docs/REVIEW.md) |
 
-## Tests and the CI budget
+## Tests and the check before merging
+
+- **Tests run where the work is done, not on GitHub** (Arnd, 2026-12-17: GitHub is congested
+  at times, and we run the tests anyway). Before every merge to main run `python
+  tools/check.py` (the kit's fast suite, the packages' typecheck and fast tests) on the branch
+  with main merged in; exit 0 is green, merge only on green. The `assetkit` and `packages`
+  workflows run the same, but only by hand.
 
 - **A fast test finishes in 100 ms or less** (Arnd, 2026-12-11; this rule comes first). Every
   other test is slow: `@slow` in Python (`tests/suites.py`), the `SLOW` option in the
@@ -50,9 +57,9 @@ animation, materials, the inspection sheet).
   tools/test.py` and `npm test` (`tools/fast-reporter.mjs`) time each test and fail any fast one
   over 100 ms. A test that is the first to build a shared fixture pays for it: if the fixture
   is slow, every test that needs it is slow.
-- **CI test budget: 2 minutes.** The tests CI runs on every push finish within 2 minutes per
-  job (the time the tests run; installing doesn't count). `python tools/test.py` is the fast
-  suite and fails past it; `npm test` (packages) has a 2 minute step timeout. Never raise a
+- **Test budget: 2 minutes.** Each fast suite finishes within 2 minutes (the time the tests
+  run; installing doesn't count). `python tools/test.py` is the kit's fast suite and fails past
+  it; `npm test` (packages) should stay well inside it. Never raise a
   limit to fit a test: make it faster or move it to the slow suite.
 - **Slow suite:** `python tools/test.py --slow` and `AG_SLOW=1 npm test` run everything. On GitHub the `slow` workflow
   runs it and the Blender version matrix (about 30 minutes). It never starts on its own, and
