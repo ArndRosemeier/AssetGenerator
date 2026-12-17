@@ -50,6 +50,11 @@ animation, materials, the inspection sheet).
   tools/check.py` (the kit's fast suite, the packages' typecheck and fast tests) on the branch
   with main merged in; exit 0 is green, merge only on green. The `assetkit` and `packages`
   workflows run the same, but only by hand.
+- **Merge when the work is ready; don't ask** (Arnd, 2026-12-17). With the check green, merge to
+  main yourself: never ask Arnd whether to merge, and never wait for a review. Going back to an
+  earlier version is cheap, and he tries things out on main. A slow run in an agent's own cloud
+  container that should finish within 30 minutes needs no OK either; ask first only for longer
+  runs and for runs on his PCs.
 
 - **A fast test finishes in 100 ms or less** (Arnd, 2026-12-11; this rule comes first). Every
   other test is slow: `@slow` in Python (`tests/suites.py`), the `SLOW` option in the
@@ -61,10 +66,11 @@ animation, materials, the inspection sheet).
   run; installing doesn't count). `python tools/test.py` is the kit's fast suite and fails past
   it; `npm test` (packages) should stay well inside it. Never raise a
   limit to fit a test: make it faster or move it to the slow suite.
-- **Slow suite:** `python tools/test.py --slow` and `AG_SLOW=1 npm test` run everything. On GitHub the `slow` workflow
-  runs it and the Blender version matrix (about 30 minutes). It never starts on its own, and
-  runs only when Arnd starts it or approves it (a bug hunt): ask him first. To start it once
-  approved: "Run workflow", or `gh api -X POST
+- **Slow suite:** `python tools/test.py --slow` and `AG_SLOW=1 npm test` run everything. On
+  GitHub the `slow` workflow runs it and the Blender version matrix (about 30 minutes). It never
+  starts on its own, and runs only when Arnd starts it or approves it (a bug hunt): ask him
+  first, unless it runs in an agent's cloud within 30 minutes (see "Merge when the work is
+  ready"). To start it once approved: "Run workflow", or `gh api -X POST
   repos/ArndRosemeier/AssetGenerator/actions/workflows/slow.yml/dispatches -f ref=<branch>`.
 
 ## Rules
