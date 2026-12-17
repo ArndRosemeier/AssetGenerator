@@ -477,7 +477,8 @@ Limits worth knowing:
 Some forms come faster from a picture than from a sculpt: a monster with a skirt of a hundred
 tendrils. `tools/fal3d.py <id>` makes one with fal.ai from `assets/sources/<id>/recipe.json`: a
 concept picture (`concept.jpg`), a 3D model of it (Hunyuan3D, Trellis, ...), then reduced to
-game size in Blender (`blender/entrypoints/reduce_source.py`: collapse decimation that keeps the
+game size in Blender (`blender/entrypoints/reduce_source.py`: the file's split vertices welded,
+so the patches of the unwrap do not tear apart into holes, then collapse decimation that keeps the
 UV seams, maps scaled down, PNG). The result, `mesh.glb`, is committed: a model comes out
 different every time, so it is a source like a scan, not a product. The raw model stays in
 `raw/` (git-ignored). The key comes from `FAL_KEY`; the recipe's `made` notes what each call cost.

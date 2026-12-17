@@ -1,0 +1,32 @@
+{
+  "about": "prop_colossus_head: the broken colossus's head where it fell, for the old empire's colossi at the ends of Valenport's quay (Solvane #631). The concept is a Meta Muse product shot (meta/muse-image-2, seed 7) of a weathered ivory limestone emperor with laurel wreath, robe and great sword.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 12000,
+    "texture_size": 512,
+    "lods": [
+      {
+        "max_triangles": 5000,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 3200,
+        "texture_size": 128
+      }
+    ]
+  },
+  "made": {
+    "date": "2026-12-17",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499276
+  }
+}

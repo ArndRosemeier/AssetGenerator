@@ -3,7 +3,9 @@
 `tools/fal3d.py` runs this once, right after a model comes back from fal.ai: the raw model is too
 heavy to commit (hundreds of thousands of triangles, 4K maps), and the asset kit's own simplifier
 needs a closed mesh, which such models are not. Blender's collapse decimation keeps the UV seams,
-so the textures still fit. The result is the committed source `assets/sources/<id>/mesh.glb`,
+so the textures still fit. The file's split vertices are welded first: a .glb holds one vertex
+per UV and normal, so the raw model arrives as thousands of loose patches, and collapsing those
+one by one tears gaps between them that show the sky through a statue. The result is the committed source `assets/sources/<id>/mesh.glb`,
 which the `mesh.source` generator reads without Blender.
 
 Payload: `in` (raw .glb), `out` (.glb), `max_triangles`, `texture_size` (longest side, pixels).
@@ -57,6 +59,18 @@ def handle(payload: Mapping[str, object]) -> Report:
     for obj in [o for o in bpy.data.objects if o is not mesh]:
         bpy.data.objects.remove(obj)
 
+    # Weld what the file format split (UVs and normals sit on face corners in Blender, so
+    # the seams stay where they are).
+    import bmesh  # after bpy: as a Python module, Blender offers it only then
+
+    welded = bmesh.new()
+    welded.from_mesh(mesh.data)
+    loose = len(welded.verts)
+    bmesh.ops.remove_doubles(welded, verts=welded.verts, dist=max(mesh.dimensions) * 1e-6)
+    joined = loose - len(welded.verts)
+    welded.to_mesh(mesh.data)
+    welded.free()
+
     before = _triangles([mesh])
     if before > budget:
         modifier = mesh.modifiers.new(name="Reduce", type="DECIMATE")
@@ -97,6 +111,7 @@ def handle(payload: Mapping[str, object]) -> Report:
         "stats": {
             "triangles_before": before,
             "triangles": after,
+            "vertices_welded": joined,
             "dimensions_m": [round(v, 4) for v in mesh.dimensions],
             "images": resized,
         },
