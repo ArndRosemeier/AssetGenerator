@@ -575,8 +575,8 @@ def _subnasale(
             f"the measured nose base sits only {upper_lip * 1000:.1f} mm above "
             f"the lip slit (need {MIN_UPPER_LIP_FRAC} * head_width = "
             f"{MIN_UPPER_LIP_FRAC * head_width * 1000:.1f} mm) at "
-            f"z={found[2]:.4f} y={found[1]:.4f}, over {len(profile)} profile "
-            f"bins in z=({slit_z:.4f},{nose_z:.4f}) — that is the lip itself, not "
+            f"z={found[2]:.4f} y={found[1]:.4f}, measured "
+            f"in z=({slit_z:.4f},{nose_z:.4f}) — that is the lip itself, not "
             f"a philtrum. Refusing rather than gating the aperture top rim "
             f"against the mouth"
         )
