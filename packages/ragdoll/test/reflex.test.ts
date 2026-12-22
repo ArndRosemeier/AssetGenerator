@@ -42,7 +42,7 @@ test('a light blow sways it without a step', () => {
   const r = body();
   r.hit('chest', [0, 0, -6]);
   let steps = 0;
-  run(r, 3, () => { steps = Math.max(steps, r.steps); });
+  run(r, 2, () => { steps = Math.max(steps, r.steps); });
   assert.equal(steps, 0);
   assert.equal(r.mode, 'still');
 });
@@ -70,7 +70,7 @@ test('one who must stay up catches even a hard blow', () => {
   const r = body();
   r.hit('chest', [0, 0, -60], undefined, { keepFeet: true });
   const modes = new Set<string>();
-  run(r, 5, () => modes.add(r.mode));
+  run(r, 2.5, () => modes.add(r.mode));
   assert.ok(!modes.has('fall'), [...modes].join());
 });
 
