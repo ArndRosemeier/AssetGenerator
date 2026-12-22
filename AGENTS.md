@@ -61,7 +61,9 @@ animation, materials, the inspection sheet).
   TypeScript packages (`test(name, SLOW, fn)`, skipped unless `AG_SLOW=1`). `python
   tools/test.py` and `npm test` (`tools/fast-reporter.mjs`) time each test and fail any fast one
   over 100 ms. A test that is the first to build a shared fixture pays for it: if the fixture
-  is slow, every test that needs it is slow.
+  is slow, every test that needs it is slow. The limit keeps the tests from inflating: a really
+  important test may stay over it for a good reason (Arnd, 2026-12-22), written in the line above
+  it as `# Over budget: <reason>` (Python) or `// Over budget: <reason>` (TypeScript).
 - **Test budget: 2 minutes.** Each fast suite finishes within 2 minutes (the time the tests
   run; installing doesn't count). `python tools/test.py` is the kit's fast suite and fails past
   it; `npm test` (packages) should stay well inside it. Never raise a
