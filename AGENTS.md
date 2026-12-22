@@ -78,6 +78,11 @@ animation, materials, the inspection sheet).
 - Generators listed in `KIT_GENERATORS` import `assetkit` and the standard library only.
   Blender-version differences live in `blender/backend/compat.py`, nowhere else.
 - Same spec, same output: vary with `seed`, never with unseeded randomness.
+- One home for the small maths of the TypeScript packages: easing, vectors, sRGB, hashes and seeded
+  random numbers come from `@futuremagic/core` (`math.ts`, `rng.ts`). `npm run typecheck` fails on a
+  second copy (`seams.json`, checked by `tools/check-seams.mjs`) and names what to use; add a line
+  there when you centralize something else no type can guard. `stage` depends on no other package:
+  there, and wherever a second place is right, write `// seam-ok: <why>`.
 - Do not weaken a QA gate to get green; fix the spec or the generator.
 - Read the report's flags before you look: they name what to fix and where (`skin tears ...
   at chest/upper_arm.L`, `cavities (layer 4) does not show`, `1 floating part`, `tips over`).

@@ -4,7 +4,7 @@
  * fences). The grid's zigzag is then simplified and rounded, and a height profile is laid along it that
  * rises and falls smoothly, so the ground can be cut and filled to it. Pure and seeded: runs in workers.
  */
-import { MinHeap, hash2f } from '@futuremagic/core';
+import { MinHeap, hash2f, ease } from '@futuremagic/core';
 import { chaikin, resample, simplifyOpen } from './geom2';
 
 /** The land a road crosses. */
@@ -159,7 +159,7 @@ export function roadProfile(pts: readonly number[], height: (x: number, z: numbe
   const end0 = height(pts[0], pts[1]), end1 = height(pts[n * 2 - 2], pts[n * 2 - 1]);
   for (let k = 0; k < n; k++) {
     const a = Math.max(0, 1 - k / (2 * r)), b = Math.max(0, 1 - (n - 1 - k) / (2 * r));
-    ys[k] += (end0 - ys[k]) * a * a * (3 - 2 * a) + (end1 - ys[k]) * b * b * (3 - 2 * b);
+    ys[k] += (end0 - ys[k]) * ease(a) + (end1 - ys[k]) * ease(b);
   }
   return ys;
 }

@@ -8,6 +8,7 @@
  * +Z). Arm and leg angles follow the old humans' poses: `fwd` raises an arm forward from hanging
  * down, `out` lifts it sideways, `elbow` bends it; `flex` lifts a thigh forward, `knee` bends it back.
  */
+import { ease } from '@futuremagic/core';
 import { Group, Matrix4, Quaternion, Vector3, type Bone, type Object3D } from 'three/webgpu';
 
 export type Side = 'L' | 'R';
@@ -316,7 +317,7 @@ export function kf(t: number, keys: readonly (readonly [number, number])[]): num
     if (t <= keys[i][0]) {
       const [t0, v0] = keys[i - 1], [t1, v1] = keys[i];
       const u = (t - t0) / Math.max(1e-6, t1 - t0);
-      return v0 + (v1 - v0) * u * u * (3 - 2 * u);
+      return v0 + (v1 - v0) * ease(u);
     }
   }
   return keys[keys.length - 1][1];

@@ -5,6 +5,7 @@
  * then and make every property measurable.
  */
 
+import { ease, smoothstep } from '@futuremagic/core';
 import { type Database, buildDatabase, bipedSchema, type MotionClip, type Pose, type Skeleton, bindPose, clipFromPoses, createPose, forward, makeSkeleton, qMul, qInvMul, qYaw, twoBoneIk } from '../src/index';
 
 const B: [string, string, number[]][] = [
@@ -55,17 +56,15 @@ export interface Plan {
   tags?: string[];
 }
 
-const smooth = (a: number, b: number, t: number) => { const x = Math.max(0, Math.min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
-
 export const PLANS: Record<string, Plan> = {
   idle: { name: 'idle', seconds: 4, speed: () => 0, turn: () => 0, loop: true, tags: ['still'] },
   walk: { name: 'walk', seconds: 2, speed: () => 1.4, turn: () => 0, loop: true },
   run: { name: 'run', seconds: 1.4, speed: () => 3.5, turn: () => 0, cycle: 0.7, loop: true, tags: ['run'] },
-  start: { name: 'start', seconds: 3.5, speed: (t) => 1.4 * smooth(0.7, 1.7, t), turn: () => 0 },
-  stop: { name: 'stop', seconds: 3, speed: (t) => 1.4 * (1 - smooth(1, 1.8, t)), turn: () => 0 },
-  turnLeft: { name: 'turn left', seconds: 3, speed: () => 0, turn: (t) => (Math.PI / 2) * (smooth(0.6, 1.8, t) - smooth(0.6, 1.8, t - 1e-3)) / 1e-3 },
+  start: { name: 'start', seconds: 3.5, speed: (t) => 1.4 * smoothstep(0.7, 1.7, t), turn: () => 0 },
+  stop: { name: 'stop', seconds: 3, speed: (t) => 1.4 * (1 - smoothstep(1, 1.8, t)), turn: () => 0 },
+  turnLeft: { name: 'turn left', seconds: 3, speed: () => 0, turn: (t) => (Math.PI / 2) * (smoothstep(0.6, 1.8, t) - smoothstep(0.6, 1.8, t - 1e-3)) / 1e-3 },
   curve: { name: 'walk curving left', seconds: 4, speed: () => 1.3, turn: () => 0.6 },
-  strafe: { name: 'walk turning about', seconds: 4, speed: (t) => 1.4 * (1 - 0.8 * smooth(1.2, 1.8, t) + 0.8 * smooth(2.2, 2.8, t)), turn: (t) => Math.PI * (smooth(1.3, 2.7, t) - smooth(1.3, 2.7, t - 1e-3)) / 1e-3 },
+  strafe: { name: 'walk turning about', seconds: 4, speed: (t) => 1.4 * (1 - 0.8 * smoothstep(1.2, 1.8, t) + 0.8 * smoothstep(2.2, 2.8, t)), turn: (t) => Math.PI * (smoothstep(1.3, 2.7, t) - smoothstep(1.3, 2.7, t - 1e-3)) / 1e-3 },
 };
 
 /** The place on the ground over a plan, at a fine step, then read at any time. */
@@ -127,7 +126,7 @@ export function makeClip(plan: Plan, fps = 30): MotionClip {
       if (ft.swinging) {
         if (lp < STANCE) { ft.swinging = false; ft.x = ft.toX; ft.z = ft.toZ; ft.yaw = ft.toYaw; ft.lift = 0; }
         else {
-          const s = (lp - STANCE) / (1 - STANCE), e = s * s * (3 - 2 * s);
+          const s = (lp - STANCE) / (1 - STANCE), e = ease(s);
           ft.x = ft.fromX + (ft.toX - ft.fromX) * e; ft.z = ft.fromZ + (ft.toZ - ft.fromZ) * e;
           ft.yaw = ft.fromYaw + (ft.toYaw - ft.fromYaw) * e;
           ft.lift = 0.09 * Math.sin(Math.PI * s);

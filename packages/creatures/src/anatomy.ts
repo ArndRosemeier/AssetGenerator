@@ -15,7 +15,7 @@
  *
  * Pure: no three.js, so the mesher runs in a worker and the tests in Node.
  */
-import { Rng, clamp, lerp, mixRgb } from '@futuremagic/core';
+import { Rng, clamp, lerp, v3add as add, v3dot as dot, v3len as len, v3lerp as mix, v3norm as norm, v3scale as mul, v3sub as sub } from '@futuremagic/core';
 import type { Species } from './bestiary';
 
 export type V3 = [number, number, number];
@@ -127,18 +127,6 @@ export interface Anatomy {
 }
 
 // ------------------------------------------------------------------ vectors
-
-const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const mul = (a: V3, s: number): V3 => [a[0] * s, a[1] * s, a[2] * s];
-const len = (a: V3): number => Math.hypot(a[0], a[1], a[2]);
-const norm = (a: V3): V3 => {
-  const l = len(a) || 1;
-  return [a[0] / l, a[1] / l, a[2] / l];
-};
-const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-/** Between two points (core's `mixRgb` is the same lerp of a triple). */
-const mix: (a: V3, b: V3, t: number) => V3 = mixRgb;
 
 /** Small vector helpers on plain arrays, for the rig. */
 export const vec = { add, sub, mul, len, norm, dot, mix };

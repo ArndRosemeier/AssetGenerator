@@ -16,7 +16,7 @@
  */
 import { stepCpu } from './cpu';
 import { type BonePose, type HumanTemplate, type JointKind, type JointT, type Pose, SEG, SPIN, STRENGTH, humanWorld } from './human';
-import { type Quat, type Vec3, add, angleBetween, axisAngle, basis, conj, cross, dot, len, lerp3, mul, normalize, rot, scale, slerp, sub } from './maths';
+import { type Quat, type Vec3, add, angleBetween, axisAngle, basis, conj, cross, dot, len, lerp3, mul, normalize, rot, scale, slerp, sub, ease } from './maths';
 import { OFF, P_ADAMP, P_INVM, P_LDAMP, PROPS, S_Q, S_V, STATE, World } from './world';
 
 /** What the body is doing. */
@@ -319,7 +319,7 @@ export class Ragdoll {
     let swing: Vec3 | null = null, swingQ: Quat | null = null;
     if (st) {
       st.t += dt;
-      const u = Math.min(1, st.t / st.dur), e = u * u * (3 - 2 * u);
+      const u = Math.min(1, st.t / st.dur), e = ease(u);
       swing = lerp3(st.from, st.to, e);
       swing[1] += 0.1 * this.k * Math.sin(Math.PI * u);
       swingQ = slerp(st.fromQ, st.toQ, e);

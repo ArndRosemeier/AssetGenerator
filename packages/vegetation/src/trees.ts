@@ -18,7 +18,7 @@
  *  - far: color (vec3 linear), aAutumn (vec3 linear autumn colour), uv = (kind, deciduous).
  */
 import * as THREE from 'three';
-import { Noise, Rng, clamp, smoothstep as smooth } from '@futuremagic/core';
+import { Noise, Rng, clamp, smoothstep as smooth, srgbToLinear } from '@futuremagic/core';
 
 export type TreeSpecies = 'plane' | 'linden' | 'maple' | 'oak' | 'birch' | 'pine' | 'palm' | 'cypress' | 'chestnut' | 'ginkgo';
 export const TREE_SPECIES: TreeSpecies[] = ['plane', 'linden', 'maple', 'oak', 'birch', 'pine', 'palm', 'cypress', 'chestnut', 'ginkgo'];
@@ -36,9 +36,7 @@ export interface TreeModel {
   crownRadius?: number;
 }
 
-/** sRGB channel to linear. */
-export const srgbToLinear = (c: number): number => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-const srgbToLin = srgbToLinear;
+export { srgbToLinear };
 
 export const vegetationUniforms = {
   uTime: { value: 0 },
@@ -752,8 +750,8 @@ class FarBuilder {
     this.pos.push(p.x, p.y, p.z);
     this.nrm.push(n.x, n.y, n.z);
     this.uv.push(kind, decid);
-    this.col.push(srgbToLin(col[0]), srgbToLin(col[1]), srgbToLin(col[2]));
-    this.aut.push(srgbToLin(aut[0]), srgbToLin(aut[1]), srgbToLin(aut[2]));
+    this.col.push(srgbToLinear(col[0]), srgbToLinear(col[1]), srgbToLinear(col[2]));
+    this.aut.push(srgbToLinear(aut[0]), srgbToLinear(aut[1]), srgbToLinear(aut[2]));
     this.wind.push(w);
   }
   build(): THREE.BufferGeometry {

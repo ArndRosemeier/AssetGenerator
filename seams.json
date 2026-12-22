@@ -1,0 +1,35 @@
+{
+  "src": ["packages"],
+  "seams": [
+    {
+      "what": "the smooth S (smoothstep)",
+      "instead": "ease or smoothstep from @futuremagic/core",
+      "code": ["(3 - 2 * _)", "(3 - 2 * _._)"],
+      "home": ["packages/core/src/math.ts", "packages/ragdoll/src/maths.ts"]
+    },
+    {
+      "what": "a cross product",
+      "instead": "v3cross from @futuremagic/core",
+      "code": ["[_[1] * _[2] - _[2] * _[1],"],
+      "home": ["packages/core/src/math.ts", "packages/ragdoll/src/maths.ts"]
+    },
+    {
+      "what": "the sRGB curve",
+      "instead": "srgbToLinear from @futuremagic/core",
+      "code": ["12.92"],
+      "home": ["packages/core/src/math.ts"]
+    },
+    {
+      "what": "a string hash",
+      "instead": "hashString or deriveSeed from @futuremagic/core",
+      "code": ["0x811c9dc5"],
+      "home": ["packages/core/src/rng.ts"]
+    },
+    {
+      "what": "a seeded random number generator",
+      "instead": "Rng from @futuremagic/core",
+      "code": ["0x243f6a88", "0x6d2b79f5", "1664525"],
+      "home": ["packages/core/src/rng.ts"]
+    }
+  ]
+}

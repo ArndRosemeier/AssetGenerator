@@ -4,7 +4,7 @@
  * a bigger ship only longer and with more masts. The plan says where its floors are (for walking on its decks), the
  * mesh draws it in its own frame: `a` along it (bow +a), `y` up from the waterline, `b` across (port, its left, +b).
  */
-import { Rng } from '@futuremagic/core';
+import { Rng, smoothstep, v3cross, v3norm } from '@futuremagic/core';
 import { BuildingMat, Frame, Out, beam, mergeOuts, type BuildingMesh, type RGB } from './building';
 import { drawFixture, type InteriorFixture } from './interior';
 
@@ -393,7 +393,7 @@ function section(u: number): number {
   const v = Math.min(1, u * 1.35);
   return Math.pow(Math.sin((v * Math.PI) / 2), 0.55);
 }
-const smooth = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
+const smooth = (x: number) => smoothstep(0, 1, x);
 
 const DECK: RGB = [158, 128, 92], DECK_DARK: RGB = [112, 88, 62], ROPE: RGB = [104, 90, 66], LINEN: RGB = [226, 216, 192];
 const IRON: RGB = [62, 62, 66], TAR: RGB = [40, 34, 28], GLASS: RGB = [70, 86, 96], CHART: RGB = [214, 198, 160];
@@ -754,8 +754,6 @@ function ladder(o: Out, l: ShipLadder): void {
 /** A quad's normal, turned to the side of `toward`. */
 function faceNormal(q: number[][], toward: number[]): number[] {
   const e1 = [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]], e2 = [q[3][0] - q[1][0], q[3][1] - q[1][1], q[3][2] - q[1][2]];
-  let n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
-  const l = Math.hypot(n[0], n[1], n[2]) || 1;
-  n = n.map((v) => v / l);
+  const n = v3norm(v3cross(e1, e2));
   return n[0] * toward[0] + n[1] * toward[1] + n[2] * toward[2] < 0 ? n.map((v) => -v) : n;
 }
