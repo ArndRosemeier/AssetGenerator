@@ -7,6 +7,7 @@
  * velocities taken back from what moved. `./gpu` does the same steps in the same order in WGSL: keep the two alike.
  * Numbers are worked in doubles and stored as floats, as the GPU stores them.
  */
+import { type Quat as Q, type Vec3 as V3, conj, cross, dot, mul, rot } from './maths';
 import {
   GRAVITY, GROUND, J_AA, J_AB, J_FA, J_FB, J_DAMP, J_LC, J_MC, J_MQ, J_SY, J_SZ, J_TW, JOINT, N_LOCAL, N_PC, N_QC, PIN,
   P_ADAMP, P_H, P_INVI, P_INVM, P_LDAMP, P_R, PROPS, S_PQ, S_PX, S_Q, S_V, S_W, STATE, STATIC_FRICTION, DYNAMIC_FRICTION,
@@ -45,29 +46,10 @@ export function stepCpu(w: World, dt: number): void {
 
 // --- small vector helpers on plain numbers (doubles) -----------------------------------------------------------
 
-type V3 = [number, number, number];
-type Q = [number, number, number, number];
-
-function rot(q: Q, v: V3): V3 {
-  const [qx, qy, qz, qw] = q;
-  const tx = 2 * (qy * v[2] - qz * v[1]), ty = 2 * (qz * v[0] - qx * v[2]), tz = 2 * (qx * v[1] - qy * v[0]);
-  return [v[0] + qw * tx + (qy * tz - qz * ty), v[1] + qw * ty + (qz * tx - qx * tz), v[2] + qw * tz + (qx * ty - qy * tx)];
-}
-const conj = (q: Q): Q => [-q[0], -q[1], -q[2], q[3]];
-function mul(a: Q, b: Q): Q {
-  return [
-    a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
-    a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
-    a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
-    a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
-  ];
-}
 function norm(q: Q): Q {
   const l = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
   return [q[0] / l, q[1] / l, q[2] / l, q[3] / l];
 }
-const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 /** The rotation vector (axis × angle, angle in [0, π]) of unit quaternion q. */
 function rotVec(q: Q): V3 {
   const s = q[3] < 0 ? -1 : 1;

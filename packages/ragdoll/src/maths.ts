@@ -1,4 +1,4 @@
-/** Small vector and quaternion helpers on tuples (quaternions x y z w). */
+/** Small vector and quaternion helpers on tuples (quaternions x y z w). The package depends on no other. */
 export type Vec3 = [number, number, number];
 export type Quat = [number, number, number, number];
 
@@ -10,6 +10,9 @@ export const cross = (a: readonly number[], b: readonly number[]): Vec3 => [a[1]
 export const len = (a: readonly number[]): number => Math.hypot(a[0], a[1], a[2]);
 export const normalize = (a: readonly number[]): Vec3 => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 export const lerp3 = (a: readonly number[], b: readonly number[], t: number): Vec3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+/** The smooth S over `t` in 0..1. */
+export const ease = (t: number): number => t * t * (3 - 2 * t);
 
 export const conj = (q: readonly number[]): Quat => [-q[0], -q[1], -q[2], q[3]];
 export function mul(a: readonly number[], b: readonly number[]): Quat {

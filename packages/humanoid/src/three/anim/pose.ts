@@ -13,7 +13,7 @@
  * Poses blend linearly (angles stay moderate, so Euler blending is smooth).
  */
 import * as THREE from 'three/webgpu';
-import { clamp, smoothstep as smooth } from '@futuremagic/core';
+import { clamp, smoothstep as smooth, ease } from '@futuremagic/core';
 export { clamp, smooth };
 
 export type Side = 'L' | 'R';
@@ -126,7 +126,7 @@ export function kf(t: number, keys: [number, number][]): number {
     if (t <= keys[i][0]) {
       const [t0, v0] = keys[i - 1], [t1, v1] = keys[i];
       const u = (t - t0) / Math.max(1e-6, t1 - t0);
-      const s = u * u * (3 - 2 * u);
+      const s = ease(u);
       return v0 + (v1 - v0) * s;
     }
   }

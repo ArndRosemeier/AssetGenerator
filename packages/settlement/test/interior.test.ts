@@ -1,3 +1,4 @@
+import { v3cross } from '@futuremagic/core';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AISLE_NARROW, BUILDING_MAT_COUNT, BuildingMat, buildingMesh, doorLeaves, HATCH_RAILS_UP, HATCH_SHAFT, hatchLadderTopMesh, hatchLidMesh, hatchSides, signPlace, chimneyStack, roofAt, houseShape, INSIDE_LIGHT, INSIDE_LEVELS, interiorBlocked, lightInside, interiorMesh, interiorSolids, planInterior, planTown, reachable, roomPath, storeyAt, WALL_THICK } from '../src/index';
@@ -138,13 +139,13 @@ test('open building: no door leaf in its doorway, otherwise as shut', SLOW, () =
 function segHits(p: number[], q: number[], A: number[], B: number[], C: number[]): boolean {
   const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
   const e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
-  const h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]];
+  const h = v3cross(d, e2);
   const det = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
   if (Math.abs(det) < 1e-9) return false;
   const f = 1 / det, s = [p[0] - A[0], p[1] - A[1], p[2] - A[2]];
   const u = f * (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]);
   if (u < 0 || u > 1) return false;
-  const qq = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]];
+  const qq = v3cross(s, e1);
   const v = f * (d[0] * qq[0] + d[1] * qq[1] + d[2] * qq[2]);
   if (v < 0 || u + v > 1) return false;
   const t = f * (e2[0] * qq[0] + e2[1] * qq[1] + e2[2] * qq[2]);

@@ -4,6 +4,8 @@
  * tongs on the anvil's face), so a body reaches down to take them up there and lays them down there again. Pure.
  */
 
+import { v3cross } from '@futuremagic/core';
+
 export interface Point { readonly x: number; readonly y: number; readonly z: number }
 export type Hand = 'right' | 'left';
 export type Vec3 = readonly [number, number, number];
@@ -80,7 +82,7 @@ export function restsAt(layout: RestLayout, spot: { readonly x: number; readonly
     const [right, ahead, up] = p.at;
     const grip = { x: work.x + rx * right + fx * ahead, y: work.y + up, z: work.z + rz * right + fz * ahead };
     const x = axis(p.x), y = axis(p.y);
-    const z: Vec3 = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
+    const z: Vec3 = v3cross(x, y);
     return { grip, hand: { x: grip.x - fx * 0.02, y: grip.y + WRIST_OVER_GRIP, z: grip.z - fz * 0.02 }, x, y, z };
   };
   return { right: one(layout.right), left: one(layout.left) };

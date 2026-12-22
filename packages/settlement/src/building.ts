@@ -9,7 +9,7 @@
  * divides by its texture's tile size), a material per vertex (BuildingMat) and a tint. `detail` false
  * gives the far version: the same shape without frames, beams, shutters and reveals.
  */
-import { Rng } from '@futuremagic/core';
+import { Rng, v3cross } from '@futuremagic/core';
 import type { TownBuilding } from './town';
 
 /** Surface materials. The game maps each to a texture layer. */
@@ -1024,7 +1024,7 @@ export function beam(o: Out, p0: number[], p1: number[], t: number, c: RGB, mat:
   let s = [-u[2], 0, u[0]];
   const sl = Math.hypot(s[0], s[2]);
   s = sl > 1e-3 ? s.map((v) => v / sl) : [1, 0, 0];
-  const w = [u[1] * s[2] - u[2] * s[1], u[2] * s[0] - u[0] * s[2], u[0] * s[1] - u[1] * s[0]];
+  const w = v3cross(u, s);
   const P = (e: number[], i: number, j: number) => [e[0] + (s[0] * i + w[0] * j) * t, e[1] + (s[1] * i + w[1] * j) * t, e[2] + (s[2] * i + w[2] * j) * t];
   const corners = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
   for (let k = 0; k < 4; k++) {

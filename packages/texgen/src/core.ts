@@ -7,7 +7,7 @@
  *   Row j = 0 is v = 0 (BOTTOM of the tile, "down" on a facade). +y / +v is "up".
  * Pure TS, no DOM, no three.js: runs in a worker and in Node.
  */
-import { hash2i, hash32, hashToFloat } from '@futuremagic/core';
+import { hash2i, hash32, hashToFloat, ease } from '@futuremagic/core';
 import { saturate as clamp01, lerp as mix, smoothstep as smooth } from '@futuremagic/core';
 export { clamp01, mix, smooth };
 
@@ -61,7 +61,7 @@ export function pvalue(seed: number, x: number, y: number, px: number, py: numbe
   let y0 = yf % py; if (y0 < 0) y0 += py;
   const x1 = x0 + 1 === px ? 0 : x0 + 1;
   const y1 = y0 + 1 === py ? 0 : y0 + 1;
-  const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  const u = ease(fx), v = ease(fy);
   const a = rnd(seed, x0, y0), b = rnd(seed, x1, y0), c = rnd(seed, x0, y1), d = rnd(seed, x1, y1);
   return mix(mix(a, b, u), mix(c, d, u), v);
 }

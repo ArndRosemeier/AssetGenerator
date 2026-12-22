@@ -1,3 +1,4 @@
+import { v3cross } from '@futuremagic/core';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { planShip, shipMesh, shipFloor, shipFloors, hullHalf, shipWall, gangplankMesh, ropeMesh, shipLadders, shipFixtures, shipHold, shipInside, shipRoom } from '../src/index';
@@ -56,7 +57,7 @@ test('ship: every face is wound to face its normal, the deck where it narrows to
     for (let k = 0; k < m.index.length; k += 3) {
       const [a, b, c] = [m.index[k] * 3, m.index[k + 1] * 3, m.index[k + 2] * 3];
       const e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
-      const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], len = Math.hypot(...n);
+      const n = v3cross(e1, e2), len = Math.hypot(...n);
       if (len < 1e-6) continue;
       if ((n[0] * N[a] + n[1] * N[a + 1] + n[2] * N[a + 2]) / len < -0.05) wrong++;
     }

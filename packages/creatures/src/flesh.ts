@@ -13,7 +13,7 @@
  *
  * Pure: typed arrays out, no three.js, so it runs in a worker.
  */
-import { Noise, cellular3, clamp, lerp, mixRgb, smin, smoothstep } from '@futuremagic/core';
+import { Noise, cellular3, clamp, lerp, mixRgb, smin, smoothstep, srgbToLinear } from '@futuremagic/core';
 import type { Anatomy, Prim, V3 } from './anatomy';
 import { PAD, surfaceNets } from '@futuremagic/volume';
 import type { Integument, Rgb, Species } from './bestiary';
@@ -437,6 +437,5 @@ function frac(v: number): number {
 
 /** sRGB to linear. */
 function lin(c: Rgb): Rgb {
-  const f = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-  return [f(c[0]), f(c[1]), f(c[2])];
+  return [srgbToLinear(c[0]), srgbToLinear(c[1]), srgbToLinear(c[2])];
 }

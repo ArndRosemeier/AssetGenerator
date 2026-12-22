@@ -5,6 +5,7 @@
  * analytic two-bone solve (hip, knee, ankle; Holden's "Simple Two Joint IK"), the foot keeping its own turn.
  */
 
+import { v3cross as cross, v3dot as dot, v3len as len, v3norm as nrm, v3sub as sub } from '@futuremagic/core';
 import { decaySpring, springTo } from './spring';
 import { type Arr, qAxisAngle, qInvMul, qInvRotate, qMul } from './quat';
 import { type Pose, type Skeleton, boneIndex, forward } from './skeleton';
@@ -61,11 +62,6 @@ export function twoBoneIk(
   outA: Arr, outB: Arr,
   pole?: Arr,
 ): void {
-  const sub = (p: Arr, q: Arr) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
-  const len = (v: number[]) => Math.hypot(v[0], v[1], v[2]);
-  const nrm = (v: number[]) => { const l = len(v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
-  const dot = (p: number[], q: number[]) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-  const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
   const acos = (x: number) => Math.acos(Math.max(-1, Math.min(1, x)));
   const ab = sub(b, a), cb = sub(b, c), ca = sub(c, a), ta = sub(t, a);
   const lab = len(ab), lcb = len(cb), eps = 1e-5;
