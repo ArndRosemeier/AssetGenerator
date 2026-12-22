@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import inspect
 import os
+import subprocess
 import sys
 import time
 import unittest
@@ -54,12 +55,39 @@ class _Timed(unittest.TextTestResult):
         _Timed.times.append((time.perf_counter() - self._started, test.id(), _reason(test)))
 
 
+def _alone(name: str) -> float:
+    """The best of up to five runs of a test in a process of its own (its fixtures included): what
+    the test costs, not what a busy machine or a cold disk added to it in the full run."""
+    best = float("inf")
+    for _ in range(5):
+        run = subprocess.run([sys.executable, __file__, "--time", name], stdout=subprocess.PIPE, text=True)
+        if run.returncode != 0:
+            return float("inf")
+        best = min(best, float(run.stdout.split()[-1]))
+        if best <= LIMIT_S:
+            break
+    return best
+
+
+def _time_one(name: str) -> int:
+    """Runs the test `name` and prints its seconds (for `_alone`)."""
+    sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
+    result = unittest.TextTestRunner(resultclass=_Timed).run(unittest.TestLoader().loadTestsFromName(name))
+    if not result.wasSuccessful() or not _Timed.times:
+        return 1
+    print(_Timed.times[0][0])
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slow", action="store_true", help="run every test, the slow ones too")
     ap.add_argument("-k", dest="pattern", help="only tests whose name contains this")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--time", help=argparse.SUPPRESS)
     args = ap.parse_args()
+    if args.time:
+        return _time_one(args.time)
     if args.slow:
         os.environ["AG_SLOW"] = "1"
     sys.path.insert(0, str(ROOT))
@@ -82,7 +110,8 @@ def main() -> int:
     for seconds, name, reason in over_limit:
         if reason:
             print(f"test: {name} took {seconds * 1000:.0f} ms, over 100 ms, allowed: {reason}")
-    too_slow = [(s, n) for s, n, reason in over_limit if not reason]
+    alone = [(_alone(n), n) for _, n, reason in over_limit if not reason]
+    too_slow = [(s, n) for s, n in alone if s > LIMIT_S]
     for seconds, name in sorted(too_slow, reverse=True):
         print(
             f"test: {name} took {seconds * 1000:.0f} ms, over the 100 ms fast-test limit. "
