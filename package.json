@@ -11,7 +11,7 @@
     "test:gpu": "node tools/gpu-page.mjs packages/volume/test/gpu",
     "test:gpu:instances": "node tools/gpu-page.mjs packages/instances/test/gpu",
     "test:gpu:ragdoll": "node tools/gpu-page.mjs packages/ragdoll/test/gpu",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && node tools/check-seams.mjs",
     "bench:draw": "node tools/gpu-page.mjs packages/stage/test/bench --novsync"
   },
   "devDependencies": {

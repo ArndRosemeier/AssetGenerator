@@ -144,6 +144,7 @@ export function roomImpulse(rate: number, t60: number, delay: number, channel: n
   const n = Math.ceil((delay + t60) * rate), lead = Math.floor(delay * rate), x = new Float32Array(n);
   let seed = 0x9e3779b9 ^ (channel * 0x85ebca6b) ^ Math.round(t60 * 1000), y = 0;
   for (let i = lead; i < n; i++) {
+    // seam-ok: the noise every room was tuned with
     seed = (Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) | 0;
     const white = ((seed >>> 0) / 4294967296) * 2 - 1, t = (i - lead) / rate;
     const cut = 1000 + 7000 * Math.exp((-3 * t) / t60), k = 1 - Math.exp((-2 * Math.PI * cut) / rate);

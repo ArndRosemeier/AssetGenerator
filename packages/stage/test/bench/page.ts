@@ -25,6 +25,7 @@ const out = document.getElementById('out')!;
 const log = (s: string) => { out.textContent += s + '\n'; console.log(s); };
 
 /** Deterministic placement: the same field for every row. */
+// seam-ok: the stage depends on no other package
 function rng(seed: number) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
 function shapes(G: typeof C) {

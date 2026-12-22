@@ -8,6 +8,8 @@
  * colour, then the bodies' own constraints (pins and the ground), each body on its own.
  */
 
+import { cross } from './maths';
+
 /** Per body, the state: position, turn (x y z w), velocity, spin, and the position and turn at the substep's start. */
 export const STATE = 24;
 export const S_X = 0, S_Q = 3, S_V = 7, S_W = 10, S_PX = 13, S_PQ = 16;
@@ -232,10 +234,6 @@ function grow(a: Float32Array, n: number): Float32Array {
   const b = new Float32Array(n);
   b.set(a);
   return b;
-}
-
-function cross(a: readonly number[], b: readonly number[]): number[] {
-  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 }
 
 /** I⁻¹ t for body at state offset `o`: t into the body's frame, scaled, and back. */
