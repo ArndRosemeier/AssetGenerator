@@ -311,6 +311,120 @@
               }
             }
           ]
+        },
+        "Cast": {
+          "seconds": 1.6,
+          "loop": true,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "turns": {
+                      "heart": {
+                        "pitch": -14
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.04,
+                      0.1
+                    ],
+                    "t": 0
+                  },
+                  {
+                    "turns": {
+                      "heart": {
+                        "pitch": -14
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.04,
+                      0.1
+                    ],
+                    "t": 1
+                  }
+                ]
+              }
+            },
+            {
+              "turn": {
+                "bone": "heart",
+                "pitch": 5,
+                "cycles": 4,
+                "phase": 0.0
+              }
+            },
+            {
+              "spin": {
+                "bone": "motes",
+                "turns": 1
+              }
+            }
+          ]
+        },
+        "Release": {
+          "seconds": 1.2,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "turns": {
+                      "heart": {
+                        "pitch": -14
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.04,
+                      0.1
+                    ],
+                    "t": 0
+                  },
+                  {
+                    "turns": {
+                      "heart": {
+                        "pitch": 20
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.18,
+                      0.07
+                    ],
+                    "t": 0.16
+                  },
+                  {
+                    "turns": {
+                      "heart": {
+                        "pitch": 20
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.18,
+                      0.07
+                    ],
+                    "t": 0.42
+                  },
+                  {
+                    "t": 1
+                  }
+                ]
+              }
+            },
+            {
+              "spin": {
+                "bone": "motes",
+                "turns": 1
+              }
+            }
+          ]
         }
       }
     }
