@@ -26,6 +26,15 @@ the same triangles. A minute or two each; needs `pip install xatlas` in Blender'
 per level unless a level gives `texture_size`); the spec's `lods` name them with
 `"params": {"source": ".../mesh_lod1.glb"}`.
 
+Several small things can share one model: a picture with wide gaps between them comes back as
+loose pieces. Such a sheet is a source of its own (`"reduce": null`: `--model` only makes it), and
+each thing's recipe cuts its piece out of the sheet's raw model with `--reduce`:
+
+    {"sheet": {"of": "strewn_sheet_a", "box": [[-0.6, -0.32], [-0.14, -0.1]]},
+     "reduce": {"max_triangles": 900, "texture_size": 256, "bake": true}}
+
+`box` is the piece's place in plan (x, y; Z up, as `reduce_source` prints it).
+
 `views` (optional) sends more pictures of the same creature, such as a turnaround's side and back
 (Hunyuan3D v3: left_image_url, right_image_url, back_image_url); a concept you made elsewhere is
 used as it is when `concept.jpg` already exists (the recipe then needs no `concept` step).
@@ -154,14 +163,21 @@ def model(folder: Path, recipe: dict) -> None:
 def reduce(folder: Path, recipe: dict) -> None:
     import blenderctl
 
-    raw = folder / "raw" / "model.glb"
-    url = recipe.get("made", {}).get("raw_url")
+    sheet = recipe.get("sheet")
+    if sheet:  # one thing of several in another source's model
+        folder_of_raw = folder.parent / sheet["of"]
+        made = json.loads((folder_of_raw / "recipe.json").read_text()).get("made", {})
+    else:
+        folder_of_raw, made = folder, recipe.get("made", {})
+    raw = folder_of_raw / "raw" / "model.glb"
+    url = made.get("raw_url")
     if not raw.is_file():
         if not url:
             raise SystemExit(f"No {raw}: make a model first")
         _download(url, raw)
     step = recipe.get("reduce", {})
     bake = bool(step.get("bake", False))
+    box = sheet["box"] if sheet else None
     report = blenderctl.run_entrypoint(
         blenderctl.require_blender(),
         "reduce_source",
@@ -171,6 +187,7 @@ def reduce(folder: Path, recipe: dict) -> None:
             "max_triangles": int(step.get("max_triangles", 12000)),
             "texture_size": int(step.get("texture_size", 1024)),
             "bake": bake,
+            "box": box,
         },
     ).report
     if not report.get("ok"):
@@ -191,6 +208,7 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "max_triangles": int(lod["max_triangles"]),
                 "texture_size": int(lod.get("texture_size", max(128, int(step.get("texture_size", 1024)) // 2**level))),
                 "bake": bake,
+                "box": box,
             },
         ).report
         if not report.get("ok"):
@@ -225,6 +243,8 @@ def main() -> None:
                 return
         if not args.reduce:
             model(folder, recipe)
+        if recipe.get("reduce", {}) is None:  # a sheet: its pieces are reduced by their own recipes
+            return
         reduce(folder, recipe)
     finally:
         recipe_path.write_text(json.dumps(recipe, indent=2) + "\n", encoding="utf-8")
