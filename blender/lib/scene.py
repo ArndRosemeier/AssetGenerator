@@ -58,6 +58,10 @@ def make_material(name: str, spec: MaterialSpec) -> bpy.types.Material:
 
         principled.inputs["Alpha"].default_value = alpha
         compat.set_blended(material)
+    emission = getattr(spec, "emission", 0.0)
+    if emission > 0.0:
+        principled.inputs["Emission Color"].default_value = (*spec.base_color[:3], 1.0)
+        principled.inputs["Emission Strength"].default_value = emission
     return material
 
 

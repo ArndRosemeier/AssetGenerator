@@ -93,11 +93,13 @@ class MaterialSpec:
     pattern: Pattern | None = None
     #: 1 opaque; below 1 see-through by that much (glass, a membrane): glTF alphaMode BLEND.
     alpha: float = 1.0
+    #: How strongly it gives off its own base colour (lamp glass, embers); 1 is as bright as white in full light.
+    emission: float = 0.0
 
     @staticmethod
     def parse(raw: object, path: str) -> MaterialSpec:
         mapping = _as_mapping(raw, path)
-        _reject_unknown(mapping, ("base_color", "roughness", "metallic", "pattern", "alpha"), path)
+        _reject_unknown(mapping, ("base_color", "roughness", "metallic", "pattern", "alpha", "emission"), path)
         color_raw = _require(mapping, "base_color", path)
         if not isinstance(color_raw, list) or len(color_raw) != 4:
             raise SpecError(f"{path}.base_color: expected a list of 4 numbers (RGBA)")
@@ -116,6 +118,9 @@ class MaterialSpec:
         alpha = as_float(mapping["alpha"], f"{path}.alpha") if "alpha" in mapping else 1.0
         if not 0.0 <= alpha <= 1.0:
             raise SpecError(f"{path}.alpha: expected 0..1, got {alpha}")
+        emission = as_float(mapping["emission"], f"{path}.emission") if "emission" in mapping else 0.0
+        if not 0.0 <= emission <= 20.0:
+            raise SpecError(f"{path}.emission: expected 0..20, got {emission}")
         pattern = None
         if "pattern" in mapping:
             try:
@@ -128,6 +133,7 @@ class MaterialSpec:
             metallic=metallic,
             pattern=pattern,
             alpha=alpha,
+            emission=emission,
         )
 
 

@@ -1,14 +1,16 @@
 """The hard-edged props of the Silver Sovereign (Solvane's wreck), written out as prop.assembly specs.
 
-    python tools/props/wreck.py    # writes prop_ship_cannon, prop_ship_cannon_fallen, prop_silver_bars
+    python tools/props/wreck.py    # writes prop_ship_cannon, prop_ship_cannon_fallen, prop_silver_bars,
+                                   # prop_light_ship_lantern
 
-The ship's organic props (figurehead, lantern, star clam, siren's nest) are picture-to-model
-sources under assets/sources. Metres, Z up, front -Y, feet at the origin.
+The ship's organic props (figurehead, star clam, siren's nest) are picture-to-model sources under
+assets/sources. Metres, Z up, front -Y, feet at the origin.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import random
 from pathlib import Path
 
@@ -43,7 +45,29 @@ SEA_BRONZE = {
         ]
     },
 }
-MATERIALS = {"oak": MATS["oak"], "iron": MATS["iron"], "bronze": SEA_BRONZE, "silver": SILVER}
+HEMP = {
+    "base_color": [0.32, 0.23, 0.13, 1.0],
+    "roughness": 0.95,
+    "metallic": 0.0,
+    "pattern": {"layers": [
+        {"mottle": {"color": [0.12, 0.09, 0.05], "scale": 40.0, "coverage": 0.4, "contrast": 2.6, "seed": 5,
+                    "amount": 0.8, "roughness": 1.0, "relief": -0.002}},
+    ]},
+}
+BALLAST = {**MATS["stone"], "pattern": {"layers": [
+    layer for layer in MATS["stone"]["pattern"]["layers"] if "gradient" not in layer]}}
+AMBER = {
+    "base_color": [1.0, 0.5, 0.14, 1.0],
+    "roughness": 0.3,
+    "metallic": 0.0,
+    "emission": 2.4,
+    "pattern": {"layers": [
+        {"mottle": {"color": [0.86, 0.38, 0.08], "scale": 9.0, "coverage": 0.35, "contrast": 1.6, "seed": 9,
+                    "amount": 0.6, "roughness": 0.4}},
+    ]},
+}
+MATERIALS = {"oak": MATS["oak"], "iron": MATS["iron"], "bronze": SEA_BRONZE, "silver": SILVER, "hemp": HEMP, "amber": AMBER,
+             "stone": BALLAST}
 
 #: The gun: radius against the way from the cascabel to the muzzle.
 GUN = [
@@ -143,13 +167,53 @@ def silver_bars() -> list:
     return out
 
 
-def write(name: str, pieces: list, triangles: int, size: float) -> None:
+def lantern() -> list:
+    """A stern lantern on a stump of spar, stood in a tub of ballast stones to light the wreck."""
+    rng = random.Random(3440)
+    six = {"around": 6}
+    out: list = [
+        {"lathe": {"profile": [[0.27, 0], [0.31, 0.02], [0.35, 0.34], [0.31, 0.34], [0.29, 0.24], [0.004, 0.24]]},
+         "slot": "oak", "segments": 20},
+        *({"torus": {"centre": [0, 0, z], "radius": r, "thickness": 0.011}, "slot": "iron"}
+          for z, r in ((0.07, 0.322), (0.28, 0.348))),
+        {"cylinder": {"a": [0, 0, 0.05], "b": [0, 0, 1.42], "radius": 0.095, "radius_b": 0.082}, "slot": "oak",
+         "segments": 10},
+        *({"torus": {"centre": [0, 0, round(0.96 + 0.044 * k, 3)], "radius": 0.098, "thickness": 0.022},
+           "slot": "hemp"} for k in range(4)),
+        {"tube": {"path": [[0.1, -0.02, 1.13], [0.15, -0.05, 1.0], [0.13, -0.07, 0.8], [0.16, -0.06, 0.62]],
+                  "radius": 0.017}, "slot": "hemp"},
+    ]
+    for k in range(13):
+        a, r = k * 2.399, 0.13 + 0.11 * rng.random()
+        out.append({"sphere": {"centre": [round(r * math.cos(a), 3), round(r * math.sin(a), 3), 0.25],
+                               "radius": round(rng.uniform(0.045, 0.075), 3)}, "slot": "stone", "segments": 7})
+    # The lantern widens upward, as on a ship's stern: foot, six panes between bars, a stepped roof, a crown.
+    out += [
+        {"lathe": {"profile": [[0.06, 1.36], [0.15, 1.4], [0.215, 1.44], [0.215, 1.48], [0.18, 1.5], [0.004, 1.5]]},
+         "slot": "bronze", "segments": 6},
+        {"cylinder": {"a": [0, 0, 1.49], "b": [0, 0, 1.99], "radius": 0.165, "radius_b": 0.225}, "slot": "amber",
+         "segments": 6},
+        {"tube": {"path": [[0.178, 0, 1.48], [0.238, 0, 2.0]], "radius": 0.017}, "slot": "bronze", "repeat": six},
+        {"tube": {"path": [[0.16, 0.0924, 1.5], [0.2, 0.1155, 1.99]], "radius": 0.008}, "slot": "bronze", "repeat": six},
+        *({"torus": {"centre": [0, 0, z], "radius": r, "thickness": 0.011}, "slot": "bronze", "segments": 6}
+          for z, r in ((1.66, 0.192), (1.83, 0.213))),
+        {"lathe": {"profile": [[0.2, 1.97], [0.285, 1.985], [0.285, 2.02], [0.22, 2.06], [0.2, 2.13], [0.13, 2.18],
+                               [0.12, 2.25], [0.05, 2.29], [0.004, 2.29]]}, "slot": "bronze", "segments": 6},
+        {"sphere": {"centre": [0.262, 0, 2.04], "radius": 0.028}, "slot": "bronze", "segments": 8, "repeat": six},
+        {"torus": {"centre": [0, 0, 2.282], "radius": 0.058, "thickness": 0.014}, "slot": "silver"},
+        {"cylinder": {"a": [0.06, 0, 2.28], "b": [0.082, 0, 2.4], "radius": 0.014, "radius_b": 0.004}, "slot": "silver",
+         "segments": 6, "repeat": six},
+    ]
+    return out
+
+
+def write(name: str, pieces: list, triangles: int, size: float, **params) -> None:
     text = json.dumps(pieces)
     spec = {
         "spec_version": 1,
         "id": name,
         "generator": "prop.assembly",
-        "params": {"pieces": pieces, "bevel": 0.004},
+        "params": {"pieces": pieces, "bevel": 0.004, **params},
         "materials": {k: v for k, v in MATERIALS.items() if f'"slot": "{k}"' in text},
         "textures": {"max_size": 512},
         "qa": {"max_triangles": triangles, "require_uvs": True, "require_manifold": True, "require_origin_at_base": True,
@@ -162,3 +226,4 @@ if __name__ == "__main__":
     write("prop_ship_cannon", cannon(), 9000, 3.2)
     write("prop_ship_cannon_fallen", fallen(), 7000, 3.2)
     write("prop_silver_bars", silver_bars(), 6000, 2.4)
+    write("prop_light_ship_lantern", lantern(), 9000, 2.6, bevel=0, detail=0.45)

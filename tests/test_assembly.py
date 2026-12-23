@@ -218,6 +218,15 @@ class AssemblyTests(unittest.TestCase):
         self.assertLessEqual(expected, spec.qa.max_triangles)
         self.assertLess(spec.materials["glass"].alpha, 1.0)
 
+    def test_a_material_can_give_light(self) -> None:
+        from blender.lib.spec import MaterialSpec, SpecError
+
+        flat = {"base_color": [1, 0.5, 0.1, 1], "roughness": 0.3, "metallic": 0}
+        self.assertEqual(MaterialSpec.parse(flat, "m").emission, 0.0)
+        self.assertEqual(MaterialSpec.parse({**flat, "emission": 2.4}, "m").emission, 2.4)
+        with self.assertRaises(SpecError):
+            MaterialSpec.parse({**flat, "emission": -1}, "m")
+
 
 @unittest.skipIf(np is None, "numpy is not installed")
 class SculptTests(unittest.TestCase):

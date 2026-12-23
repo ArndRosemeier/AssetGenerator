@@ -1,41 +1,945 @@
 {
  "spec_version": 1,
  "id": "prop_light_ship_lantern",
- "generator": "mesh.source",
+ "generator": "prop.assembly",
  "params": {
-  "source": "assets/sources/prop_light_ship_lantern/mesh.glb",
-  "slot": "surface",
-  "height": 2.5,
-  "glow": {
-   "hue": [
-    18,
-    48
-   ],
-   "value": [
-    0.6,
-    1
-   ],
-   "above": 1.0,
-   "strength": 1.4
-  }
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.27,
+       0
+      ],
+      [
+       0.31,
+       0.02
+      ],
+      [
+       0.35,
+       0.34
+      ],
+      [
+       0.31,
+       0.34
+      ],
+      [
+       0.29,
+       0.24
+      ],
+      [
+       0.004,
+       0.24
+      ]
+     ]
+    },
+    "slot": "oak",
+    "segments": 20
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.07
+     ],
+     "radius": 0.322,
+     "thickness": 0.011
+    },
+    "slot": "iron"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.28
+     ],
+     "radius": 0.348,
+     "thickness": 0.011
+    },
+    "slot": "iron"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      0.05
+     ],
+     "b": [
+      0,
+      0,
+      1.42
+     ],
+     "radius": 0.095,
+     "radius_b": 0.082
+    },
+    "slot": "oak",
+    "segments": 10
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.96
+     ],
+     "radius": 0.098,
+     "thickness": 0.022
+    },
+    "slot": "hemp"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      1.004
+     ],
+     "radius": 0.098,
+     "thickness": 0.022
+    },
+    "slot": "hemp"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      1.048
+     ],
+     "radius": 0.098,
+     "thickness": 0.022
+    },
+    "slot": "hemp"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      1.092
+     ],
+     "radius": 0.098,
+     "thickness": 0.022
+    },
+    "slot": "hemp"
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.1,
+       -0.02,
+       1.13
+      ],
+      [
+       0.15,
+       -0.05,
+       1.0
+      ],
+      [
+       0.13,
+       -0.07,
+       0.8
+      ],
+      [
+       0.16,
+       -0.06,
+       0.62
+      ]
+     ],
+     "radius": 0.017
+    },
+    "slot": "hemp"
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.214,
+      0.0,
+      0.25
+     ],
+     "radius": 0.049
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.096,
+      0.088,
+      0.25
+     ],
+     "radius": 0.068
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.013,
+      -0.155,
+      0.25
+     ],
+     "radius": 0.063
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.091,
+      0.118,
+      0.25
+     ],
+     "radius": 0.066
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.175,
+      -0.03,
+      0.25
+     ],
+     "radius": 0.052
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.138,
+      -0.089,
+      0.25
+     ],
+     "radius": 0.052
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.053,
+      0.203,
+      0.25
+     ],
+     "radius": 0.052
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.065,
+      -0.124,
+      0.25
+     ],
+     "radius": 0.055
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.173,
+      0.062,
+      0.25
+     ],
+     "radius": 0.068
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.157,
+      0.067,
+      0.25
+     ],
+     "radius": 0.065
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.055,
+      -0.12,
+      0.25
+     ],
+     "radius": 0.055
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.043,
+      0.133,
+      0.25
+     ],
+     "radius": 0.065
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.181,
+      -0.102,
+      0.25
+     ],
+     "radius": 0.05
+    },
+    "slot": "stone",
+    "segments": 7
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.06,
+       1.36
+      ],
+      [
+       0.15,
+       1.4
+      ],
+      [
+       0.215,
+       1.44
+      ],
+      [
+       0.215,
+       1.48
+      ],
+      [
+       0.18,
+       1.5
+      ],
+      [
+       0.004,
+       1.5
+      ]
+     ]
+    },
+    "slot": "bronze",
+    "segments": 6
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      1.49
+     ],
+     "b": [
+      0,
+      0,
+      1.99
+     ],
+     "radius": 0.165,
+     "radius_b": 0.225
+    },
+    "slot": "amber",
+    "segments": 6
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.178,
+       0,
+       1.48
+      ],
+      [
+       0.238,
+       0,
+       2.0
+      ]
+     ],
+     "radius": 0.017
+    },
+    "slot": "bronze",
+    "repeat": {
+     "around": 6
+    }
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.16,
+       0.0924,
+       1.5
+      ],
+      [
+       0.2,
+       0.1155,
+       1.99
+      ]
+     ],
+     "radius": 0.008
+    },
+    "slot": "bronze",
+    "repeat": {
+     "around": 6
+    }
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      1.66
+     ],
+     "radius": 0.192,
+     "thickness": 0.011
+    },
+    "slot": "bronze",
+    "segments": 6
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      1.83
+     ],
+     "radius": 0.213,
+     "thickness": 0.011
+    },
+    "slot": "bronze",
+    "segments": 6
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.2,
+       1.97
+      ],
+      [
+       0.285,
+       1.985
+      ],
+      [
+       0.285,
+       2.02
+      ],
+      [
+       0.22,
+       2.06
+      ],
+      [
+       0.2,
+       2.13
+      ],
+      [
+       0.13,
+       2.18
+      ],
+      [
+       0.12,
+       2.25
+      ],
+      [
+       0.05,
+       2.29
+      ],
+      [
+       0.004,
+       2.29
+      ]
+     ]
+    },
+    "slot": "bronze",
+    "segments": 6
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.262,
+      0,
+      2.04
+     ],
+     "radius": 0.028
+    },
+    "slot": "bronze",
+    "segments": 8,
+    "repeat": {
+     "around": 6
+    }
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      2.282
+     ],
+     "radius": 0.058,
+     "thickness": 0.014
+    },
+    "slot": "silver"
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.06,
+      0,
+      2.28
+     ],
+     "b": [
+      0.082,
+      0,
+      2.4
+     ],
+     "radius": 0.014,
+     "radius_b": 0.004
+    },
+    "slot": "silver",
+    "segments": 6,
+    "repeat": {
+     "around": 6
+    }
+   }
+  ],
+  "bevel": 0,
+  "detail": 0.45
  },
  "materials": {
-  "surface": {
+  "oak": {
    "base_color": [
-    1.0,
-    1.0,
-    1.0,
+    0.22,
+    0.14,
+    0.08,
     1.0
    ],
-   "roughness": 1.0,
-   "metallic": 1.0
+   "roughness": 0.82,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.11,
+        0.068,
+        0.036
+       ],
+       "axis": "x",
+       "spacing": 0.028,
+       "warp": 0.45,
+       "sharpness": 2.5,
+       "roughness": 0.9,
+       "relief": -0.0018
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.09,
+        0.055,
+        0.03
+       ],
+       "scale": 8.0,
+       "stretch": [
+        1.0,
+        1.0,
+        5.0
+       ],
+       "coverage": 0.35,
+       "contrast": 3.0,
+       "seed": 2,
+       "amount": 0.65,
+       "roughness": 0.92,
+       "relief": -0.0012
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.1,
+        0.16,
+        0.055
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.44,
+       "breakup": 0.7,
+       "seed": 9,
+       "amount": 0.72,
+       "roughness": 0.96,
+       "relief": 0.0014
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.34,
+        0.24,
+        0.15
+       ],
+       "radius": 0.014,
+       "breakup": 0.5,
+       "amount": 0.45,
+       "roughness": 0.72
+      }
+     }
+    ]
+   }
+  },
+  "iron": {
+   "base_color": [
+    0.068,
+    0.064,
+    0.062,
+    1.0
+   ],
+   "roughness": 0.52,
+   "metallic": 0.65,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.24,
+        0.095,
+        0.038
+       ],
+       "scale": 12.0,
+       "coverage": 0.32,
+       "contrast": 3.0,
+       "seed": 1,
+       "roughness": 0.92,
+       "relief": 0.001
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.12,
+        0.055,
+        0.028
+       ],
+       "scale": 34.0,
+       "coverage": 0.28,
+       "contrast": 2.8,
+       "seed": 5,
+       "amount": 0.75,
+       "roughness": 0.86,
+       "relief": -0.0007
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.09,
+        0.14,
+        0.055
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.34,
+       "breakup": 0.65,
+       "seed": 11,
+       "amount": 0.55,
+       "roughness": 0.94
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.34,
+        0.33,
+        0.31
+       ],
+       "radius": 0.008,
+       "breakup": 0.45,
+       "amount": 0.7,
+       "roughness": 0.32
+      }
+     }
+    ]
+   }
+  },
+  "bronze": {
+   "base_color": [
+    0.2,
+    0.13,
+    0.06,
+    1.0
+   ],
+   "roughness": 0.5,
+   "metallic": 0.8,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.12,
+        0.3,
+        0.23
+       ],
+       "scale": 6.0,
+       "coverage": 0.42,
+       "contrast": 2.6,
+       "seed": 4,
+       "amount": 0.8,
+       "roughness": 0.92,
+       "relief": 0.001
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.5,
+        0.49,
+        0.42
+       ],
+       "scale": 26.0,
+       "coverage": 0.12,
+       "contrast": 4.0,
+       "seed": 11,
+       "amount": 0.8,
+       "roughness": 0.95,
+       "relief": 0.0025
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.5,
+        0.36,
+        0.17
+       ],
+       "radius": 0.012,
+       "breakup": 0.5,
+       "amount": 0.55,
+       "roughness": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "silver": {
+   "base_color": [
+    0.5,
+    0.5,
+    0.49,
+    1.0
+   ],
+   "roughness": 0.42,
+   "metallic": 0.85,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.12,
+        0.12,
+        0.13
+       ],
+       "scale": 9.0,
+       "coverage": 0.45,
+       "contrast": 2.4,
+       "seed": 3,
+       "amount": 0.85,
+       "roughness": 0.75,
+       "relief": -0.0008
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.33,
+        0.27
+       ],
+       "scale": 21.0,
+       "coverage": 0.2,
+       "contrast": 3.0,
+       "seed": 8,
+       "amount": 0.6,
+       "roughness": 0.9,
+       "relief": 0.0006
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.8,
+        0.8,
+        0.77
+       ],
+       "radius": 0.01,
+       "breakup": 0.45,
+       "amount": 0.7,
+       "roughness": 0.3
+      }
+     }
+    ]
+   }
+  },
+  "hemp": {
+   "base_color": [
+    0.32,
+    0.23,
+    0.13,
+    1.0
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.12,
+        0.09,
+        0.05
+       ],
+       "scale": 40.0,
+       "coverage": 0.4,
+       "contrast": 2.6,
+       "seed": 5,
+       "amount": 0.8,
+       "roughness": 1.0,
+       "relief": -0.002
+      }
+     }
+    ]
+   }
+  },
+  "amber": {
+   "base_color": [
+    1.0,
+    0.5,
+    0.14,
+    1.0
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "emission": 2.4,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.86,
+        0.38,
+        0.08
+       ],
+       "scale": 9.0,
+       "coverage": 0.35,
+       "contrast": 1.6,
+       "seed": 9,
+       "amount": 0.6,
+       "roughness": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "stone": {
+   "base_color": [
+    0.34,
+    0.33,
+    0.31,
+    1.0
+   ],
+   "roughness": 0.89,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.22,
+        0.21,
+        0.2
+       ],
+       "scale": 7,
+       "coverage": 0.45,
+       "contrast": 2.3,
+       "relief": -0.0018
+      }
+     },
+     {
+      "cells": {
+       "size": 0.22,
+       "width": 0.006,
+       "color": [
+        0.2,
+        0.18,
+        0.15
+       ],
+       "fill": 0.14,
+       "amount": 0.55,
+       "relief": -0.0014,
+       "seed": 4
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.12,
+        0.17,
+        0.08
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 48,
+       "soft": 22,
+       "breakup": 0.5,
+       "scale": 14,
+       "amount": 0.65,
+       "roughness": 0.96
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.5,
+        0.48,
+        0.44
+       ],
+       "radius": 0.018,
+       "breakup": 0.4,
+       "amount": 0.55
+      }
+     }
+    ]
+   }
   }
  },
+ "textures": {
+  "max_size": 512
+ },
  "qa": {
-  "max_triangles": 17500,
+  "max_triangles": 9000,
   "require_uvs": true,
-  "require_manifold": false,
+  "require_manifold": true,
   "require_origin_at_base": true,
-  "max_dimension_m": 4.0
+  "max_dimension_m": 2.6
  }
 }

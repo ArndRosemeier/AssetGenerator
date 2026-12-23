@@ -659,6 +659,10 @@ A material's `alpha` (0..1, default 1) makes it see-through: glass, a membrane. 
 glTF `alphaMode: BLEND`, and the inspection sheet draws it as a fine checker so what is behind
 it shows.
 
+A material's `emission` (0..20, default 0) makes it give off its own base colour that strongly: lamp
+glass, embers. It ships as glTF's `emissiveFactor` and strength; the inspection sheet does not show it.
+Generated meshes (`mesh.source`) pick glowing texels with `glow` instead.
+
 Patterns are written in the coordinates the asset was written in: a sculpt's patterns in its
 shape's coordinates, before it is settled on the ground (the same as its rig). A kit generator
 says where that origin went with `Part(..., pattern_origin=...)`. A part with a patterned slot
