@@ -561,6 +561,7 @@
           ]
         },
         "Death": {
+          "rest": true,
           "seconds": 1.6,
           "loop": false,
           "motions": [

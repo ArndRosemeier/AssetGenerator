@@ -30,6 +30,7 @@ import numpy as np
 
 from assetkit import Asset, MeshBuilder, Part, ShadeFlat, ShadeSmooth, Unwrap, sdf
 from assetkit.material import resolve_shapes
+from assetkit.rest import rested
 from assetkit.rigspec import RigError, build_rig
 from assetkit.sculpt import SculptError, build_shape
 from assetkit.skinning import bind
@@ -136,7 +137,8 @@ def build(spec: AssetSpec) -> Asset:
     except (RigError, SculptError, ValueError) as exc:
         raise SpecError(str(exc)) from exc
     part = Part(spec.asset_id, mesh, materials, finish, skin=skin, pattern_origin=offset, shape=shape)
-    return Asset((part,), skeleton=rig.skeleton, clips=rig.clips)
+    clips = rested(rig.clips, np.asarray(mesh.vertices, float), triangles, skin, rig.skeleton)
+    return Asset((part,), skeleton=rig.skeleton, clips=clips)
 
 
 def _meshed(

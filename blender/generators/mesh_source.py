@@ -57,6 +57,7 @@ from pathlib import Path
 import numpy as np
 
 from assetkit import Asset, Mesh, Part, ShadeFlat, ShadeSmooth, Textures
+from assetkit.rest import rested
 from assetkit.rigspec import RigError, build_rig
 from assetkit.sculpt import SculptError, build_shape
 from assetkit.skinning import bind
@@ -190,7 +191,8 @@ def _rigged(
         raise SpecError(str(exc)) from exc
     mesh = _mesh(points, triangles, uvs, slot)
     part = Part(asset_id, mesh, materials, finish, skin=skin)
-    return Asset((part,), skeleton=rig.skeleton, clips=rig.clips)
+    clips = rested(rig.clips, np.asarray(points, float), triangles, skin, rig.skeleton)
+    return Asset((part,), skeleton=rig.skeleton, clips=clips)
 
 
 def _drop(
