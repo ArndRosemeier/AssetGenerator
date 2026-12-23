@@ -42,11 +42,13 @@ def pattern_of(material: Material) -> object | None:
 @dataclass(frozen=True)
 class Textures:
     """Images a material brings along (a generated source mesh's maps), as PNG files' bytes,
-    laid out by the mesh's own `uvs`. glTF's convention: metallic in blue, roughness in green."""
+    laid out by the mesh's own `uvs`. glTF's convention: metallic in blue, roughness in green, and
+    with `occlusion` ambient occlusion in the red of the same image."""
 
     color: bytes
     metallic_roughness: bytes | None = None
     normal: bytes | None = None
+    occlusion: bool = False
     emissive: bytes | None = None  # what gives light, in its colours
     emissive_strength: float = 0.0
 

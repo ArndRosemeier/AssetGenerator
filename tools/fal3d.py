@@ -5,7 +5,8 @@ reduced to game size. Standard library only (plus Blender for the reduction).
     python tools/fal3d.py creature_murkwatcher             concept (if none yet), model, reduce
     python tools/fal3d.py creature_murkwatcher --concept   a new concept picture only, to look at
     python tools/fal3d.py creature_murkwatcher --model     a new model from the committed concept
-    python tools/fal3d.py creature_murkwatcher --reduce    reduce the last raw model again
+    python tools/fal3d.py creature_murkwatcher --reduce    reduce the last raw model again (fetched
+                                                           once more from fal when it is gone)
 
 The recipe is `assets/sources/<id>/recipe.json`:
 
@@ -15,7 +16,11 @@ The recipe is `assets/sources/<id>/recipe.json`:
                  "args": {"generate_type": "Normal", "enable_pbr": true},
                  "views": {"left_image_url": "concept_left.jpg", "back_image_url": "concept_back.jpg"}},
      "reduce":  {"max_triangles": 12000, "texture_size": 1024,
-                 "lods": [{"max_triangles": 4000}, {"max_triangles": 1200}]}}
+                 "bake": true, "lods": [{"max_triangles": 4000}, {"max_triangles": 1200}]}}
+
+`reduce.bake` (optional) unwraps the reduced mesh anew and bakes the raw model's colours, shape
+(a normal map) and folds (occlusion) into its maps: much sharper than its old maps shrunk, with
+the same triangles. A minute or two each; needs `pip install xatlas` in Blender's Python.
 
 `reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large, at least 128 px,
 per level unless a level gives `texture_size`); the spec's `lods` name them with
@@ -26,7 +31,8 @@ per level unless a level gives `texture_size`); the spec's `lods` name them with
 used as it is when `concept.jpg` already exists (the recipe then needs no `concept` step).
 
 It writes `concept.jpg` (the picked picture), `raw/model.glb` (as fal sent it; git-ignored),
-`mesh.glb` (reduced: commit it) and `made` in the recipe (what each call cost). A model comes out
+`mesh.glb` (reduced: commit it) and `made` in the recipe (what each call cost, and `raw_url`,
+where fal keeps the raw model). A model comes out
 different each time, so the committed `mesh.glb` is the source of truth, like a scan.
 
 The key comes from FAL_KEY (or FAL_AI_KEY). It is sent to fal.ai only, never written anywhere.
@@ -136,6 +142,7 @@ def model(folder: Path, recipe: dict) -> None:
     if not found:
         raise SystemExit(f"{step['model']} sent no model: {sorted(result)}")
     _download(found["url"], folder / "raw" / "model.glb")
+    recipe.setdefault("made", {})["raw_url"] = found["url"]
     args = step.get("args", {})
     extras = 0.0
     if "hunyuan" in step["model"]:
@@ -148,9 +155,13 @@ def reduce(folder: Path, recipe: dict) -> None:
     import blenderctl
 
     raw = folder / "raw" / "model.glb"
+    url = recipe.get("made", {}).get("raw_url")
     if not raw.is_file():
-        raise SystemExit(f"No {raw}: make a model first")
+        if not url:
+            raise SystemExit(f"No {raw}: make a model first")
+        _download(url, raw)
     step = recipe.get("reduce", {})
+    bake = bool(step.get("bake", False))
     report = blenderctl.run_entrypoint(
         blenderctl.require_blender(),
         "reduce_source",
@@ -159,6 +170,7 @@ def reduce(folder: Path, recipe: dict) -> None:
             "out": str(folder / "mesh.glb"),
             "max_triangles": int(step.get("max_triangles", 12000)),
             "texture_size": int(step.get("texture_size", 1024)),
+            "bake": bake,
         },
     ).report
     if not report.get("ok"):
@@ -178,6 +190,7 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "out": str(out),
                 "max_triangles": int(lod["max_triangles"]),
                 "texture_size": int(lod.get("texture_size", max(128, int(step.get("texture_size", 1024)) // 2**level))),
+                "bake": bake,
             },
         ).report
         if not report.get("ok"):

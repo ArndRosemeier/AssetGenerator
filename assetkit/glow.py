@@ -13,6 +13,8 @@ a plain white surface in full light). The colour the light has is the surface's 
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 
 from assetkit import png
@@ -61,7 +63,7 @@ def glow(
     if mask.max() < 0.5:
         raise GlowError("nothing on the model matches: widen hue, saturation, value or above")
     lit = (rgb * mask[:, None]).reshape(image.shape)
-    return Textures(textures.color, textures.metallic_roughness, textures.normal, png.encode(lit), strength)
+    return replace(textures, emissive=png.encode(lit), emissive_strength=strength)
 
 
 def _within(x: np.ndarray, span: tuple[float, float]) -> np.ndarray:

@@ -10,7 +10,8 @@
   },
   "reduce": {
     "max_triangles": 7000,
-    "texture_size": 512
+    "texture_size": 512,
+    "bake": true
   },
   "made": {
     "date": "2026-12-23",

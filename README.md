@@ -42,7 +42,7 @@ Where the portable Blender cannot be downloaded, install Blender as a Python mod
 `BLENDER_PYTHON` at that interpreter; every command then runs through it:
 
 ```bash
-uv venv -p 3.11 bpyenv && uv pip install -p bpyenv/bin/python "bpy==4.5.*" "manifold3d==4.0.0"
+uv venv -p 3.11 bpyenv && uv pip install -p bpyenv/bin/python "bpy==4.5.*" "manifold3d==4.0.0" xatlas
 export BLENDER_PYTHON=$PWD/bpyenv/bin/python
 python tools/ag.py generate prop_barrel
 ```
@@ -112,10 +112,9 @@ or `cargo run -p lab`. Empty tabs print the command that produces those files.
 shapes round its skeleton, meshes it with surface nets, bakes its coat (colour and hair normals, WebP)
 from the dense sculpt onto a light mesh, skins it from the sculpt's own shapes and keys every clip a
 game needs, with paws planted by IK. `params.species` picks the animal (`species.py`: body plan, coat
-and clips on the shared skeleton naming): `feral_dog` (`assets/specs/creature_feral_dog.json`, the
-default), `quarry_rat` (`assets/specs/creature_quarry_rat.json`) and `cave_cricket`
-(`assets/specs/creature_cave_cricket.json`: six legs with knee `poles`, feeler chains, mid legs under
-`LEGS["mid"]`), and the slimes `lumen_slime` and `murk_slime` (`assets/specs/creature_*_slime.json`: no
+and clips on the shared skeleton naming): `quarry_rat` (`assets/specs/creature_quarry_rat.json`),
+`feral_dog` (the default) and `cave_cricket` (six legs with knee `poles`, feeler chains, mid legs under
+`LEGS["mid"]`; the shipped dog and cricket are `mesh.source` creatures since 2026-12-23), and the slimes `lumen_slime` and `murk_slime` (`assets/specs/creature_*_slime.json`: no
 legs, a body that squashes and stretches, `Body.squash` and `Pose.scales`), and `brine_eel`
 (`assets/specs/creature_brine_eel.json`: a chain of body bones the game lays along its own chain; the
 clips move only the head and jaw). `lean` is the build: bone showing on a dog, fat on a rat, the abdomen on a cricket, the lumps on Murk. A new animal is a body plan, a coat and a clip set in its own files plus a row

@@ -39,10 +39,11 @@ from __future__ import annotations
 import copy
 import math
 import re
+from dataclasses import replace
 
 import numpy as np
 
-from assetkit import Asset, ShadeFlat, ShadeSmooth, Textures
+from assetkit import Asset, ShadeFlat, ShadeSmooth
 from assetkit import png
 from assetkit.recolour import RecolourError, check_rules, recolour
 from blender.generators import mesh_source as ms
@@ -135,10 +136,12 @@ def variant(spec: AssetSpec) -> Asset:
     names = [b.name for b in skeleton.bones]
     mut.check(names)
     points = np.asarray(part.mesh.vertices, float)
-    _, triangles, uvs, textures = ms._prepare(base)
+    # The faces as the base has them, cut where its limbs are `apart`.
+    triangles, uvs = np.asarray(part.mesh.faces, np.int64), np.asarray(part.mesh.uvs, float)
+    *_, textures = ms._prepare(base)
     if mut.recolour:
         colour = png.encode(recolour(png.decode(textures.color), mut.recolour))
-        textures = Textures(colour, textures.metallic_roughness, textures.normal)
+        textures = replace(textures, color=colour)
 
     # Each bone's reshape, x -> a * x + t: scaled about its head by its factor, after its parent's.
     affine: dict[str, tuple[float, np.ndarray]] = {}
