@@ -42,6 +42,10 @@ middle lies inside one: a stray piece the model added, such as a tool floating b
 The model is placed before the cut, so the boxes and the parts are read off the same sheet; the
 footprint left after the cut may be off centre (such a spec, like a shifted one, sets
 `qa.require_origin_at_base` false).
+
+`rejoin` (`[{"at": [x, y, z], "scale": 1.3, "move": [dx, dy, dz]}, ...]`, final frame) stretches and
+moves the loose piece nearest `at` about that point: a leg the model left hanging short of its
+hip, whose top then reaches into the body. `scale` is one number or three, `move` may be left out.
 """
 
 from __future__ import annotations
@@ -74,7 +78,7 @@ from blender.lib.spec import (
 
 MATERIAL_SLOTS: tuple[str, ...] = ()  # from the spec: `slot`
 
-_KEYS = ("source", "slot", "height", "tilt", "flatten", "turn", "shift", "smooth", "drop", "parts", "rig", "apart")
+_KEYS = ("source", "slot", "height", "tilt", "flatten", "turn", "shift", "smooth", "drop", "rejoin", "parts", "rig", "apart")
 WELD = 1e-6  # metres: glTF splits vertices along UV seams; the skin treats them as one
 
 
@@ -152,6 +156,8 @@ def _prepare(spec: AssetSpec) -> tuple[np.ndarray, np.ndarray, np.ndarray, Textu
     triangles, uvs = source.triangles, source.uvs
     if raw.get("drop"):  # an empty list (a LOD level of a model cut by `drop`) cuts nothing
         points, triangles, uvs = _drop(points, triangles, uvs, raw["drop"])
+    if raw.get("rejoin"):
+        points = _rejoin(points, triangles, raw["rejoin"])
     return points, triangles, uvs, source.textures
 
 
@@ -178,6 +184,7 @@ def _rigged(
         )
         if "apart" in raw:
             triangles = _cut_apart(points, triangles, rig, _apart_pairs(raw["apart"], rig))
+            points, triangles, uvs = _with_their_points(points, triangles, uvs)
         skin = _skin(points, triangles, rig)
     except (RigError, SculptError, ValueError) as exc:
         raise SpecError(str(exc)) from exc
@@ -206,11 +213,53 @@ def _drop(
         if not inside.any():
             raise SpecError(f"params.drop[{i}]: no triangle has its middle inside this box")
         gone |= inside
-    kept = triangles[~gone]
-    used = np.unique(kept)
+    return _with_their_points(points, triangles[~gone], uvs)
+
+
+def _rejoin(points: np.ndarray, triangles: np.ndarray, raw: object) -> np.ndarray:
+    """`params.rejoin`: the loose piece nearest each `at` scaled about it and moved."""
+    if not isinstance(raw, list):
+        raise SpecError('params.rejoin: a list of {"at": [x, y, z], "scale": 1.3, "move": [x, y, z]}')
+    _, weld = np.unique(np.round(points / WELD).astype(np.int64), axis=0, return_inverse=True)
+    corners = weld.reshape(-1)[triangles]
+    label = np.arange(corners.max() + 1)
+    while True:  # every vertex takes the lowest number its triangles hold, until none changes
+        lowest = label[corners].min(axis=1)
+        new = label.copy()
+        np.minimum.at(new, corners.ravel(), np.repeat(lowest, 3))
+        new = new[new]
+        if (new == label).all():
+            break
+        label = new
+    piece = label[weld.reshape(-1)]
+    points = points.copy()
+    for i, entry in enumerate(raw):
+        where = f"params.rejoin[{i}]"
+        node = as_mapping(entry, where)
+        reject_unknown(node, ("at", "scale", "move"), where)
+        try:
+            at = np.asarray(require_key(node, "at", where), float).reshape(3)
+            scale = np.broadcast_to(np.asarray(node.get("scale", 1.0), float), 3)
+            move = np.asarray(node.get("move", (0.0, 0.0, 0.0)), float).reshape(3)
+        except (ValueError, TypeError):
+            raise SpecError(f"{where}: `at` and `move` are three numbers, `scale` one or three") from None
+        if not (scale > 0).all():
+            raise SpecError(f"{where}.scale: must be over 0")
+        mine = piece == piece[np.argmin(((points - at) ** 2).sum(axis=1))]
+        if mine.all():
+            raise SpecError(f"{where}: the model is all one piece there, so nothing hangs loose")
+        points[mine] = (points[mine] - at) * scale + at + move
+    return points
+
+
+def _with_their_points(
+    points: np.ndarray, triangles: np.ndarray, uvs: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Only the vertices `triangles` use: one left over by a cut counts in the size, but not in the .glb."""
+    used = np.unique(triangles)
     index = np.full(len(points), -1, np.int64)
     index[used] = np.arange(len(used))
-    return points[used], index[kept], uvs[used]
+    return points[used], index[triangles], uvs[used]
 
 
 def _mesh(points: np.ndarray, triangles: np.ndarray, uvs: np.ndarray, slot: str) -> Mesh:
@@ -416,7 +465,10 @@ def read_source(path: Path) -> Source:
     color = image(pbr.get("baseColorTexture"))
     if color is None:
         raise SpecError(f"{path.name}: the material has no colour texture")
-    textures = Textures(color, image(pbr.get("metallicRoughnessTexture")), image(material.get("normalTexture")))
+    packed, shade = pbr.get("metallicRoughnessTexture"), material.get("occlusionTexture")
+    if shade is not None and (packed is None or shade["index"] != packed["index"]):
+        raise SpecError(f"{path.name}: occlusion must sit in the red of the metallic-roughness image")
+    textures = Textures(color, image(packed), image(material.get("normalTexture")), shade is not None)
     return Source(vertices, triangles, uvs, textures)
 
 

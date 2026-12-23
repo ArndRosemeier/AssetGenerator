@@ -1,0 +1,27 @@
+{
+  "about": "Solvane's High Hierophant Ssketh: serpent high priest on a long snake body, with a gold sceptre. Concept: meta/muse-image-2 through OpenRouter, 2026-12-23.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "right_image_url": "concept_right.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab78e4d/ajPRi_uVxwmQ4IRcinkQp_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 500000
+  }
+}

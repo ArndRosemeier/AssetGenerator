@@ -1,0 +1,24 @@
+{
+  "about": "Solvane's cave cricket: a giant pale cricket with folded jumping legs. Concept: meta/muse-image-2 through OpenRouter, 2026-12-23.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab78e18/uUJEicwOXtyO_JpEyw-mR_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 498738
+  }
+}
