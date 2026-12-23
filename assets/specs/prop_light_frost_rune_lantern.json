@@ -1,0 +1,41 @@
+{
+ "spec_version": 1,
+ "id": "prop_light_frost_rune_lantern",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_light_frost_rune_lantern/mesh.glb",
+  "slot": "surface",
+  "height": 2.4,
+  "glow": {
+   "hue": [
+    195,
+    225
+   ],
+   "value": [
+    0.6,
+    1
+   ],
+   "above": 1.35,
+   "strength": 1.4
+  }
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.6
+ }
+}

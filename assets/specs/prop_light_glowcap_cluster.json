@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_light_glowcap_cluster",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_light_glowcap_cluster/mesh.glb",
+  "slot": "surface",
+  "height": 1.5,
+  "glow": {
+   "hue": [
+    165,
+    200
+   ],
+   "saturation": [
+    0.18,
+    1
+   ],
+   "value": [
+    0.4,
+    1
+   ],
+   "strength": 0.8
+  }
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.6
+ }
+}

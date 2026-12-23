@@ -70,4 +70,6 @@ def weather(
         color=png.encode(flat.reshape(image.shape)),
         metallic_roughness=textures.metallic_roughness if rough_image is None else png.encode(rough_image),
         normal=textures.normal,
+        emissive=textures.emissive,
+        emissive_strength=textures.emissive_strength,
     )

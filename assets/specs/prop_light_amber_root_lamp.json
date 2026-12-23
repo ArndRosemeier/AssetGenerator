@@ -1,0 +1,45 @@
+{
+ "spec_version": 1,
+ "id": "prop_light_amber_root_lamp",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_light_amber_root_lamp/mesh.glb",
+  "slot": "surface",
+  "height": 1.2,
+  "glow": {
+   "hue": [
+    25,
+    50
+   ],
+   "saturation": [
+    0.6,
+    1
+   ],
+   "value": [
+    0.5,
+    1
+   ],
+   "above": 0.4,
+   "strength": 1.1
+  }
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.6
+ }
+}

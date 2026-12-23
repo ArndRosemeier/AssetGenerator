@@ -1,0 +1,22 @@
+{
+  "about": "A light of Solvane's dungeons (2026-12-23), one kind to a place. The concept is meta/muse-image-2, seed 3: A single fantasy game prop, a knee-high stack of rough flat grey fieldstones used as a burial shrine lamp, a dozen thick yellowed tallow candles of different heights standing on it, long runs of melted wax over the stones, a small cracked clay bowl, the whole object in frame seen from slightly above eye level at a three-quarter angle, centred, even soft studio light, plain light grey background, no floor shadow, no people, realistic high-detail game asset with worn chipped surfaces, unlit: no flames, no smoke, no glow haze around it",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 7000,
+    "texture_size": 512
+  },
+  "made": {
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 498902
+  }
+}

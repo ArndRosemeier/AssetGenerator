@@ -28,6 +28,8 @@ roughness and metallic 1 keep them as they are). Optional `smooth` (default true
 -90); `height` is then measured after the tilt. `flatten` (a factor) then scales heights
 only: a lying hide whose model came out wavier than its size allows. A `pattern` on the slot's material paints its
 layers over the model's own colour map (`assetkit/weather.py`: grime, soot, dust; no `relief`).
+`glow` picks the parts that give light by their colour and height (`assetkit/glow.py`: a lamp's
+glass, a crystal) and exports them as an emissive map.
 
 A generated model often fuses parts that must move apart: a hand resting on a thigh, a tail
 lying on a leg. `apart` (with a `rig`) lists pairs of bones whose flesh the model joined,
@@ -53,6 +55,7 @@ from pathlib import Path
 import numpy as np
 
 from assetkit import Asset, Mesh, Part, ShadeFlat, ShadeSmooth, Textures
+from assetkit.glow import GlowError, glow
 from assetkit.rigspec import RigError, build_rig
 from assetkit.sculpt import SculptError, build_shape
 from assetkit.skinning import bind
@@ -74,7 +77,7 @@ from blender.lib.spec import (
 
 MATERIAL_SLOTS: tuple[str, ...] = ()  # from the spec: `slot`
 
-_KEYS = ("source", "slot", "height", "tilt", "flatten", "turn", "shift", "smooth", "drop", "parts", "rig", "apart")
+_KEYS = ("source", "slot", "height", "tilt", "flatten", "turn", "shift", "smooth", "drop", "parts", "rig", "apart", "glow")
 WELD = 1e-6  # metres: glTF splits vertices along UV seams; the skin treats them as one
 
 
@@ -110,6 +113,8 @@ def build(spec: AssetSpec) -> Asset:
             textures = weather(points, triangles, uvs, textures, m.pattern)
         except WeatherError as exc:
             raise SpecError(f"materials.{slot}.pattern: {exc}") from exc
+    if "glow" in raw:
+        textures = _glowing(points, triangles, uvs, textures, raw["glow"])
     materials = {slot: SourceMaterial(m.base_color, m.roughness, m.metallic, textures)}
     finish = (ShadeSmooth(),) if as_bool(raw.get("smooth", True), "params.smooth") else (ShadeFlat(),)
     if "rig" not in raw:
@@ -153,6 +158,28 @@ def _prepare(spec: AssetSpec) -> tuple[np.ndarray, np.ndarray, np.ndarray, Textu
     if raw.get("drop"):  # an empty list (a LOD level of a model cut by `drop`) cuts nothing
         points, triangles, uvs = _drop(points, triangles, uvs, raw["drop"])
     return points, triangles, uvs, source.textures
+
+
+def _glowing(
+    points: np.ndarray, triangles: np.ndarray, uvs: np.ndarray, textures: Textures, raw: object
+) -> Textures:
+    """`params.glow` read and applied."""
+    where = "params.glow"
+    spec = as_mapping(raw, where)
+    reject_unknown(spec, ("hue", "saturation", "value", "above", "strength"), where)
+    picks: dict = {"strength": positive_float(require_key(spec, "strength", where), f"{where}.strength")}
+    for key in ("hue", "saturation", "value"):
+        if key in spec:
+            span = spec[key]
+            if not (isinstance(span, (list, tuple)) and len(span) == 2):
+                raise SpecError(f"{where}.{key}: [from, to]")
+            picks[key] = tuple(as_float(v, f"{where}.{key}") for v in span)
+    if "above" in spec:
+        picks["above"] = as_float(spec["above"], f"{where}.above")
+    try:
+        return glow(points, triangles, uvs, textures, **picks)
+    except GlowError as exc:
+        raise SpecError(f"{where}: {exc}") from exc
 
 
 def _rigged(

@@ -1,0 +1,41 @@
+{
+ "spec_version": 1,
+ "id": "prop_light_dwarf_gas_lamp",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_light_dwarf_gas_lamp/mesh.glb",
+  "slot": "surface",
+  "height": 2.4,
+  "glow": {
+   "saturation": [
+    0,
+    0.2
+   ],
+   "value": [
+    0.55,
+    1
+   ],
+   "above": 1.2,
+   "strength": 1.4
+  }
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.6
+ }
+}
