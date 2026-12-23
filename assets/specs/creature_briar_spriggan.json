@@ -807,6 +807,222 @@
               }
             }
           ]
+        },
+        "Cast": {
+          "seconds": 1.6,
+          "loop": true,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "turns": {
+                      "chest": {
+                        "pitch": 9
+                      },
+                      "head": {
+                        "pitch": 10
+                      },
+                      "upper_arm.*": {
+                        "pitch": 84,
+                        "yaw": 0,
+                        "roll": 30
+                      },
+                      "forearm.*": {
+                        "pitch": 46
+                      },
+                      "hand.*": {
+                        "pitch": 16
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.0225,
+                      0
+                    ],
+                    "t": 0
+                  },
+                  {
+                    "turns": {
+                      "chest": {
+                        "pitch": 9
+                      },
+                      "head": {
+                        "pitch": 10
+                      },
+                      "upper_arm.*": {
+                        "pitch": 84,
+                        "yaw": 0,
+                        "roll": 30
+                      },
+                      "forearm.*": {
+                        "pitch": 46
+                      },
+                      "hand.*": {
+                        "pitch": 16
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.0225,
+                      0
+                    ],
+                    "t": 1
+                  }
+                ]
+              }
+            },
+            {
+              "turn": {
+                "bone": "chest",
+                "pitch": 2,
+                "cycles": 1,
+                "phase": 0.0
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_arm.*",
+                "pitch": 4,
+                "cycles": 1,
+                "phase": 0.13
+              }
+            },
+            {
+              "turn": {
+                "bone": "hand.*",
+                "pitch": 8,
+                "cycles": 3,
+                "phase": 0.26
+              }
+            },
+            {
+              "gait": {
+                "legs": {
+                  "leg.L": 0,
+                  "leg.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            }
+          ]
+        },
+        "Release": {
+          "seconds": 1.2,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "turns": {
+                      "chest": {
+                        "pitch": 9
+                      },
+                      "head": {
+                        "pitch": 10
+                      },
+                      "upper_arm.*": {
+                        "pitch": 84,
+                        "yaw": 0,
+                        "roll": 30
+                      },
+                      "forearm.*": {
+                        "pitch": 46
+                      },
+                      "hand.*": {
+                        "pitch": 16
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.0225,
+                      0
+                    ],
+                    "t": 0
+                  },
+                  {
+                    "turns": {
+                      "hips": {
+                        "pitch": -4
+                      },
+                      "chest": {
+                        "pitch": -20
+                      },
+                      "head": {
+                        "pitch": 12
+                      },
+                      "upper_arm.*": {
+                        "pitch": 74,
+                        "yaw": 0,
+                        "roll": 4
+                      },
+                      "forearm.*": {
+                        "pitch": 6
+                      },
+                      "hand.*": {
+                        "pitch": -20
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.07500000000000001,
+                      -0.03
+                    ],
+                    "t": 0.16
+                  },
+                  {
+                    "turns": {
+                      "hips": {
+                        "pitch": -4
+                      },
+                      "chest": {
+                        "pitch": -20
+                      },
+                      "head": {
+                        "pitch": 12
+                      },
+                      "upper_arm.*": {
+                        "pitch": 74,
+                        "yaw": 0,
+                        "roll": 4
+                      },
+                      "forearm.*": {
+                        "pitch": 6
+                      },
+                      "hand.*": {
+                        "pitch": -20
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.07500000000000001,
+                      -0.03
+                    ],
+                    "t": 0.42
+                  },
+                  {
+                    "t": 1
+                  }
+                ]
+              }
+            },
+            {
+              "gait": {
+                "legs": {
+                  "leg.L": 0,
+                  "leg.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            }
+          ]
         }
       }
     }

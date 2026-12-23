@@ -76,6 +76,43 @@
       "Death": {
         "seconds": 1.8,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
+      }
+    }
+  },
+  "creature_astral_sphinx": {
+    "name": "Astral sphinx",
+    "height_m": 2.6,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 1.077
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 6.0
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false,
+        "speed_mps": 1.212
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
       }
     }
   },
@@ -172,6 +209,14 @@
       "Death": {
         "seconds": 2.4,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -200,6 +245,14 @@
       "Death": {
         "seconds": 2.0,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -227,6 +280,14 @@
       },
       "Death": {
         "seconds": 1.6,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
         "loop": false
       }
     }
@@ -445,6 +506,14 @@
       "Death": {
         "seconds": 2.0,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -472,6 +541,74 @@
       },
       "Death": {
         "seconds": 2.267,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.833,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.367,
+        "loop": false
+      }
+    }
+  },
+  "creature_conclave_librarian": {
+    "name": "Conclave librarian",
+    "height_m": 3.2,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 2.0,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.25,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.4,
+        "loop": false
+      },
+      "Raise": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Slam": {
+        "seconds": 1.4,
+        "loop": false
+      }
+    }
+  },
+  "creature_conclave_magister": {
+    "name": "Conclave magister",
+    "height_m": 3.6,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 2.0,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.25,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.4,
+        "loop": false
+      },
+      "Raise": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Slam": {
+        "seconds": 1.4,
         "loop": false
       }
     }
@@ -532,6 +669,14 @@
       },
       "Death": {
         "seconds": 1.6,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
         "loop": false
       }
     }
@@ -897,6 +1042,14 @@
       "Death": {
         "seconds": 1.28,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -1015,6 +1168,14 @@
       "Death": {
         "seconds": 1.6,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -1082,6 +1243,14 @@
       },
       "Death": {
         "seconds": 2.0,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
         "loop": false
       }
     }
@@ -1195,6 +1364,14 @@
       "Chant": {
         "seconds": 4.0,
         "loop": true
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -1221,6 +1398,14 @@
       "Death": {
         "seconds": 1.8,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -1242,6 +1427,14 @@
       },
       "Death": {
         "seconds": 2.4,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
         "loop": false
       }
     }
@@ -1860,6 +2053,14 @@
       "Death": {
         "seconds": 2.2,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -1886,6 +2087,14 @@
       "Death": {
         "seconds": 1.8,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -1907,6 +2116,14 @@
       },
       "Death": {
         "seconds": 2.4,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
         "loop": false
       }
     }
@@ -2239,6 +2456,14 @@
       "Death": {
         "seconds": 2.0,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -2275,6 +2500,14 @@
       "Chant": {
         "seconds": 4.0,
         "loop": true
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -2307,6 +2540,14 @@
       "Watch": {
         "seconds": 9.0,
         "loop": true
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -2340,6 +2581,14 @@
       "Watch": {
         "seconds": 9.233,
         "loop": true
+      },
+      "Cast": {
+        "seconds": 1.633,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.233,
+        "loop": false
       }
     }
   },
@@ -2373,6 +2622,14 @@
       "Watch": {
         "seconds": 9.233,
         "loop": true
+      },
+      "Cast": {
+        "seconds": 1.633,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.233,
+        "loop": false
       }
     }
   },
@@ -2405,6 +2662,14 @@
       "Watch": {
         "seconds": 9.0,
         "loop": true
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -2432,6 +2697,14 @@
       },
       "Death": {
         "seconds": 1.6,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
         "loop": false
       }
     }
@@ -2564,6 +2837,14 @@
       "Death": {
         "seconds": 2.4,
         "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
       }
     }
   },
@@ -2586,6 +2867,50 @@
       },
       "Death": {
         "seconds": 2.833,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.9,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.433,
+        "loop": false
+      }
+    }
+  },
+  "creature_star_ash_titan": {
+    "name": "Star ash titan",
+    "height_m": 4.6,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 1.689
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 7.06
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Attack": {
+        "seconds": 1.25,
+        "loop": false
+      },
+      "Raise": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Slam": {
+        "seconds": 1.4,
         "loop": false
       }
     }
@@ -2614,6 +2939,14 @@
       },
       "Death": {
         "seconds": 1.6,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
         "loop": false
       }
     }
@@ -2687,6 +3020,14 @@
       },
       "Death": {
         "seconds": 1.6,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
         "loop": false
       }
     }

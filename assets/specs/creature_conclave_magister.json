@@ -1,0 +1,1173 @@
+{
+  "spec_version": 1,
+  "id": "creature_conclave_magister",
+  "generator": "mesh.source",
+  "materials": {
+    "shroud": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_conclave_magister/mesh.glb",
+    "slot": "shroud",
+    "height": 3.6,
+    "parts": {
+      "pelvis": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.12,
+            1.72
+          ],
+          "radii": [
+            0.36,
+            0.28,
+            0.2
+          ]
+        }
+      },
+      "belly": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.12,
+            2.05
+          ],
+          "radii": [
+            0.3,
+            0.26,
+            0.2
+          ]
+        }
+      },
+      "chest": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.07,
+            2.4
+          ],
+          "radii": [
+            0.4,
+            0.27,
+            0.26
+          ]
+        }
+      },
+      "neck": {
+        "capsule": {
+          "a": [
+            0.0,
+            -0.1,
+            2.68
+          ],
+          "b": [
+            0.0,
+            -0.2,
+            2.84
+          ],
+          "radius": 0.1
+        }
+      },
+      "head": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.23,
+            2.95
+          ],
+          "radii": [
+            0.17,
+            0.22,
+            0.18
+          ]
+        }
+      },
+      "upper_arm": {
+        "capsule": {
+          "a": [
+            0.42,
+            -0.05,
+            2.45
+          ],
+          "b": [
+            0.68,
+            -0.09,
+            2.12
+          ],
+          "radius": 0.13
+        }
+      },
+      "forearm": {
+        "capsule": {
+          "a": [
+            0.68,
+            -0.09,
+            2.12
+          ],
+          "b": [
+            0.88,
+            -0.22,
+            1.82
+          ],
+          "radius": 0.09
+        }
+      },
+      "hand": {
+        "ellipsoid": {
+          "centre": [
+            0.955,
+            -0.255,
+            1.71
+          ],
+          "radii": [
+            0.1,
+            0.1,
+            0.14
+          ]
+        }
+      },
+      "robe_hi": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.05,
+            1.238
+          ],
+          "radii": [
+            0.42,
+            0.32,
+            0.516
+          ]
+        }
+      },
+      "robe_lo": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.05,
+            0.378
+          ],
+          "radii": [
+            0.441,
+            0.336,
+            0.516
+          ]
+        }
+      },
+      "crown": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.18,
+            3.28
+          ],
+          "radii": [
+            0.32,
+            0.28,
+            0.32
+          ]
+        }
+      },
+      "beard": {
+        "capsule": {
+          "a": [
+            0.0,
+            -0.36,
+            2.8
+          ],
+          "b": [
+            0.0,
+            -0.42,
+            2.55
+          ],
+          "radius": 0.07
+        }
+      },
+      "hair": {
+        "capsule": {
+          "a": [
+            0.0,
+            0.1,
+            2.85
+          ],
+          "b": [
+            0.0,
+            0.3,
+            2.25
+          ],
+          "radius": 0.05
+        }
+      },
+      "mantle": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.03,
+            2.52
+          ],
+          "radii": [
+            0.6,
+            0.3,
+            0.18
+          ]
+        }
+      },
+      "cape_l": {
+        "ellipsoid": {
+          "centre": [
+            0.55,
+            0.05,
+            1.65
+          ],
+          "radii": [
+            0.1,
+            0.1,
+            0.45
+          ]
+        }
+      },
+      "cape_r": {
+        "ellipsoid": {
+          "centre": [
+            -0.55,
+            0.05,
+            1.65
+          ],
+          "radii": [
+            0.1,
+            0.1,
+            0.45
+          ]
+        }
+      },
+      "boot_l": {
+        "ellipsoid": {
+          "centre": [
+            0.28,
+            -0.12,
+            0.12
+          ],
+          "radii": [
+            0.14,
+            0.32,
+            0.14
+          ]
+        }
+      },
+      "boot_r": {
+        "ellipsoid": {
+          "centre": [
+            -0.28,
+            -0.12,
+            0.12
+          ],
+          "radii": [
+            0.14,
+            0.32,
+            0.14
+          ]
+        }
+      }
+    },
+    "apart": [
+      [
+        "hand.L",
+        "skirt1"
+      ],
+      [
+        "hand.L",
+        "skirt2"
+      ],
+      [
+        "forearm.L",
+        "skirt1"
+      ],
+      [
+        "forearm.L",
+        "skirt2"
+      ],
+      [
+        "hand.L",
+        "hips"
+      ],
+      [
+        "forearm.L",
+        "hips"
+      ],
+      [
+        "forearm.L",
+        "chest"
+      ],
+      [
+        "upper_arm.L",
+        "hips"
+      ]
+    ],
+    "rig": {
+      "bones": {
+        "hips": {
+          "head": [
+            0.0,
+            -0.12,
+            1.72
+          ],
+          "tail": [
+            0.0,
+            -0.12,
+            2.05
+          ]
+        },
+        "chest": {
+          "parent": "hips",
+          "head": [
+            0.0,
+            -0.12,
+            2.05
+          ],
+          "tail": [
+            0.0,
+            -0.1,
+            2.68
+          ]
+        },
+        "neck": {
+          "parent": "chest",
+          "from": "neck"
+        },
+        "head": {
+          "parent": "neck",
+          "head": [
+            0.0,
+            -0.2,
+            2.84
+          ],
+          "tail": [
+            0.0,
+            -0.23,
+            3.13
+          ]
+        },
+        "upper_arm.L": {
+          "parent": "chest",
+          "from": "upper_arm"
+        },
+        "forearm.L": {
+          "parent": "upper_arm.L",
+          "from": "forearm"
+        },
+        "hand.L": {
+          "parent": "forearm.L",
+          "head": [
+            0.88,
+            -0.22,
+            1.82
+          ],
+          "tail": [
+            1.03,
+            -0.29,
+            1.6
+          ]
+        },
+        "skirt1": {
+          "parent": "hips",
+          "head": [
+            0.0,
+            -0.05,
+            1.668
+          ],
+          "tail": [
+            0.0,
+            -0.05,
+            0.86
+          ]
+        },
+        "skirt2": {
+          "parent": "skirt1",
+          "head": [
+            0.0,
+            -0.05,
+            0.86
+          ],
+          "tail": [
+            0.0,
+            -0.05,
+            0.02
+          ]
+        }
+      },
+      "carry": {
+        "hips": [
+          "pelvis"
+        ],
+        "chest": [
+          "belly",
+          "chest",
+          "hair",
+          "mantle",
+          "cape_l",
+          "cape_r"
+        ],
+        "head": [
+          "head",
+          "crown",
+          "beard"
+        ],
+        "hand.L": [
+          "hand"
+        ],
+        "forearm.L": [
+          "forearm"
+        ],
+        "skirt1": [
+          "robe_hi"
+        ],
+        "skirt2": [
+          "robe_lo",
+          "boot_l",
+          "boot_r"
+        ]
+      },
+      "softness": {
+        "default": 0.06,
+        "chest": 0.1,
+        "hips": 0.07,
+        "skirt1": 0.12,
+        "skirt2": 0.2,
+        "upper_arm.L": 0.08,
+        "forearm.L": 0.05
+      },
+      "clips": {
+        "Idle": {
+          "seconds": 3.0,
+          "loop": true,
+          "motions": [
+            {
+              "move": {
+                "z": 0.18,
+                "wave": "constant"
+              }
+            },
+            {
+              "move": {
+                "z": 0.066,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "chest",
+                "pitch": 3,
+                "cycles": 2,
+                "phase": 0.1
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "yaw": 14,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "pitch": 5,
+                "cycles": 2,
+                "phase": 0.3
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_arm.*",
+                "pitch": 6,
+                "roll": -3,
+                "cycles": 2,
+                "phase": 0.2
+              }
+            },
+            {
+              "turn": {
+                "bone": "forearm.*",
+                "pitch": 8,
+                "cycles": 2,
+                "phase": 0.35
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2"
+                ],
+                "pitch": 4,
+                "cycles": 2,
+                "lag": 0.15,
+                "grow": 1.6
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2"
+                ],
+                "yaw": 5,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.5
+              }
+            }
+          ]
+        },
+        "Walk": {
+          "seconds": 2.0,
+          "loop": true,
+          "motions": [
+            {
+              "move": {
+                "z": 0.18,
+                "wave": "constant"
+              }
+            },
+            {
+              "move": {
+                "z": 0.057,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "hips",
+                "pitch": -10,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "pitch": 10,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "skirt1",
+                "pitch": -10,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "skirt2",
+                "pitch": -10,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_arm.*",
+                "pitch": -8,
+                "wave": "constant"
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_arm.L",
+                "pitch": 8,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_arm.R",
+                "pitch": 8,
+                "cycles": 1,
+                "phase": 0.5
+              }
+            },
+            {
+              "turn": {
+                "bone": "chest",
+                "yaw": 4,
+                "cycles": 1
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2"
+                ],
+                "pitch": 6,
+                "cycles": 2,
+                "lag": 0.15,
+                "grow": 1.6
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2"
+                ],
+                "yaw": 6,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.5
+              }
+            }
+          ]
+        },
+        "Attack": {
+          "seconds": 1.25,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "turns": {
+                      "hips": {
+                        "yaw": -8
+                      },
+                      "chest": {
+                        "yaw": -20,
+                        "pitch": 7
+                      },
+                      "head": {
+                        "yaw": 22,
+                        "pitch": 4
+                      },
+                      "upper_arm.R": {
+                        "pitch": 48,
+                        "roll": -16
+                      },
+                      "forearm.R": {
+                        "pitch": 52
+                      },
+                      "upper_arm.L": {
+                        "pitch": 26,
+                        "roll": 6
+                      },
+                      "forearm.L": {
+                        "pitch": 20
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.108,
+                      0
+                    ],
+                    "t": 0.36
+                  },
+                  {
+                    "turns": {
+                      "hips": {
+                        "yaw": 8,
+                        "pitch": -4
+                      },
+                      "chest": {
+                        "yaw": 22,
+                        "pitch": -13
+                      },
+                      "head": {
+                        "yaw": -18,
+                        "pitch": 10
+                      },
+                      "upper_arm.R": {
+                        "pitch": 68,
+                        "roll": 8
+                      },
+                      "forearm.R": {
+                        "pitch": 14
+                      },
+                      "hand.R": {
+                        "pitch": 24
+                      },
+                      "upper_arm.L": {
+                        "pitch": -20,
+                        "roll": 10
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.18000000000000002,
+                      -0.054
+                    ],
+                    "t": 0.5
+                  },
+                  {
+                    "turns": {
+                      "hips": {
+                        "yaw": 8,
+                        "pitch": -4
+                      },
+                      "chest": {
+                        "yaw": 22,
+                        "pitch": -13
+                      },
+                      "head": {
+                        "yaw": -18,
+                        "pitch": 10
+                      },
+                      "upper_arm.R": {
+                        "pitch": 68,
+                        "roll": 8
+                      },
+                      "forearm.R": {
+                        "pitch": 14
+                      },
+                      "hand.R": {
+                        "pitch": 24
+                      },
+                      "upper_arm.L": {
+                        "pitch": -20,
+                        "roll": 10
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.18000000000000002,
+                      -0.06300000000000001
+                    ],
+                    "t": 0.62
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "move": {
+                "z": 0.18,
+                "wave": "constant"
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2"
+                ],
+                "pitch": 5,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.6
+              }
+            }
+          ]
+        },
+        "Death": {
+          "seconds": 2.4,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0,
+                    "move": [
+                      0,
+                      0,
+                      0.18
+                    ]
+                  },
+                  {
+                    "t": 0.18,
+                    "turns": {
+                      "chest": {
+                        "pitch": 12
+                      },
+                      "head": {
+                        "pitch": 25
+                      },
+                      "upper_arm.*": {
+                        "pitch": 20,
+                        "roll": -20
+                      },
+                      "skirt1": {
+                        "pitch": -8
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.076,
+                      0.369
+                    ]
+                  },
+                  {
+                    "t": 0.45,
+                    "turns": {
+                      "hips": {
+                        "pitch": -25
+                      },
+                      "chest": {
+                        "pitch": -15
+                      },
+                      "head": {
+                        "pitch": -5
+                      },
+                      "upper_arm.*": {
+                        "pitch": 30
+                      },
+                      "skirt1": {
+                        "pitch": 30
+                      },
+                      "skirt2": {
+                        "pitch": -20
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.189,
+                      0.002
+                    ]
+                  },
+                  {
+                    "t": 0.58,
+                    "turns": {
+                      "hips": {
+                        "pitch": -48
+                      },
+                      "chest": {
+                        "pitch": -12
+                      },
+                      "upper_arm.*": {
+                        "pitch": 22,
+                        "roll": 3
+                      },
+                      "skirt1": {
+                        "pitch": 16
+                      },
+                      "skirt2": {
+                        "pitch": -8
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.379,
+                      -0.181
+                    ]
+                  },
+                  {
+                    "t": 0.7,
+                    "turns": {
+                      "hips": {
+                        "pitch": -70
+                      },
+                      "chest": {
+                        "pitch": -10
+                      },
+                      "head": {
+                        "pitch": 10
+                      },
+                      "upper_arm.*": {
+                        "pitch": 12,
+                        "roll": 6
+                      },
+                      "skirt1": {
+                        "pitch": 4
+                      },
+                      "skirt2": {
+                        "pitch": 3
+                      },
+                      "forearm.*": {
+                        "pitch": -6
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.379,
+                      -0.702
+                    ]
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "hips": {
+                        "pitch": -82
+                      },
+                      "chest": {
+                        "pitch": -6
+                      },
+                      "head": {
+                        "pitch": 15,
+                        "roll": 20
+                      },
+                      "upper_arm.*": {
+                        "pitch": 12,
+                        "roll": 6
+                      },
+                      "forearm.*": {
+                        "pitch": -6
+                      },
+                      "skirt1": {
+                        "pitch": 4
+                      },
+                      "skirt2": {
+                        "pitch": 3
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.474,
+                      -0.993
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Raise": {
+          "seconds": 1.6,
+          "loop": true,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "turns": {
+                      "chest": {
+                        "pitch": 10
+                      },
+                      "head": {
+                        "pitch": 14
+                      },
+                      "upper_arm.*": {
+                        "pitch": 62,
+                        "roll": 34
+                      },
+                      "forearm.*": {
+                        "pitch": 38
+                      },
+                      "hand.*": {
+                        "pitch": 20
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.054,
+                      0
+                    ],
+                    "t": 0.0
+                  },
+                  {
+                    "turns": {
+                      "chest": {
+                        "pitch": 10
+                      },
+                      "head": {
+                        "pitch": 14
+                      },
+                      "upper_arm.*": {
+                        "pitch": 62,
+                        "roll": 34
+                      },
+                      "forearm.*": {
+                        "pitch": 38
+                      },
+                      "hand.*": {
+                        "pitch": 20
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.054,
+                      0
+                    ],
+                    "t": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "turn": {
+                "bone": "chest",
+                "pitch": 2,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "upper_arm.R",
+                "pitch": 3,
+                "cycles": 2,
+                "phase": 0.1
+              }
+            },
+            {
+              "turn": {
+                "bone": "forearm.L",
+                "pitch": 5,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "hand.R",
+                "roll": 3,
+                "cycles": 4
+              }
+            },
+            {
+              "move": {
+                "z": 0.18,
+                "wave": "constant"
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2"
+                ],
+                "pitch": 5,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.6
+              }
+            }
+          ]
+        },
+        "Slam": {
+          "seconds": 1.4,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "turns": {
+                      "chest": {
+                        "pitch": 10
+                      },
+                      "head": {
+                        "pitch": 14
+                      },
+                      "upper_arm.*": {
+                        "pitch": 62,
+                        "roll": 34
+                      },
+                      "forearm.*": {
+                        "pitch": 38
+                      },
+                      "hand.*": {
+                        "pitch": 20
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.054,
+                      0
+                    ],
+                    "t": 0.0
+                  },
+                  {
+                    "turns": {
+                      "hips": {
+                        "pitch": -8
+                      },
+                      "chest": {
+                        "pitch": -22
+                      },
+                      "head": {
+                        "pitch": 16
+                      },
+                      "upper_arm.*": {
+                        "pitch": 40,
+                        "roll": 2
+                      },
+                      "forearm.*": {
+                        "pitch": 12
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.14400000000000002,
+                      -0.09000000000000001
+                    ],
+                    "t": 0.2
+                  },
+                  {
+                    "turns": {
+                      "hips": {
+                        "pitch": -8
+                      },
+                      "chest": {
+                        "pitch": -22
+                      },
+                      "head": {
+                        "pitch": 16
+                      },
+                      "upper_arm.*": {
+                        "pitch": 40,
+                        "roll": 2
+                      },
+                      "forearm.*": {
+                        "pitch": 12
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.14400000000000002,
+                      -0.099
+                    ],
+                    "t": 0.45
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "move": {
+                "z": 0.18,
+                "wave": "constant"
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "skirt1",
+                  "skirt2"
+                ],
+                "pitch": 5,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.6
+              }
+            }
+          ]
+        }
+      }
+    },
+    "shift": [
+      0.034,
+      -0.09
+    ]
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": false,
+    "max_dimension_m": 4.3
+  }
+}

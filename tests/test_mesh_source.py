@@ -117,7 +117,7 @@ class MeshSourceTests(unittest.TestCase):
         asset = self.asset
         self.assertEqual(len(asset.parts[0].skin.indices), len(asset.parts[0].mesh.vertices))
         self.assertEqual(
-            [c.name for c in asset.clips], ["Idle", "Drift", "Lunge", "Recoil", "Death"]
+            [c.name for c in asset.clips], ["Idle", "Drift", "Lunge", "Recoil", "Death", "Cast", "Release"]
         )
         self.assertIn("feeler_upper.R", asset.skeleton)
 
