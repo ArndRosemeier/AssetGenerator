@@ -1227,20 +1227,20 @@
                         "pitch": 0
                       },
                       "tail1": {
-                        "pitch": -6,
-                        "yaw": 34
+                        "pitch": -12,
+                        "yaw": 55
                       },
                       "tail2": {
-                        "pitch": 0,
-                        "yaw": 8
+                        "pitch": -4.2,
+                        "yaw": 19.2
                       },
                       "tail3": {
-                        "pitch": 0,
-                        "yaw": 6
+                        "pitch": -3.0,
+                        "yaw": 13.8
                       },
                       "tail4": {
-                        "pitch": 0,
-                        "yaw": 4
+                        "pitch": -1.8,
+                        "yaw": 8.2
                       }
                     },
                     "move": [
@@ -1301,20 +1301,20 @@
                         "pitch": -6.2
                       },
                       "tail1": {
-                        "pitch": -6,
-                        "yaw": 62
+                        "pitch": -40,
+                        "yaw": 75
                       },
                       "tail2": {
-                        "pitch": 0,
-                        "yaw": 12
+                        "pitch": -14.0,
+                        "yaw": 26.2
                       },
                       "tail3": {
-                        "pitch": 0,
-                        "yaw": 8
+                        "pitch": -10.0,
+                        "yaw": 18.8
                       },
                       "tail4": {
-                        "pitch": 0,
-                        "yaw": 5
+                        "pitch": -6.0,
+                        "yaw": 11.2
                       }
                     },
                     "move": [
@@ -1377,19 +1377,19 @@
                         "pitch": -10.0
                       },
                       "tail1": {
-                        "pitch": 0,
-                        "yaw": 76
+                        "pitch": -14,
+                        "yaw": 90
                       },
                       "tail2": {
-                        "pitch": 0,
+                        "pitch": -4.9,
                         "yaw": 14
                       },
                       "tail3": {
-                        "pitch": 0,
+                        "pitch": -3.5,
                         "yaw": 10
                       },
                       "tail4": {
-                        "pitch": 0,
+                        "pitch": -2.1,
                         "yaw": 6
                       }
                     },
@@ -1453,19 +1453,19 @@
                         "pitch": -9.5
                       },
                       "tail1": {
-                        "pitch": 0,
-                        "yaw": 76
+                        "pitch": -14,
+                        "yaw": 90
                       },
                       "tail2": {
-                        "pitch": 0,
+                        "pitch": -4.9,
                         "yaw": 14
                       },
                       "tail3": {
-                        "pitch": 0,
+                        "pitch": -3.5,
                         "yaw": 10
                       },
                       "tail4": {
-                        "pitch": 0,
+                        "pitch": -2.1,
                         "yaw": 6
                       }
                     },
@@ -1529,19 +1529,19 @@
                         "pitch": -10.0
                       },
                       "tail1": {
-                        "pitch": 0,
-                        "yaw": 76
+                        "pitch": -14,
+                        "yaw": 90
                       },
                       "tail2": {
-                        "pitch": 0,
+                        "pitch": -4.9,
                         "yaw": 14
                       },
                       "tail3": {
-                        "pitch": 0,
+                        "pitch": -3.5,
                         "yaw": 10
                       },
                       "tail4": {
-                        "pitch": 0,
+                        "pitch": -2.1,
                         "yaw": 6
                       }
                     },
@@ -1605,19 +1605,19 @@
                         "pitch": -10.0
                       },
                       "tail1": {
-                        "pitch": 0,
-                        "yaw": 76
+                        "pitch": -14,
+                        "yaw": 90
                       },
                       "tail2": {
-                        "pitch": 0,
+                        "pitch": -4.9,
                         "yaw": 14
                       },
                       "tail3": {
-                        "pitch": 0,
+                        "pitch": -3.5,
                         "yaw": 10
                       },
                       "tail4": {
-                        "pitch": 0,
+                        "pitch": -2.1,
                         "yaw": 6
                       }
                     },
