@@ -1,26 +1,24 @@
 {
-  "about": "Solvane's vat-slime, from the concept sheet world_bible/art/creatures/c04_cistern_oozes.jpg. Meta Muse drew modelling views from that figure (front, side, back), cropped by /mnt/project-files/tools/creatures/views.py into concept.jpg, concept_left.jpg and concept_back.jpg.",
+  "about": "Solvane's vat slime: a mound of amber slime with bones and scrap floating in it. Concept: meta/muse-image-2 through OpenRouter, 2026-12-23.",
   "mesh": {
     "model": "fal-ai/hunyuan3d-v3/image-to-3d",
     "image_arg": "input_image_url",
     "args": {
       "generate_type": "Normal",
       "enable_pbr": true
-    },
-    "views": {
-      "left_image_url": "concept_left.jpg",
-      "back_image_url": "concept_back.jpg"
     }
   },
   "reduce": {
     "max_triangles": 16000,
-    "texture_size": 1024
+    "texture_size": 512,
+    "bake": true
   },
   "made": {
-    "date": "2026-12-06",
+    "raw_url": "https://v3b.fal.media/files/b/0ab78e16/raFRBrJ_Qriie5Mvig9Bd_model.glb",
+    "date": "2026-12-23",
     "cost_usd": {
-      "mesh": 0.675
+      "mesh": 0.525
     },
-    "triangles_raw": 498482
+    "triangles_raw": 500000
   }
 }

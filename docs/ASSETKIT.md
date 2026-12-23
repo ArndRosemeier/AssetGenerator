@@ -487,13 +487,22 @@ A model that takes more views (Hunyuan3D's side and back pictures) gets them fro
 a turnaround give a much truer shape than one front picture. An existing `concept.jpg` is used
 as it is, so a concept painted elsewhere can be the start.
 
+**Bake it** (`"bake": true` in the recipe's `reduce`): the reduced mesh gets a new unwrap (xatlas,
+few and large charts) and maps baked from the raw model instead of its old seams and shrunk maps
+(`blender/lib/rebake.py`): the raw model's shape as a normal map, the shade of its folds as
+occlusion (in the red of the roughness map) and its colours. With the same triangles and 512 px maps it looks
+sharper than 1024 px did before, and has no cracks. All creatures are made so. It takes a minute or two and
+needs `pip install xatlas` in Blender's Python. The normal map is written for a renderer that
+takes its frame from the UVs (Engine, three.js without tangents). `made.raw_url` in the recipe
+says where fal keeps the raw model, and `--reduce` fetches it from there when `raw/` is empty.
+
 The `mesh.source` generator reads that file without Blender, scales it to `height`, turns it by
 `turn` degrees to face -Y, settles it, keeps its UVs and its maps (colour, metallic-roughness,
 normal; the spec's material multiplies them, so white, roughness 1 and metallic 1 keep them), and
 rigs it as a sculpt is rigged: `parts` are rough shapes (capsules, ellipsoids, cylinders, any
 sculpt node) that say where each bone's flesh lies, `rig` places the bones and carries the parts,
 and the kit derives the weights from them. The weights are bound on the welded surface, so
-vertices split along a UV seam move as one. A reduced model also has seams whose two sides were thinned apart; open edges closer than a quarter of the median edge are welded for the weights too, when their bones are the same or joined (never across `apart`), or they would crack open into white lines when the body bends. The clips, `look` flags and `generate` checks are the
+vertices split along a UV seam move as one, and shaded smooth over the seams. A reduced model also has seams whose two sides were thinned apart; open edges closer than a quarter of the median edge are welded for the weights too, when their bones are the same or joined (never across `apart`), or they would crack open into white lines when the body bends. The clips, `look` flags and `generate` checks are the
 sculpt's. `creature_murkwatcher` is the example: six bones (body, a three-bone skirt, two feelers)
 and Idle, Drift, Lunge, Recoil, Death.
 
@@ -562,7 +571,8 @@ What a generated model brings with it:
   middle is its own mirror image). `creature_blight_ash_spire` stands rooted in its crystals:
   a still `root` bone carries the base, the body above it sways, rakes and slumps.
 - A stray piece the model added (`creature_blight_twisted`'s hatchet floating beside the hand)
-  goes with `drop`: boxes whose triangles are cut away.
+  goes with `drop`: boxes whose triangles are cut away. A leg left hanging short of its hip reaches it
+  with `rejoin`: the loose piece nearest a point, stretched about it and moved.
 - Variants: a spec with `params.base` (a rigged `mesh.source` creature) and `params.mutate`
   (`scale`, `bulk`, `bones` per group or bone, `tempo`) reuses the base's model, rig and clips,
   reshaped by its own skin weights. Size slows the clips by its square root (a giant takes longer

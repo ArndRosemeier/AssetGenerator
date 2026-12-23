@@ -10,13 +10,15 @@
   },
   "reduce": {
     "max_triangles": 14000,
-    "texture_size": 1024
+    "texture_size": 512,
+    "bake": true
   },
   "made": {
     "date": "2026-12-07",
     "cost_usd": {
       "mesh": 0.525
     },
-    "triangles_raw": 500000
+    "triangles_raw": 500000,
+    "raw_url": "https://v3b.fal.media/files/b/0ab57da9/YCpb3hpZTh4-JpUn9tBAO_model.glb"
   }
 }

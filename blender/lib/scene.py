@@ -223,3 +223,16 @@ def world_bounds(objects: Iterable[bpy.types.Object]) -> tuple[Vector, Vector]:
     lower = Vector((min(c.x for c in corners), min(c.y for c in corners), min(c.z for c in corners)))
     upper = Vector((max(c.x for c in corners), max(c.y for c in corners), max(c.z for c in corners)))
     return lower, upper
+
+
+def occlusion_input(nodes: bpy.types.Nodes) -> bpy.types.NodeSocket:
+    """The `Occlusion` input the glTF exporter reads (a node group of its name; Blender's own
+    shader has no such input)."""
+    name = "glTF Material Output"
+    group = bpy.data.node_groups.get(name)
+    if group is None:
+        group = bpy.data.node_groups.new(name, "ShaderNodeTree")
+        group.interface.new_socket("Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
+    node = nodes.new("ShaderNodeGroup")
+    node.node_tree = group
+    return node.inputs["Occlusion"]

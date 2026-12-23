@@ -26,7 +26,7 @@ from assetkit import Asset, Bevel, Part, ShadeFlat, ShadeSmooth, Unwrap
 from assetkit.asset import Textures, pattern_of, textures_of
 from assetkit.rig import Clip, Motion, Skeleton, Skin
 from blender.backend import compat
-from blender.lib.scene import activate, apply_bevel, make_material, shade_flat, unwrap
+from blender.lib.scene import activate, apply_bevel, make_material, occlusion_input, shade_flat, unwrap
 from blender.lib.spec import AssetSpec, TextureSpec
 
 
@@ -207,6 +207,8 @@ def _realize_part(part: Part, textures: TextureSpec) -> bpy.types.Object:
         _vertex_groups(obj, part.skin)
     for step in part.finish:
         _finish(obj, step)
+        if isinstance(step, ShadeSmooth) and step.sharp_angle_deg is None and source.uvs is not None:
+            _smooth_over_seams(mesh)
     if part.shape is not None or any(pattern_of(part.materials[slot]) is not None for slot in source.slots):
         _paint(obj, part, textures)
     return obj
@@ -224,6 +226,36 @@ def _uv_layer(mesh: bpy.types.Mesh, uvs: tuple[tuple[float, float], ...]) -> Non
     loop_uv = per_vertex[corners]
     loop_uv[:, 1] = 1.0 - loop_uv[:, 1]
     layer.data.foreach_set("uv", loop_uv.ravel())
+
+
+def _smooth_over_seams(mesh: bpy.types.Mesh) -> None:
+    """One normal for all vertices at one point. A mesh with its own UVs holds a vertex per UV, so
+    along every seam of the unwrap the faces on either side share no vertex, and smoothing alone
+    leaves a hard edge there: a generated model looks chipped into facets."""
+    import numpy as np
+
+    points = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+    mesh.vertices.foreach_get("co", points)
+    points = points.reshape(-1, 3)
+    corners = np.empty(len(mesh.loops), dtype=np.int32)
+    mesh.loops.foreach_get("vertex_index", corners)
+    if len(corners) != 3 * len(mesh.polygons):
+        raise RuntimeError(f"{mesh.name}: a mesh with its own UVs must be all triangles")
+    _, at = np.unique(points, axis=0, return_inverse=True)
+    at = at.reshape(-1)
+    triangles = corners.reshape(-1, 3)
+    p = points[triangles].astype(np.float64)
+    face = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    face /= np.maximum(np.linalg.norm(face, axis=1, keepdims=True), 1e-30)
+    total = np.zeros((int(at.max()) + 1, 3))
+    for k in range(3):  # weighted by the corner's angle, as Blender smooths
+        a, b = p[:, (k + 1) % 3] - p[:, k], p[:, (k + 2) % 3] - p[:, k]
+        lengths = np.maximum(np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1), 1e-30)
+        angle = np.arccos(np.clip((a * b).sum(axis=1) / lengths, -1.0, 1.0))
+        np.add.at(total, at[triangles[:, k]], face * angle[:, None])
+    length = np.linalg.norm(total, axis=1, keepdims=True)
+    normals = np.divide(total, length, out=np.zeros_like(total), where=length > 1e-9)
+    mesh.normals_split_custom_set_from_vertices(normals[at].tolist())  # a zero one keeps Blender's
 
 
 def _wire_textures(material: bpy.types.Material, textures: Textures, name: str) -> None:
@@ -260,6 +292,8 @@ def _wire_textures(material: bpy.types.Material, textures: Textures, name: str) 
         links.new(mr.outputs["Color"], split.inputs["Color"])
         links.new(split.outputs["Green"], principled.inputs["Roughness"])
         links.new(split.outputs["Blue"], principled.inputs["Metallic"])
+        if textures.occlusion:
+            links.new(split.outputs["Red"], occlusion_input(nodes))
     if textures.normal is not None:
         normal = texture(textures.normal, "normal", "Non-Color", (x - 700, y - 300))
         mapping = nodes.new(type="ShaderNodeNormalMap")

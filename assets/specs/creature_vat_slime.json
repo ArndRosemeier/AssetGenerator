@@ -17,19 +17,19 @@
   "params": {
     "source": "assets/sources/creature_vat_slime/mesh.glb",
     "slot": "jelly",
-    "height": 1.0,
+    "height": 0.6,
     "parts": {
       "base": {
         "ellipsoid": {
           "centre": [
             0.0,
             0.0,
-            0.18
+            0.05
           ],
           "radii": [
-            0.42,
-            0.31,
-            0.2
+            0.5,
+            0.5,
+            0.06
           ]
         }
       },
@@ -38,12 +38,12 @@
           "centre": [
             0.0,
             0.0,
-            0.5
+            0.27
           ],
           "radii": [
-            0.357,
-            0.264,
-            0.22
+            0.42,
+            0.42,
+            0.14
           ]
         }
       },
@@ -52,12 +52,68 @@
           "centre": [
             0.0,
             0.0,
-            0.82
+            0.47
           ],
           "radii": [
-            0.252,
-            0.186,
-            0.2
+            0.27,
+            0.27,
+            0.11
+          ]
+        }
+      },
+      "front": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.56,
+            0.04
+          ],
+          "radii": [
+            0.24,
+            0.24,
+            0.05
+          ]
+        }
+      },
+      "back": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            0.56,
+            0.04
+          ],
+          "radii": [
+            0.24,
+            0.24,
+            0.05
+          ]
+        }
+      },
+      "left": {
+        "ellipsoid": {
+          "centre": [
+            0.56,
+            0.0,
+            0.04
+          ],
+          "radii": [
+            0.24,
+            0.24,
+            0.05
+          ]
+        }
+      },
+      "right": {
+        "ellipsoid": {
+          "centre": [
+            -0.56,
+            0.0,
+            0.04
+          ],
+          "radii": [
+            0.24,
+            0.24,
+            0.05
           ]
         }
       }
@@ -73,7 +129,7 @@
           "tail": [
             0,
             0,
-            0.33
+            0.198
           ]
         },
         "body": {
@@ -81,12 +137,12 @@
           "head": [
             0,
             0,
-            0.33
+            0.198
           ],
           "tail": [
             0,
             0,
-            0.66
+            0.396
           ]
         },
         "top": {
@@ -94,12 +150,64 @@
           "head": [
             0,
             0,
-            0.66
+            0.396
           ],
           "tail": [
             0,
             0,
-            1.0
+            0.6
+          ]
+        },
+        "front": {
+          "parent": "base",
+          "head": [
+            0.0,
+            -0.3,
+            0.04
+          ],
+          "tail": [
+            0.0,
+            -0.7,
+            0.02
+          ]
+        },
+        "back": {
+          "parent": "base",
+          "head": [
+            0.0,
+            0.3,
+            0.04
+          ],
+          "tail": [
+            0.0,
+            0.7,
+            0.02
+          ]
+        },
+        "left": {
+          "parent": "base",
+          "head": [
+            0.3,
+            0.0,
+            0.04
+          ],
+          "tail": [
+            0.7,
+            0.0,
+            0.02
+          ]
+        },
+        "right": {
+          "parent": "base",
+          "head": [
+            -0.3,
+            0.0,
+            0.04
+          ],
+          "tail": [
+            -0.7,
+            0.0,
+            0.02
           ]
         }
       },
@@ -112,10 +220,22 @@
         ],
         "top": [
           "top"
+        ],
+        "front": [
+          "front"
+        ],
+        "back": [
+          "back"
+        ],
+        "left": [
+          "left"
+        ],
+        "right": [
+          "right"
         ]
       },
       "softness": {
-        "default": 0.12
+        "default": 0.09
       },
       "clips": {
         "Idle": {
@@ -155,9 +275,41 @@
             },
             {
               "move": {
-                "z": 0.012,
+                "z": 0.007,
                 "wave": "bounce",
                 "cycles": 3
+              }
+            },
+            {
+              "turn": {
+                "bone": "front",
+                "yaw": 5,
+                "cycles": 1,
+                "phase": 0
+              }
+            },
+            {
+              "turn": {
+                "bone": "left",
+                "yaw": 5,
+                "cycles": 1,
+                "phase": 0.25
+              }
+            },
+            {
+              "turn": {
+                "bone": "back",
+                "yaw": 5,
+                "cycles": 1,
+                "phase": 0.5
+              }
+            },
+            {
+              "turn": {
+                "bone": "right",
+                "yaw": 5,
+                "cycles": 1,
+                "phase": 0.75
               }
             }
           ]
@@ -184,20 +336,20 @@
             {
               "turn": {
                 "bone": "base",
-                "pitch": 3,
+                "pitch": 0.8,
                 "cycles": 1,
                 "phase": 0.5
               }
             },
             {
               "move": {
-                "y": -0.05,
+                "y": -0.03,
                 "cycles": 1
               }
             },
             {
               "move": {
-                "z": 0.02,
+                "z": 0.012,
                 "wave": "bounce",
                 "cycles": 1
               }
@@ -232,6 +384,38 @@
                 "cycles": 2,
                 "phase": 0.42
               }
+            },
+            {
+              "turn": {
+                "bone": "front",
+                "yaw": 9,
+                "cycles": 1,
+                "phase": 0
+              }
+            },
+            {
+              "turn": {
+                "bone": "left",
+                "yaw": 9,
+                "cycles": 1,
+                "phase": 0.25
+              }
+            },
+            {
+              "turn": {
+                "bone": "back",
+                "yaw": 9,
+                "cycles": 1,
+                "phase": 0.5
+              }
+            },
+            {
+              "turn": {
+                "bone": "right",
+                "yaw": 9,
+                "cycles": 1,
+                "phase": 0.75
+              }
             }
           ]
         },
@@ -257,8 +441,8 @@
                     },
                     "move": [
                       0,
-                      0.05,
-                      0.03
+                      0.03,
+                      0.018
                     ]
                   },
                   {
@@ -273,7 +457,7 @@
                     },
                     "move": [
                       0,
-                      -0.12,
+                      -0.072,
                       0
                     ]
                   },
@@ -289,7 +473,7 @@
                     },
                     "move": [
                       0,
-                      -0.1,
+                      -0.06,
                       0
                     ]
                   },
@@ -312,59 +496,83 @@
                     "t": 0.0
                   },
                   {
-                    "t": 0.2,
+                    "t": 0.15,
                     "turns": {
                       "body": {
-                        "pitch": 8
+                        "pitch": 6
                       },
                       "top": {
-                        "pitch": 10
+                        "pitch": 9
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.45,
+                    "turns": {
+                      "body": {
+                        "pitch": -9,
+                        "roll": 5
+                      },
+                      "top": {
+                        "pitch": -14,
+                        "roll": 6
                       }
                     },
                     "move": [
                       0,
                       0,
-                      0.02
+                      -0.14
                     ]
                   },
                   {
-                    "t": 0.55,
+                    "t": 0.75,
                     "turns": {
                       "body": {
-                        "pitch": -26,
-                        "roll": 8
+                        "pitch": -13,
+                        "roll": 7
                       },
                       "top": {
-                        "pitch": -34
+                        "pitch": -19,
+                        "roll": 8
                       }
                     },
                     "move": [
                       0,
                       0,
-                      -0.006
+                      -0.3
                     ]
                   },
                   {
                     "t": 1.0,
                     "turns": {
-                      "base": {
-                        "pitch": -10
-                      },
                       "body": {
-                        "pitch": -32,
-                        "roll": 10
+                        "pitch": -14,
+                        "roll": 8
                       },
                       "top": {
-                        "pitch": -40
+                        "pitch": -20,
+                        "roll": 8
                       }
                     },
                     "move": [
                       0,
                       0,
-                      0.014
+                      -0.36
                     ]
                   }
                 ]
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "body",
+                  "top"
+                ],
+                "roll": 2,
+                "cycles": 3,
+                "lag": 0.15,
+                "grow": 1.4
               }
             }
           ]
@@ -377,6 +585,6 @@
     "require_uvs": true,
     "require_manifold": false,
     "require_origin_at_base": true,
-    "max_dimension_m": 1.2
+    "max_dimension_m": 1.6
   }
 }

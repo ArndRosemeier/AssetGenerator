@@ -8,7 +8,12 @@ per UV and normal, so the raw model arrives as thousands of loose patches, and c
 one by one tears gaps between them that show the sky through a statue. The result is the committed source `assets/sources/<id>/mesh.glb`,
 which the `mesh.source` generator reads without Blender.
 
-Payload: `in` (raw .glb), `out` (.glb), `max_triangles`, `texture_size` (longest side, pixels).
+With `bake` the reduced mesh gets a fresh unwrap and maps baked from the raw model instead of
+its old seams and shrunk maps (`blender/lib/rebake.py`): sharper, with the raw shape in a normal
+map and its folds in an occlusion map. Needs xatlas and takes a minute or two.
+
+Payload: `in` (raw .glb), `out` (.glb), `max_triangles`, `texture_size` (longest side, pixels),
+`bake` (default false).
 """
 
 from __future__ import annotations
@@ -22,6 +27,7 @@ from collections.abc import Mapping
 
 import bpy
 
+from blender.lib import rebake
 from blender.lib.export import export_glb
 from blender.lib.report import Report, check, failed_checks
 from blender.lib.runner import execute
@@ -36,9 +42,31 @@ def _triangles(objects: list[bpy.types.Object]) -> int:
     return total
 
 
+def _bake(high: bpy.types.Object, low: bpy.types.Object, size: int) -> dict[str, float]:
+    """The reduced mesh smoothed, unwrapped and given maps baked from the raw one, which goes."""
+    import bmesh  # after bpy: as a Python module, Blender offers it only then
+
+    if low.data.has_custom_normals:
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    shape = bmesh.new()
+    shape.from_mesh(low.data)
+    bmesh.ops.recalc_face_normals(shape, faces=shape.faces)
+    open_edges = sum(edge.is_boundary for edge in shape.edges)
+    for face in shape.faces:
+        face.smooth = True
+    shape.to_mesh(low.data)
+    shape.free()
+    charts = rebake.unwrap(low.data, size)
+    figures = rebake.bake(high, low, size)
+    bpy.data.objects.remove(high)
+    activate(low)
+    return {"charts": charts, "open_edges": open_edges, **figures}
+
+
 def handle(payload: Mapping[str, object]) -> Report:
     source, out = Path(str(payload["in"])), Path(str(payload["out"]))
     budget, size = int(payload["max_triangles"]), int(payload["texture_size"])  # type: ignore[arg-type]
+    baking = bool(payload.get("bake", False))
     reset_scene()
     bpy.ops.import_scene.gltf(filepath=str(source))
     meshes = [obj for obj in bpy.data.objects if obj.type == "MESH"]
@@ -68,17 +96,57 @@ def handle(payload: Mapping[str, object]) -> Report:
     loose = len(welded.verts)
     bmesh.ops.remove_doubles(welded, verts=welded.verts, dist=max(mesh.dimensions) * 1e-6)
     joined = loose - len(welded.verts)
+    open_edges = sum(edge.is_boundary for edge in welded.edges)
     welded.to_mesh(mesh.data)
     welded.free()
 
     before = _triangles([mesh])
-    if before > budget:
+    high, crumbs = None, 0
+    if baking:
+        high = mesh
+        mesh = high.copy()
+        mesh.data = high.data.copy()
+        bpy.context.scene.collection.objects.link(mesh)
+        high.select_set(False)
+        activate(mesh)
+        # Seams in the UVs would steer the thinning along them.
+        for layer in list(mesh.data.uv_layers):
+            mesh.data.uv_layers.remove(layer)
+        crumbs = rebake.drop_crumbs(mesh.data, 0.012 * max(high.dimensions))
+    if _triangles([mesh]) > budget:
         modifier = mesh.modifiers.new(name="Reduce", type="DECIMATE")
         modifier.decimate_type = "COLLAPSE"
-        modifier.ratio = budget / before
+        modifier.ratio = budget / _triangles([mesh])
         modifier.use_collapse_triangulate = True
         bpy.ops.object.modifier_apply(modifier=modifier.name)
     after = _triangles([mesh])
+
+    if high is not None:
+        baked = _bake(high, mesh, size)
+        export_glb([mesh], out, image_format="AUTO")
+        checks = [
+            check("within_budget", after <= budget * 1.02, f"{before} -> {after} triangles (budget {budget})"),
+            check(
+                "no_new_holes",
+                baked["open_edges"] <= open_edges,
+                f"{baked['open_edges']} open edges (the raw model: {open_edges})",
+            ),
+        ]
+        return {
+            "ok": not failed_checks(checks),
+            "command": "reduce_source",
+            "outputs": {"glb": str(out)},
+            "stats": {
+                "triangles_before": before,
+                "triangles": after,
+                "vertices_welded": joined,
+                "crumbs_dropped": crumbs,
+                "dimensions_m": [round(v, 4) for v in mesh.dimensions],
+                "images": [f"baked {size}x{size}: {baked}"],
+            },
+            "checks": checks,
+            "errors": [],
+        }
 
     # Generated models put a few UVs a hair outside the unit square (seen: -0.0002), which
     # the generate gate refuses; pull those (less than a texel at 4096) back onto the edge.

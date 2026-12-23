@@ -12,6 +12,8 @@ shape, which a source has not, so `relief` is refused here.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 
 from assetkit import png
@@ -66,8 +68,8 @@ def weather(
         if rough is not None:
             rough_flat[pick, 1] = np.clip(rough, 0.0, 1.0)
 
-    return Textures(
+    return replace(
+        textures,
         color=png.encode(flat.reshape(image.shape)),
         metallic_roughness=textures.metallic_roughness if rough_image is None else png.encode(rough_image),
-        normal=textures.normal,
     )

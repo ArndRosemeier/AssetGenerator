@@ -18,6 +18,25 @@
     "source": "assets/sources/creature_stone_basilisk/mesh.glb",
     "slot": "hide",
     "height": 1.4,
+    "rejoin": [
+      {
+        "at": [
+          0.31,
+          0.15,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.42
+        ],
+        "move": [
+          -0.07,
+          -0.02,
+          0.0
+        ]
+      }
+    ],
     "parts": {
       "front": {
         "ellipsoid": {

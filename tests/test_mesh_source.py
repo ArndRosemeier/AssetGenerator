@@ -58,6 +58,12 @@ class MeshSourceTests(unittest.TestCase):
         for image in (textures.color, textures.metallic_roughness, textures.normal):
             self.assertTrue(image is not None and image.startswith(PNG))
 
+    def test_a_baked_source_brings_its_occlusion(self) -> None:
+        read_source = importlib.import_module("blender.generators.mesh_source").read_source
+        sources = REPO_ROOT / "assets" / "sources"
+        self.assertTrue(read_source(sources / "creature_wharf_rat" / "mesh.glb").textures.occlusion)
+        self.assertFalse(self.asset.parts[0].materials["hide"].textures.occlusion)
+
     def test_seams_move_as_one(self) -> None:
         """glTF splits vertices along UV seams; both copies must get the same weights, or the
         seam opens as the body moves."""
@@ -128,7 +134,8 @@ class MeshSourceTests(unittest.TestCase):
         kept = len(cut.parts[0].mesh.faces)
         self.assertLess(kept, whole)
         self.assertGreater(kept, 0.9 * whole)
-        self.assertEqual(len(cut.parts[0].mesh.vertices), len(self.asset.parts[0].mesh.vertices))
+        used = {v for face in cut.parts[0].mesh.faces for v in face}
+        self.assertEqual(len(cut.parts[0].mesh.vertices), len(used), "a vertex of no face counts in the size")
 
     def test_apart_pairs_take_their_mirror_image(self) -> None:
         """A `.L` pair also cuts its `.R` twin; a pair across the middle (the two thighs of
@@ -160,6 +167,23 @@ class MeshSourceTests(unittest.TestCase):
         self.assertLess(max(max(f) for f in cut.faces), len(cut.vertices))
         with self.assertRaisesRegex(SpecError, "no triangle"):
             generator.build(replace(self.spec, params=dict(self.spec.params, drop=[[[5, 5, 5], [6, 6, 6]]])))
+
+    def test_rejoin_stretches_only_the_loose_piece(self) -> None:
+        """The piece nearest `at` grows about it and moves; what it is not joined to stays."""
+        import numpy as np
+
+        from blender.lib.spec import SpecError
+
+        generator = importlib.import_module("blender.generators.mesh_source")
+        leg = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1.0]])  # a seam between
+        points = np.concatenate([leg, leg + 5.0])
+        faces = np.array([[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]])
+        node = {"at": [0, 0, 0], "scale": [1, 1, 2], "move": [0.5, 0, 0]}
+        out = generator._rejoin(points, faces, [node])
+        np.testing.assert_allclose(out[:6], leg * [1, 1, 2] + [0.5, 0, 0])
+        np.testing.assert_allclose(out[6:], points[6:])
+        with self.assertRaisesRegex(SpecError, "one piece"):
+            generator._rejoin(leg, faces[:2], [node])
 
     @slow  # up to 110 ms here: too close to the 100 ms fast-test limit
     def test_apart_names_real_bones(self) -> None:
