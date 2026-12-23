@@ -1,0 +1,92 @@
+{
+  "spec_version": 1,
+  "id": "prop_strewn_candle",
+  "generator": "mesh.source",
+  "params": {
+    "source": "assets/sources/prop_strewn_candle/mesh.glb",
+    "slot": "surface",
+    "height": 0.1453
+  },
+  "materials": {
+    "surface": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.1,
+                0.075,
+                0.05
+              ],
+              "scale": 24,
+              "coverage": 0.45,
+              "contrast": 2.2,
+              "seed": 7,
+              "amount": 0.35,
+              "roughness": 0.95
+            }
+          },
+          {
+            "facing": {
+              "color": [
+                0.16,
+                0.13,
+                0.1
+              ],
+              "direction": [
+                0,
+                0,
+                1
+              ],
+              "angle": 35,
+              "breakup": 0.7,
+              "scale": 20,
+              "amount": 0.3,
+              "roughness": 0.9
+            }
+          },
+          {
+            "cavities": {
+              "color": [
+                0.04,
+                0.03,
+                0.022
+              ],
+              "radius": 0.012,
+              "amount": 0.4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "lods": [
+    {
+      "max_triangles": 400,
+      "params": {
+        "source": "assets/sources/prop_strewn_candle/mesh_lod1.glb"
+      }
+    },
+    {
+      "max_triangles": 120,
+      "params": {
+        "source": "assets/sources/prop_strewn_candle/mesh_lod2.glb"
+      }
+    }
+  ],
+  "qa": {
+    "max_triangles": 1120,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.0
+  }
+}

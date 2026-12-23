@@ -503,6 +503,13 @@ needs `pip install xatlas` in Blender's Python. The normal map is written for a 
 takes its frame from the UVs (Engine, three.js without tangents). `made.raw_url` in the recipe
 says where fal keeps the raw model, and `--reduce` fetches it from there when `raw/` is empty.
 
+**Several small things from one call** (a sheet): paint five small things side by side in one picture,
+well apart, and have it modelled once (`"reduce": null` in that recipe: it only makes the raw model,
+`assets/sources/strewn_sheet_a`). Each thing then has a source of its own whose recipe says
+`"sheet": {"of": "<the sheet>", "box": [[x0, y0], [x1, y1]]}`, the rectangle it lies in seen from
+above in metres of the raw model, and `fal3d.py <id> --reduce` cuts it out, bakes it and makes its LODs
+(`prop_strewn_gear`). Fine for things that lie on the ground and are seen from a few metres.
+
 The `mesh.source` generator reads that file without Blender, scales it to `height`, turns it by
 `turn` degrees to face -Y, settles it, keeps its UVs and its maps (colour, metallic-roughness,
 normal; the spec's material multiplies them, so white, roughness 1 and metallic 1 keep them), and

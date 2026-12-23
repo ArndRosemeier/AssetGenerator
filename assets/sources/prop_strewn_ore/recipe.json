@@ -1,0 +1,34 @@
+{
+  "about": "Lies about on Solvane's dungeon floors (2026-12-23): one piece of the model `strewn_sheet_b`.",
+  "sheet": {
+    "of": "strewn_sheet_b",
+    "box": [
+      [
+        -0.515,
+        0.073
+      ],
+      [
+        -0.179,
+        0.318
+      ]
+    ]
+  },
+  "reduce": {
+    "max_triangles": 900,
+    "texture_size": 256,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 320,
+        "texture_size": 128
+      },
+      {
+        "max_triangles": 100,
+        "texture_size": 64
+      }
+    ]
+  },
+  "made": {
+    "triangles_raw": 118958
+  }
+}

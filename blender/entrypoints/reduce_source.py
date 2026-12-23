@@ -13,7 +13,8 @@ its old seams and shrunk maps (`blender/lib/rebake.py`): sharper, with the raw s
 map and its folds in an occlusion map. Needs xatlas and takes a minute or two.
 
 Payload: `in` (raw .glb), `out` (.glb), `max_triangles`, `texture_size` (longest side, pixels),
-`bake` (default false).
+`bake` (default false), `box` (optional, `[[x0, y0], [x1, y1]]` in plan, Z up: only what
+stands inside it is kept, one thing out of a model of several).
 """
 
 from __future__ import annotations
@@ -93,6 +94,12 @@ def handle(payload: Mapping[str, object]) -> Report:
 
     welded = bmesh.new()
     welded.from_mesh(mesh.data)
+    if payload.get("box"):
+        (x0, y0), (x1, y1) = payload["box"]  # type: ignore[misc]
+        outside = [v for v in welded.verts if not (x0 <= v.co.x <= x1 and y0 <= v.co.y <= y1)]
+        bmesh.ops.delete(welded, geom=outside, context="VERTS")
+        if not welded.faces:
+            raise RuntimeError(f"nothing of {source.name} stands in the box {payload['box']}")
     loose = len(welded.verts)
     bmesh.ops.remove_doubles(welded, verts=welded.verts, dist=max(mesh.dimensions) * 1e-6)
     joined = loose - len(welded.verts)

@@ -1,0 +1,43 @@
+{
+  "spec_version": 1,
+  "id": "prop_strewn_shells",
+  "generator": "mesh.source",
+  "params": {
+    "source": "assets/sources/prop_strewn_shells/mesh.glb",
+    "slot": "surface",
+    "height": 0.0653
+  },
+  "materials": {
+    "surface": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "lods": [
+    {
+      "max_triangles": 380,
+      "params": {
+        "source": "assets/sources/prop_strewn_shells/mesh_lod1.glb"
+      }
+    },
+    {
+      "max_triangles": 120,
+      "params": {
+        "source": "assets/sources/prop_strewn_shells/mesh_lod2.glb"
+      }
+    }
+  ],
+  "qa": {
+    "max_triangles": 1020,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.0
+  }
+}
