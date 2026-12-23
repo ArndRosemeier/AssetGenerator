@@ -1,0 +1,91 @@
+{
+ "spec_version": 1,
+ "id": "prop_petrified_titan_kneeling",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.2,
+        0.22
+       ],
+       "scale": 0.48,
+       "coverage": 0.35,
+       "contrast": 2.4,
+       "seed": 4,
+       "amount": 0.12
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.08,
+        0.09,
+        0.11
+       ],
+       "radius": 0.134,
+       "amount": 0.34
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.74,
+        0.82,
+        0.92
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 38,
+       "breakup": 0.7,
+       "scale": 0.48,
+       "amount": 0.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_petrified_titan_kneeling/mesh.glb",
+  "slot": "skin",
+  "height": 9.6,
+  "turn": -90
+ },
+ "qa": {
+  "max_triangles": 20050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 25.0
+ },
+ "lods": [
+  {
+   "max_triangles": 8050,
+   "params": {
+    "source": "assets/sources/prop_petrified_titan_kneeling/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 4050,
+   "params": {
+    "source": "assets/sources/prop_petrified_titan_kneeling/mesh_lod2.glb"
+   }
+  }
+ ]
+}

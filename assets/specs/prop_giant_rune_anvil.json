@@ -1,0 +1,73 @@
+{
+ "spec_version": 1,
+ "id": "prop_giant_rune_anvil",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.2,
+        0.22
+       ],
+       "scale": 0.22,
+       "coverage": 0.35,
+       "contrast": 2.4,
+       "seed": 4,
+       "amount": 0.12
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.05,
+        0.03,
+        0.02
+       ],
+       "radius": 0.062,
+       "amount": 0.34
+      }
+     }
+    ]
+   }
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_giant_rune_anvil/mesh.glb",
+  "slot": "skin",
+  "height": 4.4,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 20050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 11.4
+ },
+ "lods": [
+  {
+   "max_triangles": 8050,
+   "params": {
+    "source": "assets/sources/prop_giant_rune_anvil/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 4050,
+   "params": {
+    "source": "assets/sources/prop_giant_rune_anvil/mesh_lod2.glb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "spec_version": 1,
+ "id": "prop_thane_throne",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.2,
+        0.22
+       ],
+       "scale": 0.53,
+       "coverage": 0.35,
+       "contrast": 2.4,
+       "seed": 4,
+       "amount": 0.12
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.04,
+        0.05,
+        0.07
+       ],
+       "radius": 0.147,
+       "amount": 0.34
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.74,
+        0.82,
+        0.92
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 38,
+       "breakup": 0.7,
+       "scale": 0.53,
+       "amount": 0.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_thane_throne/mesh.glb",
+  "slot": "skin",
+  "height": 10.5,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 20050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 27.3
+ },
+ "lods": [
+  {
+   "max_triangles": 8050,
+   "params": {
+    "source": "assets/sources/prop_thane_throne/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 4050,
+   "params": {
+    "source": "assets/sources/prop_thane_throne/mesh_lod2.glb"
+   }
+  }
+ ]
+}
