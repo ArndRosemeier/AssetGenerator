@@ -424,6 +424,7 @@ class Clip:
     loop: bool
     frames: tuple[dict[str, Motion], ...]
     hold: bool = False  # Explicitly authored statue pose, checked on export.
+    rest: bool = False  # Ends lying on the ground: `assetkit.rest` brings the body down.
 
     @property
     def seconds(self) -> float:

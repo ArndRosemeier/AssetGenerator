@@ -446,6 +446,13 @@ loops that end where they start). For an intentionally motionless statue, add `"
 to its clip (see Perch on `creature_slate_gargoyle`). Every solved frame must agree and the
 exported channels must hold a pose distinct from the bind pose. Other clips must move.
 
+A clip in which the body **falls and stays down** (Death) gets `"rest": true` (not for a loop). You
+pose the fall, the kit finishes it (`assetkit/rest.py`): from your last pose the body goes limp, rolls
+over what it stands on and gives way at every joint until its weight lies as low as it can, so no
+stiff leg or raised wing holds it in the air. It settles over the middle of the clip and may press
+3% of its size into the ground (claws, a sword's tip). Leave it out where a body is meant to melt or
+hang (`creature_vat_slime`).
+
 ### What the checks mean
 
 The rig sheet shows the bones, the weights (each bone's colour, mixed by weight: a joint is a
@@ -503,8 +510,8 @@ rigs it as a sculpt is rigged: `parts` are rough shapes (capsules, ellipsoids, c
 sculpt node) that say where each bone's flesh lies, `rig` places the bones and carries the parts,
 and the kit derives the weights from them. The weights are bound on the welded surface, so
 vertices split along a UV seam move as one, and shaded smooth over the seams. A reduced model also has seams whose two sides were thinned apart; open edges closer than a quarter of the median edge are welded for the weights too, when their bones are the same or joined (never across `apart`), or they would crack open into white lines when the body bends. The clips, `look` flags and `generate` checks are the
-sculpt's. `creature_murkwatcher` is the example: six bones (body, a three-bone skirt, two feelers)
-and Idle, Drift, Lunge, Recoil, Death.
+sculpt's. `creature_murkwatcher` is the example: 32 bones (body, collar, two feelers of three bones,
+eight tentacles of three) and Idle, Drift, Lunge, Recoil, Death.
 
 Props made this way (the Nomad Caravan Oasis set: `prop_orc_yurt`, `prop_caravan_cart`,
 `prop_hide_rug`, `prop_pelt`, `prop_firewood_heap`, `prop_cook_spit`) use three more things:
