@@ -418,6 +418,21 @@
           ],
           "radius": 0.04
         }
+      },
+      "toe_r": {
+        "capsule": {
+          "a": [
+            -0.33,
+            -0.05,
+            0.03
+          ],
+          "b": [
+            -0.47,
+            -0.06,
+            0.035
+          ],
+          "radius": 0.045
+        }
       }
     },
     "apart": [
@@ -689,6 +704,10 @@
         ],
         "upper_arm_r": [
           "pads"
+        ],
+        "foot_r": [
+          "foot_r",
+          "toe_r"
         ]
       },
       "legs": {
@@ -1122,6 +1141,7 @@
           ]
         },
         "Death": {
+          "rest": true,
           "seconds": 1.7,
           "loop": false,
           "motions": [

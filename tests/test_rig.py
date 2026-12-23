@@ -452,5 +452,52 @@ class RigSpecTests(unittest.TestCase):
             self.assertIn(message, str(caught.exception))
 
 
+@unittest.skipIf(np is None, "needs numpy")
+class RestTests(unittest.TestCase):
+    """A body with one stiff leg, left hanging in the air by its death clip."""
+
+    def _fallen(self, **clip: object):
+        from assetkit.rig import Skin
+
+        def slab(x0, x1, z0, z1):
+            """A closed box, 0.3 m deep, as points and triangles."""
+            grid = [(x, y, z) for x in np.linspace(x0, x1, 5) for y in (-0.15, 0.15) for z in (z0, z1)]
+            faces = [(4 * i + a, 4 * i + b, 4 * i + c) for i in range(4)
+                     for a, b, c in ((0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3))]
+            return np.array(grid), np.array([*faces, (0, 1, 3), (0, 3, 2), (16, 18, 19), (16, 19, 17)])
+
+        body, faces = slab(-0.8, 0.8, 0.5, 0.8)
+        leg, more = slab(0.6, 0.7, 0.0, 0.5)
+        points = np.concatenate([body, leg])
+        skeleton = Skeleton([Bone("body", (-0.8, 0, 0.65), (0.8, 0, 0.65)), Bone("leg", (0.65, 0, 0.5), (0.65, 0, 0), "body")])
+        skin = Skin(("body", "leg"), ((0,),) * 20 + ((1,),) * 20, ((1.0,),) * 40)
+        raw = {"seconds": 1.0, "loop": False, "motions": [{"keys": {"at": [{"t": 0}, {"t": 1, "move": [0, 0, 0.4]}]}}], **clip}
+        return points, np.concatenate([faces, more + 20]), skin, skeleton, build_clip("Death", raw, skeleton, {}, 24, "Death")
+
+    def test_a_fallen_body_comes_to_rest_on_the_ground(self) -> None:
+        from assetkit.rest import rested
+        from assetkit.skinning import DEEPEST, deform
+
+        points, faces, skin, skeleton, clip = self._fallen(rest=True)
+        (down,) = rested((clip,), points, faces, skin, skeleton)
+        self.assertEqual(down.frames[0], clip.frames[0])
+        heights = [deform(points, skin, f)[:, 2] for f in down.frames]
+        self.assertGreater(deform(points, skin, clip.frames[-1])[:20, 2].mean(), 1.0)
+        self.assertLess(heights[-1][:20].mean(), 0.45)  # The leg no longer props it up.
+        self.assertAlmostEqual(float(heights[-1].min()), 0.0, delta=DEEPEST * 1.6 + 1e-9)
+        self.assertGreater(min(float(h.min()) for h in heights), -DEEPEST * 1.6 - 1e-9)
+        # The joint holds: the leg still meets the body where it did.
+        joint = skeleton["leg"].head
+        _close(self, down.frames[-1]["body"].apply(joint), down.frames[-1]["leg"].apply(joint), places=6)
+
+    def test_only_a_clip_that_ends_can_rest(self) -> None:
+        with self.assertRaisesRegex(MotionError, "does not loop"):
+            self._fallen(rest=True, loop=True)
+        *body, clip = self._fallen()
+        from assetkit.rest import rested
+
+        self.assertEqual(rested((clip,), *body), (clip,))
+
+
 if __name__ == "__main__":
     unittest.main()
