@@ -19,6 +19,8 @@ from assetkit.rig import Bone, Clip, Motion, Skin, q_matrix
 from assetkit.sdf import Shape
 
 MAX_INFLUENCES = 4
+#: How deep a body that comes to rest (`Clip.rest`) presses into the ground, as a share of its size.
+DEEPEST = 0.03
 CUTOFF = 0.01  # weights below this are dropped before normalising
 
 
@@ -267,12 +269,13 @@ def clip_report(
     quarters = [deform(points, skin, clip.frames[round(i * n / 4) % n]) for i in range(4)]
     step = max(float(np.linalg.norm(quarters[i] - quarters[i - 1], axis=1).max()) for i in range(1, 4))
     size = float(np.ptp(points, axis=0).max())
+    pressed = DEEPEST * size if clip.rest else 0.0
     return {
         "clip": clip.name,
         "seconds": round(clip.seconds, 3),
         "loop": clip.loop,
         "frames": len(clip.frames),
-        "sinks_m": round(max(0.0, ground - lowest), 4),
+        "sinks_m": round(max(0.0, ground - lowest - pressed), 4),
         "stretch_max": round(stretch_max, 3),
         "stretch_min": round(stretch_min, 3),
         # Edges beyond 1.5x or under 0.5x in the worst frame: a few at a bent joint are normal.

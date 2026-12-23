@@ -293,6 +293,8 @@ def _rig(
             weights.append(tuple(normed))
     skin = Skin(bones=tuple(skeleton.names), indices=tuple(indices), weights=tuple(weights))
     clips = build_clips(raw, skeleton, {}, path)
+    if resting := [c.name for c in clips if c.rest]:
+        raise MotionError(f"{path}.clips.{resting[0]}.rest: only a skinned body comes to rest")
     return skeleton, skin, clips
 
 

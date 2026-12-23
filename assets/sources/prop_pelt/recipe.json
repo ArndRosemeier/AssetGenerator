@@ -20,13 +20,14 @@
         "max_triangles": 2400,
         "texture_size": 128
       }
-    ]
+    ],
+    "bake": true
   },
   "made": {
     "date": "2026-12-14",
     "cost_usd": {
       "mesh": 0.525
     },
-    "triangles_raw": 12000
+    "triangles_raw": 499858
   }
 }

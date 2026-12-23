@@ -60,9 +60,8 @@ class MeshSourceTests(unittest.TestCase):
 
     def test_a_baked_source_brings_its_occlusion(self) -> None:
         read_source = importlib.import_module("blender.generators.mesh_source").read_source
-        sources = REPO_ROOT / "assets" / "sources"
-        self.assertTrue(read_source(sources / "creature_wharf_rat" / "mesh.glb").textures.occlusion)
-        self.assertFalse(self.asset.parts[0].materials["hide"].textures.occlusion)
+        self.assertTrue(self.asset.parts[0].materials["hide"].textures.occlusion)
+        self.assertFalse(read_source(REPO_ROOT / "assets/sources/prop_lily_pads/mesh.glb").textures.occlusion)
 
     def test_seams_move_as_one(self) -> None:
         """glTF splits vertices along UV seams; both copies must get the same weights, or the

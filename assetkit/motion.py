@@ -80,7 +80,7 @@ def build_clip(
     path: str,
 ) -> Clip:
     spec = _object(raw, path)
-    _only(spec, ("seconds", "loop", "motions", "hold"), path)
+    _only(spec, ("seconds", "loop", "motions", "hold", "rest"), path)
     hold = spec.get("hold", False)
     if not isinstance(hold, bool):
         raise MotionError(f"{path}.hold: expected true or false")
@@ -90,6 +90,9 @@ def build_clip(
     loop = spec.get("loop", True)
     if not isinstance(loop, bool):
         raise MotionError(f"{path}.loop: expected true or false")
+    rest = spec.get("rest", False)
+    if not isinstance(rest, bool) or (rest and loop):
+        raise MotionError(f"{path}.rest: expected true or false, and true only on a clip that does not loop")
     motions_raw = spec.get("motions")
     if not isinstance(motions_raw, list) or not motions_raw:
         raise MotionError(f"{path}.motions: expected a non-empty list")
@@ -113,7 +116,7 @@ def build_clip(
         frames.append(solve(skeleton, pose, by_upper))
     if hold and any(frame != frames[0] for frame in frames):
         raise MotionError(f"{path}.hold: a held pose must stay still")
-    return Clip(name=name, fps=fps, loop=loop, frames=tuple(frames), hold=hold)
+    return Clip(name=name, fps=fps, loop=loop, frames=tuple(frames), hold=hold, rest=rest)
 
 
 def build_clips(

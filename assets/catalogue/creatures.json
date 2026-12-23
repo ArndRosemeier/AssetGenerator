@@ -1682,7 +1682,7 @@
     "height_m": 1.4,
     "clips": {
       "Idle": {
-        "seconds": 3.0,
+        "seconds": 4.0,
         "loop": true
       },
       "Drift": {
@@ -1690,7 +1690,7 @@
         "loop": true
       },
       "Lunge": {
-        "seconds": 1.0,
+        "seconds": 1.1,
         "loop": false
       },
       "Recoil": {
@@ -1698,7 +1698,7 @@
         "loop": false
       },
       "Death": {
-        "seconds": 2.0,
+        "seconds": 2.2,
         "loop": false
       }
     }
