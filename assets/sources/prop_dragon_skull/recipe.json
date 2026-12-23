@@ -1,0 +1,34 @@
+{
+  "about": "prop_dragon_skull: a colossal fossil dragon skull for the Hall of the Frost-Thane (gate and mead hall). The concept is a Meta Muse product shot (meta/muse-image-2).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 14000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 4200,
+        "texture_size": 512
+      },
+      {
+        "max_triangles": 1400,
+        "texture_size": 256
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab79b48/EaugQqfdMsjg_6HnbbO3I_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 500000
+  }
+}

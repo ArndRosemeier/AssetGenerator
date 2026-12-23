@@ -1,0 +1,73 @@
+{
+ "spec_version": 1,
+ "id": "prop_dragon_egg_nest",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.2,
+        0.22
+       ],
+       "scale": 0.16,
+       "coverage": 0.35,
+       "contrast": 2.4,
+       "seed": 4,
+       "amount": 0.12
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.05,
+        0.04,
+        0.06
+       ],
+       "radius": 0.045,
+       "amount": 0.34
+      }
+     }
+    ]
+   }
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_dragon_egg_nest/mesh.glb",
+  "slot": "skin",
+  "height": 3.2,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 20050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 8.3
+ },
+ "lods": [
+  {
+   "max_triangles": 8050,
+   "params": {
+    "source": "assets/sources/prop_dragon_egg_nest/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 4050,
+   "params": {
+    "source": "assets/sources/prop_dragon_egg_nest/mesh_lod2.glb"
+   }
+  }
+ ]
+}
