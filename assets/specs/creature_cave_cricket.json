@@ -628,44 +628,47 @@
                     "t": 0.35,
                     "turns": {
                       "body": {
-                        "pitch": -6
+                        "pitch": -9
                       },
                       "head": {
-                        "pitch": 10
+                        "pitch": 16
                       }
                     },
                     "move": [
                       0,
-                      0.038,
-                      0.0
+                      0.09,
+                      0.03
                     ]
                   },
                   {
                     "t": 0.55,
                     "turns": {
                       "body": {
-                        "pitch": 8
+                        "pitch": 10
                       },
                       "head": {
-                        "pitch": -12
+                        "pitch": -17
                       }
                     },
                     "move": [
                       0,
-                      -0.094,
-                      0.0
+                      -0.19,
+                      0.05
                     ]
                   },
                   {
                     "t": 0.75,
                     "turns": {
                       "body": {
-                        "pitch": 4
+                        "pitch": 6
+                      },
+                      "head": {
+                        "pitch": 6
                       }
                     },
                     "move": [
                       0,
-                      -0.056,
+                      -0.1,
                       0.0
                     ]
                   },
