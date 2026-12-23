@@ -1,0 +1,29 @@
+{
+  "about": "Solvane's king torvald for the Hall of the Frost-Thane, issue Solvane #917. Meta Muse turnaround split by project tools/creatures/views.py.",
+  "prompt": "KING TORVALD THE FROST-THANE, a twelve metre tall ancient giant king, majestic and terrible, weathered stone-grey and pale blue skin carved with dim blue runes, a tall jagged crown of black iron and clear blue glacier ice, a very long snow-white beard in three thick braids with gold and iron rings, ornate layered black iron plate and scale armour edged with worn gold and carved with Norse knotwork and runes, a great white bear fur mantle over the shoulders and a short fur cape on the back that ends above the knee, armoured tassets, heavy iron-shod boots, a colossal two-headed greataxe with blades of blue glacier ice held in the right hand.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab79fc6/cebUsUIFG_o1GwQDkPlmw_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 499960
+  }
+}

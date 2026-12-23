@@ -536,6 +536,46 @@
       }
     }
   },
+  "creature_elder_dragon": {
+    "name": "Elder dragon",
+    "height_m": 4.5,
+    "clips": {
+      "Idle": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.7,
+        "loop": true,
+        "speed_mps": 0.908
+      },
+      "Run": {
+        "seconds": 0.85,
+        "loop": true,
+        "speed_mps": 3.922
+      },
+      "Attack": {
+        "seconds": 1.3,
+        "loop": false
+      },
+      "Breath": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Breathe": {
+        "seconds": 1.8,
+        "loop": false
+      },
+      "Fly": {
+        "seconds": 1.5,
+        "loop": true
+      },
+      "Death": {
+        "seconds": 2.4,
+        "loop": false
+      }
+    }
+  },
   "creature_farm_pig": {
     "name": "Farm pig",
     "height_m": 0.85,
@@ -974,6 +1014,46 @@
       },
       "Death": {
         "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
+  "creature_frost_giant": {
+    "name": "Frost giant",
+    "height_m": 5.0,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 2.156
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 9.02
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.25,
+        "loop": false
+      },
+      "Raise": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Slam": {
+        "seconds": 1.4,
         "loop": false
       }
     }
@@ -1644,6 +1724,86 @@
         "loop": false
       },
       "Death": {
+        "seconds": 1.4,
+        "loop": false
+      }
+    }
+  },
+  "creature_jarlkona_skadi": {
+    "name": "Jarlkona skadi",
+    "height_m": 6.2,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 2.063
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 8.627
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.25,
+        "loop": false
+      },
+      "Raise": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Slam": {
+        "seconds": 1.4,
+        "loop": false
+      }
+    }
+  },
+  "creature_king_torvald": {
+    "name": "King torvald",
+    "height_m": 5.6,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 2.016
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 8.433
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.25,
+        "loop": false
+      },
+      "Raise": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Slam": {
         "seconds": 1.4,
         "loop": false
       }

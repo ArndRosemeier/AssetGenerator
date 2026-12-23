@@ -1,0 +1,25 @@
+{
+  "about": "Solvane's elder dragon (Vaelryx, Aurelion, Kaelithra) for the Sky-Roost, issue Solvane #917. Meta Muse picture, one side-on view.",
+  "prompt": "A single figure, centred, whole body, whole tail and both wing tips inside the picture. Seen from the side, the dragon facing LEFT, turned only 20 degrees towards the viewer. The creature: an ANCIENT ELDER DRAGON, colossal and very old, four massive clawed legs and one pair of huge leathery wings. Long powerful arched neck, a noble long wedge-shaped head with a crown of many long pale ivory horns sweeping back from the brow and cheeks, frills of small spines along the jaw, closed mouth, small deep-set pale eyes. Pale silver-grey scales with darker slate-grey back plates, big battle-chipped horn plates down the neck, spine and tail, layered belly plates, old scars across the flank, frost caught in the cracks between the scales. Wing membranes torn and holed at the hems, veined, with tiny glittering specks. A long thick tail ending in a cluster of bone spikes. Standing square on all four legs, every leg clearly separated from the others with the grey background visible between them, tail held out straight behind clear of the ground, neck raised, head level looking forward, wings raised high above the back and half open so that the arm, the long fingers and the membranes of both wings are readable and clear of the body and legs. ",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 20000,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab79fb9/8BIm8xNx_HOH8xVQohJAk_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 497006
+  }
+}

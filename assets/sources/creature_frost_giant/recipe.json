@@ -1,0 +1,29 @@
+{
+  "about": "Solvane's frost giant for the Hall of the Frost-Thane, issue Solvane #917. Meta Muse turnaround split by project tools/creatures/views.py.",
+  "prompt": "an ancient FROST GIANT warrior of the north, broad and enormously strong, weathered blue-grey skin with patches of rough ice crystals growing on the shoulders, forearms and brow, a long braided snow-white beard rimed with icicles, long white braided hair, pale eyes, heavy scale-iron cuirass with worn hammered runes, thick white and grey fur mantle on the shoulders, a studded leather and fur kilt ending above the knee, fur-wrapped iron greaves and boots, a huge single-bitted iron battle axe with a long wooden haft held in the right hand.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab79fb8/Cvnyo8WrIaPHwyKcXO2BE_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 499336
+  }
+}

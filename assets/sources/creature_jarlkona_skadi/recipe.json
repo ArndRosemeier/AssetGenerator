@@ -1,0 +1,29 @@
+{
+  "about": "Solvane's jarlkona skadi for the Hall of the Frost-Thane, issue Solvane #917. Meta Muse turnaround split by project tools/creatures/views.py.",
+  "prompt": "JARLKONA SKADI THE GLACIER-BREAKER, an ancient female frost giant storm-shaman and war leader, tall, broad-shouldered and powerful, pale blue skin with ice crystals on the brow and shoulders like a diadem, very long thick white hair in heavy braids held close to the back, stern scarred face with pale blue war paint, a bronze and iron scale hauberk to the knee, a wide belt with bone charms, a grey wolf fur mantle on the shoulders, fur-wrapped boots, a tall staff of twisted driftwood topped with a big shard of blue glacier ice held upright in the right hand, well away from the body.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab79fd3/K6E1jiGUa50Op__lk3QBE_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 499996
+  }
+}
