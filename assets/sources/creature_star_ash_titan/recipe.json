@@ -1,0 +1,28 @@
+{
+  "about": "Solvane's Vault of the Pale Conclave (levels 42 to 52): titan. Meta Muse drew a modelling turnaround from the dungeon's concept views, split by /mnt/project-files/tools/creatures/views.py.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab7a159/m86uESK0sXsg2ojHAnDxA_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 500000
+  }
+}
