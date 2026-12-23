@@ -288,6 +288,38 @@
       }
     }
   },
+  "creature_cave_cricket": {
+    "name": "Cave cricket",
+    "height_m": 0.5,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.509
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 1.778
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      },
+      "Hop": {
+        "seconds": 0.6,
+        "loop": true
+      }
+    }
+  },
   "creature_cavern_rat": {
     "name": "Cavern rat",
     "height_m": 0.75,
@@ -772,6 +804,34 @@
       }
     }
   },
+  "creature_feral_dog": {
+    "name": "Feral dog",
+    "height_m": 0.85,
+    "clips": {
+      "Idle": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 0.7,
+        "loop": true,
+        "speed_mps": 1.099
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 4.25
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
   "creature_fire_elemental": {
     "name": "Fire elemental",
     "height_m": 1.94,
@@ -1055,6 +1115,32 @@
       "Chant": {
         "seconds": 4.0,
         "loop": true
+      }
+    }
+  },
+  "creature_high_hierophant_ssketh": {
+    "name": "High hierophant ssketh",
+    "height_m": 2.45,
+    "clips": {
+      "Idle": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.7,
+        "loop": true
+      },
+      "Run": {
+        "seconds": 1.1,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.8,
+        "loop": false
       }
     }
   },
@@ -1617,6 +1703,32 @@
       }
     }
   },
+  "creature_naga_priestess": {
+    "name": "Naga priestess",
+    "height_m": 2.2,
+    "clips": {
+      "Idle": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Run": {
+        "seconds": 1.0,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.8,
+        "loop": false
+      }
+    }
+  },
   "creature_pale_crown_banshee": {
     "name": "Pale crown banshee",
     "height_m": 1.85,
@@ -2104,6 +2216,38 @@
       }
     }
   },
+  "creature_scale_kin_spear_guard": {
+    "name": "Scale kin spear guard",
+    "height_m": 2.3,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 1.05
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 3.175
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.7,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      }
+    }
+  },
   "creature_slag_wing": {
     "name": "Slag wing",
     "height_m": 2.0,
@@ -2316,7 +2460,7 @@
   },
   "creature_vat_slime": {
     "name": "Vat slime",
-    "height_m": 1.0,
+    "height_m": 0.6,
     "clips": {
       "Idle": {
         "seconds": 3.0,
@@ -2338,7 +2482,7 @@
   },
   "creature_vat_slime_purple": {
     "name": "Vat slime purple",
-    "height_m": 1.024,
+    "height_m": 0.614,
     "base": "creature_vat_slime",
     "clips": {
       "Idle": {

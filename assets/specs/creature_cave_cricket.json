@@ -1,35 +1,1065 @@
 {
   "spec_version": 1,
   "id": "creature_cave_cricket",
-  "generator": "creature.quadruped",
-  "params": {
-    "species": "cave_cricket",
-    "seed": 5,
-    "lean": 1.0,
-    "voxel": 0.0025,
-    "fur_length": 0.0015,
-    "mange": 0.0,
-    "triangles": 9000,
-    "texture_resolution": 1024,
-    "bake_samples": 16,
-    "coat": [0.42, 0.34, 0.24],
-    "saddle": [0.2, 0.15, 0.1],
-    "pale": [0.6, 0.53, 0.42],
-    "mask": [0.13, 0.095, 0.065],
-    "nose": [0.22, 0.13, 0.08],
-    "mange_colour": [0.3, 0.25, 0.2],
-    "dirt": [0.12, 0.1, 0.08]
-  },
+  "generator": "mesh.source",
   "materials": {
-    "coat": { "base_color": [1.0, 1.0, 1.0, 1.0], "roughness": 0.45, "metallic": 0.0 },
-    "eye": { "base_color": [0.35, 0.12, 0.05, 1.0], "roughness": 0.1, "metallic": 0.0 },
-    "teeth": { "base_color": [0.38, 0.3, 0.2, 1.0], "roughness": 0.5, "metallic": 0.0 }
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_cave_cricket/mesh.glb",
+    "slot": "hide",
+    "height": 0.5,
+    "parts": {
+      "front": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.24,
+            0.27
+          ],
+          "radii": [
+            0.11,
+            0.13,
+            0.11
+          ]
+        }
+      },
+      "back": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            0.16,
+            0.25
+          ],
+          "radii": [
+            0.14,
+            0.32,
+            0.18
+          ]
+        }
+      },
+      "head": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -0.39,
+            0.23
+          ],
+          "radii": [
+            0.07,
+            0.07,
+            0.12
+          ]
+        }
+      },
+      "femur1": {
+        "capsule": {
+          "a": [
+            0.07,
+            -0.24,
+            0.12
+          ],
+          "b": [
+            0.18,
+            -0.385,
+            0.205
+          ],
+          "radius": 0.03
+        }
+      },
+      "tibia1": {
+        "capsule": {
+          "a": [
+            0.18,
+            -0.385,
+            0.205
+          ],
+          "b": [
+            0.2,
+            -0.555,
+            0.01
+          ],
+          "radius": 0.02
+        }
+      },
+      "femur2": {
+        "capsule": {
+          "a": [
+            0.07,
+            -0.16,
+            0.12
+          ],
+          "b": [
+            0.255,
+            -0.21,
+            0.205
+          ],
+          "radius": 0.03
+        }
+      },
+      "tibia2": {
+        "capsule": {
+          "a": [
+            0.255,
+            -0.21,
+            0.205
+          ],
+          "b": [
+            0.41,
+            -0.28,
+            0.01
+          ],
+          "radius": 0.02
+        }
+      },
+      "femur3": {
+        "capsule": {
+          "a": [
+            0.1,
+            -0.03,
+            0.17
+          ],
+          "b": [
+            0.185,
+            0.2,
+            0.47
+          ],
+          "radius": 0.05
+        }
+      },
+      "tibia3": {
+        "capsule": {
+          "a": [
+            0.185,
+            0.2,
+            0.47
+          ],
+          "b": [
+            0.22,
+            0.43,
+            0.01
+          ],
+          "radius": 0.025
+        }
+      },
+      "feeler": {
+        "capsule": {
+          "a": [
+            0.088,
+            0.1,
+            0.468
+          ],
+          "b": [
+            0.105,
+            0.26,
+            0.452
+          ],
+          "radius": 0.006
+        }
+      },
+      "feeler2": {
+        "capsule": {
+          "a": [
+            0.105,
+            0.26,
+            0.452
+          ],
+          "b": [
+            0.13,
+            0.43,
+            0.415
+          ],
+          "radius": 0.006
+        }
+      },
+      "saddle": {
+        "ellipsoid": {
+          "centre": [
+            0,
+            -0.12,
+            0.3
+          ],
+          "radii": [
+            0.13,
+            0.16,
+            0.135
+          ]
+        }
+      },
+      "jaw": {
+        "ellipsoid": {
+          "centre": [
+            0,
+            -0.42,
+            0.12
+          ],
+          "radii": [
+            0.055,
+            0.05,
+            0.07
+          ]
+        }
+      }
+    },
+    "apart": [
+      [
+        "tibia1.L",
+        "body"
+      ],
+      [
+        "tibia1.L",
+        "abdomen"
+      ],
+      [
+        "tibia2.L",
+        "body"
+      ],
+      [
+        "tibia2.L",
+        "abdomen"
+      ],
+      [
+        "tibia2.L",
+        "tibia1.L"
+      ],
+      [
+        "femur2.L",
+        "tibia1.L"
+      ],
+      [
+        "tibia3.L",
+        "body"
+      ],
+      [
+        "tibia3.L",
+        "abdomen"
+      ],
+      [
+        "tibia3.L",
+        "tibia2.L"
+      ],
+      [
+        "femur3.L",
+        "tibia2.L"
+      ],
+      [
+        "feeler.L",
+        "abdomen"
+      ],
+      [
+        "feeler.L",
+        "femur3.L"
+      ],
+      [
+        "feeler.L",
+        "tibia3.L"
+      ],
+      [
+        "feeler2.L",
+        "abdomen"
+      ],
+      [
+        "feeler2.L",
+        "femur3.L"
+      ],
+      [
+        "feeler2.L",
+        "tibia3.L"
+      ]
+    ],
+    "rig": {
+      "bones": {
+        "abdomen": {
+          "head": [
+            0.0,
+            -0.24,
+            0.27
+          ],
+          "tail": [
+            0.0,
+            0.16,
+            0.25
+          ]
+        },
+        "body": {
+          "parent": "abdomen",
+          "head": [
+            0.0,
+            -0.24,
+            0.27
+          ],
+          "tail": [
+            0.0,
+            -0.37,
+            0.27
+          ]
+        },
+        "head": {
+          "parent": "body",
+          "head": [
+            0.0,
+            -0.24,
+            0.27
+          ],
+          "tail": [
+            0.0,
+            -0.46,
+            0.23
+          ]
+        },
+        "femur1.L": {
+          "parent": "body",
+          "from": "femur1"
+        },
+        "tibia1.L": {
+          "parent": "femur1.L",
+          "from": "tibia1"
+        },
+        "femur2.L": {
+          "parent": "body",
+          "from": "femur2"
+        },
+        "tibia2.L": {
+          "parent": "femur2.L",
+          "from": "tibia2"
+        },
+        "femur3.L": {
+          "parent": "abdomen",
+          "from": "femur3"
+        },
+        "tibia3.L": {
+          "parent": "femur3.L",
+          "from": "tibia3"
+        },
+        "feeler.L": {
+          "parent": "body",
+          "from": "feeler"
+        },
+        "feeler2.L": {
+          "parent": "feeler.L",
+          "from": "feeler2"
+        }
+      },
+      "carry": {
+        "body": [
+          "front",
+          "saddle"
+        ],
+        "abdomen": [
+          "back"
+        ],
+        "head": [
+          "head",
+          "jaw"
+        ]
+      },
+      "legs": {
+        "leg1.L": {
+          "upper": "femur1.L",
+          "lower": "tibia1.L"
+        },
+        "leg2.L": {
+          "upper": "femur2.L",
+          "lower": "tibia2.L"
+        },
+        "leg3.L": {
+          "upper": "femur3.L",
+          "lower": "tibia3.L"
+        }
+      },
+      "softness": {
+        "default": 0.03,
+        "body": 0.05,
+        "abdomen": 0.05,
+        "feeler.L": 0.01,
+        "feeler2.L": 0.02
+      },
+      "clips": {
+        "Idle": {
+          "seconds": 3.0,
+          "loop": true,
+          "motions": [
+            {
+              "move": {
+                "z": 0.0056,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "yaw": 6,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "pitch": 1.5,
+                "cycles": 2
+              }
+            },
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0,
+                  "leg2.L": 0,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "roll": 6,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "pitch": 6,
+                "cycles": 2,
+                "phase": 0.3
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "feeler.L",
+                  "feeler2.L"
+                ],
+                "pitch": 5,
+                "cycles": 2,
+                "lag": 0.15,
+                "grow": 1.3
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "feeler.R",
+                  "feeler2.R"
+                ],
+                "pitch": 5,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.3
+              }
+            }
+          ]
+        },
+        "Walk": {
+          "seconds": 1.0,
+          "loop": true,
+          "motions": [
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0.5,
+                  "leg2.L": 0.5,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0.5
+                },
+                "stride": 0.14,
+                "lift": 0.05,
+                "duty": 0.55,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "yaw": 3,
+                "cycles": 2
+              }
+            },
+            {
+              "move": {
+                "z": 0.0094,
+                "wave": "bounce",
+                "cycles": 4
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "roll": 5,
+                "cycles": 4
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "pitch": 5,
+                "cycles": 4,
+                "phase": 0.3
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "feeler.L",
+                  "feeler2.L"
+                ],
+                "pitch": 5,
+                "cycles": 2,
+                "lag": 0.15,
+                "grow": 1.3
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "feeler.R",
+                  "feeler2.R"
+                ],
+                "pitch": 5,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.3
+              }
+            }
+          ]
+        },
+        "Run": {
+          "seconds": 0.5,
+          "loop": true,
+          "motions": [
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0.5,
+                  "leg2.L": 0.5,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0.5
+                },
+                "stride": 0.2,
+                "lift": 0.06,
+                "duty": 0.45,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "yaw": 4,
+                "cycles": 2
+              }
+            },
+            {
+              "move": {
+                "z": 0.0141,
+                "wave": "bounce",
+                "cycles": 4
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "roll": 4,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "pitch": 4,
+                "cycles": 2,
+                "phase": 0.3
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "feeler.L",
+                  "feeler2.L"
+                ],
+                "pitch": 5,
+                "cycles": 2,
+                "lag": 0.15,
+                "grow": 1.3
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "feeler.R",
+                  "feeler2.R"
+                ],
+                "pitch": 5,
+                "cycles": 1,
+                "lag": 0.15,
+                "grow": 1.3
+              }
+            }
+          ]
+        },
+        "Attack": {
+          "seconds": 1.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.35,
+                    "turns": {
+                      "body": {
+                        "pitch": -6
+                      },
+                      "head": {
+                        "pitch": 10
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.038,
+                      0.0
+                    ]
+                  },
+                  {
+                    "t": 0.55,
+                    "turns": {
+                      "body": {
+                        "pitch": 8
+                      },
+                      "head": {
+                        "pitch": -12
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.094,
+                      0.0
+                    ]
+                  },
+                  {
+                    "t": 0.75,
+                    "turns": {
+                      "body": {
+                        "pitch": 4
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.056,
+                      0.0
+                    ]
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0,
+                  "leg2.L": 0,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "roll": 8,
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "pitch": 8,
+                "cycles": 2,
+                "phase": 0.3
+              }
+            }
+          ]
+        },
+        "Death": {
+          "seconds": 1.6,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.2,
+                    "turns": {
+                      "body": {
+                        "pitch": -6
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      0.014
+                    ]
+                  },
+                  {
+                    "t": 0.5,
+                    "turns": {
+                      "femur1.*": {
+                        "roll": 30
+                      },
+                      "femur2.*": {
+                        "roll": 30
+                      },
+                      "femur3.*": {
+                        "roll": 14
+                      },
+                      "tibia1.*": {
+                        "roll": -60
+                      },
+                      "tibia2.*": {
+                        "roll": -60
+                      },
+                      "tibia3.*": {
+                        "roll": -27
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.013
+                    ]
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "femur1.*": {
+                        "roll": 40
+                      },
+                      "femur2.*": {
+                        "roll": 40
+                      },
+                      "femur3.*": {
+                        "roll": 18
+                      },
+                      "tibia1.*": {
+                        "roll": -80
+                      },
+                      "tibia2.*": {
+                        "roll": -80
+                      },
+                      "tibia3.*": {
+                        "roll": -36
+                      },
+                      "abdomen": {
+                        "roll": 8
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.021
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Hop": {
+          "seconds": 0.6,
+          "loop": true,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "t": 0.0,
+                    "feet": {
+                      "leg1.*": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "leg2.*": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "leg3.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "abdomen": {
+                        "pitch": 3
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.025
+                    ]
+                  },
+                  {
+                    "t": 0.22,
+                    "feet": {
+                      "leg1.*": [
+                        0,
+                        0.02,
+                        0.02
+                      ],
+                      "leg2.*": [
+                        0,
+                        0.04,
+                        0
+                      ],
+                      "leg3.*": [
+                        0,
+                        0.14,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "abdomen": {
+                        "pitch": 9
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      0.06
+                    ]
+                  },
+                  {
+                    "t": 0.5,
+                    "feet": {
+                      "leg1.*": [
+                        0,
+                        -0.05,
+                        0.24
+                      ],
+                      "leg2.*": [
+                        0,
+                        0.06,
+                        0.2
+                      ],
+                      "leg3.*": [
+                        0,
+                        0.16,
+                        0.2
+                      ]
+                    },
+                    "turns": {
+                      "abdomen": {
+                        "pitch": 2
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      0.24
+                    ]
+                  },
+                  {
+                    "t": 0.78,
+                    "feet": {
+                      "leg1.*": [
+                        0,
+                        -0.05,
+                        0.03
+                      ],
+                      "leg2.*": [
+                        0,
+                        -0.02,
+                        0.05
+                      ],
+                      "leg3.*": [
+                        0,
+                        -0.02,
+                        0.1
+                      ]
+                    },
+                    "turns": {
+                      "abdomen": {
+                        "pitch": -8
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      0.08
+                    ]
+                  },
+                  {
+                    "t": 1.0,
+                    "feet": {
+                      "leg1.*": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "leg2.*": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "leg3.*": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    "turns": {
+                      "abdomen": {
+                        "pitch": 3
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.025
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler.*",
+                "pitch": 12,
+                "cycles": 1,
+                "phase": 0.4
+              }
+            }
+          ]
+        }
+      }
+    },
+    "turn": 90,
+    "drop": [
+      [
+        [
+          0.19,
+          -0.08,
+          -0.01
+        ],
+        [
+          0.45,
+          0.1,
+          0.26
+        ]
+      ],
+      [
+        [
+          0.13,
+          -0.105,
+          -0.01
+        ],
+        [
+          0.19,
+          -0.05,
+          0.23
+        ]
+      ],
+      [
+        [
+          0.165,
+          -0.055,
+          -0.01
+        ],
+        [
+          0.2,
+          -0.02,
+          0.235
+        ]
+      ],
+      [
+        [
+          -0.45,
+          -0.08,
+          -0.01
+        ],
+        [
+          -0.19,
+          0.1,
+          0.26
+        ]
+      ],
+      [
+        [
+          -0.19,
+          -0.105,
+          -0.01
+        ],
+        [
+          -0.13,
+          -0.05,
+          0.23
+        ]
+      ],
+      [
+        [
+          -0.2,
+          -0.055,
+          -0.01
+        ],
+        [
+          -0.165,
+          -0.02,
+          0.235
+        ]
+      ],
+      [
+        [
+          -0.21,
+          -0.1,
+          0.16
+        ],
+        [
+          -0.17,
+          -0.07,
+          0.2
+        ]
+      ]
+    ]
   },
   "qa": {
-    "max_triangles": 11000,
+    "max_triangles": 16000,
     "require_uvs": true,
     "require_manifold": false,
     "require_origin_at_base": true,
-    "max_dimension_m": 1.4
+    "max_dimension_m": 1.3
   }
 }
