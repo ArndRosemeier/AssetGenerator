@@ -2472,6 +2472,374 @@
               }
             }
           ]
+        },
+        "Cast": {
+          "seconds": 1.6,
+          "loop": true,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "turns": {
+                      "body": {
+                        "pitch": 12
+                      },
+                      "skirt1": {
+                        "pitch": -6
+                      },
+                      "front1.*": {
+                        "pitch": 40
+                      },
+                      "back1.*": {
+                        "pitch": -40
+                      },
+                      "side1.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": 40
+                      },
+                      "cheek1.*": {
+                        "pitch": 16.0,
+                        "yaw": 0,
+                        "roll": 40
+                      },
+                      "front2.*": {
+                        "pitch": 14
+                      },
+                      "back2.*": {
+                        "pitch": -14
+                      },
+                      "side2.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": 14
+                      },
+                      "cheek2.*": {
+                        "pitch": 5.6000000000000005,
+                        "yaw": 0,
+                        "roll": 14
+                      },
+                      "feeler_upper.*": {
+                        "pitch": 58,
+                        "yaw": 0,
+                        "roll": 26.1
+                      },
+                      "feeler_fore.*": {
+                        "pitch": 46.400000000000006
+                      },
+                      "feeler_hand.*": {
+                        "pitch": 29.0
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.055999999999999994,
+                      0.098
+                    ],
+                    "t": 0
+                  },
+                  {
+                    "turns": {
+                      "body": {
+                        "pitch": 12
+                      },
+                      "skirt1": {
+                        "pitch": -6
+                      },
+                      "front1.*": {
+                        "pitch": 40
+                      },
+                      "back1.*": {
+                        "pitch": -40
+                      },
+                      "side1.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": 40
+                      },
+                      "cheek1.*": {
+                        "pitch": 16.0,
+                        "yaw": 0,
+                        "roll": 40
+                      },
+                      "front2.*": {
+                        "pitch": 14
+                      },
+                      "back2.*": {
+                        "pitch": -14
+                      },
+                      "side2.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": 14
+                      },
+                      "cheek2.*": {
+                        "pitch": 5.6000000000000005,
+                        "yaw": 0,
+                        "roll": 14
+                      },
+                      "feeler_upper.*": {
+                        "pitch": 58,
+                        "yaw": 0,
+                        "roll": 26.1
+                      },
+                      "feeler_fore.*": {
+                        "pitch": 46.400000000000006
+                      },
+                      "feeler_hand.*": {
+                        "pitch": 29.0
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.055999999999999994,
+                      0.098
+                    ],
+                    "t": 1
+                  }
+                ]
+              }
+            },
+            {
+              "turn": {
+                "bone": "body",
+                "pitch": 2,
+                "cycles": 1,
+                "phase": 0.0
+              }
+            },
+            {
+              "turn": {
+                "bone": "front2.*",
+                "pitch": 5,
+                "cycles": 2,
+                "phase": 0.13
+              }
+            },
+            {
+              "turn": {
+                "bone": "back2.*",
+                "pitch": 5,
+                "cycles": 2,
+                "phase": 0.26
+              }
+            },
+            {
+              "turn": {
+                "bone": "feeler_hand.*",
+                "pitch": 8,
+                "cycles": 3,
+                "phase": 0.39
+              }
+            },
+            {
+              "move": {
+                "z": 0.1,
+                "wave": "constant"
+              }
+            }
+          ]
+        },
+        "Release": {
+          "seconds": 1.2,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "ease": "smooth",
+                "at": [
+                  {
+                    "turns": {
+                      "body": {
+                        "pitch": 12
+                      },
+                      "skirt1": {
+                        "pitch": -6
+                      },
+                      "front1.*": {
+                        "pitch": 40
+                      },
+                      "back1.*": {
+                        "pitch": -40
+                      },
+                      "side1.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": 40
+                      },
+                      "cheek1.*": {
+                        "pitch": 16.0,
+                        "yaw": 0,
+                        "roll": 40
+                      },
+                      "front2.*": {
+                        "pitch": 14
+                      },
+                      "back2.*": {
+                        "pitch": -14
+                      },
+                      "side2.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": 14
+                      },
+                      "cheek2.*": {
+                        "pitch": 5.6000000000000005,
+                        "yaw": 0,
+                        "roll": 14
+                      },
+                      "feeler_upper.*": {
+                        "pitch": 58,
+                        "yaw": 0,
+                        "roll": 26.1
+                      },
+                      "feeler_fore.*": {
+                        "pitch": 46.400000000000006
+                      },
+                      "feeler_hand.*": {
+                        "pitch": 29.0
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.055999999999999994,
+                      0.098
+                    ],
+                    "t": 0
+                  },
+                  {
+                    "turns": {
+                      "body": {
+                        "pitch": -14
+                      },
+                      "skirt1": {
+                        "pitch": 8
+                      },
+                      "front1.*": {
+                        "pitch": 10
+                      },
+                      "back1.*": {
+                        "pitch": -10
+                      },
+                      "side1.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": 10
+                      },
+                      "cheek1.*": {
+                        "pitch": 4.0,
+                        "yaw": 0,
+                        "roll": 10
+                      },
+                      "front2.*": {
+                        "pitch": -8
+                      },
+                      "back2.*": {
+                        "pitch": 8
+                      },
+                      "side2.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": -8
+                      },
+                      "cheek2.*": {
+                        "pitch": -3.2,
+                        "yaw": 0,
+                        "roll": -8
+                      },
+                      "feeler_upper.*": {
+                        "pitch": 74,
+                        "yaw": 0,
+                        "roll": 33.300000000000004
+                      },
+                      "feeler_fore.*": {
+                        "pitch": 59.2
+                      },
+                      "feeler_hand.*": {
+                        "pitch": 37.0
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.13999999999999999,
+                      -0.027999999999999997
+                    ],
+                    "t": 0.16
+                  },
+                  {
+                    "turns": {
+                      "body": {
+                        "pitch": -14
+                      },
+                      "skirt1": {
+                        "pitch": 8
+                      },
+                      "front1.*": {
+                        "pitch": 10
+                      },
+                      "back1.*": {
+                        "pitch": -10
+                      },
+                      "side1.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": 10
+                      },
+                      "cheek1.*": {
+                        "pitch": 4.0,
+                        "yaw": 0,
+                        "roll": 10
+                      },
+                      "front2.*": {
+                        "pitch": -8
+                      },
+                      "back2.*": {
+                        "pitch": 8
+                      },
+                      "side2.*": {
+                        "pitch": 0,
+                        "yaw": 0,
+                        "roll": -8
+                      },
+                      "cheek2.*": {
+                        "pitch": -3.2,
+                        "yaw": 0,
+                        "roll": -8
+                      },
+                      "feeler_upper.*": {
+                        "pitch": 74,
+                        "yaw": 0,
+                        "roll": 33.300000000000004
+                      },
+                      "feeler_fore.*": {
+                        "pitch": 59.2
+                      },
+                      "feeler_hand.*": {
+                        "pitch": 37.0
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.13999999999999999,
+                      -0.027999999999999997
+                    ],
+                    "t": 0.42
+                  },
+                  {
+                    "t": 1
+                  }
+                ]
+              }
+            },
+            {
+              "move": {
+                "z": 0.1,
+                "wave": "constant"
+              }
+            }
+          ]
         }
       }
     }
