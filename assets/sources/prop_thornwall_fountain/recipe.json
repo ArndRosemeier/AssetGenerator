@@ -20,7 +20,8 @@
         "max_triangles": 2500,
         "texture_size": 128
       }
-    ]
+    ],
+    "bake": true
   },
   "made": {
     "date": "2026-12-14",

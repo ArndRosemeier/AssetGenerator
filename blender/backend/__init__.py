@@ -301,6 +301,10 @@ def _wire_textures(material: bpy.types.Material, textures: Textures, name: str) 
         mapping.location = (x - 300, y - 300)
         links.new(normal.outputs["Color"], mapping.inputs["Color"])
         links.new(mapping.outputs["Normal"], principled.inputs["Normal"])
+    if textures.emissive is not None:
+        lit = texture(textures.emissive, "emissive", "sRGB", (x - 700, y - 600))
+        links.new(lit.outputs["Color"], principled.inputs["Emission Color"])
+        principled.inputs["Emission Strength"].default_value = textures.emissive_strength
 
 
 def _png_image(name: str, data: bytes, colorspace: str) -> bpy.types.Image:

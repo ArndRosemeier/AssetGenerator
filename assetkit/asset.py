@@ -49,6 +49,8 @@ class Textures:
     metallic_roughness: bytes | None = None
     normal: bytes | None = None
     occlusion: bool = False
+    emissive: bytes | None = None  # what gives light, in its colours
+    emissive_strength: float = 0.0
 
 
 def textures_of(material: Material) -> Textures | None:

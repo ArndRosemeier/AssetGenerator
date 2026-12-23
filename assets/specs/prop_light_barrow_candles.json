@@ -1,0 +1,45 @@
+{
+ "spec_version": 1,
+ "id": "prop_light_barrow_candles",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_light_barrow_candles/mesh.glb",
+  "slot": "surface",
+  "height": 0.8,
+  "glow": {
+   "hue": [
+    30,
+    55
+   ],
+   "saturation": [
+    0.25,
+    1
+   ],
+   "value": [
+    0.6,
+    1
+   ],
+   "above": 0.52,
+   "strength": 0.7
+  }
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.6
+ }
+}

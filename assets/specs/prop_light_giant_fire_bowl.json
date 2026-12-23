@@ -1,0 +1,29 @@
+{
+ "spec_version": 1,
+ "id": "prop_light_giant_fire_bowl",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_light_giant_fire_bowl/mesh.glb",
+  "slot": "surface",
+  "height": 1.15
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.6
+ }
+}

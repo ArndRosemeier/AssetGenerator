@@ -1,0 +1,24 @@
+{
+  "about": "Solvane's everyday barrel (2026-12-23), in place of the turned kit one. The concept is meta/muse-image-2: a closed upright oak storage barrel, weathered grey-brown wood with gaps, knots and rusty iron, on a plain light grey background.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 2400,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab79092/pbSL7ndu1j6lIP6zkycsi_model.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 500000
+  }
+}

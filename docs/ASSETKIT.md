@@ -515,6 +515,10 @@ eight tentacles of three) and Idle, Drift, Lunge, Recoil, Death.
 
 Props made this way (the Nomad Caravan Oasis set: `prop_orc_yurt`, `prop_caravan_cart`,
 `prop_hide_rug`, `prop_pelt`, `prop_firewood_heap`, `prop_cook_spit`) use three more things:
+- **`glow`** (a lantern's glass, a crystal, embers): picks the texels that give light by `hue`,
+  `saturation`, `value` and how high they sit (`above`, metres over the foot), and writes them to an
+  emissive map (`assetkit/glow.py`): `"glow": {"hue": [190, 230], "value": [0.5, 1], "above": 1.5,
+  "strength": 3}`. The light has the surface's own colour (`prop_light_frost_rune_lantern.json`).
 - A `pattern` on the slot's material paints its layers over the model's own colour map
   (`assetkit/weather.py`), at the 3D point each texel maps to: a `gradient` of dirt up the
   bottom 60 cm, soot under a crown, dust on tops, stains by `mottle`. No `relief` (a source has
