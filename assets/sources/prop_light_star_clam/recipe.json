@@ -1,0 +1,20 @@
+{
+  "about": "prop_light_star_clam: a giant clam full of star-ash, the wreck's floor light, for the Wreck of the Silver Sovereign (Solvane #905). The concept is a Meta Muse product shot (meta/muse-image-2, seed 7).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 13000,
+    "texture_size": 512,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab79b46/7AiXv8o699PGticMV5_3E_trellis2_27ec0fa06e1a401a97112d4c0b471cfc.glb",
+    "date": "2026-12-23",
+    "cost_usd": {
+      "mesh": 0.3
+    }
+  }
+}

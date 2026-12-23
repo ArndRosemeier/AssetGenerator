@@ -1,0 +1,41 @@
+{
+ "spec_version": 1,
+ "id": "prop_light_ship_lantern",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_light_ship_lantern/mesh.glb",
+  "slot": "surface",
+  "height": 2.5,
+  "glow": {
+   "hue": [
+    18,
+    48
+   ],
+   "value": [
+    0.6,
+    1
+   ],
+   "above": 1.0,
+   "strength": 1.4
+  }
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 17500,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 4.0
+ }
+}
