@@ -1,0 +1,41 @@
+{
+ "spec_version": 1,
+ "id": "prop_light_star_clam",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_light_star_clam/mesh.glb",
+  "slot": "surface",
+  "height": 1.7,
+  "glow": {
+   "hue": [
+    245,
+    290
+   ],
+   "value": [
+    0.55,
+    1
+   ],
+   "above": 0.5,
+   "strength": 1.2
+  }
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 13000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.7
+ }
+}
