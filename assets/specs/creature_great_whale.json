@@ -1,0 +1,584 @@
+{
+  "spec_version": 1,
+  "id": "creature_great_whale",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_great_whale/mesh.glb",
+    "slot": "hide",
+    "height": 4.44,
+    "turn": 90.0,
+    "parts": {
+      "chest": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            -1.6,
+            2.35
+          ],
+          "radii": [
+            1.55,
+            1.9,
+            1.7
+          ]
+        }
+      },
+      "head": {
+        "capsule": {
+          "a": [
+            0.0,
+            -3.4,
+            2.1
+          ],
+          "b": [
+            0.0,
+            -6.6,
+            1.7
+          ],
+          "radius": 1.1
+        }
+      },
+      "waist": {
+        "capsule": {
+          "a": [
+            0.0,
+            0.2,
+            2.75
+          ],
+          "b": [
+            0.0,
+            2.0,
+            3.1
+          ],
+          "radius": 1.4
+        }
+      },
+      "tail1": {
+        "capsule": {
+          "a": [
+            0.0,
+            2.0,
+            3.1
+          ],
+          "b": [
+            0.0,
+            3.5,
+            3.05
+          ],
+          "radius": 0.85
+        }
+      },
+      "tail2": {
+        "capsule": {
+          "a": [
+            0.0,
+            3.5,
+            3.05
+          ],
+          "b": [
+            0.0,
+            5.0,
+            2.75
+          ],
+          "radius": 0.5
+        }
+      },
+      "fluke": {
+        "ellipsoid": {
+          "centre": [
+            0.0,
+            6.0,
+            2.45
+          ],
+          "radii": [
+            3.0,
+            1.1,
+            0.45
+          ]
+        }
+      },
+      "fin_l": {
+        "capsule": {
+          "a": [
+            1.35,
+            -1.55,
+            1.65
+          ],
+          "b": [
+            2.25,
+            -0.35,
+            0.95
+          ],
+          "radius": 0.5
+        }
+      },
+      "fintip_l": {
+        "capsule": {
+          "a": [
+            2.25,
+            -0.35,
+            0.95
+          ],
+          "b": [
+            3.2,
+            1.55,
+            0.35
+          ],
+          "radius": 0.42
+        }
+      },
+      "fin_r": {
+        "capsule": {
+          "a": [
+            -1.35,
+            -1.55,
+            1.65
+          ],
+          "b": [
+            -2.25,
+            -0.35,
+            0.95
+          ],
+          "radius": 0.5
+        }
+      },
+      "fintip_r": {
+        "capsule": {
+          "a": [
+            -2.25,
+            -0.35,
+            0.95
+          ],
+          "b": [
+            -3.2,
+            1.55,
+            0.35
+          ],
+          "radius": 0.42
+        }
+      }
+    },
+    "apart": [
+      [
+        "fintip_l",
+        "waist"
+      ],
+      [
+        "fintip_l",
+        "chest"
+      ],
+      [
+        "fintip_l",
+        "tail1"
+      ],
+      [
+        "fintip_r",
+        "waist"
+      ],
+      [
+        "fintip_r",
+        "chest"
+      ],
+      [
+        "fintip_r",
+        "tail1"
+      ],
+      [
+        "tail2",
+        "waist"
+      ],
+      [
+        "fluke",
+        "tail1"
+      ]
+    ],
+    "rig": {
+      "bones": {
+        "chest": {
+          "head": [
+            0,
+            0.2,
+            2.75
+          ],
+          "tail": [
+            0,
+            -3.2,
+            2.2
+          ]
+        },
+        "head": {
+          "parent": "chest",
+          "head": [
+            0,
+            -3.2,
+            2.2
+          ],
+          "tail": [
+            0,
+            -6.8,
+            1.7
+          ]
+        },
+        "waist": {
+          "parent": "chest",
+          "from": "waist"
+        },
+        "tail1": {
+          "parent": "waist",
+          "from": "tail1"
+        },
+        "tail2": {
+          "parent": "tail1",
+          "from": "tail2"
+        },
+        "fluke": {
+          "parent": "tail2",
+          "head": [
+            0,
+            5.0,
+            2.75
+          ],
+          "tail": [
+            0,
+            6.9,
+            2.3
+          ]
+        },
+        "fin_l": {
+          "parent": "chest",
+          "from": "fin_l"
+        },
+        "fintip_l": {
+          "parent": "fin_l",
+          "from": "fintip_l"
+        },
+        "fin_r": {
+          "parent": "chest",
+          "from": "fin_r"
+        },
+        "fintip_r": {
+          "parent": "fin_r",
+          "from": "fintip_r"
+        }
+      },
+      "carry": {
+        "chest": [
+          "chest"
+        ],
+        "head": [
+          "head"
+        ],
+        "fluke": [
+          "fluke"
+        ]
+      },
+      "softness": {
+        "default": 0.7,
+        "fluke": 0.45,
+        "fin_l": 0.35,
+        "fin_r": 0.35,
+        "fintip_l": 0.4,
+        "fintip_r": 0.4
+      },
+      "clips": {
+        "Swim": {
+          "seconds": 5.0,
+          "loop": true,
+          "motions": [
+            {
+              "wave": {
+                "bones": [
+                  "waist",
+                  "tail1",
+                  "tail2",
+                  "fluke"
+                ],
+                "pitch": 3.2,
+                "cycles": 1,
+                "lag": 0.14,
+                "grow": 1.5
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "pitch": 1.1199999999999999,
+                "cycles": 1,
+                "phase": 0.35
+              }
+            },
+            {
+              "turn": {
+                "bone": "fin_l",
+                "roll": 7.0,
+                "cycles": 1,
+                "phase": 0.2
+              }
+            },
+            {
+              "turn": {
+                "bone": "fintip_l",
+                "roll": 5.6000000000000005,
+                "cycles": 1,
+                "phase": 0.32
+              }
+            },
+            {
+              "turn": {
+                "bone": "fin_r",
+                "roll": -7.0,
+                "cycles": 1,
+                "phase": 0.2
+              }
+            },
+            {
+              "turn": {
+                "bone": "fintip_r",
+                "roll": -5.6000000000000005,
+                "cycles": 1,
+                "phase": 0.32
+              }
+            }
+          ]
+        },
+        "Dive": {
+          "seconds": 6.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.3,
+                    "turns": {
+                      "waist": {
+                        "pitch": 10.0
+                      },
+                      "tail1": {
+                        "pitch": 12.0
+                      },
+                      "tail2": {
+                        "pitch": 10.0
+                      },
+                      "fluke": {
+                        "pitch": 6.0
+                      },
+                      "head": {
+                        "pitch": -7
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.55,
+                    "turns": {
+                      "waist": {
+                        "pitch": -4.0
+                      },
+                      "tail1": {
+                        "pitch": -10.0
+                      },
+                      "tail2": {
+                        "pitch": -16.0
+                      },
+                      "fluke": {
+                        "pitch": -22.0
+                      },
+                      "head": {
+                        "pitch": -5
+                      },
+                      "fin_l": {
+                        "roll": -14
+                      },
+                      "fin_r": {
+                        "roll": 14
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.75,
+                    "turns": {
+                      "waist": {
+                        "pitch": -9.0
+                      },
+                      "tail1": {
+                        "pitch": -14.0
+                      },
+                      "tail2": {
+                        "pitch": -18.0
+                      },
+                      "fluke": {
+                        "pitch": -14.0
+                      },
+                      "fin_l": {
+                        "roll": -10
+                      },
+                      "fin_r": {
+                        "roll": 10
+                      }
+                    }
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "waist": {
+                        "pitch": -0.0
+                      },
+                      "tail1": {
+                        "pitch": -2.0
+                      },
+                      "tail2": {
+                        "pitch": -4.0
+                      },
+                      "fluke": {
+                        "pitch": -6.0
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Breach": {
+          "seconds": 6.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.12,
+                    "turns": {
+                      "waist": {
+                        "pitch": -6.0
+                      },
+                      "tail1": {
+                        "pitch": -8.0
+                      },
+                      "tail2": {
+                        "pitch": -10.0
+                      },
+                      "fluke": {
+                        "pitch": -12.0
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.24,
+                    "turns": {
+                      "waist": {
+                        "pitch": 6.0
+                      },
+                      "tail1": {
+                        "pitch": 9.0
+                      },
+                      "tail2": {
+                        "pitch": 11.0
+                      },
+                      "fluke": {
+                        "pitch": 14.0
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.42,
+                    "turns": {
+                      "waist": {
+                        "pitch": 5.0
+                      },
+                      "tail1": {
+                        "pitch": 5.0
+                      },
+                      "tail2": {
+                        "pitch": 4.0
+                      },
+                      "fluke": {
+                        "pitch": -6.0
+                      },
+                      "head": {
+                        "pitch": 6
+                      },
+                      "fin_l": {
+                        "roll": 34,
+                        "yaw": 12
+                      },
+                      "fin_r": {
+                        "roll": -34,
+                        "yaw": -12
+                      },
+                      "fintip_l": {
+                        "roll": 16
+                      },
+                      "fintip_r": {
+                        "roll": -16
+                      }
+                    }
+                  },
+                  {
+                    "t": 0.68,
+                    "turns": {
+                      "waist": {
+                        "pitch": -4.0
+                      },
+                      "tail1": {
+                        "pitch": -5.0
+                      },
+                      "tail2": {
+                        "pitch": -6.0
+                      },
+                      "fluke": {
+                        "pitch": -10.0
+                      },
+                      "head": {
+                        "pitch": 3
+                      },
+                      "fin_l": {
+                        "roll": 26
+                      },
+                      "fin_r": {
+                        "roll": -26
+                      },
+                      "fintip_l": {
+                        "roll": 8
+                      },
+                      "fintip_r": {
+                        "roll": -8
+                      }
+                    }
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": false,
+    "max_dimension_m": 15.0
+  }
+}

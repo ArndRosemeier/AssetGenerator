@@ -1375,6 +1375,24 @@
       }
     }
   },
+  "creature_great_whale": {
+    "name": "Great whale",
+    "height_m": 4.44,
+    "clips": {
+      "Swim": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Dive": {
+        "seconds": 6.0,
+        "loop": false
+      },
+      "Breach": {
+        "seconds": 6.0,
+        "loop": false
+      }
+    }
+  },
   "creature_high_hierophant_ssketh": {
     "name": "High hierophant ssketh",
     "height_m": 2.45,
