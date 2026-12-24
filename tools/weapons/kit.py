@@ -1076,8 +1076,8 @@ def greataxe() -> tuple[list, dict]:
     bit = crescent_bit(0.59, 0.2, 0.17, 0.014)
     return [
         haft(-0.5, 0.66, 0.038, 0.03),
-        grip(0.14, 0.039, 0.032, z=-0.42),
-        grip(0.1, 0.039, 0.032, z=0.0),
+        grip(0.14, 0.043, 0.036, z=-0.42),
+        grip(0.1, 0.043, 0.036, z=0.0),
         eye_block(0.5, 0.68, 0.04, 0.062),
         {"box": {"size": [0.005, 0.016, 0.14]}, "at": [0.0165, 0, 0.45], "slot": "head", "mirror": "x"},
         {**bit, "mirror": "y"},
@@ -1471,13 +1471,13 @@ def staff() -> tuple[list, dict]:
     return [
         loft(secs, "wood", 2.2),
         grip(0.13, 0.04, 0.04),
-        ferrule(-0.62, -0.56, 0.016, 0.018),
+        ferrule(-0.62, -0.56, 0.018, 0.02),
         ring(0.6, 0.019, 0.006),
         ring(1.0, 0.019, 0.006),
         {"tube": {"path": crook, "radius": 0.014}, "slot": "wood"},
         {"cylinder": {"a": [0, -0.064, 1.235], "b": [0, -0.064, 1.15], "radius": 0.003}, "slot": "fitting"},
         {"sphere": {"centre": [0, -0.064, 1.14], "radius": 0.02}, "slot": "stone"},
-        ferrule(1.07, 1.12, 0.019, 0.0175),
+        ferrule(1.07, 1.115, 0.0225, 0.022),
     ], {
         "grip": {"at": [0, 0, 0]},
         "grip2": {"at": [0, 0, -0.35]},

@@ -289,12 +289,23 @@ def chest() -> dict:
     W, D, Hb = 0.9, 0.55, 0.4
     R = 0.31
     cz = Hb + 0.2 - R
+    # The base is a real box, 4 cm walls round an empty inside: seen when the lid stands open.
+    inside = box([W - 0.08, D - 0.08, Hb], [0, 0, 0.1 + Hb / 2])
+    def hollow(piece: dict, into: float) -> dict:
+        # The iron ends `into` the boards, so no iron face lies in the plane of a wooden one.
+        cut = box([W - 0.08 + 2 * into, D - 0.08 + 2 * into, Hb + into], [0, 0, 0.1 + Hb / 2 - into / 2])
+        slot = piece.pop("slot")
+        return {"boolean": {"op": "cut", "base": piece, "tools": cut}, "slot": slot}
+
     body = {
         "name": "body",
         "boolean": {
             "op": "cut",
             "base": box([W, D, Hb], [0, 0, 0.04 + Hb / 2]),
-            "tools": [box([W + 0.02, 0.008, 0.006], [0, y, z]) for y in (-D / 2, D / 2) for z in (0.17, 0.3)],
+            "tools": [
+                inside,
+                *(box([W + 0.02, 0.008, 0.006], [0, y, z]) for y in (-D / 2, D / 2) for z in (0.17, 0.3)),
+            ],
         },
         "slot": "oak_boards",
     }
@@ -331,9 +342,12 @@ def chest() -> dict:
             "slot": "iron",
         }
 
-    bands = [box([0.06, D + 0.018, Hb + 0.004], [x, 0, 0.04 + Hb / 2], "iron") for x in (-0.34, 0.0, 0.34)]
+    bands = [
+        hollow(box([0.06, D + 0.018, Hb + 0.004], [x, 0, 0.04 + Hb / 2], "iron"), 0.015) for x in (-0.34, 0.0, 0.34)
+    ]
     lbands = [lid_band(x) for x in (-0.34, 0.34)]
-    rim = box([W + 0.012, D + 0.012, 0.03], [0, 0, 0.04 + Hb - 0.015], "iron")
+    # The rim stands 6 mm above the boards: flush tops flicker (z-fighting).
+    rim = hollow(box([W + 0.012, D + 0.012, 0.036], [0, 0, 0.04 + Hb - 0.012], "iron"), 0.01)
     plate = {
         "name": "plate",
         "extrude": {
