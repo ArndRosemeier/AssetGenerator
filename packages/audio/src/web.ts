@@ -17,7 +17,9 @@
  *
  * Browsers start sound only after the person's first click, tap or key: `unlock` (called from such an event, or by the
  * engine's own listener, which also resumes a context the browser suspended) opens the context; what was asked before
- * (music, beds) starts then.
+ * (music, beds) starts then. On an iPhone or iPad every press also blesses the music's media elements (Safari plays an
+ * element only once a tap has started or loaded it), starts music it refused, and the page asks for the `playback`
+ * audio session, which the ring switch doesn't mute. `summary` says what the browser refused.
  * From Solarpolis `src/audio/sound.ts`.
  */
 import { hashString, hashToFloat } from '@futuremagic/core';
@@ -35,6 +37,8 @@ export interface EngineOptions {
   budget?: number;
   /** Listen for the first press on this target to unlock (default: the window); null: the game calls `unlock`. */
   unlockOn?: EventTarget | null;
+  /** The context runs at this rate (Hz) or the device's own (`'device'`); by default the index's rate. */
+  rate?: number | 'device';
 }
 
 export interface PlayOptions {
@@ -78,6 +82,8 @@ const XFADE = 1.5, LAY_AHEAD = 2;
 const QUIET_STOP = 12;
 /** Most one-shots at once. */
 const MOST_SHOTS = 24;
+/** Presses by which Safari lets a media element play (not the touch that begins one). */
+const BLESSING = new Set(['touchend', 'click', 'keydown']);
 /** The presses that may start sound: each browser accepts some of them (Safari: a tap's end, a click, a key). */
 const UNLOCK_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'] as const;
 
@@ -95,6 +101,10 @@ export class AudioEngine {
   private decks: Deck[] = [];
   private wantMusic: { piece: string | null; fade: number } | null = null;
   private duckLevel = 1;
+  private blessed = false;
+  private meter: AnalyserNode | null = null;
+  /** What last went wrong (a refused play, a file that would not load or decode), for `summary`. */
+  private trouble: string | null = null;
   private readonly plays = new Map<string, { n: number; last: string }>();
   private shots = 0;
   /** Sounds to preload once the context opens. */
@@ -110,12 +120,12 @@ export class AudioEngine {
   constructor(private readonly opts: EngineOptions) {
     this.seed = opts.seed ?? 0x5eed;
     this.budget = opts.budget ?? 24 * MB;
-    this.ready = fetch(`${opts.base}index.json`).then((r) => (r.ok ? r.json() : null)).then((i: SoundIndex | null) => (this.index = i)).catch(() => (this.index = null));
+    this.ready = fetch(`${opts.base}index.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${r.status}`)))).then((i: SoundIndex) => (this.index = i)).catch((e) => { this.trouble = `index.json: ${String(e)}`; return (this.index = null); });
     const target = opts.unlockOn === undefined ? (typeof window === 'undefined' ? null : window) : opts.unlockOn;
     // Every press is listened to for the page's life: Safari on iPad and iPhone counts only some events as a press
     // that may start sound (a tap's end, not the touch that begins a drag), and it suspends a running context when the
     // page goes to the background, to be resumed by the next press.
-    if (target) for (const type of UNLOCK_EVENTS) target.addEventListener(type, () => this.unlock(), { capture: true, passive: true });
+    if (target) for (const type of UNLOCK_EVENTS) target.addEventListener(type, () => this.press(BLESSING.has(type)), { capture: true, passive: true });
   }
 
   /** Whether sound can play (after the first press). */
@@ -135,17 +145,27 @@ export class AudioEngine {
   volume(bus: Bus | 'master'): number { return this.levels[bus]; }
 
   /** Open the context, or resume it if the browser suspended it (from a press). */
-  unlock(): void {
+  unlock(): void { this.press(true); }
+
+  private press(blessing: boolean): void {
     if (this.ctx) {
-      if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => undefined);
+      if (this.ctx.state !== 'running') { void this.ctx.resume().catch((e) => { this.trouble = `resume: ${String(e)}`; }); this.hush(this.ctx); }
+      if (blessing) this.bless(this.ctx);
       return;
     }
+    // Web Audio alone counts as "ambient" on an iPhone, which its ring switch mutes; a game's sound is playback.
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) try { session.type = 'playback'; } catch (e) { this.trouble = `audio session: ${String(e)}`; }
+    const rate = this.opts.rate ?? this.index?.rate ?? 32000;
     let ctx: AudioContext;
-    try { ctx = new AudioContext({ sampleRate: this.index?.rate ?? 32000 }); } catch { ctx = new AudioContext(); }
+    try { ctx = rate === 'device' ? new AudioContext() : new AudioContext({ sampleRate: rate }); } catch { ctx = new AudioContext(); }
     this.ctx = ctx;
     this.master = ctx.createGain();
     this.master.gain.value = this.levels.master;
     this.master.connect(ctx.destination);
+    this.meter = ctx.createAnalyser();
+    this.meter.fftSize = 8192;
+    this.master.connect(this.meter);
     this.muffler = ctx.createBiquadFilter();
     this.muffler.type = 'lowpass';
     this.muffler.frequency.value = ctx.sampleRate / 2;
@@ -165,16 +185,43 @@ export class AudioEngine {
       this.buses.set(b, g);
     }
     void ctx.resume().catch(() => undefined);
-    // A silent sample started within the press: Safari opens its audio output only for sound started in a press.
-    const hush = ctx.createBufferSource();
-    hush.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
-    hush.connect(ctx.destination);
-    hush.start();
+    this.hush(ctx);
+    if (blessing) this.bless(ctx);
     void this.ready.then(() => {
       this.preload(this.early);
       this.early = [];
       if (this.wantMusic) this.music(this.wantMusic.piece, this.wantMusic.fade);
     });
+  }
+
+  /** A silent sample started within the press: Safari opens its audio output only for sound started in a press. */
+  private hush(ctx: AudioContext): void {
+    const hush = ctx.createBufferSource();
+    hush.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+    hush.connect(ctx.destination);
+    hush.start();
+  }
+
+  /** Within a press: the music's elements may play from now on, and the piece the browser refused starts. */
+  private bless(ctx: AudioContext): void {
+    const decks = this.openDecks(ctx);
+    if (!this.blessed) {
+      this.blessed = true;
+      for (const d of decks) if (!d.piece) d.media.load();
+    }
+    if (this.wantMusic && this.index) this.music(this.wantMusic.piece, this.wantMusic.fade);
+    const d = decks[0];
+    if (d.piece && d.media.paused && !d.media.ended) this.start(d);
+  }
+
+  private openDecks(ctx: AudioContext): Deck[] {
+    if (this.decks.length === 0) this.decks = [0, 1].map(() => this.deck(ctx));
+    return this.decks;
+  }
+
+  private start(d: Deck): void {
+    const piece = d.piece;
+    d.media.play().catch((e) => { if (d.piece === piece) this.trouble = `music ${piece}: ${String(e)}`; });
   }
 
   /** The listener's ears: where they are, which way they look and which way is up. */
@@ -269,8 +316,7 @@ export class AudioEngine {
     this.wantMusic = { piece, fade };
     const ctx = this.ctx;
     if (!ctx || !this.index) return;
-    if (this.decks.length === 0) this.decks = [0, 1].map(() => this.deck(ctx));
-    const [a, b] = this.decks, now = ctx.currentTime;
+    const [a, b] = this.openDecks(ctx), now = ctx.currentTime;
     if (a.piece === piece) return;
     // The playing deck fades out; the other takes the new piece and fades in.
     fadeTo(a.gain, 0, now, fade);
@@ -284,7 +330,7 @@ export class AudioEngine {
     b.piece = piece;
     b.media.src = this.opts.base + file;
     b.media.currentTime = 0;
-    void b.media.play().catch(() => undefined);
+    this.start(b);
     fadeTo(b.gain, 1, now, fade);
   }
 
@@ -343,9 +389,13 @@ export class AudioEngine {
 
   /** A line for a debug HUD. */
   summary(): string {
-    if (!this.ctx) return 'sound: waiting for a click';
+    if (!this.ctx) return `sound: waiting for a click${this.trouble ? ` · ${this.trouble}` : ''}`;
     const beds = [...this.beds].filter(([, v]) => v.gain.gain.value > 0.01).map(([k, v]) => `${k} ${v.gain.gain.value.toFixed(2)}`).join(', ');
-    return `sound: ${(this.decodedBytes() / MB).toFixed(1)} MB, ${this.shots} shots · ${beds || 'no beds'} · music ${this.piece ?? '-'}`;
+    const d = this.decks[0], wave = new Float32Array(this.meter!.fftSize);
+    this.meter!.getFloatTimeDomainData(wave);
+    const peak = wave.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+    const music = d?.piece ? `${d.piece} ${d.media.paused ? 'paused' : 'playing'} ${d.media.currentTime.toFixed(0)} s` : '-';
+    return `sound: ${this.ctx.state} ${this.ctx.currentTime.toFixed(0)} s at ${this.ctx.sampleRate} Hz, level ${peak.toFixed(2)}, ${(this.decodedBytes() / MB).toFixed(1)} MB, ${this.shots} shots · ${beds || 'no beds'} · music ${music}${this.trouble ? ` · ${this.trouble}` : ''}`;
   }
 
   private deck(ctx: AudioContext): Deck {
@@ -356,7 +406,7 @@ export class AudioEngine {
     gain.gain.value = 0;
     node.connect(gain).connect(this.buses.get('music')!);
     const d: Deck = { media, node, gain, piece: null };
-    media.onended = () => { if (this.decks[0] === d && d.piece) { d.piece = null; this.onMusicEnded?.(); } };
+    media.onended = () => { if (this.decks[0] === d && d.piece) { d.piece = null; this.wantMusic = null; this.onMusicEnded?.(); } };
     return d;
   }
 
@@ -431,7 +481,7 @@ export class AudioEngine {
         this.fit();
         return take;
       })
-      .catch(() => null)
+      .catch((e) => { this.trouble = `${file}: ${String(e)}`; return null; })
       .finally(() => { this.loading.delete(file); });
     this.loading.set(file, p);
     return p;

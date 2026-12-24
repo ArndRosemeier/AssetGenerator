@@ -25,6 +25,7 @@ sound.onMusicEnded = () => picker.ended(seconds);
 sound.duck(0.4);                 // a dialog is open
 sound.muffle(500);               // under water
 sound.echo(1.2, 0.3);            // a stone hall
+sound.summary();                 // for a debug panel: state, loudness now, music, and what the browser refused
 ```
 
 | | What |
