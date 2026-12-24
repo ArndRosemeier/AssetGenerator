@@ -198,7 +198,7 @@ def hide_tent() -> dict:
     for y in (-1.8, -0.6, 0.6, 1.7):
         for s in (-1, 1):
             out.append(cyl(r3([s * 2.44, y, 0.0]), r3([s * 2.3, y, 0.42]), 0.035, "bone", 0.02, segments=5))
-    out.append({"tube": {"path": [[-0.16, -2.2, 3.4], [-0.95, -2.25, 2.4], [-1.0, -2.2, 2.1]], "radius": 0.02}, "slot": "rope"})
+    out.append({"tube": {"path": [[0.0, -2.2, 3.36], [-0.12, -2.2, 3.2], [-0.95, -2.25, 2.4], [-1.0, -2.2, 2.1]], "radius": 0.02}, "slot": "rope"})
     for x, y, t, s in ((-0.9, 0.5, 8, 1.0), (0.85, 0.2, -12, 0.92)):
         out.append({"box": {"size": r3([1.25 * s, 2.3 * s, 0.14])}, "rotate": [0, 0, t], "at": [x, y, 0.08], "slot": "pelt"})
     for x in (-1.05, 1.05):
