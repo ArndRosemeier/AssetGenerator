@@ -144,8 +144,8 @@
       0,
       -0.56
      ],
-     "radius": 0.016,
-     "radius_b": 0.018
+     "radius": 0.018,
+     "radius_b": 0.02
     },
     "slot": "fitting"
    },
@@ -250,10 +250,10 @@
      "b": [
       0,
       0,
-      1.12
+      1.115
      ],
-     "radius": 0.019,
-     "radius_b": 0.0175
+     "radius": 0.0225,
+     "radius_b": 0.022
     },
     "slot": "fitting"
    }
