@@ -1,0 +1,252 @@
+{
+  "spec_version": 1,
+  "id": "prop_log_seat",
+  "generator": "organic.sculpt",
+  "params": {
+    "parts": {
+      "trunk": {
+        "capsule": {
+          "a": [
+            0,
+            0,
+            -0.3
+          ],
+          "b": [
+            0.01,
+            0,
+            0.8
+          ],
+          "radius": 0.215,
+          "radius_b": 0.2
+        }
+      },
+      "knot": {
+        "capsule": {
+          "a": [
+            0.1,
+            0.05,
+            0.17
+          ],
+          "b": [
+            0.225,
+            0.1,
+            0.21
+          ],
+          "radius": 0.055,
+          "radius_b": 0.045
+        }
+      }
+    },
+    "shape": {
+      "above": {
+        "height": 0.0,
+        "shape": {
+          "below": {
+            "height": 0.45,
+            "shape": {
+              "displace": {
+                "amount": 0.01,
+                "scale": 14.0,
+                "seed": 9,
+                "octaves": 2,
+                "shape": {
+                  "smooth_union": {
+                    "k": 0.05,
+                    "shapes": [
+                      {
+                        "ref": "trunk"
+                      },
+                      {
+                        "ref": "knot"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "base_slot": "bark",
+    "paint": {
+      "wood": {
+        "above": {
+          "height": 0.437,
+          "shape": {
+            "cylinder": {
+              "a": [
+                0,
+                0,
+                0.4
+              ],
+              "b": [
+                0,
+                0,
+                0.6
+              ],
+              "radius": 0.188
+            }
+          }
+        }
+      }
+    },
+    "paint_reach": 0.004,
+    "max_triangles": 1800,
+    "sharp_angle": 60
+  },
+  "materials": {
+    "bark": {
+      "base_color": [
+        0.17,
+        0.11,
+        0.07,
+        1
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "mottle": {
+              "color": [
+                0.07,
+                0.045,
+                0.03
+              ],
+              "scale": 7,
+              "stretch": [
+                1,
+                1,
+                6
+              ],
+              "coverage": 0.45,
+              "contrast": 4,
+              "roughness": 1.0,
+              "relief": -0.006
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.26,
+                0.19,
+                0.12
+              ],
+              "scale": 11,
+              "stretch": [
+                1,
+                1,
+                4
+              ],
+              "coverage": 0.2,
+              "contrast": 3,
+              "seed": 3,
+              "amount": 0.6
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.13,
+                0.19,
+                0.05
+              ],
+              "scale": 4,
+              "coverage": 0.22,
+              "contrast": 2.5,
+              "seed": 7,
+              "amount": 0.85,
+              "roughness": 0.95
+            }
+          },
+          {
+            "cavities": {
+              "color": [
+                0.03,
+                0.02,
+                0.012
+              ],
+              "radius": 0.05,
+              "amount": 0.8
+            }
+          },
+          {
+            "edges": {
+              "color": [
+                0.3,
+                0.23,
+                0.15
+              ],
+              "radius": 0.03,
+              "amount": 0.45,
+              "breakup": 0.6
+            }
+          }
+        ]
+      }
+    },
+    "wood": {
+      "base_color": [
+        0.55,
+        0.4,
+        0.24,
+        1
+      ],
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "pattern": {
+        "layers": [
+          {
+            "grain": {
+              "color": [
+                0.36,
+                0.23,
+                0.12
+              ],
+              "axis": "radial",
+              "spacing": 0.022,
+              "warp": 0.6,
+              "sharpness": 3,
+              "relief": -0.0015
+            }
+          },
+          {
+            "mottle": {
+              "color": [
+                0.62,
+                0.5,
+                0.34
+              ],
+              "scale": 9,
+              "coverage": 0.3,
+              "amount": 0.5
+            }
+          },
+          {
+            "spots": {
+              "color": [
+                0.25,
+                0.15,
+                0.08
+              ],
+              "size": 0.04,
+              "spacing": 0.25,
+              "density": 0.4,
+              "softness": 0.8,
+              "amount": 0.6,
+              "seed": 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 2200,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 2.0
+  }
+}
