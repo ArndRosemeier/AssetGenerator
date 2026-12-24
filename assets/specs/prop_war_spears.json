@@ -1,0 +1,415 @@
+{
+ "spec_version": 1,
+ "id": "prop_war_spears",
+ "generator": "prop.assembly",
+ "textures": {
+  "texels_per_metre": 512,
+  "max_size": 512
+ },
+ "params": {
+  "pieces": [
+   {
+    "group": [
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        0
+       ],
+       "b": [
+        0,
+        0,
+        1.7
+       ],
+       "radius": 0.02,
+       "radius_b": 0.017
+      },
+      "slot": "timber",
+      "segments": 5
+     },
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        1.5999999999999999
+       ],
+       "b": [
+        0,
+        0,
+        1.75
+       ],
+       "radius": 0.024,
+       "radius_b": 0.016
+      },
+      "slot": "iron",
+      "segments": 5
+     },
+     {
+      "loft": {
+       "sections": [
+        [
+         1.73,
+         0.007,
+         0.03
+        ],
+        [
+         1.8199999999999998,
+         0.009,
+         0.06
+        ],
+        [
+         2.06,
+         0.0,
+         0.0
+        ]
+       ],
+       "power": 1.2
+      },
+      "segments": 6,
+      "slot": "iron"
+     }
+    ],
+    "rotate": [
+     24,
+     0,
+     30
+    ],
+    "at": [
+     0,
+     0,
+     -0.03
+    ]
+   },
+   {
+    "group": [
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        0
+       ],
+       "b": [
+        0,
+        0,
+        1.45
+       ],
+       "radius": 0.02,
+       "radius_b": 0.017
+      },
+      "slot": "timber",
+      "segments": 5
+     },
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        1.3499999999999999
+       ],
+       "b": [
+        0,
+        0,
+        1.5
+       ],
+       "radius": 0.024,
+       "radius_b": 0.016
+      },
+      "slot": "iron",
+      "segments": 5
+     },
+     {
+      "loft": {
+       "sections": [
+        [
+         1.48,
+         0.007,
+         0.03
+        ],
+        [
+         1.5699999999999998,
+         0.009,
+         0.06
+        ],
+        [
+         1.81,
+         0.0,
+         0.0
+        ]
+       ],
+       "power": 1.2
+      },
+      "segments": 6,
+      "slot": "iron"
+     }
+    ],
+    "rotate": [
+     38,
+     0,
+     160
+    ],
+    "at": [
+     0.42,
+     0.24,
+     -0.03
+    ]
+   },
+   {
+    "group": [
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        0
+       ],
+       "b": [
+        0,
+        0,
+        0.85
+       ],
+       "radius": 0.02,
+       "radius_b": 0.017
+      },
+      "slot": "timber",
+      "segments": 5
+     },
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        0.83
+       ],
+       "b": [
+        0.012,
+        0,
+        0.94
+       ],
+       "radius": 0.015,
+       "radius_b": 0.002
+      },
+      "slot": "timber",
+      "segments": 5
+     }
+    ],
+    "rotate": [
+     14,
+     0,
+     250
+    ],
+    "at": [
+     -0.36,
+     0.3,
+     -0.03
+    ]
+   },
+   {
+    "group": [
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        0
+       ],
+       "b": [
+        0,
+        0,
+        1.2
+       ],
+       "radius": 0.02,
+       "radius_b": 0.017
+      },
+      "slot": "timber",
+      "segments": 5
+     },
+     {
+      "cylinder": {
+       "a": [
+        0,
+        0,
+        1.0999999999999999
+       ],
+       "b": [
+        0,
+        0,
+        1.25
+       ],
+       "radius": 0.024,
+       "radius_b": 0.016
+      },
+      "slot": "iron",
+      "segments": 5
+     },
+     {
+      "loft": {
+       "sections": [
+        [
+         1.23,
+         0.007,
+         0.03
+        ],
+        [
+         1.3199999999999998,
+         0.009,
+         0.06
+        ],
+        [
+         1.56,
+         0.0,
+         0.0
+        ]
+       ],
+       "power": 1.2
+      },
+      "segments": 6,
+      "slot": "iron"
+     }
+    ],
+    "rotate": [
+     88.6,
+     0,
+     74
+    ],
+    "at": [
+     -0.75,
+     -0.32,
+     0.03
+    ]
+   }
+  ],
+  "settle": true
+ },
+ "materials": {
+  "timber": {
+   "base_color": [
+    0.17,
+    0.1,
+    0.06,
+    1.0
+   ],
+   "roughness": 0.86,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.08,
+        0.048,
+        0.03
+       ],
+       "scale": 14.0,
+       "coverage": 0.45,
+       "contrast": 2.6,
+       "seed": 2,
+       "stretch": [
+        1.0,
+        1.0,
+        6.0
+       ],
+       "relief": -0.0016
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.27,
+        0.19,
+        0.12
+       ],
+       "scale": 30.0,
+       "coverage": 0.3,
+       "contrast": 2.6,
+       "seed": 7,
+       "stretch": [
+        1.0,
+        1.0,
+        7.0
+       ],
+       "amount": 0.6,
+       "relief": 0.0008
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.3,
+        0.17,
+        0.09
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.5,
+       "breakup": 0.7,
+       "amount": 0.7
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.42,
+        0.3,
+        0.18
+       ],
+       "radius": 0.012,
+       "breakup": 0.6,
+       "amount": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "iron": {
+   "base_color": [
+    0.075,
+    0.07,
+    0.066,
+    1.0
+   ],
+   "roughness": 0.55,
+   "metallic": 0.65,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.26,
+        0.1,
+        0.04
+       ],
+       "scale": 12.0,
+       "coverage": 0.45,
+       "contrast": 2.6,
+       "seed": 1,
+       "roughness": 0.92,
+       "relief": 0.001
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.34,
+        0.33,
+        0.31
+       ],
+       "radius": 0.008,
+       "breakup": 0.45,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 1600,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.4
+ }
+}
