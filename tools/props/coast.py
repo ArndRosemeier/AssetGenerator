@@ -360,10 +360,10 @@ BUILT = {"terrace_wall": terrace_wall, "shield_rack": shield_rack, "shield_falle
 CUT = {"serpent_idol": serpent_idol}
 
 
-def write(name: str, generator: str, params: dict, materials: dict, made: dict) -> None:
+def write(name: str, generator: str, params: dict, materials: dict, made: dict, place: str = "coast") -> None:
     spec = {
         "spec_version": 1,
-        "id": f"prop_coast_{name}",
+        "id": f"prop_{place}_{name}",
         "generator": generator,
         "textures": {"texels_per_metre": 300 if made["dim"] > 5 else 400, "max_size": 512 if generator == "prop.assembly" else 1024},
         "params": params,
@@ -376,7 +376,7 @@ def write(name: str, generator: str, params: dict, materials: dict, made: dict) 
             "max_dimension_m": made["dim"],
         },
     }
-    path = ROOT / "assets" / "specs" / f"prop_coast_{name}.json"
+    path = ROOT / "assets" / "specs" / f"prop_{place}_{name}.json"
     path.write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
     print(path.relative_to(ROOT))
 
