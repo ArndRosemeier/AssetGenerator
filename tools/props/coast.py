@@ -56,14 +56,15 @@ SLOTS = {
         {"grain": {"color": [0.44, 0.22, 0.04], "axis": "x", "spacing": 0.012, "warp": 0.3, "amount": 0.4}},
         mottle([0.7, 0.5, 0.22], 2.6, 0.4, 5, amount=0.55),
         mottle([0.26, 0.13, 0.05], 10.0, 0.22, 7, amount=0.6)),
-    # The honey-coloured limestone of the old terraces.
+    # The limestone of the old terraces, weathered grey, with lichen on it.
     "stone": plain(
-        [0.54, 0.42, 0.27], 0.92,
-        mottle([0.35, 0.26, 0.16], 3.2, 0.46, 3, relief=-0.004),
-        mottle([0.68, 0.58, 0.42], 12.0, 0.36, 5, amount=0.65, relief=0.002),
-        mottle([0.17, 0.15, 0.1], 26.0, 0.16, 9, amount=0.7, relief=-0.004),
+        [0.4, 0.35, 0.275], 0.92,
+        mottle([0.24, 0.215, 0.175], 3.2, 0.46, 3, relief=-0.004),
+        mottle([0.54, 0.48, 0.37], 12.0, 0.36, 5, amount=0.65, relief=0.002),
+        mottle([0.42, 0.33, 0.12], 7.0, 0.14, 11, amount=0.5),
+        mottle([0.13, 0.12, 0.09], 26.0, 0.16, 9, amount=0.7, relief=-0.004),
         risen([0.3, 0.23, 0.13], 0.3, 0.6),
-        {"edges": {"color": [0.72, 0.62, 0.46], "radius": 0.02, "breakup": 0.7, "amount": 0.6}}),
+        {"edges": {"color": [0.58, 0.53, 0.42], "radius": 0.02, "breakup": 0.7, "amount": 0.6}}),
     "reed": plain(
         [0.42, 0.32, 0.17], 0.95,
         {"grain": {"color": [0.2, 0.14, 0.07], "axis": "x", "spacing": 0.035, "warp": 0.25, "amount": 0.75}},
@@ -79,7 +80,7 @@ SLOTS = {
         [0.055, 0.052, 0.06], 0.5,
         mottle([0.14, 0.135, 0.15], 4.0, 0.42, 3, stretch=[1.0, 1.0, 4.0], relief=-0.005),
         mottle([0.02, 0.02, 0.024], 13.0, 0.35, 6, stretch=[1.0, 1.0, 3.0], relief=-0.004),
-        risen([0.33, 0.26, 0.16], 0.55, 0.75),
+        risen([0.15, 0.13, 0.1], 0.3, 0.7),
         {"edges": {"color": [0.33, 0.32, 0.34], "radius": 0.03, "breakup": 0.7, "amount": 0.6}}),
 }
 
@@ -351,8 +352,8 @@ def fang() -> dict:
     # The outermost (turn 0) lie square, or the bevel moves the middle of the footprint.
     for x, y, s, turn in ((0.85, -0.25, 0.42, 25), (-0.95, -0.35, 0.5, 0), (-0.72, 0.8, 0.44, 65), (0.7, 1.1, 0.5, 0), (0.15, -0.72, 0.34, 40),
                           (-0.25, -0.98, 0.22, 0), (1.2, 0.35, 0.26, 0)):
-        out.append(tumbled(x, y, [s, s * 0.8, s * 0.62], 10 if turn else 0, turn, rng))
-    return {"pieces": out, "slots": ["obsidian", "stone"], "qa": 1500, "dim": 5.0, "bevel": 0.015}
+        out.append(tumbled(x, y, [s, s * 0.7, s * 0.4], 10 if turn else 0, turn, rng) | {"slot": "obsidian"})
+    return {"pieces": out, "slots": ["obsidian"], "qa": 1500, "dim": 5.0, "bevel": 0.015}
 
 
 BUILT = {"terrace_wall": terrace_wall, "shield_rack": shield_rack, "shield_fallen": shield_fallen, "awning": awning, "scale_hut": scale_hut, "fang": fang}
