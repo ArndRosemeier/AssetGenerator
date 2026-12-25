@@ -373,6 +373,24 @@ bolts are ordinary assembly `pieces` on top, as in `prop.assembly`.
 Examples: `prop_boat_cutter`, `prop_boat_jolly`, `prop_boat_gig`. The reference is at the top
 of `blender/generators/prop_boat.py`; the shells come from `assetkit/boat.py`.
 
+### Household things in many styles: `prop.homeware`
+
+For a game whose peoples each have a style of their own. A thing (`cup`, `bowl`, `jug`, `dish`,
+`vase`, `jar`, `lamp`, `sconce`, `leaves`, `casket`, `tool`, `lens`, `machine`) is written once, in
+`assetkit/homeware.py`, and drawn in any of 20 styles: `shape` is what it is like from above
+(`box`, `ball`, `hexagon`, `tube`, `wedge`), `line` how its outline goes (`straight`, `curved`,
+`stepped`, `pointed`).
+
+```json
+"generator": "prop.homeware",
+"params": {"thing": "jug", "shape": "hexagon", "line": "stepped"}
+```
+
+The slots say what a part is (`wall`, `other`, `accent`, `frame`, `glass`, `lamp`, `throw`), and the
+colours in the specs are only for looking at them: the game puts its own on. Things stand on z = 0
+and look to -Y; a `sconce` hangs on a wall at y = 0. `python tools/props/homeware.py` writes all
+260 specs, and `--pack <file>.fmpk` builds them into one pack (Space's rooms use it).
+
 ### Tiles that fit together
 
 Modular pieces (wall runs, floors, fences) want their origin on the grid, not centred:
