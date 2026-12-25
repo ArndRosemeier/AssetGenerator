@@ -1,0 +1,32 @@
+{
+  "about": "A coral of Solvane's sprawling reefs (2026-12-25). The concept is meta/muse-image-2: A single game environment asset: A large craggy coral reef boulder two metres high, completely covered edge to edge with many kinds of stony corals: small table corals, staghorn tufts, brain coral domes, leafy lettuce corals, encrusting sponges and coralline algae, in tan, gold, mauve, moss green and rust red, with ledges and dark hollows, the whole object in frame seen from slightly above eye level at a three-quarter angle, centred, even soft studio light, plain light grey background, no floor shadow, no water, no fish, no people, realistic high-detail game asset, solid sturdy shapes with no thin hairs",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 9000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 3200
+      },
+      {
+        "max_triangles": 1000
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab7de8f/YE9RGcSZUprwkVx2rOjq6_model.glb",
+    "date": "2026-12-25",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499748
+  }
+}

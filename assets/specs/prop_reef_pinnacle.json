@@ -1,0 +1,43 @@
+{
+ "spec_version": 1,
+ "id": "prop_reef_pinnacle",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_reef_pinnacle/mesh.glb",
+  "slot": "surface",
+  "height": 4.6
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 10200,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 6
+ },
+ "lods": [
+  {
+   "max_triangles": 3500,
+   "params": {
+    "source": "assets/sources/prop_reef_pinnacle/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 1200,
+   "params": {
+    "source": "assets/sources/prop_reef_pinnacle/mesh_lod2.glb"
+   }
+  }
+ ]
+}

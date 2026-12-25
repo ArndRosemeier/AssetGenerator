@@ -1,0 +1,43 @@
+{
+ "spec_version": 1,
+ "id": "prop_reef_sponges",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_reef_sponges/mesh.glb",
+  "slot": "surface",
+  "height": 1.3
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 5200,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.4
+ },
+ "lods": [
+  {
+   "max_triangles": 1600,
+   "params": {
+    "source": "assets/sources/prop_reef_sponges/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 500,
+   "params": {
+    "source": "assets/sources/prop_reef_sponges/mesh_lod2.glb"
+   }
+  }
+ ]
+}

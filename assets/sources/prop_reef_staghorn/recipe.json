@@ -1,0 +1,32 @@
+{
+  "about": "A coral of Solvane's sprawling reefs (2026-12-25). The concept is meta/muse-image-2: A single game environment asset: A dense dome-shaped thicket of staghorn coral, many thick blunt upward branches packed close together, lavender-brown with pale blue-white tips, growing from a low encrusted rock foot, the whole object in frame seen from slightly above eye level at a three-quarter angle, centred, even soft studio light, plain light grey background, no floor shadow, no water, no fish, no people, realistic high-detail game asset, solid sturdy shapes with no thin hairs",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 8000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 3200
+      },
+      {
+        "max_triangles": 1000
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab7de84/seaAcoxdDA6uawOOKaUu9_model.glb",
+    "date": "2026-12-25",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499320
+  }
+}
