@@ -1,0 +1,50 @@
+{
+  "spec_version": 1,
+  "id": "furnishing_table_hung_wedge_curved",
+  "generator": "prop.furnishing",
+  "params": {
+    "thing": "table",
+    "bearing": "hung",
+    "shape": "wedge",
+    "line": "curved"
+  },
+  "materials": {
+    "body": {
+      "base_color": [
+        0.33,
+        0.17,
+        0.08,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0
+    },
+    "accent": {
+      "base_color": [
+        0.03,
+        0.22,
+        0.26,
+        1
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    "frame": {
+      "base_color": [
+        0.36,
+        0.22,
+        0.12,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 1.0
+    }
+  },
+  "qa": {
+    "max_triangles": 24000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": false,
+    "max_dimension_m": 1.92
+  }
+}

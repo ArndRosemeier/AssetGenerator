@@ -391,6 +391,24 @@ colours in the specs are only for looking at them: the game puts its own on. Thi
 and look to -Y; a `sconce` hangs on a wall at y = 0. `python tools/props/homeware.py` writes all
 260 specs, and `--pack <file>.fmpk` builds them into one pack (Space's rooms use it).
 
+### Furniture in many styles: `prop.furnishing`
+
+The larger brother of `prop.homeware`, with the same `shape` and `line`, and a `bearing`: on a
+`frame` with legs, as one `block` down to the floor, or `hung` (only what hangs; the ropes are the
+game's, and come down where `ROPES` in `assetkit/furnishing.py` says).
+
+```json
+"generator": "prop.furnishing",
+"params": {"thing": "bench", "bearing": "block", "shape": "box", "line": "curved"}
+```
+
+`table`, `bench`, `seat` and `bed` come in all three bearings; `locker`, `chest` and `planter` are
+always a `block`. They are made at a middling size (`SIZES`: half the width, half the depth, the
+height) for the game to stretch, and their top is level and lies exactly at that height, so things
+can be put down on it. Slots: `body`, `other`, `accent`, `frame`, `cloth`, `throw`, `soil`, and
+`glass` for a planter's gauge.
+`python tools/props/furnishing.py` writes all 300 specs, `--pack <file>.fmpk` builds them.
+
 ### Tiles that fit together
 
 Modular pieces (wall runs, floors, fences) want their origin on the grid, not centred:

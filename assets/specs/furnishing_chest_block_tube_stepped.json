@@ -1,0 +1,60 @@
+{
+  "spec_version": 1,
+  "id": "furnishing_chest_block_tube_stepped",
+  "generator": "prop.furnishing",
+  "params": {
+    "thing": "chest",
+    "bearing": "block",
+    "shape": "tube",
+    "line": "stepped"
+  },
+  "materials": {
+    "body": {
+      "base_color": [
+        0.33,
+        0.17,
+        0.08,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0
+    },
+    "other": {
+      "base_color": [
+        0.72,
+        0.66,
+        0.54,
+        1
+      ],
+      "roughness": 0.4,
+      "metallic": 0.0
+    },
+    "accent": {
+      "base_color": [
+        0.03,
+        0.22,
+        0.26,
+        1
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    "frame": {
+      "base_color": [
+        0.36,
+        0.22,
+        0.12,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 1.0
+    }
+  },
+  "qa": {
+    "max_triangles": 24000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.2
+  }
+}
