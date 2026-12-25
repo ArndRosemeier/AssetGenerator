@@ -41,6 +41,7 @@ GENERATORS: Final[dict[str, str]] = {
     "organic.sculpt": "blender.generators.organic_sculpt",
     "prop.assembly": "blender.generators.prop_assembly",
     "prop.boat": "blender.generators.prop_boat",
+    "prop.homeware": "blender.generators.prop_homeware",
     "mesh.source": "blender.generators.mesh_source",
 }
 
@@ -50,7 +51,15 @@ GENERATORS: Final[dict[str, str]] = {
 # tests/test_assetkit.py holds every one of them to that; tools/backend_matrix.py builds their specs
 # on each supported Blender version and requires the same result.
 KIT_GENERATORS: Final[frozenset[str]] = frozenset(
-    {"hard_surface.crate", "prop.kit", "organic.sculpt", "prop.assembly", "prop.boat", "mesh.source"}
+    {
+        "hard_surface.crate",
+        "prop.kit",
+        "organic.sculpt",
+        "prop.assembly",
+        "prop.boat",
+        "prop.homeware",
+        "mesh.source",
+    }
 )
 
 
