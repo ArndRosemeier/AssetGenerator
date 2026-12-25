@@ -34,7 +34,7 @@
    }
   },
   {
-   "max_triangles": 1100,
+   "max_triangles": 2100,
    "params": {
     "source": "assets/sources/prop_reef_boulder_a/mesh_lod2.glb"
    }
