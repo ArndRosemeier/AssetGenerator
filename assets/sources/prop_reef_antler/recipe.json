@@ -1,0 +1,32 @@
+{
+  "about": "A coral of Solvane's sprawling reefs (2026-12-25). The concept is meta/muse-image-2: A single game environment asset: A wide open clump of antler coral a metre across: about thirty thick finger-wide branches forking and spreading outward and upward like antlers with clear gaps between them, pale tan and cream with lighter tips, growing from a low encrusted rock foot, branches sturdy and rounded, the whole object in frame seen from slightly above eye level at a three-quarter angle, centred, even soft studio light, plain light grey background, no floor shadow, no water, no fish, no people, realistic high-detail game asset, solid sturdy shapes with no thin hairs",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 7000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 2600
+      },
+      {
+        "max_triangles": 900
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab7e032/vXjOE60qsKXXzIHE8jSMr_model.glb",
+    "date": "2026-12-25",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 500000
+  }
+}

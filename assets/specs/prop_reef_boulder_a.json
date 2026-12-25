@@ -1,0 +1,43 @@
+{
+ "spec_version": 1,
+ "id": "prop_reef_boulder_a",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_reef_boulder_a/mesh.glb",
+  "slot": "surface",
+  "height": 1.9
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 9200,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 3.2
+ },
+ "lods": [
+  {
+   "max_triangles": 3300,
+   "params": {
+    "source": "assets/sources/prop_reef_boulder_a/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 2100,
+   "params": {
+    "source": "assets/sources/prop_reef_boulder_a/mesh_lod2.glb"
+   }
+  }
+ ]
+}

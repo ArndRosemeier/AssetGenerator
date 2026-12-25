@@ -1,0 +1,103 @@
+{
+ "spec_version": 1,
+ "id": "prop_reef_table_coral",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_reef_table_coral/mesh.glb",
+  "slot": "surface",
+  "height": 1.15
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.42,
+        0.27,
+        0.12
+       ],
+       "scale": 3,
+       "coverage": 0.5,
+       "contrast": 1.6,
+       "seed": 4,
+       "amount": 0.45
+      }
+     },
+     {
+      "cells": {
+       "color": [
+        0.055,
+        0.028,
+        0.012
+       ],
+       "size": 0.055,
+       "width": 0.016,
+       "seed": 3,
+       "amount": 0.8
+      }
+     },
+     {
+      "spots": {
+       "color": [
+        0.72,
+        0.56,
+        0.36
+       ],
+       "size": 0.024,
+       "spacing": 0.042,
+       "density": 0.85,
+       "softness": 0.6,
+       "seed": 7,
+       "amount": 0.75
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.3,
+        0.16,
+        0.2
+       ],
+       "scale": 1.6,
+       "coverage": 0.3,
+       "contrast": 2.2,
+       "seed": 11,
+       "amount": 0.35
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 5200,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 3.0
+ },
+ "lods": [
+  {
+   "max_triangles": 1350,
+   "params": {
+    "source": "assets/sources/prop_reef_table_coral/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 412,
+   "params": {
+    "source": "assets/sources/prop_reef_table_coral/mesh_lod2.glb"
+   }
+  }
+ ]
+}

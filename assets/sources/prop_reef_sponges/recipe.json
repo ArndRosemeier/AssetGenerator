@@ -1,0 +1,32 @@
+{
+  "about": "A coral of Solvane's sprawling reefs (2026-12-25). The concept is meta/muse-image-2: A single game environment asset: A cluster of vase and barrel sponges and thick tube sponges, orange, golden yellow and violet, thick walls with open mouths, growing from a craggy rock foot with pink crust, the whole object in frame seen from slightly above eye level at a three-quarter angle, centred, even soft studio light, plain light grey background, no floor shadow, no water, no fish, no people, realistic high-detail game asset, solid sturdy shapes with no thin hairs",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 5000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 1500
+      },
+      {
+        "max_triangles": 400
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab7de82/2mxxnjjs-LzaZg5fhQdr8_model.glb",
+    "date": "2026-12-25",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 500000
+  }
+}
