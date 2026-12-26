@@ -13,7 +13,7 @@ from tests.suites import slow
 SLOTS = {"body", "other", "accent", "frame", "glass", "cloth", "throw", "soil", "wall", "water", "lamp"}
 # Where things can be put down on it, if that is not its very top. Nobody puts anything on the others.
 LEVEL = {"stall": 0.84}
-NO_TOP = {"shrine", "machine", "basin", "instrument"}
+NO_TOP = {"shrine", "machine", "basin", "instrument", "perch", "leaner", "holdfast"}
 
 
 class FurnishingTest(unittest.TestCase):

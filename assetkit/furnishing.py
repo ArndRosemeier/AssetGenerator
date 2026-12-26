@@ -36,6 +36,9 @@ SIZES = {
     "shelf": (0.85, 0.24, 1.75),
     "basin": (0.60, 0.60, 0.70),
     "instrument": (0.65, 0.65, 1.50),
+    "perch": (0.75, 0.15, 0.95),
+    "leaner": (0.70, 0.20, 1.45),
+    "holdfast": (0.24, 0.24, 1.20),
 }
 # Where a rope takes hold of what hangs, in shares of half its width and depth. The game's ropes
 # have to come down in the same places.
@@ -47,6 +50,7 @@ ROPES = {
 # These stand on their own foot, whoever makes them.
 ALWAYS_BLOCK = (
     "locker", "chest", "planter", "stove", "stall", "shrine", "machine", "shelf", "basin", "instrument",
+    "perch", "leaner", "holdfast",
 )
 # How much of half its width is flat enough in front for doors and panels.
 FLAT = {"box": 0.80, "hexagon": 0.50, "ball": 0.46, "tube": 0.46, "wedge": 0.72}
@@ -789,9 +793,147 @@ def instrument(m: Joiner, _bearing: str) -> None:
     m.turned([Ring(r * 0.05, c - 0.10), Ring(r * 0.08, c - 0.075), Ring(r * 0.06, c - 0.07)], "frame")
 
 
+def _bar(m: Joiner, rings: list[Ring], slot: str, y: float, z: float, tilt: float = 0) -> None:
+    """Something turned that lies along x, `Ring.z` from the middle."""
+    small = Maker(m.style)
+    small.turned(rings, slot)
+    c, s = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
+    for (verts, faces), *rest in small.pieces:
+        # Its flat side is up: a box or a hexagon would else lie on an edge.
+        laid = [(w, u * s + v * c + y, v * s - u * c + z) for u, v, w in verts]
+        m.pieces.append(((laid, faces), *rest))
+
+
+def perch(m: Joiner, _bearing: str) -> None:
+    """A bar for feet that hold on, wound with cloth where they do."""
+    x, thick = m.hx, 0.046
+    z = m.high - thick * m.style.reach(180)
+    line = m.style.line
+    foot = 0.62 * x
+    for s in (-1, 1):
+        # The ends of it, by which one knows whose it is.
+        ends = {
+            "straight": [(0.92, 0.056), (0.925, 0.060), (0.985, 0.060), (0.99, 0.054)],
+            "curved": [(0.90, 0.046), (0.92, 0.060), (0.95, 0.066), (0.98, 0.058), (1.0, 0.030)],
+            "stepped": [(0.90, 0.052), (0.93, 0.052), (0.932, 0.060), (0.965, 0.060), (0.967, 0.068), (1.0, 0.068)],
+            "pointed": [(0.90, 0.044), (0.93, 0.066), (1.0, 0.014)],
+        }[line]
+        rings = [Ring(r, s * a * x) for a, r in ends]
+        _bar(m, rings if s > 0 else rings[::-1], "accent", 0, z)
+        # A post, on a foot that reaches forward and back.
+        m.leg(s * foot, 0, z - thick * 0.5, 0.034)
+        m.add({"box": {"size": [0.055, 2 * m.hy, 0.036], "bevel": 0.008}, "at": [s * foot, 0, 0.018], "slot": "body"})
+        for y in (-1, 1):
+            m.add({"box": {"size": [0.062, 0.030, 0.044], "bevel": 0.004}, "at": [s * foot, y * (m.hy - 0.016), 0.022], "slot": "frame"})
+            m.add({"cylinder": {"a": [s * foot, y * m.hy * 0.72, 0.03], "b": [s * foot, y * 0.012, 0.25], "radius": 0.010}, "slot": "frame"})
+        m.add({"box": {"size": [0.080, 0.080, 0.030], "bevel": 0.006}, "at": [s * foot, 0, z - thick - 0.012], "slot": "frame"})
+    _bar(m, [Ring(thick - 0.006, -0.92 * x), Ring(thick - 0.006, 0.92 * x)], "body", 0, z)
+    # Wound round it, turn by turn, in two places.
+    each = 0.026
+    for s in (-1, 1):
+        many = 11
+        rows = [(s * x * 0.34 + (i - (many - 1) / 2) * each) for i in range(many)]
+        for slot, some in (("throw", rows[:1]), ("cloth", rows[1:-1]), ("throw", rows[-1:])):
+            wound = [Ring(thick - 0.005, some[0] - each * 0.48)]
+            for a in some:
+                wound += [Ring(thick, a - each * 0.2), Ring(thick, a + each * 0.2), Ring(thick - 0.005, a + each * 0.48)]
+            _bar(m, wound, slot, 0, z)
+    # A lower bar to step up by, and a shallow dish for what one has with one.
+    m.rail((-foot, 0), (foot, 0), m.high * 0.36, 0.040, 0.026)
+    dish = Maker(Style(m.style.shape, line))
+    top = m.high * 0.36 + 0.020
+    dish.turned([Ring(0.030, top - 0.004), Ring(0.030, top + 0.014), Ring(0.085, top + 0.022), Ring(0.115, top + 0.042),
+                 Ring(0.108, top + 0.042), Ring(0.080, top + 0.030)], "other")
+    m.pieces += dish.pieces
+
+
+def leaner(m: Joiner, _bearing: str) -> None:
+    """A padded back without a seat, for whoever rests on their feet."""
+    x, lean = m.hx, 9.0
+    c, s = math.cos(math.radians(lean)), math.sin(math.radians(lean))
+    low, top = 0.40, m.high - 0.07
+
+    def at(along: float, up: float, out: float) -> list[float]:
+        """A place on the board: `up` along it from its foot, `out` toward whoever leans on it."""
+        return [along, -0.075 + up * s - out * c, low + up * c + out * s]
+
+    long = (top - low) / c
+    tilt = [-lean, 0, 0]
+    # The board and what stands round it.
+    m.add({"box": {"size": [2 * x - 0.14, 0.024, long]}, "rotate": tilt, "at": at(0, long / 2, 0), "slot": "body"})
+    for k in (-1, 1):
+        m.add({"box": {"size": [0.060, 0.056, long + 0.02]}, "rotate": tilt, "at": at(k * (x - 0.040), long / 2, 0), "slot": "body"})
+        # It stands on a foot before and a strut behind.
+        a, b = at(k * (x - 0.040), 0.03, 0), at(k * (x - 0.040), long * 0.72, -0.02)
+        m.add({"box": {"size": [0.058, 2 * m.hy, 0.036], "bevel": 0.008}, "at": [k * (x - 0.040), 0, 0.018], "slot": "body"},
+              {"cylinder": {"a": [a[0], a[1], 0.02], "b": a, "radius": 0.022}, "slot": "frame"},
+              {"cylinder": {"a": [b[0], m.hy - 0.035, 0.02], "b": b, "radius": 0.014}, "slot": "frame"})
+        for y in (-1, 1):
+            m.add({"box": {"size": [0.066, 0.034, 0.044], "bevel": 0.004}, "at": [k * (x - 0.040), y * (m.hy - 0.018), 0.022], "slot": "frame"})
+    m.rail((-x + 0.04, m.hy - 0.035), (x - 0.04, m.hy - 0.035), 0.05, 0.034, 0.020, "frame")
+    # Upright rolls side by side, held by a band, and a thicker one across for the neck.
+    inner, many = 2 * x - 0.17, 9
+    each = inner / many
+    for i in range(many):
+        a = -inner / 2 + each * (i + 0.5)
+        m.add({"cylinder": {"a": at(a, 0.03, 0.0), "b": at(a, long - 0.13, 0.0), "radius": each * 0.52}, "slot": "cloth", "segments": 20},
+              {"sphere": {"centre": at(a, 0.03, 0.0), "radius": each * 0.519}, "slot": "cloth", "segments": 20})
+    for up in (0.24, 0.52):
+        m.add({"box": {"size": [inner + 0.03, 0.016, 0.034]}, "rotate": tilt, "at": at(0, up, each * 0.52), "slot": "accent"})
+    m.add({"cylinder": {"a": at(-inner / 2, long - 0.13, 0.040), "b": at(inner / 2, long - 0.13, 0.040), "radius": 0.078}, "slot": "throw", "segments": 28})
+    for k in (-1, 1):
+        m.add({"cylinder": {"a": at(k * (inner / 2 - 0.004), long - 0.13, 0.040), "b": at(k * (inner / 2 + 0.010), long - 0.13, 0.040),
+                            "radius": 0.050}, "slot": "accent"})
+    # A rail along the top, to lay an arm or whatever it is over.
+    y, z = at(0, long, 0)[1:]
+    r = 0.044
+    rings = {
+        "straight": [Ring(r, -x), Ring(r, x)],
+        "curved": [Ring(r * 0.5, -x), Ring(r * 0.9, -x + 0.02), Ring(r, -x + 0.05), Ring(r, x - 0.05), Ring(r * 0.9, x - 0.02), Ring(r * 0.5, x)],
+        "stepped": [Ring(r * 0.7, -x), Ring(r * 0.7, -x + 0.04), Ring(r, -x + 0.041), Ring(r, x - 0.041), Ring(r * 0.7, x - 0.04), Ring(r * 0.7, x)],
+        "pointed": [Ring(r * 0.2, -x), Ring(r, -x + 0.07), Ring(r, x - 0.07), Ring(r * 0.2, x)],
+    }[m.style.line]
+    _bar(m, rings, "body", y, z + 0.022)
+    for k in (-1, 1):
+        a = k * (x - 0.13)
+        _bar(m, [Ring(r + 0.004, a - 0.012), Ring(r + 0.004, a + 0.012)], "accent", y, z + 0.022)
+
+
+def holdfast(m: Joiner, _bearing: str) -> None:
+    """A post with rings and loops to take hold of, for whoever would drift off."""
+    r = m.hx
+    foot = m.style.outline([(r * 0.96, 0.03), (r * 0.92, 0.07), (r * 0.45, 0.13), (r * 0.22, 0.22)])
+    m.turned(foot, "body")
+    m.turned([Ring(r * 0.94, 0), Ring(r * 0.94, 0.034)], "frame")
+    m.turned([Ring(r * 0.19, 0.20), Ring(r * 0.16, 0.60), Ring(r * 0.16, m.high - 0.12)], "body")
+    m.hoop(foot[-1], 0.008, 0.026, "accent")
+    for i, (z, far) in enumerate(((0.46, 0.80), (0.72, 0.90), (0.98, 0.70))):
+        big = r * far
+        small = Maker(m.style)
+        # A ring held by its spokes, wound with cloth between them.
+        small.turned([Ring(r * 0.16 + 0.010, z - 0.030), Ring(r * 0.16 + 0.016, z - 0.022), Ring(r * 0.16 + 0.016, z + 0.022),
+                      Ring(r * 0.16 + 0.010, z + 0.030)], "frame")
+        m.pieces += small.pieces
+        # As their people draw a round.
+        for u in range(3):
+            a = 90 + 120 * u + 60 * (i % 2)
+            q = big * (m.style.reach(a) if m.style.shape in ("ball", "hexagon") else 1.0)
+            m.add({"cylinder": {"a": [0, 0, z], "b": [q * math.cos(math.radians(a)), q * math.sin(math.radians(a)), z], "radius": 0.009},
+                   "slot": "frame"})
+        m.add({"torus": {"centre": [0, 0, z], "radius": big, "thickness": 0.026, "axis": "z"}, "slot": "cloth" if i != 1 else "throw", "segments": 40})
+        for u in range(3):
+            a = math.radians(90 + 120 * u + 60 * (i % 2))
+            m.add({"sphere": {"centre": [big * math.cos(a), big * math.sin(a), z], "radius": 0.021}, "slot": "accent", "segments": 12})
+    # A light to find it by.
+    top = m.high
+    m.turned(m.style.outline([(r * 0.20, top - 0.13), (r * 0.30, top - 0.115), (r * 0.26, top - 0.10)]), "frame")
+    m.turned(m.style.outline([(r * 0.16, top - 0.105), (r * 0.27, top - 0.075), (r * 0.25, top - 0.040), (r * 0.12, top - 0.018)]), "lamp")
+    m.turned(m.style.outline([(r * 0.20, top - 0.028), (r * 0.17, top - 0.012), (r * 0.05, top)]), "frame")
+
+
 THINGS: dict[str, Callable[[Joiner, str], None]] = {
     f.__name__: f
-    for f in (table, bench, seat, bed, locker, chest, planter, stove, stall, shrine, machine, shelf, basin, instrument)
+    for f in (table, bench, seat, bed, locker, chest, planter, stove, stall, shrine, machine, shelf, basin, instrument, perch, leaner, holdfast)
 }
 
 

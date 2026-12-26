@@ -403,12 +403,13 @@ game's, and come down where `ROPES` in `assetkit/furnishing.py` says).
 ```
 
 `table`, `bench`, `seat` and `bed` come in all three bearings; `locker`, `chest`, `planter`, `stove`,
-`stall`, `shrine`, `machine`, `shelf`, `basin` and `instrument` are always a `block`. They are made at a middling size (`SIZES`: half the width, half the depth, the
+`stall`, `shrine`, `machine`, `shelf`, `basin`, `instrument`, `perch`, `leaner`
+and `holdfast` (for bodies that don't sit: to grip, lean on and hold) are always a `block`. They are made at a middling size (`SIZES`: half the width, half the depth, the
 height) for the game to stretch, and their top is level and lies exactly at that height, so things
-can be put down on it. Only a stall's counter is lower, at 0.84 of its 2.10 m, and shrines, machines, basins
-and instruments have no such top. Slots: `body`, `wall` (a second body), `other`, `accent`, `frame`, `glass`,
+can be put down on it. Only a stall's counter is lower, at 0.84 of its 2.10 m, and shrines, machines, basins,
+instruments and what bodies rest on without sitting have no such top. Slots: `body`, `wall` (a second body), `other`, `accent`, `frame`, `glass`,
 `cloth`, `throw`, `soil`, `water`, and `lamp` for what shines while somebody tends it.
-`python tools/props/furnishing.py` writes all 440 specs, `--pack <file>.fmpk` builds them (`--only stove stall` for some).
+`python tools/props/furnishing.py` writes all 500 specs, `--pack <file>.fmpk` builds them (`--only stove stall` for some).
 
 ### Tiles that fit together
 
