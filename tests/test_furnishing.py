@@ -10,7 +10,10 @@ from assetkit.homeware import LINES, SHAPES
 
 from tests.suites import slow
 
-SLOTS = {"body", "other", "accent", "frame", "glass", "cloth", "throw", "soil"}
+SLOTS = {"body", "other", "accent", "frame", "glass", "cloth", "throw", "soil", "wall", "water", "lamp"}
+# Where things can be put down on it, if that is not its very top. Nobody puts anything on the others.
+LEVEL = {"stall": 0.84}
+NO_TOP = {"shrine", "machine", "basin", "instrument", "perch", "leaner", "holdfast"}
 
 
 class FurnishingTest(unittest.TestCase):
@@ -26,10 +29,12 @@ class FurnishingTest(unittest.TestCase):
             self.assertLess(max(abs(v[0]) for v in verts), hx * 1.2 + 0.05, what)
             self.assertLess(max(abs(v[1]) for v in verts), hy * 1.2 + 0.05, what)
             self.assertGreater(min(v[2] for v in verts), -0.001, what)
-            top = [v for v in verts if abs(v[2] - high) < 1e-6]
+            top = [v for v in verts if abs(v[2] - LEVEL.get(thing, high)) < 1e-6]
             level = max([level, *(abs(v[0]) for v in top)])
+            self.assertLess(max(v[2] for v in verts), high + 0.25, what)
         # What is put down on it finds a top at the height that was asked for.
-        self.assertGreater(level, hx * 0.6, what)
+        if thing not in NO_TOP:
+            self.assertGreater(level, hx * 0.6, what)
 
     def test_a_seat_is_sound(self) -> None:
         self._sound("seat", "frame", "wedge", "pointed")
