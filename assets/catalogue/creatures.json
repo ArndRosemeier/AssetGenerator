@@ -2020,6 +2020,16 @@
       }
     }
   },
+  "creature_manta_ray": {
+    "name": "Manta ray",
+    "height_m": 0.61,
+    "clips": {
+      "Swim": {
+        "seconds": 4.2,
+        "loop": true
+      }
+    }
+  },
   "creature_manticore": {
     "name": "Manticore",
     "height_m": 2.1,
