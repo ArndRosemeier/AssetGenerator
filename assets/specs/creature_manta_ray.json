@@ -1,0 +1,355 @@
+{
+  "spec_version": 1,
+  "id": "creature_manta_ray",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_manta_ray/mesh.glb",
+    "slot": "hide",
+    "height": 0.61,
+    "parts": {
+      "body": {
+        "ellipsoid": {
+          "centre": [
+            0,
+            -0.1,
+            0.2
+          ],
+          "radii": [
+            0.42,
+            1.1,
+            0.4
+          ]
+        }
+      },
+      "wing_l": {
+        "capsule": {
+          "a": [
+            0.36,
+            -0.02,
+            0.12
+          ],
+          "b": [
+            0.82,
+            0.08,
+            0.11
+          ],
+          "radius": 0.62
+        }
+      },
+      "mid_l": {
+        "capsule": {
+          "a": [
+            0.82,
+            0.08,
+            0.12
+          ],
+          "b": [
+            1.28,
+            0.24,
+            0.11
+          ],
+          "radius": 0.46
+        }
+      },
+      "tip_l": {
+        "capsule": {
+          "a": [
+            1.28,
+            0.24,
+            0.12
+          ],
+          "b": [
+            1.76,
+            0.5,
+            0.11
+          ],
+          "radius": 0.3
+        }
+      },
+      "lobe_l": {
+        "capsule": {
+          "a": [
+            0.36,
+            -0.9,
+            0.2
+          ],
+          "b": [
+            0.18,
+            -1.2,
+            0.18
+          ],
+          "radius": 0.1
+        }
+      },
+      "wing_r": {
+        "capsule": {
+          "a": [
+            -0.36,
+            -0.02,
+            0.12
+          ],
+          "b": [
+            -0.82,
+            0.08,
+            0.11
+          ],
+          "radius": 0.62
+        }
+      },
+      "mid_r": {
+        "capsule": {
+          "a": [
+            -0.82,
+            0.08,
+            0.12
+          ],
+          "b": [
+            -1.28,
+            0.24,
+            0.11
+          ],
+          "radius": 0.46
+        }
+      },
+      "tip_r": {
+        "capsule": {
+          "a": [
+            -1.28,
+            0.24,
+            0.12
+          ],
+          "b": [
+            -1.76,
+            0.5,
+            0.11
+          ],
+          "radius": 0.3
+        }
+      },
+      "lobe_r": {
+        "capsule": {
+          "a": [
+            -0.36,
+            -0.9,
+            0.2
+          ],
+          "b": [
+            -0.18,
+            -1.2,
+            0.18
+          ],
+          "radius": 0.1
+        }
+      },
+      "tail1": {
+        "capsule": {
+          "a": [
+            0,
+            0.85,
+            0.1
+          ],
+          "b": [
+            0,
+            1.9,
+            0.1
+          ],
+          "radius": 0.1
+        }
+      },
+      "tail2": {
+        "capsule": {
+          "a": [
+            0,
+            1.9,
+            0.1
+          ],
+          "b": [
+            0,
+            3.0,
+            0.1
+          ],
+          "radius": 0.1
+        }
+      }
+    },
+    "rig": {
+      "bones": {
+        "body": {
+          "head": [
+            0,
+            0.6,
+            0.2
+          ],
+          "tail": [
+            0,
+            -0.9,
+            0.2
+          ]
+        },
+        "wing_l": {
+          "parent": "body",
+          "from": "wing_l"
+        },
+        "mid_l": {
+          "parent": "wing_l",
+          "from": "mid_l"
+        },
+        "tip_l": {
+          "parent": "mid_l",
+          "from": "tip_l"
+        },
+        "lobe_l": {
+          "parent": "body",
+          "from": "lobe_l"
+        },
+        "wing_r": {
+          "parent": "body",
+          "from": "wing_r"
+        },
+        "mid_r": {
+          "parent": "wing_r",
+          "from": "mid_r"
+        },
+        "tip_r": {
+          "parent": "mid_r",
+          "from": "tip_r"
+        },
+        "lobe_r": {
+          "parent": "body",
+          "from": "lobe_r"
+        },
+        "tail1": {
+          "parent": "body",
+          "from": "tail1"
+        },
+        "tail2": {
+          "parent": "tail1",
+          "from": "tail2"
+        }
+      },
+      "carry": {
+        "body": [
+          "body"
+        ]
+      },
+      "softness": {
+        "default": 0.45,
+        "tail1": 0.2,
+        "tail2": 0.2,
+        "lobe_l": 0.15,
+        "lobe_r": 0.15
+      },
+      "clips": {
+        "Swim": {
+          "seconds": 4.2,
+          "loop": true,
+          "motions": [
+            {
+              "turn": {
+                "bone": "wing_l",
+                "roll": 13.0,
+                "cycles": 1,
+                "phase": 0.0
+              }
+            },
+            {
+              "turn": {
+                "bone": "mid_l",
+                "roll": 14.0,
+                "cycles": 1,
+                "phase": 0.1
+              }
+            },
+            {
+              "turn": {
+                "bone": "tip_l",
+                "roll": 13.0,
+                "cycles": 1,
+                "phase": 0.21
+              }
+            },
+            {
+              "turn": {
+                "bone": "lobe_l",
+                "pitch": 5.0,
+                "cycles": 1,
+                "phase": 0.3
+              }
+            },
+            {
+              "turn": {
+                "bone": "wing_r",
+                "roll": -13.0,
+                "cycles": 1,
+                "phase": 0.0
+              }
+            },
+            {
+              "turn": {
+                "bone": "mid_r",
+                "roll": -14.0,
+                "cycles": 1,
+                "phase": 0.1
+              }
+            },
+            {
+              "turn": {
+                "bone": "tip_r",
+                "roll": -13.0,
+                "cycles": 1,
+                "phase": 0.21
+              }
+            },
+            {
+              "turn": {
+                "bone": "lobe_r",
+                "pitch": 5.0,
+                "cycles": 1,
+                "phase": 0.3
+              }
+            },
+            {
+              "wave": {
+                "bones": [
+                  "tail1",
+                  "tail2"
+                ],
+                "pitch": 3.0,
+                "cycles": 1,
+                "lag": 0.2,
+                "grow": 1.4
+              }
+            },
+            {
+              "turn": {
+                "bone": "body",
+                "pitch": 2.0,
+                "cycles": 1,
+                "phase": 0.55
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 6200,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": false,
+    "max_dimension_m": 5.0
+  }
+}
