@@ -1,0 +1,60 @@
+{
+  "spec_version": 1,
+  "id": "furnishing_basin_block_tube_stepped",
+  "generator": "prop.furnishing",
+  "params": {
+    "thing": "basin",
+    "bearing": "block",
+    "shape": "tube",
+    "line": "stepped"
+  },
+  "materials": {
+    "accent": {
+      "base_color": [
+        0.03,
+        0.22,
+        0.26,
+        1
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    "frame": {
+      "base_color": [
+        0.36,
+        0.22,
+        0.12,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 1.0
+    },
+    "wall": {
+      "base_color": [
+        0.62,
+        0.6,
+        0.54,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 0.0
+    },
+    "water": {
+      "base_color": [
+        0.02,
+        0.1,
+        0.11,
+        1
+      ],
+      "roughness": 0.05,
+      "metallic": 0.0
+    }
+  },
+  "qa": {
+    "max_triangles": 24000,
+    "require_uvs": true,
+    "require_manifold": true,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.44
+  }
+}
