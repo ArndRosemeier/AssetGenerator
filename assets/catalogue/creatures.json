@@ -2701,6 +2701,20 @@
       }
     }
   },
+  "creature_sea_turtle": {
+    "name": "Sea turtle",
+    "height_m": 0.34,
+    "clips": {
+      "Swim": {
+        "seconds": 3.4,
+        "loop": true
+      },
+      "Graze": {
+        "seconds": 6.0,
+        "loop": true
+      }
+    }
+  },
   "creature_slag_wing": {
     "name": "Slag wing",
     "height_m": 2.0,

@@ -1,0 +1,379 @@
+{
+  "spec_version": 1,
+  "id": "creature_sea_turtle",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_sea_turtle/mesh.glb",
+    "slot": "hide",
+    "height": 0.34,
+    "parts": {
+      "body": {
+        "ellipsoid": {
+          "centre": [
+            0,
+            0.04,
+            0.16
+          ],
+          "radii": [
+            0.36,
+            0.5,
+            0.2
+          ]
+        }
+      },
+      "head": {
+        "capsule": {
+          "a": [
+            0,
+            -0.35,
+            0.15
+          ],
+          "b": [
+            0,
+            -0.55,
+            0.13
+          ],
+          "radius": 0.1
+        }
+      },
+      "arm_l": {
+        "capsule": {
+          "a": [
+            0.25,
+            -0.33,
+            0.09
+          ],
+          "b": [
+            0.43,
+            -0.27,
+            0.09
+          ],
+          "radius": 0.085
+        }
+      },
+      "fin_l": {
+        "capsule": {
+          "a": [
+            0.46,
+            -0.24,
+            0.09
+          ],
+          "b": [
+            0.62,
+            -0.06,
+            0.09
+          ],
+          "radius": 0.085
+        }
+      },
+      "foot_l": {
+        "capsule": {
+          "a": [
+            0.21,
+            0.36,
+            0.08
+          ],
+          "b": [
+            0.37,
+            0.54,
+            0.07
+          ],
+          "radius": 0.1
+        }
+      },
+      "arm_r": {
+        "capsule": {
+          "a": [
+            -0.25,
+            -0.33,
+            0.09
+          ],
+          "b": [
+            -0.43,
+            -0.27,
+            0.09
+          ],
+          "radius": 0.085
+        }
+      },
+      "fin_r": {
+        "capsule": {
+          "a": [
+            -0.46,
+            -0.24,
+            0.09
+          ],
+          "b": [
+            -0.62,
+            -0.06,
+            0.09
+          ],
+          "radius": 0.085
+        }
+      },
+      "foot_r": {
+        "capsule": {
+          "a": [
+            -0.21,
+            0.36,
+            0.08
+          ],
+          "b": [
+            -0.37,
+            0.54,
+            0.07
+          ],
+          "radius": 0.1
+        }
+      }
+    },
+    "rig": {
+      "bones": {
+        "body": {
+          "head": [
+            0,
+            0.35,
+            0.15
+          ],
+          "tail": [
+            0,
+            -0.3,
+            0.15
+          ]
+        },
+        "head": {
+          "parent": "body",
+          "from": "head"
+        },
+        "arm_l": {
+          "parent": "body",
+          "from": "arm_l"
+        },
+        "fin_l": {
+          "parent": "arm_l",
+          "from": "fin_l"
+        },
+        "foot_l": {
+          "parent": "body",
+          "from": "foot_l"
+        },
+        "arm_r": {
+          "parent": "body",
+          "from": "arm_r"
+        },
+        "fin_r": {
+          "parent": "arm_r",
+          "from": "fin_r"
+        },
+        "foot_r": {
+          "parent": "body",
+          "from": "foot_r"
+        }
+      },
+      "carry": {
+        "body": [
+          "body"
+        ]
+      },
+      "softness": {
+        "default": 0.1,
+        "head": 0.1,
+        "fin_l": 0.16,
+        "fin_r": 0.16
+      },
+      "clips": {
+        "Swim": {
+          "seconds": 3.4,
+          "loop": true,
+          "motions": [
+            {
+              "turn": {
+                "bone": "arm_l",
+                "roll": 26.0,
+                "cycles": 1,
+                "phase": 0.0
+              }
+            },
+            {
+              "turn": {
+                "bone": "fin_l",
+                "roll": 20.0,
+                "cycles": 1,
+                "phase": 0.16
+              }
+            },
+            {
+              "turn": {
+                "bone": "arm_l",
+                "pitch": 9.1,
+                "cycles": 1,
+                "phase": 0.25
+              }
+            },
+            {
+              "turn": {
+                "bone": "foot_l",
+                "roll": 8.0,
+                "cycles": 1,
+                "phase": 0.4
+              }
+            },
+            {
+              "turn": {
+                "bone": "arm_r",
+                "roll": -26.0,
+                "cycles": 1,
+                "phase": 0.0
+              }
+            },
+            {
+              "turn": {
+                "bone": "fin_r",
+                "roll": -20.0,
+                "cycles": 1,
+                "phase": 0.16
+              }
+            },
+            {
+              "turn": {
+                "bone": "arm_r",
+                "pitch": 9.1,
+                "cycles": 1,
+                "phase": 0.25
+              }
+            },
+            {
+              "turn": {
+                "bone": "foot_r",
+                "roll": -8.0,
+                "cycles": 1,
+                "phase": 0.55
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "pitch": 3.0,
+                "cycles": 1,
+                "phase": 0.5
+              }
+            },
+            {
+              "turn": {
+                "bone": "body",
+                "pitch": 2.5,
+                "cycles": 1,
+                "phase": 0.55
+              }
+            }
+          ]
+        },
+        "Graze": {
+          "seconds": 6.0,
+          "loop": true,
+          "motions": [
+            {
+              "turn": {
+                "bone": "arm_l",
+                "roll": 7.0,
+                "cycles": 1,
+                "phase": 0.0
+              }
+            },
+            {
+              "turn": {
+                "bone": "fin_l",
+                "roll": 6.0,
+                "cycles": 1,
+                "phase": 0.16
+              }
+            },
+            {
+              "turn": {
+                "bone": "arm_l",
+                "pitch": 2.4499999999999997,
+                "cycles": 1,
+                "phase": 0.25
+              }
+            },
+            {
+              "turn": {
+                "bone": "foot_l",
+                "roll": 7.0,
+                "cycles": 1,
+                "phase": 0.4
+              }
+            },
+            {
+              "turn": {
+                "bone": "arm_r",
+                "roll": -7.0,
+                "cycles": 1,
+                "phase": 0.0
+              }
+            },
+            {
+              "turn": {
+                "bone": "fin_r",
+                "roll": -6.0,
+                "cycles": 1,
+                "phase": 0.16
+              }
+            },
+            {
+              "turn": {
+                "bone": "arm_r",
+                "pitch": 2.4499999999999997,
+                "cycles": 1,
+                "phase": 0.25
+              }
+            },
+            {
+              "turn": {
+                "bone": "foot_r",
+                "roll": -7.0,
+                "cycles": 1,
+                "phase": 0.55
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "pitch": 9.0,
+                "cycles": 1,
+                "phase": 0.5
+              }
+            },
+            {
+              "turn": {
+                "bone": "body",
+                "pitch": 1.2,
+                "cycles": 1,
+                "phase": 0.55
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 6200,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": false,
+    "max_dimension_m": 2.0
+  }
+}
