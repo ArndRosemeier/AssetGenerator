@@ -342,8 +342,9 @@ def chest() -> dict:
             "slot": "iron",
         }
 
+    # The bands go round under the boards, 1 cm below them: 2 mm flickered on a chest seen from below.
     bands = [
-        hollow(box([0.06, D + 0.018, Hb + 0.004], [x, 0, 0.04 + Hb / 2], "iron"), 0.015) for x in (-0.34, 0.0, 0.34)
+        hollow(box([0.06, D + 0.018, Hb + 0.012], [x, 0, 0.036 + Hb / 2], "iron"), 0.015) for x in (-0.34, 0.0, 0.34)
     ]
     lbands = [lid_band(x) for x in (-0.34, 0.34)]
     # The rim stands 6 mm above the boards: flush tops flicker (z-fighting).
@@ -387,7 +388,7 @@ def chest() -> dict:
         }
         for side in ("left", "right")
     ]
-    skids = [box([W - 0.04, 0.08, 0.04], [0, y, 0.02], "oak_boards") for y in (-0.18, 0.18)]
+    skids = [box([W - 0.04, 0.08, 0.05], [0, y, 0.025], "oak_boards") for y in (-0.18, 0.18)]
     base = [body, rim, *bands, plate, *handles, *skids]
     top = [lid, *lbands, hasp]
     return {
