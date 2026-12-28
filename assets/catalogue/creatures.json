@@ -645,6 +645,34 @@
       }
     }
   },
+  "creature_door_mimic": {
+    "name": "Door mimic",
+    "height_m": 2.7,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 0.8,
+        "loop": true,
+        "speed_mps": 0.605
+      },
+      "Run": {
+        "seconds": 0.5,
+        "loop": true,
+        "speed_mps": 2.0
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.8,
+        "loop": false
+      }
+    }
+  },
   "creature_earth_elemental": {
     "name": "Earth elemental",
     "height_m": 2.12,
