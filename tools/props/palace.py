@@ -706,7 +706,7 @@ def library():
             # A round spine, raised bands and gilt lines.
             p.append({"group": [
                 {"extrude": {"outline": [[0.001, 0], [w - 0.001, 0], [w - 0.001, -d + 0.01], [w * 0.8, -d + 0.002], [w * 0.5, -d - 0.002], [w * 0.2, -d + 0.002], [0.001, -d + 0.01]], "height": h}, "slot": slot, "bevel": False},
-                box([0.004, -d + 0.016, h - 0.006], [w - 0.004, -0.004, h + 0.0012], "page", bevel=False),
+                box([0.004, -d + 0.016, h - 0.006], [w - 0.004, -0.004, h + 0.0062], "page", bevel=False),
                 *[thin([[0.0, -d + 0.011, z * h], [w * 0.2, -d + 0.001, z * h], [w * 0.5, -d - 0.0035, z * h], [w * 0.8, -d + 0.001, z * h], [w, -d + 0.011, z * h]], 0.0026, "gilt" if (k >> 7) % 2 else slot, 4) for z in (0.12, 0.3, 0.7, 0.88)],
                 *([box([w * 0.22, -d - 0.004, h * 0.5], [w * 0.78, -d + 0.003, h * 0.62], "gilt", bevel=False)] if (k >> 8) % 3 else [])],
                 "rotate": [0, lean, 0], "at": [x, -0.012 * ((k >> 13) % 3), 0]})
@@ -779,17 +779,23 @@ def chandelier():
 
 def weather_works():
     # The weather engine: a glass globe with a cloud in it, on a brass column with dials.
-    cloud = [ball([0.09 * math.cos(i * 2.4) * f, 0.09 * math.sin(i * 2.4) * f, 1.38 + 0.035 * math.sin(i * 1.7)], 0.075 - 0.025 * f, "cloud", 16) for i, f in enumerate((0.2, 0.7, 0.9, 1.0, 1.05, 1.1, 0.8, 1.2, 0.5))]
+    # A heaped cloud with a level foot, and a stroke of lightning under it.
+    cloud = []
+    for i in range(34):
+        a, f = i * 2.4, math.sqrt((i + 0.5) / 34)
+        r = 0.074 - 0.044 * f + 0.008 * math.sin(i * 5.1)
+        cloud.append(ball([0.17 * f * math.cos(a), 0.13 * f * math.sin(a), (1.4 + (0.1 * (1 - f) + 0.02 * math.sin(i * 3.3)) * (i % 3) / 2 + r * 0.4) / 0.82], r, "cloud", 12, scale=[1, 1, 0.82]))
+    cloud.append(tube([[0.02, 0, 1.38], [0.055, 0.01, 1.31], [0.015, 0.0, 1.29], [0.05, -0.01, 1.21], [0.02, 0, 1.19], [0.035, 0, 1.13]], 0.0045, "light", segments=6))
     p = [lathe([(0.42, 0), (0.43, 0.04), (0.38, 0.07), (0.3, 0.1), (0.28, 0.14)], "walnut", 40), lathe([(0.2, 0.13), (0.22, 0.17), (0.15, 0.24), (0.13, 0.7), (0.19, 0.8), (0.2, 0.86), (0.12, 0.92), (0.15, 1.02), (0.22, 1.08)], "gilt", 36),
          {"sphere": {"centre": [0, 0, 1.38], "radius": 0.33}, "slot": "crystal", "segments": 36, "bevel": False}, *cloud,
          *[{"torus": {"centre": [0, 0, 1.38], "radius": 0.342, "thickness": 0.011, "axis": ax}, "slot": "gilt", "bevel": False} for ax in ("x", "y", "z")],
          lathe([(0.05, 1.7), (0.07, 1.73), (0.03, 1.78), (0.045, 1.82), (0.0, 1.95)], "gilt", 20)]
     for a in (0, 120, 240):
-        p.append({"group": [lathe([(0.1, 0), (0.105, 0.02), (0.09, 0.03), (0.085, 0.02)], "gilt", 28), lathe([(0.086, 0.024), (0.0, 0.0245)], "face", 28), {"extrude": {"outline": [[-0.004, -0.02], [0.004, -0.02], [0.0015, 0.068], [-0.0015, 0.068]], "height": 0.003}, "slot": "ebony", "rotate": [0, 0, a * 0.6 + 40], "at": [0, 0, 0.0265]},
+        p.append({"group": [lathe([(0.1, 0), (0.105, 0.02), (0.09, 0.03), (0.085, 0.02)], "gilt", 28), lathe([(0.086, 0.024), (0.0, 0.0245)], "face", 28), {"extrude": {"outline": [[-0.004, -0.02], [0.004, -0.02], [0.0015, 0.068], [-0.0015, 0.068]], "height": 0.003}, "slot": "ebony", "rotate": [0, 0, a * 0.6 + 40], "at": [0, 0, 0.0285]},
                             *[box([0.066 * math.cos(b) - 0.0025, 0.066 * math.sin(b) - 0.0025, 0.0245], [0.066 * math.cos(b) + 0.0025, 0.066 * math.sin(b) + 0.0025, 0.0258], "ebony", bevel=False) for b in [TAU * j / 13 for j in range(13)]]],
                   "rotate": [90, 0, 0], "at": [0, -0.122, 0.48]} if a == 0 else
                  {"group": [tube([[0.1, 0, 0.3], [0.26, 0, 0.32], [0.33, 0, 0.6], [0.3, 0, 1.0], [0.2, 0, 1.1]], 0.022, "copper"), ring(0.03, 0, 0.007, at=[0.33, 0, 0.6]), ball([0.27, 0, 0.33], 0.035, "copper", 12)], "rotate": [0, 0, a - 60]})
-    asset("weather_engine", p, {"walnut": WALNUT, "gilt": GILT, "copper": COPPER, "crystal": mat([0.75, 0.88, 0.95], 0.04, alpha=0.22), "cloud": mat([0.72, 0.76, 0.84], 0.95, 0, [mottle([0.4, 0.45, 0.58], 9, 0.45)]), "face": PAPER, "ebony": EBONY}, 40000, 2.1)
+    asset("weather_engine", p, {"walnut": WALNUT, "gilt": GILT, "copper": COPPER, "crystal": mat([0.75, 0.88, 0.95], 0.04, alpha=0.22), "cloud": mat([0.72, 0.76, 0.84], 0.95, 0, [mottle([0.4, 0.45, 0.58], 9, 0.45)]), "face": PAPER, "ebony": EBONY, "light": LAMPLIGHT}, 40000, 2.1)
     # Glassware of the laboratory on a brass stand.
     blue, amber = mat([0.05, 0.25, 0.5], 0.08), mat([0.6, 0.25, 0.04], 0.08)
     p = [{"group": [lathe([(0.055, 0), (0.06, 0.006), (0.052, 0.045), (0.016, 0.13), (0.015, 0.17), (0.02, 0.175)], "crystal", 24), lathe([(0.053, 0.006), (0.046, 0.045), (0.036, 0.066), (0.0, 0.0665)], "blue", 24)], "at": [-0.2, -0.02, 0]},
@@ -855,7 +861,7 @@ def columns():
     p.append({"group": [{"tube": {"path": [[x, -c - 0.004, z] for x, z in panel], "radius": 0.0125, "smooth": False}, "slot": "gilt", "bevel": False, "segments": 8},
                         tube([[0, -c - 0.003, 0.27], [0, -c - 0.003, 0.48], [0, -c - 0.003, 0.6]], 0.008, "etched", segments=6),
                         *[ball([0, 0, 0], 0.055, "etched", 10, scale=[1, 0.2, 0.42], rotate=[0, -k * 42, 0], at=[k * 0.055, -c - 0.002, z]) for z in (0.34, 0.44, 0.53) for k in (-1, 1)]], "repeat": {"around": 8}})
-    p.append({"extrude": {"outline": [[0.728 * math.cos(TAU * (i + 0.5) / 8), 0.728 * math.sin(TAU * (i + 0.5) / 8)] for i in range(8)], "height": 0.024}, "slot": "gilt", "at": [0, 0, 0.137]})
+    p.append({"extrude": {"outline": [[0.728 * math.cos(TAU * (i + 0.5) / 8), 0.728 * math.sin(TAU * (i + 0.5) / 8)] for i in range(8)], "height": 0.014}, "slot": "gilt", "at": [0, 0, 0.13]})
     asset("plinth", p, {"etched": ETCHED, "gilt": GILT}, 24000, 1.7)
 
 
@@ -872,7 +878,7 @@ def flowers_and_pots():
     # A great planter for the conservatory: etched glass banded with gilt, filled with earth.
     p = [lathe([(0.4, 0), (0.43, 0.03), (0.4, 0.07), *soft([(0.33, 0.12), (0.36, 0.17), (0.5, 0.3), (0.6, 0.52), (0.62, 0.72), (0.58, 0.8)]), (0.66, 0.86), (0.67, 0.9), (0.6, 0.905), (0.55, 0.8), (0.0, 0.78)], "etched", 48),
          lathe([(0.56, 0.78), (0.45, 0.83), (0.2, 0.855), (0.0, 0.86)], "soil", 32), ring(0.42, 0.035, 0.018), ring(0.335, 0.125, 0.016), ring(0.585, 0.79, 0.015), ring(0.665, 0.885, 0.018),
-         {"group": [ball([0, 0, 0], 0.17, "etched", 14, scale=[0.6, 0.14, 1.1], rotate=[-30, 0, 0], at=[0, -0.5, 0.31]), tube([[0, -0.53, 0.36], [0.02, -0.605, 0.52], [0.09, -0.625, 0.62], [0.13, -0.605, 0.56], [0.1, -0.605, 0.51]], 0.01, "gilt", segments=6)], "repeat": {"around": 12}},
+         {"group": [ball([0, 0, 0], 0.17, "etched", 14, scale=[0.6, 0.2, 1.05], rotate=[39, 0, 0], at=[0, -0.462, 0.292]), tube([[0, -0.53, 0.36], [0.02, -0.605, 0.52], [0.09, -0.625, 0.62], [0.13, -0.605, 0.56], [0.1, -0.605, 0.51]], 0.01, "gilt", segments=6)], "repeat": {"around": 12}},
          {"group": [tube([[0.61, 0, 0.72], [0.72, 0, 0.74], [0.77, 0, 0.62], [0.7, 0, 0.48], [0.58, 0, 0.45]], 0.026, "gilt"), ball([0.77, 0, 0.62], 0.04, "gilt", 12)], "mirror": "x"}]
     asset("planter", p, {"etched": ETCHED, "gilt": GILT, "soil": SOIL}, 24000, 1.7)
 
