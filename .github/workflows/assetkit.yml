@@ -1,7 +1,7 @@
 name: assetkit
 # By hand only ("Run workflow"). Since 2026-12-17 (Arnd: GitHub is congested at times, and we run
 # the tests anyway) nothing runs here on push or pull request: `python tools/check.py` runs the
-# same before every merge, where the work is done.
+# same after every merge, where the work is done.
 on:
   workflow_dispatch:
 jobs:

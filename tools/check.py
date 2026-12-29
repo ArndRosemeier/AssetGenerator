@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The check before every merge to main: what GitHub CI ran on every push until 2026-12-17.
+"""The check of main, after every merge (Arnd, 2026-12-29: merge first, check afterwards).
 
-Tests run where the work is done, not on GitHub (Arnd, 2026-12-17: GitHub is congested at
-times, and we run the tests anyway). Exit 0 is green; merge only on green.
+Tests run where the work is done, not on GitHub (Arnd, 2026-12-17). Exit 0 is green; when main
+fails, fix it or take the change back, with another merge.
 
     python tools/check.py    the kit's fast suite (tools/test.py), the packages' typecheck and
                              fast tests (npm), whatever changed
