@@ -1,0 +1,331 @@
+{
+ "spec_version": 1,
+ "id": "palace_book",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "box": {
+     "lower": [
+      -0.085,
+      -0.12,
+      0
+     ],
+     "upper": [
+      0.085,
+      0.12,
+      0.005
+     ]
+    },
+    "slot": "book_blue"
+   },
+   {
+    "box": {
+     "lower": [
+      -0.085,
+      -0.12,
+      0.04
+     ],
+     "upper": [
+      0.085,
+      0.12,
+      0.045
+     ]
+    },
+    "slot": "book_blue"
+   },
+   {
+    "box": {
+     "lower": [
+      -0.081,
+      -0.11399999999999999,
+      0.004
+     ],
+     "upper": [
+      0.07700000000000001,
+      0.11399999999999999,
+      0.040999999999999995
+     ]
+    },
+    "slot": "page"
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       0.001,
+       0.007,
+       0.1195
+      ],
+      [
+       0.012,
+       0.011,
+       0.1195
+      ],
+      [
+       0.033,
+       0.011,
+       0.1195
+      ],
+      [
+       0.044,
+       0.007,
+       0.1195
+      ]
+     ],
+     "power": 6
+    },
+    "slot": "book_blue",
+    "segments": 24,
+    "bevel": false,
+    "at": [
+     -0.085,
+     0,
+     0
+    ]
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.0965,
+       -0.085,
+       0.008
+      ],
+      [
+       -0.0975,
+       -0.085,
+       0.0225
+      ],
+      [
+       -0.0965,
+       -0.085,
+       0.037
+      ]
+     ],
+     "radius": 0.0022,
+     "smooth": false
+    },
+    "slot": "gilt",
+    "bevel": false,
+    "segments": 6
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.0965,
+       -0.04,
+       0.008
+      ],
+      [
+       -0.0975,
+       -0.04,
+       0.0225
+      ],
+      [
+       -0.0965,
+       -0.04,
+       0.037
+      ]
+     ],
+     "radius": 0.0022,
+     "smooth": false
+    },
+    "slot": "gilt",
+    "bevel": false,
+    "segments": 6
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.0965,
+       0.04,
+       0.008
+      ],
+      [
+       -0.0975,
+       0.04,
+       0.0225
+      ],
+      [
+       -0.0965,
+       0.04,
+       0.037
+      ]
+     ],
+     "radius": 0.0022,
+     "smooth": false
+    },
+    "slot": "gilt",
+    "bevel": false,
+    "segments": 6
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.0965,
+       0.085,
+       0.008
+      ],
+      [
+       -0.0975,
+       0.085,
+       0.0225
+      ],
+      [
+       -0.0965,
+       0.085,
+       0.037
+      ]
+     ],
+     "radius": 0.0022,
+     "smooth": false
+    },
+    "slot": "gilt",
+    "bevel": false,
+    "segments": 6
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.065,
+       -0.102,
+       0.0452
+      ],
+      [
+       0.07300000000000001,
+       -0.102,
+       0.0452
+      ],
+      [
+       0.07300000000000001,
+       0.102,
+       0.0452
+      ],
+      [
+       -0.065,
+       0.102,
+       0.0452
+      ],
+      [
+       -0.065,
+       -0.102,
+       0.0452
+      ]
+     ],
+     "radius": 0.0012,
+     "smooth": false
+    },
+    "slot": "gilt",
+    "bevel": false,
+    "segments": 6
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "book_blue": {
+   "base_color": [
+    0.06,
+    0.09,
+    0.2,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.036,
+        0.054,
+        0.12
+       ],
+       "scale": 20,
+       "coverage": 0.4,
+       "contrast": 1.5,
+       "seed": 3
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.176,
+        0.22399999999999998,
+        0.4000000000000001
+       ],
+       "radius": 0.003,
+       "breakup": 0.5,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "gilt": {
+   "base_color": [
+    0.78,
+    0.53,
+    0.2,
+    1
+   ],
+   "roughness": 0.28,
+   "metallic": 1.0
+  },
+  "page": {
+   "base_color": [
+    0.86,
+    0.8,
+    0.66,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.0025,
+       "axis": "z",
+       "sharpness": 3,
+       "color": [
+        0.6,
+        0.54,
+        0.42
+       ],
+       "amount": 0.5
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.7,
+        0.6,
+        0.42
+       ],
+       "scale": 30,
+       "coverage": 0.3
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.4
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

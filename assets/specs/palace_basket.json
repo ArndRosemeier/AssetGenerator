@@ -1,0 +1,557 @@
+{
+ "spec_version": 1,
+ "id": "palace_basket",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.2,
+       0
+      ],
+      [
+       0.21,
+       0.01
+      ],
+      [
+       0.2,
+       0.02
+      ],
+      [
+       0.0,
+       0.021
+      ]
+     ]
+    },
+    "slot": "wicker",
+    "segments": 32,
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.018
+     ],
+     "radius": 0.205,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.047
+     ],
+     "radius": 0.212132019366075,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.076
+     ],
+     "radius": 0.21741756695315093,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.10500000000000001
+     ],
+     "radius": 0.22217550509328177,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.134
+     ],
+     "radius": 0.22662023981166574,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.163
+     ],
+     "radius": 0.23084571298743328,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.192
+     ],
+     "radius": 0.23490429126770382,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.221
+     ],
+     "radius": 0.23882913909925202,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.25
+     ],
+     "radius": 0.24264302389328582,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.279
+     ],
+     "radius": 0.24636247534780545,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.30800000000000005
+     ],
+     "radius": 0.25,
+     "thickness": 0.0145,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "group": [
+     {
+      "cylinder": {
+       "a": [
+        0.208,
+        0,
+        0.01
+       ],
+       "b": [
+        0.256,
+        0,
+        0.32
+       ],
+       "radius": 0.009
+      },
+      "slot": "wicker",
+      "segments": 7,
+      "bevel": false
+     }
+    ],
+    "repeat": {
+     "around": 20
+    }
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.25,
+       -0.06,
+       0.3
+      ],
+      [
+       0.285,
+       -0.05,
+       0.37
+      ],
+      [
+       0.29,
+       0,
+       0.39
+      ],
+      [
+       0.285,
+       0.05,
+       0.37
+      ],
+      [
+       0.25,
+       0.06,
+       0.3
+      ]
+     ],
+     "radius": 0.011
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "mirror": "x"
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.325
+     ],
+     "radius": 0.254,
+     "thickness": 0.019,
+     "axis": "z"
+    },
+    "slot": "wicker",
+    "bevel": false,
+    "segments": 32
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.06,
+       0.091,
+       0.117
+      ],
+      [
+       0.0,
+       0.13,
+       0.1365
+      ],
+      [
+       0.045,
+       0.091,
+       0.1105
+      ],
+      [
+       0.07,
+       0.0325,
+       0.065
+      ]
+     ],
+     "power": 2.3
+    },
+    "slot": "blue",
+    "segments": 24,
+    "bevel": false,
+    "rotate": [
+     -24,
+     18,
+     20
+    ],
+    "at": [
+     -0.08,
+     -0.06,
+     0.3
+    ]
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.06,
+       0.08399999999999999,
+       0.108
+      ],
+      [
+       0.0,
+       0.12,
+       0.126
+      ],
+      [
+       0.045,
+       0.08399999999999999,
+       0.102
+      ],
+      [
+       0.07,
+       0.03,
+       0.06
+      ]
+     ],
+     "power": 2.3
+    },
+    "slot": "linen",
+    "segments": 24,
+    "bevel": false,
+    "rotate": [
+     -12,
+     9,
+     70
+    ],
+    "at": [
+     0.09,
+     -0.05,
+     0.3
+    ]
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.06,
+       0.098,
+       0.12600000000000003
+      ],
+      [
+       0.0,
+       0.14,
+       0.14700000000000002
+      ],
+      [
+       0.045,
+       0.098,
+       0.11900000000000001
+      ],
+      [
+       0.07,
+       0.035,
+       0.07
+      ]
+     ],
+     "power": 2.3
+    },
+    "slot": "linen",
+    "segments": 24,
+    "bevel": false,
+    "rotate": [
+     0,
+     0,
+     120
+    ],
+    "at": [
+     0.02,
+     0.09,
+     0.3
+    ]
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.06,
+       0.077,
+       0.099
+      ],
+      [
+       0.0,
+       0.11,
+       0.1155
+      ],
+      [
+       0.045,
+       0.077,
+       0.0935
+      ],
+      [
+       0.07,
+       0.0275,
+       0.055
+      ]
+     ],
+     "power": 2.3
+    },
+    "slot": "blue",
+    "segments": 24,
+    "bevel": false,
+    "rotate": [
+     12,
+     -9,
+     160
+    ],
+    "at": [
+     -0.1,
+     0.07,
+     0.3
+    ]
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       -0.06,
+       0.091,
+       0.117
+      ],
+      [
+       0.0,
+       0.13,
+       0.1365
+      ],
+      [
+       0.045,
+       0.091,
+       0.1105
+      ],
+      [
+       0.07,
+       0.0325,
+       0.065
+      ]
+     ],
+     "power": 2.3
+    },
+    "slot": "linen",
+    "segments": 24,
+    "bevel": false,
+    "rotate": [
+     24,
+     -18,
+     40
+    ],
+    "at": [
+     0.0,
+     -0.01,
+     0.32999999999999996
+    ]
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "wicker": {
+   "base_color": [
+    0.38,
+    0.23,
+    0.1,
+    1
+   ],
+   "roughness": 0.7,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.012,
+       "axis": "x",
+       "color": [
+        0.2,
+        0.11,
+        0.04
+       ],
+       "amount": 0.6
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.08,
+        0.04,
+        0.015
+       ],
+       "radius": 0.012
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.56,
+        0.38,
+        0.2
+       ],
+       "radius": 0.004,
+       "breakup": 0.5,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "linen": {
+   "base_color": [
+    0.7,
+    0.64,
+    0.52,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0
+  },
+  "blue": {
+   "base_color": [
+    0.25,
+    0.36,
+    0.48,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 30000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.8
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

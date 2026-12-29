@@ -1,0 +1,278 @@
+{
+ "spec_version": 1,
+ "id": "palace_hatboxes",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.19,
+       0
+      ],
+      [
+       0.192,
+       0.004
+      ],
+      [
+       0.192,
+       0.16
+      ],
+      [
+       0.19,
+       0.162
+      ]
+     ]
+    },
+    "slot": "paper",
+    "segments": 40,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.199,
+       0.12
+      ],
+      [
+       0.2,
+       0.19
+      ],
+      [
+       0.195,
+       0.196
+      ],
+      [
+       0.0,
+       0.198
+      ]
+     ]
+    },
+    "slot": "band",
+    "segments": 40,
+    "bevel": false
+   },
+   {
+    "group": [
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.15,
+         0
+        ],
+        [
+         0.152,
+         0.004
+        ],
+        [
+         0.152,
+         0.13
+        ],
+        [
+         0.15,
+         0.132
+        ]
+       ]
+      },
+      "slot": "band",
+      "segments": 36,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.158,
+         0.1
+        ],
+        [
+         0.159,
+         0.158
+        ],
+        [
+         0.154,
+         0.163
+        ],
+        [
+         0.0,
+         0.165
+        ]
+       ]
+      },
+      "slot": "paper",
+      "segments": 36,
+      "bevel": false
+     },
+     {
+      "loft": {
+       "sections": [
+        [
+         -0.05,
+         0.012,
+         0.004
+        ],
+        [
+         -0.03,
+         0.016,
+         0.02
+        ],
+        [
+         0.0,
+         0.008,
+         0.008
+        ]
+       ],
+       "power": 2
+      },
+      "slot": "sash",
+      "bevel": false,
+      "rotate": [
+       0,
+       -80,
+       20
+      ],
+      "at": [
+       0,
+       0,
+       0.18
+      ]
+     },
+     {
+      "loft": {
+       "sections": [
+        [
+         -0.05,
+         0.012,
+         0.004
+        ],
+        [
+         -0.03,
+         0.016,
+         0.02
+        ],
+        [
+         0.0,
+         0.008,
+         0.008
+        ]
+       ],
+       "power": 2
+      },
+      "slot": "sash",
+      "bevel": false,
+      "rotate": [
+       0,
+       80,
+       20
+      ],
+      "at": [
+       0,
+       0,
+       0.18
+      ]
+     }
+    ],
+    "at": [
+     0.03,
+     0.01,
+     0.198
+    ]
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "paper": {
+   "base_color": [
+    0.42,
+    0.5,
+    0.56,
+    1
+   ],
+   "roughness": 0.8,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.03,
+       "axis": "x",
+       "sharpness": 1.2,
+       "warp": 0,
+       "color": [
+        0.7,
+        0.66,
+        0.56
+       ],
+       "amount": 0.9
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.8,
+        0.76,
+        0.66
+       ],
+       "radius": 0.005,
+       "breakup": 0.5,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "band": {
+   "base_color": [
+    0.5,
+    0.36,
+    0.38,
+    1
+   ],
+   "roughness": 0.8,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.62,
+        0.5,
+        0.48
+       ],
+       "scale": 14,
+       "coverage": 0.4,
+       "contrast": 1.6,
+       "seed": 0
+      }
+     }
+    ]
+   }
+  },
+  "sash": {
+   "base_color": [
+    0.24,
+    0.05,
+    0.12,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 8000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.5
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

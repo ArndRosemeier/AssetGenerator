@@ -1,0 +1,277 @@
+{
+ "spec_version": 1,
+ "id": "palace_candlestick",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.055,
+       0
+      ],
+      [
+       0.057,
+       0.006
+      ],
+      [
+       0.05,
+       0.011
+      ],
+      [
+       0.03,
+       0.018
+      ],
+      [
+       0.016,
+       0.03
+      ],
+      [
+       0.011,
+       0.045
+      ],
+      [
+       0.017,
+       0.056
+      ],
+      [
+       0.01,
+       0.068
+      ],
+      [
+       0.0085,
+       0.11
+      ],
+      [
+       0.014,
+       0.125
+      ],
+      [
+       0.0095,
+       0.137
+      ],
+      [
+       0.012,
+       0.15
+      ],
+      [
+       0.024,
+       0.158
+      ],
+      [
+       0.025,
+       0.163
+      ],
+      [
+       0.014,
+       0.166
+      ]
+     ]
+    },
+    "slot": "gilt",
+    "segments": 28,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0115,
+       0.163
+      ],
+      [
+       0.011269999999999999,
+       0.3416
+      ],
+      [
+       0.0092,
+       0.353
+      ],
+      [
+       0.004,
+       0.351
+      ]
+     ]
+    },
+    "slot": "wax",
+    "segments": 16,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.010924999999999999,
+       0,
+       0.3397
+      ],
+      [
+       0.01242,
+       0,
+       0.31500000000000006
+      ],
+      [
+       0.01173,
+       0,
+       0.2884
+      ]
+     ],
+     "radius": 0.0028
+    },
+    "slot": "wax",
+    "bevel": false,
+    "segments": 6
+   },
+   {
+    "cylinder": {
+     "a": [
+      0,
+      0,
+      0.35
+     ],
+     "b": [
+      0.001,
+      0,
+      0.362
+     ],
+     "radius": 0.0011
+    },
+    "slot": "wick",
+    "segments": 5,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0,
+       0.357
+      ],
+      [
+       0.0055,
+       0.365
+      ],
+      [
+       0.0062,
+       0.372
+      ],
+      [
+       0.0035,
+       0.386
+      ],
+      [
+       0.0,
+       0.39999999999999997
+      ]
+     ]
+    },
+    "slot": "flame",
+    "segments": 10,
+    "bevel": false
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "gilt": {
+   "base_color": [
+    0.78,
+    0.53,
+    0.2,
+    1
+   ],
+   "roughness": 0.28,
+   "metallic": 1.0
+  },
+  "wax": {
+   "base_color": [
+    0.86,
+    0.76,
+    0.56,
+    1
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.94,
+        0.86,
+        0.68
+       ],
+       "scale": 25,
+       "coverage": 0.4,
+       "contrast": 1.6,
+       "seed": 0
+      }
+     }
+    ]
+   }
+  },
+  "wick": {
+   "base_color": [
+    0.035,
+    0.022,
+    0.016,
+    1
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.004,
+       "axis": "x",
+       "warp": 1.5,
+       "color": [
+        0.08,
+        0.05,
+        0.035
+       ],
+       "amount": 0.6
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.14,
+        0.1,
+        0.07
+       ],
+       "radius": 0.003,
+       "breakup": 0.5,
+       "amount": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "flame": {
+   "base_color": [
+    1.0,
+    0.56,
+    0.16,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "emission": 6
+  }
+ },
+ "qa": {
+  "max_triangles": 8000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.5
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

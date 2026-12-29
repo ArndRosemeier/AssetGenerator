@@ -1,0 +1,542 @@
+{
+ "spec_version": 1,
+ "id": "palace_preserve",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.046,
+       0
+      ],
+      [
+       0.05,
+       0.005
+      ],
+      [
+       0.052,
+       0.02
+      ],
+      [
+       0.052,
+       0.12
+      ],
+      [
+       0.04,
+       0.14
+      ],
+      [
+       0.04,
+       0.15
+      ]
+     ]
+    },
+    "slot": "crystal",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.0128,
+     0.0,
+     0.018
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.016517619228123896,
+     0.01513037524434578,
+     0.0232
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.0027999674700622847,
+     -0.031877267482746906,
+     0.028399999999999998
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.010706983135767692,
+     0.013968554403745087,
+     0.0336
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.02678350967760025,
+     -0.004741688449265046,
+     0.0388
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.0108013306717759,
+     -0.006868133350405568,
+     0.044
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.005819908779188093,
+     0.021630734194703825,
+     0.049199999999999994
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.014741714797163602,
+     -0.028402145074608146,
+     0.054400000000000004
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.01653027810186493,
+     0.00604234274723016,
+     0.0596
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.02514563227766407,
+     0.010370013373014462,
+     0.0648
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.005429491293913562,
+     -0.011591403033684786,
+     0.06999999999999999
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.006695313102564163,
+     0.021375986116636412,
+     0.0752
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.027679676250246095,
+     -0.016057257632658275,
+     0.0804
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.017191298094647794,
+     -0.003770844709207624,
+     0.0856
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.015654973007076533,
+     0.022243242123119216,
+     0.0908
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.0016379352272307799,
+     -0.012694769324071884,
+     0.096
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.017119641712292678,
+     0.014445686817965027,
+     0.1012
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.031973493963244115,
+     0.0013021842351956755,
+     0.1064
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     0.012483611803972812,
+     -0.012406427218490855,
+     0.11159999999999999
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.0145
+    },
+    "slot": "fruit",
+    "segments": 9,
+    "bevel": false,
+    "at": [
+     -0.0012753896140795728,
+     0.027170082468264575,
+     0.1168
+    ]
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.044,
+       0.146
+      ],
+      [
+       0.045,
+       0.164
+      ],
+      [
+       0.03,
+       0.168
+      ]
+     ]
+    },
+    "slot": "cloth",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.15
+     ],
+     "radius": 0.0445,
+     "thickness": 0.003,
+     "axis": "z"
+    },
+    "slot": "twine",
+    "bevel": false
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "crystal": {
+   "base_color": [
+    0.88,
+    0.92,
+    0.93,
+    1
+   ],
+   "roughness": 0.04,
+   "metallic": 0.0,
+   "alpha": 0.3
+  },
+  "fruit": {
+   "base_color": [
+    0.42,
+    0.05,
+    0.03,
+    1
+   ],
+   "roughness": 0.25,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.6,
+        0.22,
+        0.05
+       ],
+       "scale": 30,
+       "coverage": 0.3,
+       "contrast": 1.6,
+       "seed": 0
+      }
+     }
+    ]
+   }
+  },
+  "cloth": {
+   "base_color": [
+    0.36,
+    0.05,
+    0.05,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.006,
+       "axis": "x",
+       "color": [
+        0.2,
+        0.025,
+        0.025
+       ],
+       "amount": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "twine": {
+   "base_color": [
+    0.46,
+    0.34,
+    0.2,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.004,
+       "axis": "z",
+       "color": [
+        0.24,
+        0.16,
+        0.08
+       ],
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.3
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

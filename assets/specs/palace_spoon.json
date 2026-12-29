@@ -1,0 +1,103 @@
+{
+ "spec_version": 1,
+ "id": "palace_spoon",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "loft": {
+     "sections": [
+      [
+       0,
+       0.006,
+       0.0075
+      ],
+      [
+       0.12,
+       0.0065,
+       0.0065
+      ],
+      [
+       0.2,
+       0.006,
+       0.0075
+      ],
+      [
+       0.235,
+       0.0075,
+       0.022
+      ],
+      [
+       0.27,
+       0.008,
+       0.03
+      ],
+      [
+       0.3,
+       0.0065,
+       0.026
+      ],
+      [
+       0.318,
+       0.003,
+       0.012
+      ]
+     ],
+     "power": 2.2
+    },
+    "slot": "wood",
+    "bevel": false,
+    "segments": 20,
+    "rotate": [
+     -90,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     -0.16,
+     0.0085
+    ],
+    "cut": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0.108,
+        0.052
+       ],
+       "radius": 0.047
+      },
+      "slot": "wood",
+      "segments": 24
+     }
+    ]
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "wood": {
+   "base_color": [
+    0.34,
+    0.17,
+    0.07,
+    1
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 4000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.4
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

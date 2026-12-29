@@ -1,0 +1,190 @@
+{
+ "spec_version": 1,
+ "id": "palace_table_foot",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.05,
+       0.12
+      ],
+      [
+       0.075,
+       0.16
+      ],
+      [
+       0.06,
+       0.22
+      ],
+      [
+       0.035,
+       0.3
+      ],
+      [
+       0.05,
+       0.42
+      ],
+      [
+       0.062,
+       0.48
+      ],
+      [
+       0.034,
+       0.56
+      ],
+      [
+       0.045,
+       0.68
+      ],
+      [
+       0.13,
+       0.72
+      ],
+      [
+       0.13,
+       0.74
+      ]
+     ]
+    },
+    "slot": "walnut",
+    "segments": 28,
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.2
+     ],
+     "radius": 0.066,
+     "thickness": 0.006,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.47
+     ],
+     "radius": 0.06,
+     "thickness": 0.005,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.66
+     ],
+     "radius": 0.05,
+     "thickness": 0.005,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "group": [
+     {
+      "tube": {
+       "path": [
+        [
+         0.04,
+         0,
+         0.2
+        ],
+        [
+         0.14,
+         0,
+         0.21
+        ],
+        [
+         0.24,
+         0,
+         0.12
+        ],
+        [
+         0.31,
+         0,
+         0.03
+        ],
+        [
+         0.36,
+         0,
+         0.026
+        ]
+       ],
+       "radius": 0.025
+      },
+      "slot": "walnut",
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0.36,
+        0,
+        0.026
+       ],
+       "radius": 0.026
+      },
+      "slot": "gilt",
+      "segments": 12,
+      "bevel": false
+     }
+    ],
+    "repeat": {
+     "around": 3,
+     "start": 90
+    }
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "walnut": {
+   "base_color": [
+    0.2,
+    0.11,
+    0.06,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  "gilt": {
+   "base_color": [
+    0.78,
+    0.53,
+    0.2,
+    1
+   ],
+   "roughness": 0.28,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 12000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.9
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}
