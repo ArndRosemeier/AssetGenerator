@@ -1,0 +1,226 @@
+{
+ "spec_version": 1,
+ "id": "palace_decanter",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.055,
+       0
+      ],
+      [
+       0.06,
+       0.006
+      ],
+      [
+       0.0605,
+       0.017
+      ],
+      [
+       0.0615,
+       0.039
+      ],
+      [
+       0.06025,
+       0.0625
+      ],
+      [
+       0.05675,
+       0.0875
+      ],
+      [
+       0.04875,
+       0.10875
+      ],
+      [
+       0.03625,
+       0.12625
+      ],
+      [
+       0.0265,
+       0.14
+      ],
+      [
+       0.0195,
+       0.15
+      ],
+      [
+       0.01562,
+       0.16625
+      ],
+      [
+       0.01488,
+       0.18875
+      ],
+      [
+       0.01688,
+       0.203
+      ],
+      [
+       0.02163,
+       0.209
+      ],
+      [
+       0.024,
+       0.212
+      ]
+     ]
+    },
+    "slot": "crystal",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.052,
+       0.008
+      ],
+      [
+       0.054,
+       0.05
+      ],
+      [
+       0.048,
+       0.085
+      ],
+      [
+       0.0,
+       0.086
+      ]
+     ]
+    },
+    "slot": "wine",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.012,
+       0.2
+      ],
+      [
+       0.014,
+       0.214
+      ],
+      [
+       0.008,
+       0.22
+      ],
+      [
+       0.024,
+       0.24
+      ],
+      [
+       0.018,
+       0.265
+      ],
+      [
+       0.0,
+       0.275
+      ]
+     ]
+    },
+    "slot": "crystal",
+    "segments": 8,
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.156
+     ],
+     "radius": 0.0155,
+     "thickness": 0.003,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.012
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false,
+      "scale": [
+       0.75,
+       0.3,
+       1.5
+      ],
+      "at": [
+       0,
+       -0.06,
+       0.04
+      ]
+     }
+    ],
+    "repeat": {
+     "around": 14
+    }
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "crystal": {
+   "base_color": [
+    0.88,
+    0.92,
+    0.93,
+    1
+   ],
+   "roughness": 0.04,
+   "metallic": 0.0,
+   "alpha": 0.3
+  },
+  "wine": {
+   "base_color": [
+    0.2,
+    0.012,
+    0.03,
+    1
+   ],
+   "roughness": 0.08,
+   "metallic": 0.0
+  },
+  "gilt": {
+   "base_color": [
+    0.78,
+    0.53,
+    0.2,
+    1
+   ],
+   "roughness": 0.28,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 8000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.4
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

@@ -1,0 +1,701 @@
+{
+ "spec_version": 1,
+ "id": "palace_armchair",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "tube": {
+     "path": [
+      [
+       -0.31,
+       -0.31,
+       0.27
+      ],
+      [
+       -0.335,
+       -0.335,
+       0.2106
+      ],
+      [
+       -0.32,
+       -0.32,
+       0.1134
+      ],
+      [
+       -0.304,
+       -0.304,
+       0.0324
+      ],
+      [
+       -0.322,
+       -0.322,
+       0.02
+      ]
+     ],
+     "radius": 0.028
+    },
+    "slot": "walnut",
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.33125,
+      -0.33125,
+      0.21600000000000003
+     ],
+     "radius": 0.0406
+    },
+    "slot": "walnut",
+    "segments": 14,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.324,
+      -0.324,
+      0.022
+     ],
+     "radius": 0.0266
+    },
+    "slot": "walnut",
+    "segments": 12,
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.029400000000000003,
+     "thickness": 0.0045,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false,
+    "at": [
+     -0.306,
+     -0.306,
+     0.0432
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.34375,
+      -0.34375,
+      0.2214
+     ],
+     "radius": 0.011
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.31,
+       0.3,
+       0.28
+      ],
+      [
+       -0.31,
+       0.33,
+       0.12
+      ],
+      [
+       -0.31,
+       0.36,
+       0.026
+      ]
+     ],
+     "radius": 0.025
+    },
+    "slot": "walnut",
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.31,
+      0.36,
+      0.022
+     ],
+     "radius": 0.0266
+    },
+    "slot": "walnut",
+    "segments": 12,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.31,
+       -0.31,
+       0.27
+      ],
+      [
+       0.335,
+       -0.335,
+       0.2106
+      ],
+      [
+       0.32,
+       -0.32,
+       0.1134
+      ],
+      [
+       0.304,
+       -0.304,
+       0.0324
+      ],
+      [
+       0.322,
+       -0.322,
+       0.02
+      ]
+     ],
+     "radius": 0.028
+    },
+    "slot": "walnut",
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.33125,
+      -0.33125,
+      0.21600000000000003
+     ],
+     "radius": 0.0406
+    },
+    "slot": "walnut",
+    "segments": 14,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.324,
+      -0.324,
+      0.022
+     ],
+     "radius": 0.0266
+    },
+    "slot": "walnut",
+    "segments": 12,
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.029400000000000003,
+     "thickness": 0.0045,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false,
+    "at": [
+     0.306,
+     -0.306,
+     0.0432
+    ]
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.34375,
+      -0.34375,
+      0.2214
+     ],
+     "radius": 0.011
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.31,
+       0.3,
+       0.28
+      ],
+      [
+       0.31,
+       0.33,
+       0.12
+      ],
+      [
+       0.31,
+       0.36,
+       0.026
+      ]
+     ],
+     "radius": 0.025
+    },
+    "slot": "walnut",
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.31,
+      0.36,
+      0.022
+     ],
+     "radius": 0.0266
+    },
+    "slot": "walnut",
+    "segments": 12,
+    "bevel": false
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       0.25,
+       0.36,
+       0.38
+      ],
+      [
+       0.36,
+       0.365,
+       0.385
+      ]
+     ],
+     "power": 5
+    },
+    "slot": "damask",
+    "segments": 36,
+    "bevel": false
+   },
+   {
+    "loft": {
+     "sections": [
+      [
+       0.35,
+       0.3,
+       0.27
+      ],
+      [
+       0.4,
+       0.315,
+       0.285
+      ],
+      [
+       0.46,
+       0.31,
+       0.28
+      ],
+      [
+       0.495,
+       0.25,
+       0.225
+      ],
+      [
+       0.505,
+       0.1,
+       0.09
+      ],
+      [
+       0.507,
+       0,
+       0
+      ]
+     ],
+     "power": 4
+    },
+    "at": [
+     0,
+     -0.055,
+     0
+    ],
+    "slot": "damask",
+    "segments": 40,
+    "bevel": false
+   },
+   {
+    "group": [
+     {
+      "loft": {
+       "sections": [
+        [
+         0.0,
+         0.07,
+         0.31
+        ],
+        [
+         0.25,
+         0.085,
+         0.335
+        ],
+        [
+         0.55,
+         0.075,
+         0.33
+        ],
+        [
+         0.68,
+         0.06,
+         0.27
+        ],
+        [
+         0.735,
+         0.03,
+         0.13
+        ],
+        [
+         0.742,
+         0,
+         0
+        ]
+       ],
+       "power": 3.4
+      },
+      "slot": "damask",
+      "segments": 40,
+      "bevel": false
+     }
+    ],
+    "rotate": [
+     -10,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0.27,
+     0.36
+    ]
+   },
+   {
+    "group": [
+     {
+      "loft": {
+       "sections": [
+        [
+         0.33,
+         0.33,
+         0.055
+        ],
+        [
+         0.55,
+         0.34,
+         0.058
+        ],
+        [
+         0.61,
+         0.33,
+         0.072
+        ],
+        [
+         0.655,
+         0.27,
+         0.05
+        ],
+        [
+         0.665,
+         0.1,
+         0.02
+        ]
+       ],
+       "power": 3
+      },
+      "slot": "damask",
+      "segments": 32,
+      "bevel": false,
+      "at": [
+       0.33,
+       -0.01,
+       0
+      ]
+     },
+     {
+      "torus": {
+       "centre": [
+        0.33,
+        -0.345,
+        0.605
+       ],
+       "radius": 0.045,
+       "thickness": 0.012,
+       "axis": "y"
+      },
+      "slot": "walnut",
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0.33,
+        -0.35,
+        0.605
+       ],
+       "radius": 0.02
+      },
+      "slot": "gilt",
+      "segments": 12,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.33,
+         -0.33,
+         0.27
+        ],
+        [
+         0.345,
+         -0.352,
+         0.42
+        ],
+        [
+         0.33,
+         -0.345,
+         0.56
+        ]
+       ],
+       "radius": 0.022
+      },
+      "slot": "walnut",
+      "bevel": false
+     },
+     {
+      "loft": {
+       "sections": [
+        [
+         0.6,
+         0.12,
+         0.045
+        ],
+        [
+         0.85,
+         0.13,
+         0.05
+        ],
+        [
+         1.02,
+         0.09,
+         0.045
+        ],
+        [
+         1.075,
+         0.03,
+         0.02
+        ]
+       ],
+       "power": 3
+      },
+      "slot": "damask",
+      "segments": 24,
+      "bevel": false,
+      "rotate": [
+       -6,
+       0,
+       0
+      ],
+      "at": [
+       0.31,
+       0.27,
+       0
+      ]
+     }
+    ],
+    "mirror": "x"
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.16,
+      0.24076,
+      0.62
+     ],
+     "radius": 0.014
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0.24076,
+      0.62
+     ],
+     "radius": 0.014
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.16,
+      0.24076,
+      0.62
+     ],
+     "radius": 0.014
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.08,
+      0.26892,
+      0.78
+     ],
+     "radius": 0.014
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.08,
+      0.26892,
+      0.78
+     ],
+     "radius": 0.014
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      -0.16,
+      0.29708,
+      0.94
+     ],
+     "radius": 0.014
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0,
+      0.29708,
+      0.94
+     ],
+     "radius": 0.014
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "sphere": {
+     "centre": [
+      0.16,
+      0.29708,
+      0.94
+     ],
+     "radius": 0.014
+    },
+    "slot": "gilt",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        -0.366,
+        0.3
+       ],
+       "radius": 0.006
+      },
+      "slot": "gilt",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.32,
+     0,
+     0
+    ],
+    "repeat": {
+     "count": 23,
+     "step": [
+      0.029,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "walnut": {
+   "base_color": [
+    0.2,
+    0.11,
+    0.06,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  "gilt": {
+   "base_color": [
+    0.78,
+    0.53,
+    0.2,
+    1
+   ],
+   "roughness": 0.28,
+   "metallic": 1.0
+  },
+  "damask": {
+   "base_color": [
+    0.62,
+    0.55,
+    0.43,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 30000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 1.4
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

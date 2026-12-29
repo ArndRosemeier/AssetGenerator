@@ -1,0 +1,424 @@
+{
+ "spec_version": 1,
+ "id": "palace_lectern",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.24,
+       0
+      ],
+      [
+       0.25,
+       0.02
+      ],
+      [
+       0.2,
+       0.045
+      ],
+      [
+       0.09,
+       0.09
+      ],
+      [
+       0.06,
+       0.14
+      ],
+      [
+       0.045,
+       0.3
+      ],
+      [
+       0.062,
+       0.6
+      ],
+      [
+       0.045,
+       0.8
+      ],
+      [
+       0.075,
+       0.92
+      ],
+      [
+       0.05,
+       0.98
+      ]
+     ]
+    },
+    "slot": "walnut",
+    "segments": 28,
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.14
+     ],
+     "radius": 0.065,
+     "thickness": 0.008,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.6
+     ],
+     "radius": 0.063,
+     "thickness": 0.007,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      0.915
+     ],
+     "radius": 0.07,
+     "thickness": 0.007,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "group": [
+     {
+      "box": {
+       "lower": [
+        -0.34,
+        -0.25,
+        0
+       ],
+       "upper": [
+        0.34,
+        0.25,
+        0.028
+       ]
+      },
+      "slot": "walnut"
+     },
+     {
+      "box": {
+       "lower": [
+        -0.348,
+        -0.27,
+        -0.006
+       ],
+       "upper": [
+        0.348,
+        -0.243,
+        0.065
+       ]
+      },
+      "slot": "walnut"
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         -0.33,
+         -0.262,
+         0.066
+        ],
+        [
+         0.33,
+         -0.262,
+         0.066
+        ]
+       ],
+       "radius": 0.006
+      },
+      "slot": "gilt",
+      "bevel": false
+     },
+     {
+      "extrude": {
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         0.27,
+         0
+        ],
+        [
+         0.275,
+         0.018
+        ],
+        [
+         0.2,
+         0.034
+        ],
+        [
+         0.1,
+         0.042
+        ],
+        [
+         0.03,
+         0.036
+        ],
+        [
+         0,
+         0.014
+        ]
+       ],
+       "height": 0.38
+      },
+      "slot": "page",
+      "rotate": [
+       90,
+       0,
+       0
+      ],
+      "at": [
+       0,
+       0.17,
+       0.034
+      ],
+      "bevel": false
+     },
+     {
+      "extrude": {
+       "outline": [
+        [
+         0,
+         0.014
+        ],
+        [
+         -0.03,
+         0.036
+        ],
+        [
+         -0.1,
+         0.042
+        ],
+        [
+         -0.2,
+         0.034
+        ],
+        [
+         -0.275,
+         0.018
+        ],
+        [
+         -0.27,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "height": 0.38
+      },
+      "slot": "page",
+      "rotate": [
+       90,
+       0,
+       0
+      ],
+      "at": [
+       0,
+       0.17,
+       0.034
+      ],
+      "bevel": false
+     },
+     {
+      "box": {
+       "lower": [
+        -0.29,
+        -0.222,
+        0.028
+       ],
+       "upper": [
+        0.29,
+        0.184,
+        0.0365
+       ]
+      },
+      "slot": "book_red"
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.02,
+         0.18,
+         0.06
+        ],
+        [
+         0.03,
+         0.0,
+         0.0755
+        ],
+        [
+         0.02,
+         -0.22,
+         0.058
+        ],
+        [
+         0.022,
+         -0.3,
+         0.0
+        ]
+       ],
+       "radius": 0.0035
+      },
+      "slot": "sash",
+      "bevel": false,
+      "segments": 6
+     }
+    ],
+    "rotate": [
+     32,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0,
+     1.03
+    ]
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8
+ },
+ "materials": {
+  "walnut": {
+   "base_color": [
+    0.2,
+    0.11,
+    0.06,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  "gilt": {
+   "base_color": [
+    0.78,
+    0.53,
+    0.2,
+    1
+   ],
+   "roughness": 0.28,
+   "metallic": 1.0
+  },
+  "page": {
+   "base_color": [
+    0.86,
+    0.8,
+    0.66,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "spacing": 0.0025,
+       "axis": "z",
+       "sharpness": 3,
+       "color": [
+        0.6,
+        0.54,
+        0.42
+       ],
+       "amount": 0.5
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.7,
+        0.6,
+        0.42
+       ],
+       "scale": 30,
+       "coverage": 0.3
+      }
+     }
+    ]
+   }
+  },
+  "book_red": {
+   "base_color": [
+    0.32,
+    0.06,
+    0.04,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.192,
+        0.036,
+        0.024
+       ],
+       "scale": 20,
+       "coverage": 0.4,
+       "contrast": 1.5,
+       "seed": 1
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.592,
+        0.176,
+        0.14400000000000002
+       ],
+       "radius": 0.003,
+       "breakup": 0.5,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "sash": {
+   "base_color": [
+    0.35,
+    0.03,
+    0.06,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  }
+ },
+ "qa": {
+  "max_triangles": 16000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 1.5
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}

@@ -1,0 +1,477 @@
+{
+ "spec_version": 1,
+ "id": "palace_bread",
+ "generator": "organic.sculpt",
+ "params": {
+  "shape": {
+   "above": {
+    "height": 0.0,
+    "shape": {
+     "union": [
+      {
+       "displace": {
+        "amount": 0.0035,
+        "scale": 26.0,
+        "seed": 5,
+        "shape": {
+         "subtract": {
+          "from": {
+           "ellipsoid": {
+            "centre": [
+             -0.03,
+             0,
+             0.052
+            ],
+            "radii": [
+             0.175,
+             0.108,
+             0.084
+            ]
+           }
+          },
+          "cut": [
+           {
+            "capsule": {
+             "a": [
+              -0.14300000000000002,
+              -0.08,
+              0.142
+             ],
+             "b": [
+              -0.085,
+              0.08,
+              0.142
+             ],
+             "radius": 0.013
+            }
+           },
+           {
+            "capsule": {
+             "a": [
+              -0.083,
+              -0.08,
+              0.142
+             ],
+             "b": [
+              -0.025,
+              0.08,
+              0.142
+             ],
+             "radius": 0.013
+            }
+           },
+           {
+            "capsule": {
+             "a": [
+              -0.023,
+              -0.08,
+              0.142
+             ],
+             "b": [
+              0.034999999999999996,
+              0.08,
+              0.142
+             ],
+             "radius": 0.013
+            }
+           },
+           {
+            "box": {
+             "centre": [
+              0.175,
+              0,
+              0.1
+             ],
+             "size": [
+              0.2,
+              0.4,
+              0.4
+             ]
+            }
+           }
+          ],
+          "k": 0.006
+         }
+        }
+       }
+      },
+      {
+       "move": {
+        "by": [
+         0.118,
+         0.023200000000000002,
+         0.0
+        ],
+        "shape": {
+         "rotate": {
+          "degrees": [
+           0,
+           58,
+           0
+          ],
+          "about": [
+           0,
+           0,
+           0
+          ],
+          "shape": {
+           "intersect": {
+            "shapes": [
+             {
+              "ellipsoid": {
+               "centre": [
+                0,
+                0,
+                0.052
+               ],
+               "radii": [
+                0.6,
+                0.098,
+                0.076
+               ]
+              }
+             },
+             {
+              "box": {
+               "centre": [
+                0,
+                0,
+                0.06
+               ],
+               "size": [
+                0.015,
+                0.3,
+                0.3
+               ],
+               "radius": 0.003
+              }
+             }
+            ],
+            "k": 0
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "move": {
+        "by": [
+         0.165,
+         0.029599999999999998,
+         0.0
+        ],
+        "shape": {
+         "rotate": {
+          "degrees": [
+           0,
+           74,
+           0
+          ],
+          "about": [
+           0,
+           0,
+           0
+          ],
+          "shape": {
+           "intersect": {
+            "shapes": [
+             {
+              "ellipsoid": {
+               "centre": [
+                0,
+                0,
+                0.052
+               ],
+               "radii": [
+                0.6,
+                0.098,
+                0.076
+               ]
+              }
+             },
+             {
+              "box": {
+               "centre": [
+                0,
+                0,
+                0.06
+               ],
+               "size": [
+                0.015,
+                0.3,
+                0.3
+               ],
+               "radius": 0.003
+              }
+             }
+            ],
+            "k": 0
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "base_slot": "crust",
+  "paint": {
+   "crumb": {
+    "union": [
+     {
+      "box": {
+       "centre": [
+        0.075,
+        0,
+        0.05
+       ],
+       "size": [
+        0.008,
+        0.19,
+        0.142
+       ]
+      }
+     },
+     {
+      "move": {
+       "by": [
+        0.118,
+        0.023200000000000002,
+        0.0
+       ],
+       "shape": {
+        "rotate": {
+         "degrees": [
+          0,
+          58,
+          0
+         ],
+         "about": [
+          0,
+          0,
+          0
+         ],
+         "shape": {
+          "intersect": {
+           "shapes": [
+            {
+             "ellipsoid": {
+              "centre": [
+               0,
+               0,
+               0.052
+              ],
+              "radii": [
+               0.6,
+               0.09016,
+               0.06992
+              ]
+             }
+            },
+            {
+             "box": {
+              "centre": [
+               0,
+               0,
+               0.06
+              ],
+              "size": [
+               0.05,
+               0.3,
+               0.3
+              ],
+              "radius": 0.0
+             }
+            }
+           ],
+           "k": 0
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "move": {
+       "by": [
+        0.165,
+        0.029599999999999998,
+        0.0
+       ],
+       "shape": {
+        "rotate": {
+         "degrees": [
+          0,
+          74,
+          0
+         ],
+         "about": [
+          0,
+          0,
+          0
+         ],
+         "shape": {
+          "intersect": {
+           "shapes": [
+            {
+             "ellipsoid": {
+              "centre": [
+               0,
+               0,
+               0.052
+              ],
+              "radii": [
+               0.6,
+               0.09016,
+               0.06992
+              ]
+             }
+            },
+            {
+             "box": {
+              "centre": [
+               0,
+               0,
+               0.06
+              ],
+              "size": [
+               0.05,
+               0.3,
+               0.3
+              ],
+              "radius": 0.0
+             }
+            }
+           ],
+           "k": 0
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "max_triangles": 5000
+ },
+ "materials": {
+  "crust": {
+   "base_color": [
+    0.4,
+    0.17,
+    0.05,
+    1
+   ],
+   "roughness": 0.75,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.22,
+        0.075,
+        0.02
+       ],
+       "scale": 22,
+       "coverage": 0.45,
+       "contrast": 1.6,
+       "seed": 0
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.6,
+        0.34,
+        0.13
+       ],
+       "scale": 14,
+       "coverage": 0.3,
+       "contrast": 1.6,
+       "seed": 4
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.8,
+        0.72,
+        0.56
+       ],
+       "angle": 30,
+       "soft": 25,
+       "breakup": 0.8,
+       "scale": 40,
+       "amount": 0.55
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.62,
+        0.4,
+        0.18
+       ],
+       "radius": 0.012
+      }
+     }
+    ]
+   }
+  },
+  "crumb": {
+   "base_color": [
+    0.76,
+    0.6,
+    0.36,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0,
+   "pattern": {
+    "layers": [
+     {
+      "spots": {
+       "size": 0.006,
+       "spacing": 0.011,
+       "density": 0.6,
+       "color": [
+        0.55,
+        0.38,
+        0.18
+       ]
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.84,
+        0.72,
+        0.5
+       ],
+       "scale": 20,
+       "coverage": 0.4,
+       "contrast": 1.6,
+       "seed": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ },
+ "qa": {
+  "max_triangles": 6000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 0.5
+ }
+}

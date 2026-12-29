@@ -1,0 +1,2577 @@
+{
+ "spec_version": 1,
+ "id": "palace_chandelier",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      -0.06
+     ],
+     "radius": 0.06,
+     "thickness": 0.014,
+     "axis": "y"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.02,
+       -1.62
+      ],
+      [
+       0.06,
+       -1.57
+      ],
+      [
+       0.13,
+       -1.5
+      ],
+      [
+       0.16,
+       -1.42
+      ],
+      [
+       0.1,
+       -1.33
+      ],
+      [
+       0.05,
+       -1.28
+      ],
+      [
+       0.07,
+       -1.18
+      ],
+      [
+       0.12,
+       -1.1
+      ],
+      [
+       0.06,
+       -1.02
+      ],
+      [
+       0.035,
+       -0.9
+      ],
+      [
+       0.05,
+       -0.75
+      ],
+      [
+       0.09,
+       -0.68
+      ],
+      [
+       0.04,
+       -0.6
+      ],
+      [
+       0.03,
+       -0.35
+      ],
+      [
+       0.06,
+       -0.28
+      ],
+      [
+       0.03,
+       -0.2
+      ],
+      [
+       0.02,
+       -0.11
+      ]
+     ]
+    },
+    "slot": "gilt",
+    "segments": 28,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0,
+       -1.95
+      ],
+      [
+       0.055,
+       -1.86
+      ],
+      [
+       0.085,
+       -1.76
+      ],
+      [
+       0.05,
+       -1.66
+      ],
+      [
+       0.03,
+       -1.6
+      ]
+     ]
+    },
+    "slot": "crystal",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      -1.08
+     ],
+     "radius": 0.62,
+     "thickness": 0.014,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "torus": {
+     "centre": [
+      0,
+      0,
+      -0.62
+     ],
+     "radius": 0.38,
+     "thickness": 0.011,
+     "axis": "z"
+    },
+    "slot": "gilt",
+    "bevel": false
+   },
+   {
+    "group": [
+     {
+      "tube": {
+       "path": [
+        [
+         0.1,
+         0,
+         -1.4
+        ],
+        [
+         0.35,
+         0,
+         -1.55
+        ],
+        [
+         0.75,
+         0,
+         -1.5
+        ],
+        [
+         1.05,
+         0,
+         -1.28
+        ],
+        [
+         1.13,
+         0,
+         -1.1
+        ]
+       ],
+       "radius": 0.02
+      },
+      "slot": "gilt",
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.62,
+         0,
+         -1.53
+        ],
+        [
+         0.72,
+         0,
+         -1.36
+        ],
+        [
+         0.6,
+         0,
+         -1.28
+        ],
+        [
+         0.52,
+         0,
+         -1.36
+        ],
+        [
+         0.58,
+         0,
+         -1.42
+        ]
+       ],
+       "radius": 0.011
+      },
+      "slot": "gilt",
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.04,
+         0,
+         -0.62
+        ],
+        [
+         0.3,
+         0,
+         -0.55
+        ],
+        [
+         0.55,
+         0,
+         -0.8
+        ],
+        [
+         0.62,
+         0,
+         -1.08
+        ]
+       ],
+       "radius": 0.011
+      },
+      "slot": "gilt",
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.62,
+         0,
+         -1.08
+        ],
+        [
+         0.8,
+         0,
+         -1.1
+        ],
+        [
+         0.95,
+         0,
+         -1.33
+        ]
+       ],
+       "radius": 0.009
+      },
+      "slot": "gilt",
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.02,
+         -1.12
+        ],
+        [
+         0.09,
+         -1.08
+        ],
+        [
+         0.1,
+         -1.05
+        ],
+        [
+         0.06,
+         -1.03
+        ]
+       ]
+      },
+      "slot": "gilt",
+      "segments": 18,
+      "bevel": false,
+      "at": [
+       1.13,
+       0,
+       0
+      ]
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.055,
+         -1.035
+        ],
+        [
+         0.1,
+         -0.97
+        ],
+        [
+         0.115,
+         -0.88
+        ],
+        [
+         0.095,
+         -0.79
+        ],
+        [
+         0.06,
+         -0.745
+        ],
+        [
+         0.066,
+         -0.72
+        ]
+       ]
+      },
+      "slot": "light",
+      "segments": 18,
+      "bevel": false,
+      "at": [
+       1.13,
+       0,
+       0
+      ]
+     },
+     {
+      "torus": {
+       "centre": [
+        0,
+        0,
+        -0.722
+       ],
+       "radius": 0.066,
+       "thickness": 0.008,
+       "axis": "z"
+      },
+      "slot": "gilt",
+      "bevel": false,
+      "at": [
+       1.13,
+       0,
+       0
+      ]
+     },
+     {
+      "sphere": {
+       "centre": [
+        1.13,
+        0,
+        -1.15
+       ],
+       "radius": 0.014
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -1.295
+        ],
+        [
+         0.018,
+         -1.235
+        ],
+        [
+         0.01,
+         -1.17
+        ],
+        [
+         0.0,
+         -1.16
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false,
+      "at": [
+       1.13,
+       0,
+       0
+      ]
+     },
+     {
+      "sphere": {
+       "centre": [
+        0.62,
+        0,
+        -1.1099999999999999
+       ],
+       "radius": 0.014
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -1.255
+        ],
+        [
+         0.018,
+         -1.195
+        ],
+        [
+         0.01,
+         -1.13
+        ],
+        [
+         0.0,
+         -1.1199999999999999
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false,
+      "at": [
+       0.62,
+       0,
+       0
+      ]
+     },
+     {
+      "sphere": {
+       "centre": [
+        0.36,
+        0,
+        -1.5779999999999998
+       ],
+       "radius": 0.014
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -1.7229999999999999
+        ],
+        [
+         0.018,
+         -1.663
+        ],
+        [
+         0.01,
+         -1.5979999999999999
+        ],
+        [
+         0.0,
+         -1.5879999999999999
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false,
+      "at": [
+       0.36,
+       0,
+       0
+      ]
+     },
+     {
+      "sphere": {
+       "centre": [
+        0.8,
+        0,
+        -1.513
+       ],
+       "radius": 0.014
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -1.658
+        ],
+        [
+         0.018,
+         -1.598
+        ],
+        [
+         0.01,
+         -1.533
+        ],
+        [
+         0.0,
+         -1.523
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false,
+      "at": [
+       0.8,
+       0,
+       0
+      ]
+     }
+    ],
+    "repeat": {
+     "around": 8
+    }
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.6146958140517624,
+     0.08092623917643198,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.5728053101569978,
+     0.23726372806635565,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.4918790709805658,
+     0.3774320859854068,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.3774320859854068,
+     0.4918790709805658,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.2372637280663557,
+     0.5728053101569978,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.08092623917643206,
+     0.6146958140517624,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.08092623917643199,
+     0.6146958140517624,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.23726372806635548,
+     0.5728053101569979,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.3774320859854068,
+     0.4918790709805658,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.4918790709805657,
+     0.37743208598540695,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.5728053101569978,
+     0.23726372806635573,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.6146958140517624,
+     0.08092623917643223,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.6146958140517624,
+     -0.0809262391764321,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.5728053101569979,
+     -0.2372637280663556,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.4918790709805658,
+     -0.3774320859854068,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.37743208598540695,
+     -0.49187907098056566,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.23726372806635548,
+     -0.5728053101569979,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     -0.080926239176432,
+     -0.6146958140517624,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.08092623917643178,
+     -0.6146958140517625,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.2372637280663553,
+     -0.5728053101569979,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.37743208598540634,
+     -0.49187907098056616,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.49187907098056566,
+     -0.37743208598540695,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.5728053101569979,
+     -0.2372637280663555,
+     -1.08
+    ]
+   },
+   {
+    "group": [
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.03
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.062
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.094
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        -0.126
+       ],
+       "radius": 0.0125
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.0,
+         -0.21
+        ],
+        [
+         0.014,
+         -0.175
+        ],
+        [
+         0.0,
+         -0.14
+        ]
+       ]
+      },
+      "slot": "crystal",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "at": [
+     0.6146958140517624,
+     -0.08092623917643205,
+     -1.08
+    ]
+   }
+  ],
+  "bevel": 0.0015,
+  "detail": 0.8,
+  "settle": false
+ },
+ "materials": {
+  "gilt": {
+   "base_color": [
+    0.78,
+    0.53,
+    0.2,
+    1
+   ],
+   "roughness": 0.28,
+   "metallic": 1.0
+  },
+  "crystal": {
+   "base_color": [
+    0.8,
+    0.9,
+    0.95,
+    1
+   ],
+   "roughness": 0.05,
+   "metallic": 0.0,
+   "alpha": 0.55
+  },
+  "light": {
+   "base_color": [
+    1.0,
+    0.68,
+    0.32,
+    1
+   ],
+   "roughness": 0.4,
+   "metallic": 0.0,
+   "emission": 2.4,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        1.0,
+        0.82,
+        0.52
+       ],
+       "scale": 14,
+       "coverage": 0.4,
+       "contrast": 1.6,
+       "seed": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "qa": {
+  "max_triangles": 60000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 2.6
+ },
+ "textures": {
+  "texels_per_metre": 1024,
+  "max_size": 256
+ }
+}
