@@ -56,7 +56,7 @@ python tools/backend_matrix.py --blender <blender-4.5> --blender <blender-5.2> p
 ```
 
 Supported range: `SUPPORTED_MIN` to below `SUPPORTED_BELOW` in `compat.py` (now 4.5 to 5.x).
-`python tools/check.py` runs the fast kit tests before every merge (not on GitHub); the matrix on
+`python tools/check.py` runs the fast kit tests after every merge (not on GitHub); the matrix on
 4.5 LTS and 5.2 is in the slow suite (`.github/workflows/slow.yml`, by hand only).
 
 ## API (version 1)

@@ -254,7 +254,7 @@ difference lives in `blender/backend/compat.py`. So a new Blender changes the ba
 generators, and kit generators can be tested without Blender:
 
 ```bash
-python tools/test.py           # the fast suite (in tools/check.py, before every merge), 2 minutes
+python tools/test.py           # the fast suite (in tools/check.py, after every merge), 2 minutes
 python tools/test.py --slow    # also the slow tests (every kit spec built), by hand
 ```
 

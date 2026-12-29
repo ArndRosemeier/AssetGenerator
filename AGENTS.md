@@ -21,8 +21,8 @@ animation, materials, the inspection sheet).
    `look kit:<name>` measures every joint.
 3. `python tools/ag.py generate <id>`: build in Blender, QA gates, export, previews. Exit 0 is
    green. Blender as a Python module: set `BLENDER_PYTHON` (see README).
-4. `python tools/check.py` (the fast suites, kit and packages) must be green before every merge to
-   main: tests run here, not on GitHub. Commit specs and code, never `assets/out/`.
+4. Merge once `npm run typecheck` passes with main merged in, then run `python tools/check.py` (the
+   fast suites, kit and packages) on main: tests run here, not on GitHub. Commit specs and code, never `assets/out/`.
 
 ## What exists, and where to start
 
@@ -45,15 +45,14 @@ animation, materials, the inspection sheet).
 | A verdict on how good it looks, from an agent that did not build it | a brief `assets/reviews/<id>.json` with a reference image (OpenRouter skill), then `ag.py review <id>` and two fresh subagents; `--snapshot`/`--against` for a blind before/after | [`docs/REVIEW.md`](docs/REVIEW.md), `assets/reviews/prop_crypt_lantern.json` |
 | Fewer triangles where nobody looks | `ag.py cull <id>` measures the faces no view shows, with a proof picture (opt-in, changes nothing) | "Faces nobody can see" in [`docs/REVIEW.md`](docs/REVIEW.md) |
 
-## Tests and the check before merging
+## Merging, and the check afterwards
 
-- **Tests run where the work is done, not on GitHub** (Arnd, 2026-12-17: GitHub is congested
-  at times, and we run the tests anyway). Before every merge to main run `python
-  tools/check.py` (the kit's fast suite, the packages' typecheck and fast tests) on the branch
-  with main merged in; exit 0 is green, merge only on green. The `assetkit` and `packages`
-  workflows run the same, but only by hand.
-- **Merge when the work is ready; don't ask** (Arnd, 2026-12-17). With the check green, merge to
-  main yourself: never ask Arnd whether to merge, and never wait for a review. Going back to an
+- **Merge first, check afterwards** (Arnd, 2026-12-29). With main merged into the branch and
+  `npm run typecheck` passing, merge. Then run `python tools/check.py` (the kit's fast suite, the
+  packages' typecheck and fast tests) on the newest main. When main fails, whoever sees it fixes
+  it or takes the change back, with another merge. Tests run where the work is done, not on
+  GitHub; the `assetkit` and `packages` workflows run the same, but only by hand.
+- **Never ask whether to merge** (Arnd, 2026-12-17). Merge to main yourself and never wait for a review. Going back to an
   earlier version is cheap, and he tries things out on main. A slow run in an agent's own cloud
   container that should finish within 30 minutes needs no OK either; ask first only for longer
   runs and for runs on his PCs.
