@@ -2355,6 +2355,34 @@
       }
     }
   },
+  "creature_isle_turtle": {
+    "name": "Isle turtle",
+    "height_m": 6.0,
+    "clips": {
+      "Idle": {
+        "seconds": 7.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 4.0,
+        "loop": true,
+        "speed_mps": 0.59
+      },
+      "Run": {
+        "seconds": 2.4,
+        "loop": true,
+        "speed_mps": 1.282
+      },
+      "Attack": {
+        "seconds": 1.9,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 3.4,
+        "loop": false
+      }
+    }
+  },
   "creature_jarlkona_skadi": {
     "name": "Jarlkona skadi",
     "height_m": 6.2,
