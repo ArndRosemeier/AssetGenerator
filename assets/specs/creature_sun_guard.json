@@ -4449,16 +4449,16 @@
      ]
     },
     "Run": {
-     "seconds": 0.8,
+     "seconds": 0.6,
      "motions": [
       {
        "gait": {
         "legs": {
          "leg.L": 0.0
         },
-        "stride": 0.95,
-        "lift": 0.13,
-        "duty": 0.62
+        "stride": 1.0,
+        "lift": 0.15,
+        "duty": 0.5
        }
       },
       {

@@ -227,9 +227,9 @@ def clips():
     low = (0, 0, -0.05)
     carry = [keys(key(0, feet=False, **ready), key(1, feet=False, **ready))]
 
-    def walk(seconds, stride, lift, lean):
+    def walk(seconds, stride, lift, lean, duty=0.62):
         return {"seconds": seconds, "motions": [
-            {"gait": {"legs": {"leg.L": 0.0}, "stride": stride, "lift": lift, "duty": 0.62}}, {"move": {"z": 0.02, "wave": "bounce", "cycles": 2}},
+            {"gait": {"legs": {"leg.L": 0.0}, "stride": stride, "lift": lift, "duty": duty}}, {"move": {"z": 0.02, "wave": "bounce", "cycles": 2}},
             {"move": {"z": -0.06, "wave": "constant"}}, *carry, {"turn": {"bone": "chest", "yaw": 7, "cycles": 1, "phase": 0.25}},
             {"turn": {"bone": "chest", "pitch": -lean, "wave": "constant"}}, {"turn": {"bone": "upper_arm.L", "pitch": 20, "cycles": 1, "phase": 0.75}},
             {"turn": {"bone": "head", "yaw": -6, "cycles": 1, "phase": 0.25}}]}
@@ -243,7 +243,7 @@ def clips():
         "Idle": {"seconds": 4.0, "motions": [keys(key(0, low, **ready), key(0.5, (0, 0, -0.062), **{**ready, "chest": -6, "forearm_R": 56}), key(1, low, **ready)),
                                              {"turn": {"bone": "head", "yaw": 14, "cycles": 1}}]},
         "Walk": walk(1.3, 0.62, 0.09, 3),
-        "Run": walk(0.8, 0.95, 0.13, 11),
+        "Run": walk(0.6, 1.0, 0.15, 11, 0.5),
         "Attack": {"seconds": 1.3, "loop": False, "motions": [keys(
             key(0, low, **ready),
             key(0.36, (0, 0.1, -0.08), chest={"pitch": 7, "yaw": -26}, head={"yaw": 22}, upper_arm_R=-52, forearm_R=54, upper_arm_L=34, forearm_L=44),
