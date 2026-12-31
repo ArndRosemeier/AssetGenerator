@@ -1,0 +1,35 @@
+{
+  "about": "prop_queue_wagon: a farm wagon with a torn blue cover and a household on it. One of the carts of the Queue in the Ashen Marches (Solvane docs/overland/the_ashen_marches.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 14000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.004,
+    "folds": 0.012,
+    "lods": [
+      {
+        "max_triangles": 5000,
+        "texture_size": 512,
+        "remesh": 0.006
+      },
+      {
+        "max_triangles": 1500,
+        "texture_size": 256,
+        "remesh": 0.012
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a898/agz3Qr98dhFn-jp-zJHKd_trellis2_99fa7f1fe9fb407bbdfba248aa91ae74.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 489141
+  }
+}
