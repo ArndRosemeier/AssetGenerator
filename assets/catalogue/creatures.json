@@ -2380,6 +2380,14 @@
       "Death": {
         "seconds": 3.4,
         "loop": false
+      },
+      "Sleep": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Wake": {
+        "seconds": 2.6,
+        "loop": false
       }
     }
   },
