@@ -899,6 +899,34 @@
       }
     }
   },
+  "creature_drovers_bull": {
+    "name": "Drovers bull",
+    "height_m": 2.1,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.5,
+        "loop": true,
+        "speed_mps": 0.821
+      },
+      "Run": {
+        "seconds": 0.75,
+        "loop": true,
+        "speed_mps": 3.667
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
   "creature_earth_elemental": {
     "name": "Earth elemental",
     "height_m": 2.12,

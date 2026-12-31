@@ -22,8 +22,16 @@ The recipe is `assets/sources/<id>/recipe.json`:
 (a normal map) and folds (occlusion) into its maps: much sharper than its old maps shrunk, with
 the same triangles. A minute or two each; needs `pip install xatlas` in Blender's Python.
 
-`reduce.remesh` (optional, with `bake`; 0.004 of the longest side is a good start) first draws one closed skin
-round the model, for models of many loose pieces (Trellis) that stop thinning above the budget.
+`reduce.close` (optional, with `bake`; 0.006 is a good start) wraps the raw model's loose
+scraps in one skin with cells of that share of its longest side: for heaps, nests and rubble, whose
+thousand pieces thin no further and are open below.
+
+`reduce.cut` (optional) takes parts away that the game adds as models of their own (lamps in a tree):
+boxes from low to high corner in the raw model's metres, Z up.
+
+`reduce.remesh` (optional, with `bake`; 0.004 is a good start, a level of `lods` may have a coarser one) is
+the same for figures and furniture: a thin skin round every sheet, so what is hollow stays hollow.
+
 `reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large, at least 128 px,
 per level unless a level gives `texture_size`); the spec's `lods` name them with
 `"params": {"source": ".../mesh_lod1.glb"}`.
@@ -190,7 +198,9 @@ def reduce(folder: Path, recipe: dict) -> None:
             "texture_size": int(step.get("texture_size", 1024)),
             "bake": bake,
             "remesh": step.get("remesh"),
+            "cut": step.get("cut"),
             "box": box,
+            "close": step.get("close"),
         },
     ).report
     if not report.get("ok"):
@@ -212,7 +222,9 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "texture_size": int(lod.get("texture_size", max(128, int(step.get("texture_size", 1024)) // 2**level))),
                 "bake": bake,
                 "remesh": lod.get("remesh", step.get("remesh")),
+                "cut": step.get("cut"),
                 "box": box,
+                "close": step.get("close"),
             },
         ).report
         if not report.get("ok"):

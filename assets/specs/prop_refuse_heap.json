@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_refuse_heap",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_refuse_heap/mesh.glb",
+  "slot": "skin",
+  "height": 1.65,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 6050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 9.0
+ },
+ "lods": [
+  {
+   "max_triangles": 2550,
+   "params": {
+    "source": "assets/sources/prop_refuse_heap/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 1450,
+   "params": {
+    "source": "assets/sources/prop_refuse_heap/mesh_lod2.glb"
+   }
+  }
+ ]
+}
