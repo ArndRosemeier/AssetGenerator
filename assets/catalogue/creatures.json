@@ -553,6 +553,36 @@
       }
     }
   },
+  "creature_conclave_fellow": {
+    "name": "Conclave fellow",
+    "height_m": 2.3,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 2.0,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.25,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.4,
+        "loop": false
+      },
+      "Raise": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Slam": {
+        "seconds": 1.4,
+        "loop": false
+      }
+    }
+  },
   "creature_conclave_librarian": {
     "name": "Conclave librarian",
     "height_m": 3.2,
@@ -2180,6 +2210,38 @@
       },
       "Death": {
         "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
+  "creature_marble_porter": {
+    "name": "Marble porter",
+    "height_m": 2.15,
+    "clips": {
+      "Idle": {
+        "seconds": 5.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.25,
+        "loop": true,
+        "speed_mps": 0.775
+      },
+      "Run": {
+        "seconds": 0.75,
+        "loop": true,
+        "speed_mps": 3.295
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Attack": {
+        "seconds": 1.5,
         "loop": false
       }
     }
