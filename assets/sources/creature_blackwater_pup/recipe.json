@@ -1,0 +1,24 @@
+{
+  "about": "The young of Netbreaker in Solvane's Blackwater (Underways): a blind cave salamander the size of a dog. One three-quarter picture that Meta Muse drew (a long low creature is modelled from one picture).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 12000,
+    "texture_size": 1024,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab89c31/xjGYIBRLQ0bsMSX_5LwGh_model.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 499770
+  }
+}
