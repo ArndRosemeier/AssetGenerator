@@ -1,0 +1,24 @@
+{
+  "about": "Solvane: the Sleeping Isle, an ancient sea turtle whose shell is an island (The Emerald Reef & Sea-Cliffs). One three-quarter picture by Meta Muse, without the trees on its back: the game plants those.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 20000,
+    "texture_size": 1024,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a982/8O0hZfcWoQLb4Od4keGXc_model.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 496956
+  }
+}
