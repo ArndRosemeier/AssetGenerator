@@ -1,0 +1,20 @@
+{
+  "about": "Solvane, the Sundered Fjord: a troll that sits in the snow like a boulder. Concept drawn with Meta Muse (meta/muse-image-2).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024,
+    "bake": true,
+    "lighten": 0.8,
+    "remesh": 0.007
+  },
+  "made": {
+    "triangles_raw": 477777
+  }
+}

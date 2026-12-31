@@ -1,0 +1,24 @@
+{
+  "about": "Solvane, the Sundered Fjord: a bowhead whale on the shore, half of it eaten down to a hall of ribs. Concept drawn with Meta Muse (meta/muse-image-2).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 18000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.0035
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8aae1/Xy6771Q1FWWeakqVii7vZ_trellis2_dfd4d2d0bb944188887ba273f6770b0c.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 494758
+  }
+}
