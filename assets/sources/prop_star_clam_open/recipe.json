@@ -1,0 +1,34 @@
+{
+  "about": "prop_star_clam_open for the Wreck of the Silver Sovereign (Solvane): a giant clam that holds fallen star-ash. The concept is a Meta Muse product shot after calibration/silver_sovereign/concept.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 20000,
+    "texture_size": 512,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 6666,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 2500,
+        "texture_size": 128
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab89af1/QfhjumV5bNA2B5oLLTnmh_model.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 500000
+  }
+}
