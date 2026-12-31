@@ -1,0 +1,32 @@
+{
+  "about": "prop_fallen_street for the Veil-Scarred Basin (Solvane): a piece of a street from somewhere else that fell out of the torn sky, with a lamp and somebody's front door. The concept is a Meta Muse product shot.",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 9000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.004,
+    "lods": [
+      {
+        "max_triangles": 3000,
+        "texture_size": 512
+      },
+      {
+        "max_triangles": 1000,
+        "texture_size": 256
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a9e0/zeOWSic6JTldTKb1XQVVJ_trellis2_ab924a55fd3b4fbb811812a983fe175c.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 493993
+  }
+}

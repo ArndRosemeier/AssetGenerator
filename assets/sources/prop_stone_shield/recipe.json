@@ -1,0 +1,28 @@
+{
+  "about": "prop_stone_shield for the stone figures of the Veil-Scarred Basin (Solvane): a wanderer who hid behind his shield and looked over its rim. The concept is a Meta Muse product shot.",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 5200,
+    "texture_size": 512,
+    "bake": true,
+    "remesh": 0.005,
+    "lods": [
+      {
+        "max_triangles": 1800,
+        "texture_size": 256
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a9de/fz-jQSrWqBURPj4kMTp_j_trellis2_da87df76f4ea4396ac38d8282b6513bb.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 469145
+  }
+}
