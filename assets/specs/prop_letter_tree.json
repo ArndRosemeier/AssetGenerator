@@ -1,0 +1,91 @@
+{
+ "spec_version": 1,
+ "id": "prop_letter_tree",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "gradient": {
+       "color": [
+        0.1,
+        0.13,
+        0.05
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 2.2,
+       "breakup": 0.8,
+       "amount": 0.55
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.13,
+        0.17,
+        0.06
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 40,
+       "breakup": 0.7,
+       "scale": 3,
+       "amount": 0.5
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.03,
+        0.025,
+        0.02
+       ],
+       "radius": 0.06,
+       "amount": 0.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_letter_tree/mesh.glb",
+  "slot": "skin",
+  "height": 11.5,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 12100,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 30.0
+ },
+ "lods": [
+  {
+   "max_triangles": 5100,
+   "params": {
+    "source": "assets/sources/prop_letter_tree/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 2600,
+   "params": {
+    "source": "assets/sources/prop_letter_tree/mesh_lod2.glb"
+   }
+  }
+ ]
+}
