@@ -1,0 +1,29 @@
+{
+ "spec_version": 1,
+ "id": "prop_drowned_listener",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_drowned_listener/mesh.glb",
+  "slot": "surface",
+  "height": 1.36
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 7500,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.4480000000000004
+ }
+}
