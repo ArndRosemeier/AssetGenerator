@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_ox_skull",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_ox_skull/mesh.glb",
+  "slot": "skin",
+  "height": 0.62,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 3050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.5
+ },
+ "lods": [
+  {
+   "max_triangles": 1150,
+   "params": {
+    "source": "assets/sources/prop_ox_skull/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 450,
+   "params": {
+    "source": "assets/sources/prop_ox_skull/mesh_lod2.glb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,804 @@
+{
+ "spec_version": 1,
+ "id": "prop_guest_lamp",
+ "generator": "prop.assembly",
+ "params": {
+  "settle": false,
+  "bevel": 0.01,
+  "pieces": [
+   {
+    "box": {
+     "lower": [
+      -0.26,
+      -0.26,
+      0
+     ],
+     "upper": [
+      0.26,
+      0.26,
+      0.5
+     ]
+    },
+    "slot": "marble"
+   },
+   {
+    "box": {
+     "lower": [
+      -0.3,
+      -0.3,
+      0.5
+     ],
+     "upper": [
+      0.3,
+      0.3,
+      0.58
+     ]
+    },
+    "slot": "marble"
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.17,
+       0.58
+      ],
+      [
+       0.19,
+       0.64
+      ],
+      [
+       0.09,
+       0.74
+      ],
+      [
+       0.06,
+       0.9
+      ],
+      [
+       0.085,
+       1.0
+      ],
+      [
+       0.045,
+       1.12
+      ],
+      [
+       0.04,
+       1.9
+      ],
+      [
+       0.07,
+       1.96
+      ],
+      [
+       0.04,
+       2.04
+      ],
+      [
+       0.1,
+       2.14
+      ]
+     ]
+    },
+    "slot": "bronze",
+    "segments": 14,
+    "bevel": false,
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.17,
+       2.14
+      ],
+      [
+       0.19,
+       2.17
+      ],
+      [
+       0.1,
+       2.19
+      ]
+     ]
+    },
+    "slot": "gilt",
+    "segments": 6,
+    "bevel": false,
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.21,
+       2.6
+      ],
+      [
+       0.22,
+       2.63
+      ],
+      [
+       0.1,
+       2.76
+      ],
+      [
+       0.03,
+       2.82
+      ],
+      [
+       0.045,
+       2.87
+      ],
+      [
+       0.005,
+       2.93
+      ]
+     ]
+    },
+    "slot": "gilt",
+    "segments": 6,
+    "bevel": false,
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.155,
+       0.0,
+       2.17
+      ],
+      [
+       0.195,
+       0.0,
+       2.61
+      ]
+     ],
+     "radius": 0.011
+    },
+    "slot": "bronze",
+    "segments": 5,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.078,
+       0.134,
+       2.17
+      ],
+      [
+       0.098,
+       0.169,
+       2.61
+      ]
+     ],
+     "radius": 0.011
+    },
+    "slot": "bronze",
+    "segments": 5,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.077,
+       0.134,
+       2.17
+      ],
+      [
+       -0.097,
+       0.169,
+       2.61
+      ]
+     ],
+     "radius": 0.011
+    },
+    "slot": "bronze",
+    "segments": 5,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.155,
+       0.0,
+       2.17
+      ],
+      [
+       -0.195,
+       0.0,
+       2.61
+      ]
+     ],
+     "radius": 0.011
+    },
+    "slot": "bronze",
+    "segments": 5,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.078,
+       -0.134,
+       2.17
+      ],
+      [
+       -0.098,
+       -0.169,
+       2.61
+      ]
+     ],
+     "radius": 0.011
+    },
+    "slot": "bronze",
+    "segments": 5,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.077,
+       -0.134,
+       2.17
+      ],
+      [
+       0.097,
+       -0.169,
+       2.61
+      ]
+     ],
+     "radius": 0.011
+    },
+    "slot": "bronze",
+    "segments": 5,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.03,
+       2.19
+      ],
+      [
+       0.028,
+       2.36
+      ],
+      [
+       0.006,
+       2.4
+      ]
+     ]
+    },
+    "slot": "wax",
+    "segments": 7,
+    "bevel": false,
+    "at": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "marble": {
+   "base_color": [
+    0.72,
+    0.7,
+    0.66,
+    1
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "cells": {
+       "color": [
+        0.36,
+        0.36,
+        0.37
+       ],
+       "size": 0.75,
+       "width": 0.02,
+       "fill": 0.0,
+       "amount": 0.6,
+       "relief": -0.002
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.5,
+        0.49,
+        0.47
+       ],
+       "scale": 1.7,
+       "coverage": 0.5,
+       "contrast": 1.6,
+       "amount": 0.6,
+       "seed": 2
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.3,
+        0.29,
+        0.22
+       ],
+       "scale": 3.2,
+       "coverage": 0.34,
+       "contrast": 3.0,
+       "stretch": [
+        1,
+        1,
+        5
+       ],
+       "amount": 0.55,
+       "seed": 5
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.42,
+        0.36,
+        0.2
+       ],
+       "scale": 9,
+       "coverage": 0.16,
+       "contrast": 6,
+       "amount": 0.7,
+       "seed": 12,
+       "relief": 0.002
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.2,
+        0.21,
+        0.13
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.9,
+       "breakup": 0.9,
+       "amount": 0.55
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.84,
+        0.82,
+        0.78
+       ],
+       "radius": 0.02,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "gilt": {
+   "base_color": [
+    0.62,
+    0.4,
+    0.13,
+    1
+   ],
+   "roughness": 0.42,
+   "metallic": 0.75,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.34,
+        0.27,
+        0.17
+       ],
+       "scale": 11,
+       "coverage": 0.42,
+       "contrast": 3.5,
+       "amount": 0.75
+      }
+     }
+    ]
+   }
+  },
+  "bronze": {
+   "base_color": [
+    0.16,
+    0.115,
+    0.06,
+    1
+   ],
+   "roughness": 0.55,
+   "metallic": 0.5,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.13,
+        0.22,
+        0.17
+       ],
+       "scale": 6,
+       "coverage": 0.42,
+       "contrast": 3,
+       "stretch": [
+        1,
+        1,
+        4
+       ],
+       "amount": 0.75
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.42,
+        0.3,
+        0.14
+       ],
+       "radius": 0.012,
+       "breakup": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "wax": {
+   "base_color": [
+    0.66,
+    0.58,
+    0.42,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  }
+ },
+ "textures": {
+  "texels_per_metre": 300,
+  "max_size": 1024
+ },
+ "qa": {
+  "max_triangles": 2500,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 9.0
+ },
+ "lods": [
+  {
+   "max_triangles": 1000,
+   "params": {
+    "bevel": 0,
+    "detail": 0.5,
+    "pieces": [
+     {
+      "box": {
+       "lower": [
+        -0.26,
+        -0.26,
+        0
+       ],
+       "upper": [
+        0.26,
+        0.26,
+        0.5
+       ]
+      },
+      "slot": "marble"
+     },
+     {
+      "box": {
+       "lower": [
+        -0.3,
+        -0.3,
+        0.5
+       ],
+       "upper": [
+        0.3,
+        0.3,
+        0.58
+       ]
+      },
+      "slot": "marble"
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.17,
+         0.58
+        ],
+        [
+         0.19,
+         0.64
+        ],
+        [
+         0.09,
+         0.74
+        ],
+        [
+         0.06,
+         0.9
+        ],
+        [
+         0.085,
+         1.0
+        ],
+        [
+         0.045,
+         1.12
+        ],
+        [
+         0.04,
+         1.9
+        ],
+        [
+         0.07,
+         1.96
+        ],
+        [
+         0.04,
+         2.04
+        ],
+        [
+         0.1,
+         2.14
+        ]
+       ]
+      },
+      "slot": "bronze",
+      "segments": 7,
+      "bevel": false,
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.17,
+         2.14
+        ],
+        [
+         0.19,
+         2.17
+        ],
+        [
+         0.1,
+         2.19
+        ]
+       ]
+      },
+      "slot": "gilt",
+      "segments": 6,
+      "bevel": false,
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.21,
+         2.6
+        ],
+        [
+         0.22,
+         2.63
+        ],
+        [
+         0.1,
+         2.76
+        ],
+        [
+         0.03,
+         2.82
+        ],
+        [
+         0.045,
+         2.87
+        ],
+        [
+         0.005,
+         2.93
+        ]
+       ]
+      },
+      "slot": "gilt",
+      "segments": 6,
+      "bevel": false,
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.155,
+         0.0,
+         2.17
+        ],
+        [
+         0.195,
+         0.0,
+         2.61
+        ]
+       ],
+       "radius": 0.011
+      },
+      "slot": "bronze",
+      "segments": 5,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.078,
+         0.134,
+         2.17
+        ],
+        [
+         0.098,
+         0.169,
+         2.61
+        ]
+       ],
+       "radius": 0.011
+      },
+      "slot": "bronze",
+      "segments": 5,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         -0.077,
+         0.134,
+         2.17
+        ],
+        [
+         -0.097,
+         0.169,
+         2.61
+        ]
+       ],
+       "radius": 0.011
+      },
+      "slot": "bronze",
+      "segments": 5,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         -0.155,
+         0.0,
+         2.17
+        ],
+        [
+         -0.195,
+         0.0,
+         2.61
+        ]
+       ],
+       "radius": 0.011
+      },
+      "slot": "bronze",
+      "segments": 5,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         -0.078,
+         -0.134,
+         2.17
+        ],
+        [
+         -0.098,
+         -0.169,
+         2.61
+        ]
+       ],
+       "radius": 0.011
+      },
+      "slot": "bronze",
+      "segments": 5,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.077,
+         -0.134,
+         2.17
+        ],
+        [
+         0.097,
+         -0.169,
+         2.61
+        ]
+       ],
+       "radius": 0.011
+      },
+      "slot": "bronze",
+      "segments": 5,
+      "bevel": false
+     },
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.03,
+         2.19
+        ],
+        [
+         0.028,
+         2.36
+        ],
+        [
+         0.006,
+         2.4
+        ]
+       ]
+      },
+      "slot": "wax",
+      "segments": 7,
+      "bevel": false,
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

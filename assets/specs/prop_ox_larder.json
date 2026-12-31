@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_ox_larder",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_ox_larder/mesh.glb",
+  "slot": "skin",
+  "height": 5.2,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 13050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 14.0
+ },
+ "lods": [
+  {
+   "max_triangles": 4550,
+   "params": {
+    "source": "assets/sources/prop_ox_larder/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 2050,
+   "params": {
+    "source": "assets/sources/prop_ox_larder/mesh_lod2.glb"
+   }
+  }
+ ]
+}
