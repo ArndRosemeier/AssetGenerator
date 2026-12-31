@@ -18,7 +18,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from assetkit.assembly import build_pieces  # noqa: E402
+from assetkit.assembly import AssemblyError, build_pieces  # noqa: E402
 from assetkit.motion import MotionError, build_clip  # noqa: E402
 from assetkit.rig import Bone, Skeleton, length, sub  # noqa: E402
 from blender.lib.spec import load_spec  # noqa: E402
@@ -55,6 +55,16 @@ class SheetTests(unittest.TestCase):
         zs = [v[2] for v in shell[0]]
         self.assertAlmostEqual(min(xs), -0.4)
         self.assertAlmostEqual(max(zs), 0.6)
+
+    def test_a_torn_skin_is_closed_and_as_thick_as_asked(self) -> None:
+        from tests.test_assembly import _closed_outward
+
+        rows = [[[x, y, 0.1 * x] for y in range(5)] for x in range(5)]
+        skin = {"rows": rows, "thickness": 0.02, "open": [[1, 1], [1, 2], [2, 1]]}
+        [piece] = build_pieces([{"skin": skin, "slot": "hide"}], {}, "p")
+        self.assertAlmostEqual(_closed_outward(self, piece[0]), 13 * math.hypot(1.0, 0.1) * 0.02, delta=0.006)
+        with self.assertRaisesRegex(AssemblyError, "only at the corner"):
+            build_pieces([{"skin": {"rows": rows, "open": [[0, 0], [1, 1]]}, "slot": "hide"}], {}, "p")
 
 
 class MechanismTests(unittest.TestCase):

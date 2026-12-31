@@ -1,0 +1,32 @@
+{
+  "about": "prop_refuse_heap for the Tip outside Valenport (Solvane, the Harbor Wards): a mound of city rubbish. The concept is a Meta Muse product shot.",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 6000,
+    "texture_size": 512,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 2500,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 1400,
+        "texture_size": 128
+      }
+    ],
+    "close": 0.0055
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a3da/qgnVfLaRuIwt-4gGNG9bM_trellis2_fcd86c6d1ffa440aa9e21f67fba09382.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 477835
+  }
+}

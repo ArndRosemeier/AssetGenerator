@@ -22,6 +22,8 @@ Shapes (metres; Z up; front is -Y):
     tube      {"path": [[x, y, z], ...], "radius": r, "smooth": true?}  a bent rod along a path
     extrude   {"outline": [[x, y], ...], "height": h}  a flat outline raised from z = 0: plates,
               blades, brackets
+    skin      {"rows": [[[x, y, z], ...], ...], "thickness": t?, "open": [[row, column], ...]?}
+              a thin skin through a grid of points, torn where cells are open
     sheet     {"size": [w, h], "thickness": t?, "divisions": [nx, nz]?}  a thin panel facing -Y,
               divided so it can bend: cloth, banners, sails
     loft      {"sections": [[z, half_y, half_x, y?, x?], ...], "power": p?}  rounded sections
@@ -115,6 +117,7 @@ _SHAPES = (
     "tube",
     "extrude",
     "sheet",
+    "skin",
     "loft",
     "blade",
     "boolean",
@@ -558,6 +561,9 @@ def _shape(kind: str, f: dict, path: str, segments: int | None, opts: tuple[floa
             nx = max(2, min(64, round(size[0] / 0.06 * detail)))
             nz = max(2, min(64, round(size[1] / 0.06 * detail)))
         return _sheet(float(size[0]), float(size[1]), t, nx, nz)
+    if kind == "skin":
+        _only(f, ("rows", "thickness", "open"), path)
+        return _skin(f, path)
     if kind == "loft":
         _only(f, ("sections", "power", "flat"), path)
         return _loft(f, path, sides)
@@ -882,6 +888,65 @@ def _sheet(w: float, h: float, t: float, nx: int, nz: int) -> Shell:
         (i0, j0), (i1, j1) = rim[k], rim[(k + 1) % len(rim)]
         faces.append([at(0, i0, j0), at(0, i1, j1), at(1, i1, j1), at(1, i0, j0)])
     return _outward(verts, faces)
+
+
+def _skin(f: dict, path: str) -> Shell:
+    """A thin skin through a grid of points, `open` where cells are torn out: a hide over ribs,
+    a shed skin, a torn awning. Both sides and every torn edge are closed."""
+    raw = f.get("rows")
+    if not isinstance(raw, list) or len(raw) < 2 or not all(isinstance(r, list) and len(r) >= 2 for r in raw):
+        raise AssemblyError(f"{path}.rows: expected two rows or more of two points [x, y, z] or more")
+    if len({len(r) for r in raw}) != 1:
+        raise AssemblyError(f"{path}.rows: every row needs as many points as the first")
+    rows = [[_triple(p, f"{path}.rows[{i}][{j}]") for j, p in enumerate(r)] for i, r in enumerate(raw)]
+    t = _num(f, "thickness", path, positive=True) if "thickness" in f else 0.004
+    n, m = len(rows), len(rows[0])
+    torn = f.get("open", [])
+    if not isinstance(torn, list) or not all(
+        isinstance(c, list) and len(c) == 2 and all(isinstance(v, int) for v in c) for c in torn
+    ):
+        raise AssemblyError(f"{path}.open: expected cells [[row, column], ...]")
+    away = {(c[0], c[1]) for c in torn}
+    cells = {(i, j) for i in range(n - 1) for j in range(m - 1)} - away
+    if not cells:
+        raise AssemblyError(f"{path}.open: leaves nothing of the skin")
+    for i in range(1, n - 1):
+        for j in range(1, m - 1):
+            here = [(a, b) in cells for a, b in ((i - 1, j - 1), (i - 1, j), (i, j), (i, j - 1))]
+            if here in ([True, False, True, False], [False, True, False, True]):
+                raise AssemblyError(f"{path}.open: two cells meet only at the corner [{i}, {j}]")
+
+    def normal(i: int, j: int) -> Vec:
+        a, b = rows[max(i - 1, 0)][j], rows[min(i + 1, n - 1)][j]
+        c, d = rows[i][max(j - 1, 0)], rows[i][min(j + 1, m - 1)]
+        u, v = [q - p for p, q in zip(a, b, strict=True)], [q - p for p, q in zip(c, d, strict=True)]
+        w = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+        size = math.sqrt(sum(x * x for x in w))
+        if size < 1e-12:
+            raise AssemblyError(f"{path}.rows[{i}][{j}]: its neighbours lie on one line")
+        return (w[0] / size, w[1] / size, w[2] / size)
+
+    verts: list[Vec] = []
+    ids: dict[tuple[int, int, int], int] = {}
+
+    def at(side: int, i: int, j: int) -> int:
+        if (side, i, j) not in ids:
+            p, w, off = rows[i][j], normal(i, j), t * (side - 0.5)
+            ids[(side, i, j)] = len(verts)
+            verts.append((p[0] + w[0] * off, p[1] + w[1] * off, p[2] + w[2] * off))
+        return ids[(side, i, j)]
+
+    faces: list[list[int]] = []
+    for i, j in sorted(cells):
+        ring = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+        faces.append([at(1, *c) for c in ring])
+        faces.append([at(0, *c) for c in reversed(ring)])
+        beside = [(i, j - 1), (i + 1, j), (i, j + 1), (i - 1, j)]
+        for k, other in enumerate(beside):
+            if other not in cells:
+                a, b = ring[k], ring[(k + 1) % 4]
+                faces.append([at(1, *b), at(1, *a), at(0, *a), at(0, *b)])
+    return verts, faces
 
 
 def _extrude(outline: list[tuple[float, float]], h: float) -> Shell:
