@@ -5,7 +5,7 @@
 - `prop_wyrm_husk_1` to `_4`: its shed skin, 27 m long and 5 m high, torn open so that one walks through.
   Four parts from tail to head, made in one place: set them down with the same place and heading.
 - `prop_wyrm_scales`: a few loose scales, for the ground round it and along its way.
-- `prop_wyrm_nest`: a plundered nest of black rock and charred branches, 6 m wide, with three cold eggs,
+- `prop_wyrm_nest_1` to `_3`: a plundered nest of black rock and charred branches, 6 m wide, with three cold eggs,
   the shells of nobody, two empty hollows and the gap a sledge runner broke through its rim (at -Y).
 
 Metres, Z up, front -Y, feet at the origin. The husk lies along X, its head at +X.
@@ -226,7 +226,8 @@ def scales() -> dict:
 EGG = [[0.0, 0.0], [0.17, 0.05], [0.3, 0.17], [0.37, 0.34], [0.375, 0.52], [0.33, 0.71], [0.245, 0.9], [0.13, 1.04], [0.0, 1.11]]
 
 
-def nest() -> dict:
+def nest() -> list:
+    """Rim, branches and bed: three props that stand at the same place, each with a texture of its own."""
     rng = random.Random(23)
     hollows = [[1.05 * math.cos(a), 1.0 * math.sin(a)] for a in (0.5, 1.75, 2.9, 4.1, 5.35)]
     bed = {"loft": {"sections": [[0.0, 2.75, 2.7, 0.0, 0.0], [0.25, 2.6, 2.55, 0.03, -0.04], [0.55, 2.2, 2.15, 0.0, 0.0], [0.68, 1.8, 1.75, 0.0, 0.0]], "power": 2.2}, "slot": "ash", "segments": 26}
@@ -245,20 +246,20 @@ def nest() -> dict:
         """Where the runner went through: a gap at -Y."""
         return abs((a - 1.5 * math.pi + math.pi) % (2 * math.pi) - math.pi) < 0.27
 
-    for ring, (far, count, size, z) in enumerate(((2.55, 19, 0.92, -0.08), (2.1, 15, 0.62, 0.42))):
+    for ring, (far, count, size, z) in enumerate(((2.55, 23, 0.72, -0.08), (2.15, 17, 0.5, 0.38))):
         for k in range(count):
             a = 2 * math.pi * (k + 0.5 * ring + rng.uniform(-0.15, 0.15)) / count
             if not broken(a):
                 out.append(block(a, far + rng.uniform(-0.1, 0.1), size, z, rng.uniform(-14, 6)))
-    for _ in range(9):  # what the runner broke lies in front
+    for _ in range(15):  # what the runner broke lies in front
         a = 1.5 * math.pi + rng.uniform(-0.3, 0.3)
-        out.append(block(a, rng.uniform(2.5, 3.0), rng.uniform(0.14, 0.32), 0.0, rng.uniform(-40, 40)))
+        out.append(block(a, rng.uniform(2.5, 3.6), rng.uniform(0.14, 0.36), 0.0, rng.uniform(-40, 40)))
     for k in range(46):  # branches laid along the rim, burnt black, some standing out
         a, far = 2 * math.pi * (k + rng.uniform(-0.4, 0.4)) / 46, rng.uniform(1.95, 2.65)
         if broken(a):
             continue
         turn, path = rng.uniform(0.5, 1.0) * rng.choice((-1, 1)), []
-        z = rng.uniform(0.95, 1.3)
+        z = rng.uniform(0.7, 1.05)
         for n in range(5):
             b, u = a + turn * (n / 4 - 0.5), n / 4
             r = far + rng.uniform(-0.12, 0.12) + 0.45 * max(0.0, u - 0.7)
@@ -276,7 +277,11 @@ def nest() -> dict:
         far = rng.uniform(1.0, 3.0)
         shard = scale(rng, [far * math.cos(a), far * math.sin(a), 0.44 if far < 1.7 else 0.7 if far < 2.2 else 0.05], rng.uniform(0.12, 0.3))
         out.append({**shard, "slot": "egg"})
-    return {"pieces": out, "slots": ["basalt", "ash", "charred", "egg"], "qa": 14000, "dim": 7.4, "more": {"detail": 0.5, "settle": True}}
+    made = []
+    for slots in (["basalt"], ["charred"], ["ash", "egg"]):
+        own = [p for p in out if p.get("slot", "ash") in slots]
+        made.append({"pieces": own, "slots": slots, "qa": 8000, "dim": 7.4, "more": {"detail": 0.5}})
+    return made
 
 
 def horn(base: list, rough: float, *layers: dict) -> dict:
@@ -290,7 +295,7 @@ SLOTS = {
     "skin": horn([0.5, 0.17, 0.03], 0.55,
                  mottle([0.72, 0.34, 0.08], 0.9, 0.42, 5, amount=0.75),
                  mottle([0.13, 0.05, 0.02], 0.6, 0.36, 9, amount=0.8, stretch=[1.0, 1.0, 3.0]),
-                 {"cells": {"color": DARK, "size": 0.5, "width": 0.085, "fill": 0.5, "seed": 3, "relief": -0.02}},
+                 {"cells": {"color": [0.13, 0.045, 0.016], "size": 0.42, "width": 0.07, "fill": 0.5, "seed": 3, "relief": -0.02}},
                  mottle([0.78, 0.52, 0.27], 2.6, 0.2, 13, amount=0.55),
                  {"edges": {"color": [0.7, 0.46, 0.22], "radius": 0.08, "amount": 0.6, "breakup": 0.5}},
                  {"cavities": {"color": DARK, "radius": 0.16, "amount": 0.8}},
@@ -305,7 +310,7 @@ SLOTS = {
     "basalt": horn([0.034, 0.03, 0.031], 0.82,
                    {"grain": {"color": [0.014, 0.012, 0.013], "axis": "z", "spacing": 0.16, "warp": 1.5, "sharpness": 2.5, "relief": -0.008}},
                    mottle([0.075, 0.062, 0.06], 5.0, 0.35, 3, amount=0.7),
-                   mottle([0.12, 0.05, 0.022], 2.2, 0.18, 8, amount=0.6),
+                   mottle([0.085, 0.045, 0.03], 2.2, 0.14, 8, amount=0.45),
                    {"edges": {"color": [0.15, 0.125, 0.115], "radius": 0.05, "amount": 0.6, "breakup": 0.5}}),
     "ash": horn([0.07, 0.058, 0.052], 0.96,
                 mottle([0.17, 0.15, 0.14], 3.0, 0.4, 6, amount=0.7),
@@ -323,7 +328,7 @@ SLOTS = {
 
 
 def main() -> None:
-    for name, made in [*((f"prop_wyrm_husk_{k}", m) for k, m in enumerate(husk(), 1)), ("prop_wyrm_scales", scales()), ("prop_wyrm_nest", nest())]:
+    for name, made in [*((f"prop_wyrm_husk_{k}", m) for k, m in enumerate(husk(), 1)), ("prop_wyrm_scales", scales()), *((f"prop_wyrm_nest_{k}", m) for k, m in enumerate(nest(), 1))]:
         spec = {
             "spec_version": 1, "id": name, "generator": "prop.assembly",
             "params": {"pieces": made["pieces"], "sharp_angle": 55, "settle": False, **made.get("more", {})},
@@ -331,8 +336,8 @@ def main() -> None:
             "textures": {"texels_per_metre": 300, "max_size": 512},
             "qa": {
                 "max_triangles": made["qa"], "require_uvs": True, "require_manifold": True,
-                # The four parts of the husk share one place, so none has its own foot at the origin.
-                "require_origin_at_base": "husk" not in name, "max_dimension_m": made["dim"],
+                # The parts of the husk and of the nest share one place, so none has its own foot at the origin.
+                "require_origin_at_base": name == "prop_wyrm_scales", "max_dimension_m": made["dim"],
             },
         }
         (ROOT / "assets/specs" / f"{name}.json").write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
