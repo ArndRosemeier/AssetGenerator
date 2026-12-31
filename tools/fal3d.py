@@ -101,9 +101,20 @@ def _request(url: str, body: dict | None = None) -> dict:
         raise SystemExit(f"fal.ai said {exc.code} for {url}: {exc.read().decode(errors='replace')[:800]}") from exc
 
 
-def run(model: str, args: dict, wait_s: float = 900.0) -> dict:
-    """Queue a fal.ai call and wait for its result."""
-    queued = _request(f"{QUEUE}/{model}", args)
+def run(model: str, args: dict, wait_s: float = 3600.0, kept: Path | None = None) -> dict:
+    """Queue a fal.ai call and wait for its result.
+
+    `kept` is a file that remembers a call still in fal's queue: when the wait was cut short, the
+    next run picks that call up instead of paying for a second one.
+    """
+    if kept and kept.is_file():
+        queued = json.loads(kept.read_text(encoding="utf-8"))
+        print(f"  {model}: picking up the call from before ({kept})", flush=True)
+    else:
+        queued = _request(f"{QUEUE}/{model}", args)
+        if kept:
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.write_text(json.dumps(queued), encoding="utf-8")
     status_url, response_url = queued["status_url"], queued["response_url"]
     started = time.monotonic()
     while True:
@@ -111,10 +122,14 @@ def run(model: str, args: dict, wait_s: float = 900.0) -> dict:
         if status.get("status") == "COMPLETED":
             break
         if time.monotonic() - started > wait_s:
-            raise SystemExit(f"{model}: still {status.get('status')} after {wait_s:.0f} s")
+            again = "; run it again to go on waiting" if kept else ""
+            raise SystemExit(f"{model}: still {status.get('status')} after {wait_s:.0f} s{again}")
         time.sleep(3.0)
     print(f"  {model}: {time.monotonic() - started:.0f} s")
-    return _request(response_url)
+    result = _request(response_url)
+    if kept:
+        kept.unlink()
+    return result
 
 
 def _download(url: str, path: Path) -> None:
@@ -153,7 +168,7 @@ def model(folder: Path, recipe: dict) -> None:
         if not view.is_file():
             raise SystemExit(f"No {view} (named in the recipe's mesh.views)")
         args[arg] = _data_url(view)
-    result = run(step["model"], args)
+    result = run(step["model"], args, kept=folder / "raw" / "queued.json")
     found = result.get("model_glb") or result.get("model_mesh")
     if not found:
         raise SystemExit(f"{step['model']} sent no model: {sorted(result)}")
