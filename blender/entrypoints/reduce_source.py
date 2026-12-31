@@ -18,7 +18,8 @@ stands inside it is kept, one thing out of a model of several), `close` (optiona
 share of the longest side, such as 0.006). `close` wraps the raw
 model's thousand loose scraps in one closed skin with cells of that size before thinning it: for heaps,
 nests and rubble, which come back in pieces that collapse no further and are open below. `cut` (optional, boxes `[[x, y, z], [x, y, z]]`): what stands in
-them is taken away.
+them is taken away. `remesh` (optional, needs `bake`: a share of the longest side, such as 0.004): a
+thin skin round every sheet instead of a solid, for figures and furniture (mugs stay hollow, chairs stay chairs).
 """
 
 from __future__ import annotations
@@ -65,6 +66,9 @@ def _bake(high: bpy.types.Object, low: bpy.types.Object, size: int) -> dict[str,
         bpy.ops.mesh.customdata_custom_splitnormals_clear()
     shape = bmesh.new()
     shape.from_mesh(low.data)
+    # Thinning leaves a needle without any area now and then, which the generate gate refuses.
+    bmesh.ops.dissolve_degenerate(shape, edges=shape.edges, dist=1e-5 * max(low.dimensions))
+    bmesh.ops.triangulate(shape, faces=[face for face in shape.faces if len(face.verts) > 3])
     bmesh.ops.recalc_face_normals(shape, faces=shape.faces)
     open_edges = sum(edge.is_boundary for edge in shape.edges)
     for face in shape.faces:
@@ -201,6 +205,18 @@ def handle(payload: Mapping[str, object]) -> Report:
         for layer in list(mesh.data.uv_layers):
             mesh.data.uv_layers.remove(layer)
         crumbs = rebake.drop_crumbs(mesh.data, 0.012 * max(high.dimensions))
+        if payload.get("remesh"):
+            # One closed skin round everything first: models of a thousand loose, crossing
+            # pieces (Trellis) stop thinning far above the budget.
+            voxel = float(payload["remesh"]) * max(high.dimensions)  # type: ignore[arg-type]
+            # Sheets with an edge have no inside, and the skin would have holes there.
+            sheet = mesh.modifiers.new(name="Sheet", type="SOLIDIFY")
+            sheet.thickness, sheet.offset = 1.5 * voxel, 0.0
+            bpy.ops.object.modifier_apply(modifier=sheet.name)
+            skin = mesh.modifiers.new(name="Skin", type="REMESH")
+            skin.mode, skin.voxel_size = "VOXEL", voxel
+            bpy.ops.object.modifier_apply(modifier=skin.name)
+            crumbs += rebake.drop_crumbs(mesh.data, 0.012 * max(high.dimensions))
         if payload.get("close"):
             _close(mesh, float(payload["close"]))  # type: ignore[arg-type]
             # What lies inside the closed skin (the back of a shard, a pocket) is seen by nobody.

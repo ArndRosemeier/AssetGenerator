@@ -29,6 +29,9 @@ thousand pieces thin no further and are open below.
 `reduce.cut` (optional) takes parts away that the game adds as models of their own (lamps in a tree):
 boxes from low to high corner in the raw model's metres, Z up.
 
+`reduce.remesh` (optional, with `bake`; 0.004 is a good start, a level of `lods` may have a coarser one) is
+the same for figures and furniture: a thin skin round every sheet, so what is hollow stays hollow.
+
 `reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large, at least 128 px,
 per level unless a level gives `texture_size`); the spec's `lods` name them with
 `"params": {"source": ".../mesh_lod1.glb"}`.
@@ -209,6 +212,7 @@ def reduce(folder: Path, recipe: dict) -> None:
             "max_triangles": int(step.get("max_triangles", 12000)),
             "texture_size": int(step.get("texture_size", 1024)),
             "bake": bake,
+            "remesh": step.get("remesh"),
             "cut": step.get("cut"),
             "box": box,
             "close": step.get("close"),
@@ -232,6 +236,7 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "max_triangles": int(lod["max_triangles"]),
                 "texture_size": int(lod.get("texture_size", max(128, int(step.get("texture_size", 1024)) // 2**level))),
                 "bake": bake,
+                "remesh": lod.get("remesh", step.get("remesh")),
                 "cut": step.get("cut"),
                 "box": box,
                 "close": step.get("close"),
