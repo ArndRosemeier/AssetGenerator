@@ -1,0 +1,45 @@
+{
+ "spec_version": 1,
+ "id": "prop_giants_place",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_giants_place/mesh.glb",
+  "slot": "skin",
+  "height": 1.9,
+  "turn": 0.0,
+  "tilt": 0.0
+ },
+ "qa": {
+  "max_triangles": 9200,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 16.0
+ },
+ "lods": [
+  {
+   "max_triangles": 3150,
+   "params": {
+    "source": "assets/sources/prop_giants_place/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 1150,
+   "params": {
+    "source": "assets/sources/prop_giants_place/mesh_lod2.glb"
+   }
+  }
+ ]
+}
