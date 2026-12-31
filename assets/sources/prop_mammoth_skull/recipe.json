@@ -1,0 +1,33 @@
+{
+  "about": "prop_mammoth_skull for the mammoth graveyard in the Steam-Vent Valleys (Solvane): an old skull with both tusks. The concept is a Meta Muse product shot.",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 7000,
+    "texture_size": 512,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 2600,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 1000,
+        "texture_size": 128
+      }
+    ],
+    "remesh": 0.006,
+    "folds": 0.012
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a853/nHy_VfKtLqou1EjZwo9MD_trellis2_ee95d59d51fc4e4da8bf7e5f1278344b.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 467220
+  }
+}
