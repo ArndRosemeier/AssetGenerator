@@ -1,0 +1,25 @@
+{
+  "about": "Solvane, the Sundered Fjord: a longboat that came home and froze in the ice, a bowl on its thwart. Concept drawn with Meta Muse (meta/muse-image-2).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.004,
+    "folds": 0.012
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8aaf0/6dBe0T3aK9tf0lAczyXHM_trellis2_3d8162429b2a440bb56f29936c1b7cf7.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 474819
+  }
+}
