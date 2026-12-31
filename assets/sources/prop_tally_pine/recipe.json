@@ -22,5 +22,13 @@
         "texture_size": 128
       }
     ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a4f0/_zlpghCJXF9yLbG3MBH1-_model.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 498050
   }
 }
