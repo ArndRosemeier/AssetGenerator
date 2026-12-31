@@ -14,7 +14,10 @@ map and its folds in an occlusion map. Needs xatlas and takes a minute or two.
 
 Payload: `in` (raw .glb), `out` (.glb), `max_triangles`, `texture_size` (longest side, pixels),
 `bake` (default false), `box` (optional, `[[x0, y0], [x1, y1]]` in plan, Z up: only what
-stands inside it is kept, one thing out of a model of several).
+stands inside it is kept, one thing out of a model of several), `close` (optional, needs `bake`: a
+share of the longest side, such as 0.006). `close` wraps the raw
+model's thousand loose scraps in one closed skin with cells of that size before thinning it: for heaps,
+nests and rubble, which come back in pieces that collapse no further and are open below.
 """
 
 from __future__ import annotations
@@ -27,7 +30,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from collections.abc import Mapping
 
 import bpy
+import numpy as np
 
+from blender.generators.quadruped_generator.sdf import Grid, surface_nets
 from blender.lib import rebake
 from blender.lib.export import export_glb
 from blender.lib.report import Report, check, failed_checks
@@ -62,6 +67,68 @@ def _bake(high: bpy.types.Object, low: bpy.types.Object, size: int) -> dict[str,
     bpy.data.objects.remove(high)
     activate(low)
     return {"charts": charts, "open_edges": open_edges, **figures}
+
+
+def _spread(cells: np.ndarray) -> np.ndarray:
+    """Every cell that is set, and its six neighbours."""
+    out = cells.copy()
+    for axis in range(3):
+        ahead, behind = [slice(None)] * 3, [slice(None)] * 3
+        ahead[axis], behind[axis] = slice(1, None), slice(None, -1)
+        out[tuple(ahead)] |= cells[tuple(behind)]
+        out[tuple(behind)] |= cells[tuple(ahead)]
+    return out
+
+
+def _close(low: bpy.types.Object, share: float) -> None:
+    """One closed skin round everything: what no path from above or the sides reaches is inside. The
+    model stands on the ground, so a heap that is open below comes out solid."""
+    low.data.calc_loop_triangles()
+    points = np.empty(len(low.data.vertices) * 3)
+    low.data.vertices.foreach_get("co", points)
+    points = points.reshape(-1, 3)
+    corners = np.empty(len(low.data.loop_triangles) * 3, dtype=np.int64)
+    low.data.loop_triangles.foreach_get("vertices", corners)
+    a, b, c = (points[corners.reshape(-1, 3)[:, k]] for k in range(3))
+    step = share * max(low.dimensions)
+    longest = max(np.linalg.norm(b - a, axis=1).max(), np.linalg.norm(c - a, axis=1).max(), np.linalg.norm(c - b, axis=1).max())
+    parts = int(np.ceil(longest / step * 1.5)) + 1
+    pad = 3
+    lo = points.min(0) - pad * step
+    shape = tuple(int(n) for n in np.ceil((points.max(0) - lo) / step).astype(int) + pad + 1)
+    skin = np.zeros(shape, dtype=bool)
+    # The large triangles take many samples, the small ones (nearly all) their corners.
+    size = np.maximum(np.linalg.norm(b - a, axis=1), np.linalg.norm(c - a, axis=1))
+    for n in range(1, parts + 1):
+        now = np.ceil(size / step * 1.5).clip(1, parts).astype(int) == n
+        if not now.any():
+            continue
+        for i in range(n + 1):
+            for k in range(n + 1 - i):
+                at = a[now] + (b[now] - a[now]) * (i / n) + (c[now] - a[now]) * (k / n)
+                skin[tuple(((at - lo) / step).astype(int).T)] = True
+    wall = _spread(skin)
+    outside = np.zeros(shape, dtype=bool)
+    outside[[0, -1], :, :] = outside[:, [0, -1], :] = outside[:, :, -1] = True
+    wall[:, :, :pad] = True  # the ground
+    outside &= ~wall
+    while True:
+        more = _spread(outside) & ~wall
+        if (more == outside).all():
+            break
+        outside = more
+    solid = ~_spread(outside) | skin
+    solid[:, :, :pad] = False
+    solid[[0, -1], :, :] = solid[:, [0, -1], :] = False
+    field = solid.astype(np.float32)
+    for axis in range(3):  # soft steps instead of blocks
+        field = 0.5 * field + 0.25 * (np.roll(field, 1, axis) + np.roll(field, -1, axis))
+    grid = Grid(lo + 0.5 * step, lo + 0.5 * step, step)  # its lowest corner and its step count here
+    grid.values = 0.42 - field
+    verts, faces = surface_nets(grid)
+    skinned = bpy.data.meshes.new(low.data.name)
+    skinned.from_pydata(verts.tolist(), [], faces.tolist())
+    low.data = skinned
 
 
 def handle(payload: Mapping[str, object]) -> Report:
@@ -120,6 +187,10 @@ def handle(payload: Mapping[str, object]) -> Report:
         for layer in list(mesh.data.uv_layers):
             mesh.data.uv_layers.remove(layer)
         crumbs = rebake.drop_crumbs(mesh.data, 0.012 * max(high.dimensions))
+        if payload.get("close"):
+            _close(mesh, float(payload["close"]))  # type: ignore[arg-type]
+            # What lies inside the closed skin (the back of a shard, a pocket) is seen by nobody.
+            crumbs += rebake.drop_crumbs(mesh.data, 0.05 * max(high.dimensions))
     if _triangles([mesh]) > budget:
         modifier = mesh.modifiers.new(name="Reduce", type="DECIMATE")
         modifier.decimate_type = "COLLAPSE"

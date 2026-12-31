@@ -1,0 +1,23 @@
+{
+  "about": "The old drovers' bull that broke loose outside Valenport (Solvane, the Harbor Wards; on some days it crosses the wild). One strict side view Meta Muse drew from a description (a quadruped is modelled from one picture).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 512,
+    "bake": true,
+    "close": 0.0045
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a3dc/SIbFnLaxXCbFdLyvXd6dB_trellis2_43ea80c6fd76413cb93518075cb375f3.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 470578,
+    "touched": "The model painted the drovers' brand white and polished: its texels in mesh.glb were set to burnt hide, and nothing is metal."
+  }
+}

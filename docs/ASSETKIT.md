@@ -574,6 +574,9 @@ Props made this way (the Nomad Caravan Oasis set: `prop_orc_yurt`, `prop_caravan
   no exact shape).
 - `tilt` (degrees about X) lays down a model made upright from a top-down picture (a rug), and
   `flatten` scales its heights only.
+- Heaps, nests and rubble come back as thousands of loose scraps, open below, that thin no further:
+  `"close": 0.0055` in the recipe's `reduce` wraps them in one skin first (cells of that share of the
+  longest side; `prop_refuse_heap`).
 - Distance versions: the recipe's `reduce.lods` writes `mesh_lod1.glb`, ... from the raw model,
   and the spec's `lods` name them: `{"max_triangles": N, "params": {"source": ".../mesh_lod1.glb"}}`.
   A level below a few thousand triangles may miss its budget (UV seams hold the decimation):
