@@ -3790,6 +3790,34 @@
       }
     }
   },
+  "creature_walking_hive": {
+    "name": "Walking hive",
+    "height_m": 5.0,
+    "clips": {
+      "Idle": {
+        "seconds": 6.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 2.0,
+        "loop": true,
+        "speed_mps": 0.789
+      },
+      "Run": {
+        "seconds": 1.2,
+        "loop": true,
+        "speed_mps": 2.016
+      },
+      "Attack": {
+        "seconds": 1.7,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 3.0,
+        "loop": false
+      }
+    }
+  },
   "creature_water_elemental": {
     "name": "Water elemental",
     "height_m": 1.9,
