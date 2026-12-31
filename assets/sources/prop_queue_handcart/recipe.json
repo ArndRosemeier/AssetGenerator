@@ -10,7 +10,8 @@
     "texture_size": 1024,
     "bake": true,
     "remesh": 0.004,
-    "folds": 0.012,
+    "folds": 0.02,
+    "lighten": 0.72,
     "lods": [
       {
         "max_triangles": 4500,
