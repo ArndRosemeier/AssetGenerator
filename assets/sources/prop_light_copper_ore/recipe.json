@@ -1,0 +1,9 @@
+{
+  "from": "prop_light_storm_crystal",
+  "about": "Copper-green ore crystals in a split brown boulder with a band of bare copper: the storm crystal in other colours, for The Copper Lode in Solvane. Made by tools/props/recolour_source.py.",
+  "grey": "#3a3025",
+  "recolour": [
+    {"hue": [215, 290], "to": "#2fae7c", "min_saturation": 0.2, "value": 1.25},
+    {"hue": [10, 45], "to": "#a85a2c", "sat_range": [0.6, 1.0], "value": 1.5}
+  ]
+}
