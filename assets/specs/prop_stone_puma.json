@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_stone_puma",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_stone_puma/mesh.glb",
+  "slot": "skin",
+  "height": 1.55,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 8100,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 3
+ },
+ "lods": [
+  {
+   "max_triangles": 2700,
+   "params": {
+    "source": "assets/sources/prop_stone_puma/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 900,
+   "params": {
+    "source": "assets/sources/prop_stone_puma/mesh_lod2.glb"
+   }
+  }
+ ]
+}

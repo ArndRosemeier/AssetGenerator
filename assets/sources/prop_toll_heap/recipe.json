@@ -1,0 +1,34 @@
+{
+  "about": "Solvane, Ironspine Highlands: the heap at a pass, of what those carried who did not pay. Concept drawn with Meta Muse (meta/muse-image-2) after the scene's concept view (Solvane calibration/ironspine/concept).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 4000,
+        "texture_size": 512
+      },
+      {
+        "max_triangles": 1300,
+        "texture_size": 128
+      }
+    ],
+    "remesh": 0.005
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a855/UOU0NpSrGjvIC512fMYyL_trellis2_fd356b086793435eaefec3d83182db6b.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 495640
+  }
+}

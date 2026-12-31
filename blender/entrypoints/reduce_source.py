@@ -22,6 +22,7 @@ them is taken away. `remesh` (optional, needs `bake`: a share of the longest sid
 thin skin round every sheet instead of a solid, for figures and furniture (mugs stay hollow, chairs stay chairs).
 `folds` (optional, needs `bake`: a share of the longest side, such as 0.03): only what is nearer than that darkens
 a spot. For things one looks into: without it the inside of a cask is black.
+`lighten` (optional, needs `bake`: 0.5 to 1): the colours are raised to this power, for a model that came back too dark.
 """
 
 from __future__ import annotations
@@ -61,7 +62,7 @@ def _as_png(image: bpy.types.Image) -> None:
 
 
 def _bake(
-    high: bpy.types.Object, low: bpy.types.Object, size: int, folds: float | None
+    high: bpy.types.Object, low: bpy.types.Object, size: int, folds: float | None, lighten: float
 ) -> dict[str, float]:
     """The reduced mesh smoothed, unwrapped and given maps baked from the raw one, which goes."""
     import bmesh  # after bpy: as a Python module, Blender offers it only then
@@ -80,7 +81,7 @@ def _bake(
     shape.to_mesh(low.data)
     shape.free()
     charts = rebake.unwrap(low.data, size)
-    figures = rebake.bake(high, low, size, folds)
+    figures = rebake.bake(high, low, size, folds, lighten)
     bpy.data.objects.remove(high)
     activate(low)
     return {"charts": charts, "open_edges": open_edges, **figures}
@@ -234,7 +235,8 @@ def handle(payload: Mapping[str, object]) -> Report:
     after = _triangles([mesh])
 
     if high is not None:
-        baked = _bake(high, mesh, size, None if payload.get("folds") is None else float(payload["folds"]))  # type: ignore[arg-type]
+        folds = None if payload.get("folds") is None else float(payload["folds"])  # type: ignore[arg-type]
+        baked = _bake(high, mesh, size, folds, float(payload.get("lighten") or 1.0))  # type: ignore[arg-type]
         export_glb([mesh], out, image_format="AUTO")
         checks = [
             check("within_budget", after <= budget * 1.02, f"{before} -> {after} triangles (budget {budget})"),
