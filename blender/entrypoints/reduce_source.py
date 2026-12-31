@@ -13,7 +13,7 @@ its old seams and shrunk maps (`blender/lib/rebake.py`): sharper, with the raw s
 map and its folds in an occlusion map. Needs xatlas and takes a minute or two.
 
 Payload: `in` (raw .glb), `out` (.glb), `max_triangles`, `texture_size` (longest side, pixels),
-`bake` (default false), `box` (optional, `[[x0, y0], [x1, y1]]` in plan, Z up: only what
+`bake` (default false), `remesh` (with `bake`; the detail kept, as a share of the longest side, such as 0.004), `box` (optional, `[[x0, y0], [x1, y1]]` in plan, Z up: only what
 stands inside it is kept, one thing out of a model of several).
 """
 
@@ -51,6 +51,9 @@ def _bake(high: bpy.types.Object, low: bpy.types.Object, size: int) -> dict[str,
         bpy.ops.mesh.customdata_custom_splitnormals_clear()
     shape = bmesh.new()
     shape.from_mesh(low.data)
+    # Thinning leaves a needle without any area now and then, which the generate gate refuses.
+    bmesh.ops.dissolve_degenerate(shape, edges=shape.edges, dist=1e-5 * max(low.dimensions))
+    bmesh.ops.triangulate(shape, faces=[face for face in shape.faces if len(face.verts) > 3])
     bmesh.ops.recalc_face_normals(shape, faces=shape.faces)
     open_edges = sum(edge.is_boundary for edge in shape.edges)
     for face in shape.faces:
@@ -120,6 +123,18 @@ def handle(payload: Mapping[str, object]) -> Report:
         for layer in list(mesh.data.uv_layers):
             mesh.data.uv_layers.remove(layer)
         crumbs = rebake.drop_crumbs(mesh.data, 0.012 * max(high.dimensions))
+        if payload.get("remesh"):
+            # One closed skin round everything first: models of a thousand loose, crossing
+            # pieces (Trellis) stop thinning far above the budget.
+            voxel = float(payload["remesh"]) * max(high.dimensions)  # type: ignore[arg-type]
+            # Sheets with an edge have no inside, and the skin would have holes there.
+            sheet = mesh.modifiers.new(name="Sheet", type="SOLIDIFY")
+            sheet.thickness, sheet.offset = 1.5 * voxel, 0.0
+            bpy.ops.object.modifier_apply(modifier=sheet.name)
+            skin = mesh.modifiers.new(name="Skin", type="REMESH")
+            skin.mode, skin.voxel_size = "VOXEL", voxel
+            bpy.ops.object.modifier_apply(modifier=skin.name)
+            crumbs += rebake.drop_crumbs(mesh.data, 0.012 * max(high.dimensions))
     if _triangles([mesh]) > budget:
         modifier = mesh.modifiers.new(name="Reduce", type="DECIMATE")
         modifier.decimate_type = "COLLAPSE"

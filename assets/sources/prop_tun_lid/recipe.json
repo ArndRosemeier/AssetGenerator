@@ -1,0 +1,34 @@
+{
+  "about": "prop_tun_lid: the cask's lid in five pieces. For Brambleford Vale's open land (Solvane docs/overland/brambleford_vale.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 3500,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 1200,
+        "texture_size": 512,
+        "remesh": 0.008
+      },
+      {
+        "max_triangles": 400,
+        "texture_size": 256,
+        "remesh": 0.014
+      }
+    ],
+    "remesh": 0.004
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a42e/xN787Qv-q9GTl4lswVTZM_trellis2_6981a6a844774a4283c53e95ae9f1d24.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 485530
+  }
+}

@@ -544,6 +544,12 @@ needs `pip install xatlas` in Blender's Python. The normal map is written for a 
 takes its frame from the UVs (Engine, three.js without tangents). `made.raw_url` in the recipe
 says where fal keeps the raw model, and `--reduce` fetches it from there when `raw/` is empty.
 
+**A model that will not get small** (`"remesh": 0.004` in the recipe's `reduce`, with `bake`): Trellis models are thousands of loose, crossing
+sheets, and thinning stops at three to five times the budget (`within_budget` fails). `remesh` first draws one closed skin round them, a grid of
+that share of the longest side, and thins the skin; the maps are baked from the raw model as always. 0.004 keeps mugs on a table, 0.007
+the straw of a scarecrow. Each entry of `lods` may have a coarser one of its own (0.012, 0.02). Look at thin things afterwards: leaves of ivy
+turn into thick ones (`prop_great_tun`, `prop_scarecrow_feather`).
+
 **Several small things from one call** (a sheet): paint five small things side by side in one picture,
 well apart, and have it modelled once (`"reduce": null` in that recipe: it only makes the raw model,
 `assets/sources/strewn_sheet_a`). Each thing then has a source of its own whose recipe says

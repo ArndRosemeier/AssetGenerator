@@ -22,6 +22,8 @@ The recipe is `assets/sources/<id>/recipe.json`:
 (a normal map) and folds (occlusion) into its maps: much sharper than its old maps shrunk, with
 the same triangles. A minute or two each; needs `pip install xatlas` in Blender's Python.
 
+`reduce.remesh` (optional, with `bake`; 0.004 of the longest side is a good start) first draws one closed skin
+round the model, for models of many loose pieces (Trellis) that stop thinning above the budget.
 `reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large, at least 128 px,
 per level unless a level gives `texture_size`); the spec's `lods` name them with
 `"params": {"source": ".../mesh_lod1.glb"}`.
@@ -187,6 +189,7 @@ def reduce(folder: Path, recipe: dict) -> None:
             "max_triangles": int(step.get("max_triangles", 12000)),
             "texture_size": int(step.get("texture_size", 1024)),
             "bake": bake,
+            "remesh": step.get("remesh"),
             "box": box,
         },
     ).report
@@ -208,6 +211,7 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "max_triangles": int(lod["max_triangles"]),
                 "texture_size": int(lod.get("texture_size", max(128, int(step.get("texture_size", 1024)) // 2**level))),
                 "bake": bake,
+                "remesh": lod.get("remesh", step.get("remesh")),
                 "box": box,
             },
         ).report
