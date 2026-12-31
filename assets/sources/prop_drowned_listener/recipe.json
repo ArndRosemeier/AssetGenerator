@@ -11,7 +11,9 @@
   "reduce": {
     "max_triangles": 7000,
     "texture_size": 1024,
-    "bake": true
+    "bake": true,
+    "lighten": 0.68,
+    "folds": 0.012
   },
   "made": {
     "raw_url": "https://v3b.fal.media/files/b/0ab8aa62/HffSMdZe6hZL0iP2cjOK__model.glb",
