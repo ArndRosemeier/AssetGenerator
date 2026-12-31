@@ -498,6 +498,16 @@ class RestTests(unittest.TestCase):
 
         self.assertEqual(rested((clip,), *body), (clip,))
 
+class LegsOfAnAssembly(unittest.TestCase):
+    def test_a_statue_of_hard_parts_keeps_its_soles_on_the_ground(self) -> None:
+        from assetkit.motion import read_legs
+        from assetkit.rig import Bone, Skeleton
+
+        thigh = Bone("thigh.L", (0.2, 0.0, 1.0), (0.2, -0.03, 0.6), None)
+        shin = Bone("shin.L", (0.2, -0.03, 0.6), (0.2, 0.0, 0.2), "thigh.L")
+        legs = read_legs({"leg.L": {"upper": "thigh.L", "lower": "shin.L"}}, Skeleton.with_twins([thigh, shin]), "rig.legs")
+        self.assertEqual((legs["leg.R"].upper, legs["leg.R"].lower), ("thigh.R", "shin.R"))
+
 
 if __name__ == "__main__":
     unittest.main()

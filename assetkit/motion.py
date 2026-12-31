@@ -57,7 +57,21 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Mapping, Sequence
 
-from assetkit.rig import Clip, Leg, Pose, Skeleton, Vec, add, q_axis, solve, sub, turn, twin_name, unit
+from assetkit.rig import (
+    Clip,
+    Leg,
+    Pose,
+    Skeleton,
+    Vec,
+    add,
+    mirror,
+    q_axis,
+    solve,
+    sub,
+    turn,
+    twin_name,
+    unit,
+)
 
 
 class MotionError(ValueError):
@@ -170,6 +184,34 @@ def pick_fps(lengths: Sequence[float]) -> int | None:
 
 
 Apply = Callable[[Pose, float], None]
+
+
+def read_legs(raw: object, skeleton: Skeleton, path: str) -> dict[str, Leg]:
+    """The two-bone limbs of a rig's `legs`, whose feet stay where a clip puts them; a `*.L`
+    leg's twin is made too."""
+    legs: dict[str, Leg] = {}
+    for name, value in _object(raw, path).items():
+        here = f"{path}.{name}"
+        fields = _object(value, here)
+        _only(fields, ("upper", "lower", "foot", "knee"), here)
+        for key in ("upper", "lower", "foot"):
+            bone = fields.get(key)
+            if bone is None and key == "foot":
+                continue
+            if not isinstance(bone, str) or bone not in skeleton:
+                raise MotionError(f"{here}.{key}: no bone {bone!r}; bones are {list(skeleton.names)}")
+        knee = _vec(fields, "knee", here) if "knee" in fields else None
+        leg = Leg(fields["upper"], fields["lower"], fields.get("foot"), knee)
+        legs[name] = leg
+        twin = twin_name(name)
+        if name.endswith(".L") and twin is not None:
+            legs[twin] = Leg(
+                twin_name(leg.upper) or leg.upper,
+                twin_name(leg.lower) or leg.lower,
+                (twin_name(leg.foot) or leg.foot) if leg.foot else None,
+                mirror(knee) if knee else None,
+            )
+    return legs
 
 
 def _motion(raw: object, skeleton: Skeleton, legs: Mapping[str, Leg], loop: bool, path: str) -> Apply:
