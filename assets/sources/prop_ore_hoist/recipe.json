@@ -1,0 +1,34 @@
+{
+  "about": "Solvane, Ironspine Highlands: an ore hoist of the Delvers left at the brink: wheel, jib, chain and bucket. Concept drawn with Meta Muse (meta/muse-image-2) after the scene's concept view (Solvane calibration/ironspine/concept).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 20000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 5000,
+        "texture_size": 512
+      },
+      {
+        "max_triangles": 1300,
+        "texture_size": 128
+      }
+    ],
+    "remesh": 0.005
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a854/AQckHQhKzCukGJCO3nNoQ_trellis2_9050ce90fed04077808029e11cf83427.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 488253
+  }
+}
