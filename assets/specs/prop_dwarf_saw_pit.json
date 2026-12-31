@@ -1,0 +1,29 @@
+{
+ "spec_version": 1,
+ "id": "prop_dwarf_saw_pit",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_dwarf_saw_pit/mesh.glb",
+  "slot": "surface",
+  "height": 4.0
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 18000,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 9
+ }
+}

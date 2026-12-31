@@ -1,0 +1,24 @@
+{
+  "about": "Solvane, the Whispering Deepwood: the saw pit of Clan Deep-Vein's illegal loggers. Concept drawn with Meta Muse (meta/muse-image-2).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 14000,
+    "texture_size": 1024,
+    "bake": true,
+    "close": 0.0035
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a757/_yu9uwmwFs5JAmMJZRFCb_trellis2_06e64a351eb34de59c6b9acd0d1e7599.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 475177
+  }
+}
