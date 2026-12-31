@@ -28,20 +28,20 @@ SPECS = ROOT / "assets" / "specs"
 TREE = "prop_letter_tree"
 
 WOOD = {
-    "base_color": [0.33, 0.27, 0.2, 1], "roughness": 0.86, "metallic": 0.0,
+    "base_color": [0.5, 0.46, 0.39, 1], "roughness": 0.86, "metallic": 0.0,
     "pattern": {"layers": [
-        {"grain": {"color": [0.17, 0.13, 0.09], "spacing": 0.018, "axis": "y", "warp": 1.6, "amount": 0.7}},
-        {"mottle": {"color": [0.46, 0.44, 0.4], "scale": 9, "stretch": [1, 1, 5], "coverage": 0.45, "amount": 0.7}},
+        {"grain": {"color": [0.27, 0.23, 0.18], "spacing": 0.018, "axis": "y", "warp": 1.6, "amount": 0.7}},
+        {"mottle": {"color": [0.62, 0.61, 0.57], "scale": 9, "stretch": [1, 1, 5], "coverage": 0.45, "amount": 0.7}},
         {"mottle": {"color": [0.17, 0.2, 0.09], "scale": 5, "coverage": 0.2, "seed": 4, "amount": 0.6}},
         {"edges": {"color": [0.56, 0.5, 0.41], "radius": 0.02, "breakup": 0.6, "amount": 0.6}},
     ]},
 }
 # The blue of the harbour's post, worn off where a fish rubbed.
 PAINT = {
-    "base_color": [0.075, 0.17, 0.25, 1], "roughness": 0.78, "metallic": 0.0,
+    "base_color": [0.13, 0.29, 0.42, 1], "roughness": 0.78, "metallic": 0.0,
     "pattern": {"layers": [
-        {"mottle": {"color": [0.36, 0.3, 0.22], "scale": 11, "stretch": [1, 1, 4], "coverage": 0.42, "contrast": 4, "seed": 2}},
-        {"mottle": {"color": [0.16, 0.29, 0.36], "scale": 6, "coverage": 0.4, "seed": 9, "amount": 0.6}},
+        {"mottle": {"color": [0.52, 0.48, 0.4], "scale": 11, "stretch": [1, 1, 4], "coverage": 0.42, "contrast": 4, "seed": 2}},
+        {"mottle": {"color": [0.28, 0.45, 0.55], "scale": 6, "coverage": 0.4, "seed": 9, "amount": 0.6}},
         {"edges": {"color": [0.5, 0.44, 0.35], "radius": 0.025, "breakup": 0.5, "amount": 0.8}},
     ]},
 }
@@ -82,17 +82,18 @@ def tree_surface(spacing: float = 0.12) -> np.ndarray:
     return a[pick] * (1 - u)[:, None] + b[pick] * (u * (1 - v))[:, None] + c[pick] * (u * v)[:, None]
 
 
-def hung(surface: np.ndarray, count: int, seed: int) -> list[tuple[list[float], float, float]]:
-    """Where strings hang: (upper end, how long the string is, the fish's length). Nothing touches the wood."""
+def hung(surface: np.ndarray, count: int, seed: int, among: np.ndarray, apart: float, found: list) -> list[tuple[list[float], float, float]]:
+    """Where `count` more strings hang from the points `among`: (upper end, how long the string is, the fish's length).
+    Nothing touches the wood, and no two hang nearer than `apart`."""
     rng = random.Random(seed)
     top = surface[:, 2].max()
-    found: list[tuple[list[float], float, float]] = []
-    order = list(range(len(surface)))
+    order = list(np.flatnonzero(among))
+    most = len(found) + count
     rng.shuffle(order)
     for i in order:
         x, y, z = (float(v) for v in surface[i])
         length = rng.uniform(0.65, 0.95)
-        if z < 0.24 * top or any(math.dist((x, y), p[0][:2]) < 0.42 for p in found):
+        if z < 0.24 * top or any(math.dist((x, y), p[0][:2]) < apart for p in found):
             continue
         # Its string leaves the wood downwards: nothing of the tree within reach below.
         below = surface[(np.hypot(surface[:, 0] - x, surface[:, 1] - y) < 0.3) & (surface[:, 2] < z - 0.35)]
@@ -102,7 +103,7 @@ def hung(surface: np.ndarray, count: int, seed: int) -> list[tuple[list[float], 
         if room < 0.5:
             continue
         found.append(([x, y, z], rng.uniform(0.45, 1.0) * min(room, 5.0), length))
-        if len(found) == count:
+        if len(found) == most:
             break
     return found
 
@@ -134,10 +135,14 @@ def swag(places: list, sides: int, seed: int) -> list[dict]:
 
 
 def main() -> None:
-    places = hung(tree_surface(), 84, 11)
-    write("prop_letter_fish_hung", swag(places, 7, 3), 14000, [
-        {"max_triangles": 8000, "params": {"pieces": swag(places, 4, 3), "settle": False}},
-        {"max_triangles": 4000, "params": {"pieces": swag(places[::2], 4, 3), "settle": False}},
+    surface = tree_surface()
+    # The hollow looks to -Y: a curtain of them hangs in its arch, where one comes in.
+    arch = (np.abs(surface[:, 0]) < 2.6) & (surface[:, 1] < 0.6) & (surface[:, 2] < 6.5)
+    places = hung(surface, 34, 5, arch, 0.33, [])
+    places = hung(surface, 84, 11, np.ones(len(surface), bool), 0.42, places)
+    write("prop_letter_fish_hung", swag(places, 7, 3), 17500, [
+        {"max_triangles": 11000, "params": {"pieces": swag(places, 4, 3), "settle": False}},
+        {"max_triangles": 5500, "params": {"pieces": swag(places[::2], 4, 3), "settle": False}},
     ])
     rng = random.Random(5)
     lying = []
