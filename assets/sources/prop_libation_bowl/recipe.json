@@ -1,0 +1,24 @@
+{
+  "about": "The bowl the priests of Solvane's Shattered Fang pour into: bronze, on the backs of three jade cobras. Concept: meta/muse-image-2 through OpenRouter, 2026-12-31.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 6000,
+    "texture_size": 1024,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab899e5/F4hyexDk65MWJGeZle-qU_model.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 500000
+  }
+}
