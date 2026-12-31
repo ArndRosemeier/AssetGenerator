@@ -15,6 +15,44 @@
    "pattern": {
     "layers": [
      {
+      "mottle": {
+       "color": [
+        0.64,
+        0.61,
+        0.53
+       ],
+       "scale": 2.5,
+       "coverage": 0.97,
+       "contrast": 1.5,
+       "amount": 0.5
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.36,
+        0.41,
+        0.29
+       ],
+       "scale": 3,
+       "coverage": 0.25,
+       "seed": 5,
+       "amount": 0.55
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.74,
+        0.71,
+        0.63
+       ],
+       "radius": 0.04,
+       "breakup": 0.4,
+       "amount": 0.6
+      }
+     },
+     {
       "gradient": {
        "color": [
         0.12,
@@ -35,8 +73,8 @@
         0.035,
         0.02
        ],
-       "radius": 0.03,
-       "amount": 0.6
+       "radius": 0.09,
+       "amount": 0.9
       }
      }
     ]
