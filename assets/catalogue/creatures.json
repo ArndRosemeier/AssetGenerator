@@ -1363,6 +1363,35 @@
       }
     }
   },
+  "creature_forest_spider_moth": {
+    "name": "Forest spider moth",
+    "height_m": 0.7,
+    "base": "creature_forest_spider",
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.977
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 2.821
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      }
+    }
+  },
   "creature_forest_spider_red": {
     "name": "Forest spider red",
     "height_m": 0.682,
@@ -3469,6 +3498,34 @@
       },
       "Release": {
         "seconds": 1.433,
+        "loop": false
+      }
+    }
+  },
+  "creature_stag_beetle": {
+    "name": "Stag beetle",
+    "height_m": 0.95,
+    "clips": {
+      "Idle": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.5,
+        "loop": true,
+        "speed_mps": 0.387
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 2.182
+      },
+      "Attack": {
+        "seconds": 1.5,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
         "loop": false
       }
     }
