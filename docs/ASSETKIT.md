@@ -549,7 +549,7 @@ says where fal keeps the raw model, and `--reduce` fetches it from there when `r
 sheets, and thinning stops at three to five times the budget (`within_budget` fails). `remesh` first draws one closed skin round them, a grid of
 that share of the longest side, and thins the skin; the maps are baked from the raw model as always. 0.004 keeps mugs on a table, 0.007
 the straw of a scarecrow. Each entry of `lods` may have a coarser one of its own (0.012, 0.02). For heaps, nests and rubble that should be solid inside use
-`close` instead. For something one looks into (a cask, a hut) add `folds` 0.012 to 0.03: else its inside is baked black. Look at thin things afterwards: leaves of ivy
+`close` instead. For something one looks into (a cask, a hut) add `folds` 0.012 to 0.03: else its inside is baked black. A model that came back too dark gets `lighten` 0.7 to 0.9. Look at thin things afterwards: leaves of ivy
 turn into thick ones (`prop_great_tun`, `prop_scarecrow_feather`).
 
 **Several small things from one call** (a sheet): paint five small things side by side in one picture,
