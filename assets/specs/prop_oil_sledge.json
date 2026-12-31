@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_oil_sledge",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_oil_sledge/mesh.glb",
+  "slot": "skin",
+  "height": 2.6,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 30100,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 16
+ },
+ "lods": [
+  {
+   "max_triangles": 7600,
+   "params": {
+    "source": "assets/sources/prop_oil_sledge/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 2242,
+   "params": {
+    "source": "assets/sources/prop_oil_sledge/mesh_lod2.glb"
+   }
+  }
+ ]
+}
