@@ -482,6 +482,78 @@
       }
     }
   },
+  "creature_clay_digger": {
+    "name": "Clay digger",
+    "height_m": 2.3,
+    "clips": {
+      "Idle": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.16,
+        "loop": true,
+        "speed_mps": 1.055
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 4.172
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
+      }
+    }
+  },
+  "creature_clay_foreman": {
+    "name": "Clay foreman",
+    "height_m": 3.6,
+    "clips": {
+      "Idle": {
+        "seconds": 4.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.16,
+        "loop": true,
+        "speed_mps": 1.606
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 6.348
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.6,
+        "loop": false
+      },
+      "Cast": {
+        "seconds": 1.6,
+        "loop": true
+      },
+      "Release": {
+        "seconds": 1.2,
+        "loop": false
+      }
+    }
+  },
   "creature_cliff_harpy": {
     "name": "Cliff harpy",
     "height_m": 1.75,
