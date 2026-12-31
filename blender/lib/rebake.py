@@ -110,9 +110,12 @@ def _object_to_uv_frame(mesh: bpy.types.Mesh, baked: np.ndarray) -> np.ndarray:
     return in_uv_frame(points, normals, corners.reshape(-1, 3), uv, baked)
 
 
-def bake(high: bpy.types.Object, low: bpy.types.Object, size: int) -> dict[str, float]:
+def bake(
+    high: bpy.types.Object, low: bpy.types.Object, size: int, folds: float | None = None
+) -> dict[str, float]:
     """Bake `high` (its own material) into new maps of `low` and give it a material that shows
-    them. Returns figures for the report."""
+    them. `folds`: how far away something may stand and still darken a spot, as a share of the
+    longest side (none: any distance, so the inside of a cask is black). Returns figures for the report."""
     if size & (size - 1):
         raise RuntimeError(f"texture_size {size}: baking needs a power of two")
     scene = bpy.context.scene
@@ -133,6 +136,9 @@ def bake(high: bpy.types.Object, low: bpy.types.Object, size: int) -> dict[str, 
     target = material.node_tree.nodes.new("ShaderNodeTexImage")
     material.node_tree.nodes.active = target
     longest = max(high.dimensions)
+    if folds is not None:
+        scene.world = scene.world or bpy.data.worlds.new("World")
+        scene.world.light_settings.distance = folds * longest
 
     def render(
         kind: str, socket: str | None, factor: int, rays: int, colorspace: str = "Non-Color"
