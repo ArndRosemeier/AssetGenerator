@@ -116,6 +116,94 @@
       }
     }
   },
+  "creature_blackwater_netbreaker": {
+    "name": "Blackwater netbreaker",
+    "height_m": 2.1,
+    "clips": {
+      "Idle": {
+        "seconds": 4.4,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.5,
+        "loop": true,
+        "speed_mps": 0.677
+      },
+      "Run": {
+        "seconds": 0.8,
+        "loop": true,
+        "speed_mps": 2.284
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.9,
+        "loop": false
+      },
+      "Rear": {
+        "seconds": 1.4,
+        "loop": true
+      },
+      "Sweep": {
+        "seconds": 0.9,
+        "loop": false
+      },
+      "Swim": {
+        "seconds": 1.1,
+        "loop": true
+      },
+      "Tread": {
+        "seconds": 2.8,
+        "loop": true
+      }
+    }
+  },
+  "creature_blackwater_pup": {
+    "name": "Blackwater pup",
+    "height_m": 0.55,
+    "clips": {
+      "Idle": {
+        "seconds": 4.4,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.5,
+        "loop": true,
+        "speed_mps": 0.349
+      },
+      "Run": {
+        "seconds": 0.8,
+        "loop": true,
+        "speed_mps": 1.25
+      },
+      "Attack": {
+        "seconds": 1.0,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 1.9,
+        "loop": false
+      },
+      "Rear": {
+        "seconds": 1.4,
+        "loop": true
+      },
+      "Sweep": {
+        "seconds": 0.9,
+        "loop": false
+      },
+      "Swim": {
+        "seconds": 1.1,
+        "loop": true
+      },
+      "Tread": {
+        "seconds": 2.8,
+        "loop": true
+      }
+    }
+  },
   "creature_blight_ash_spire": {
     "name": "Blight ash spire",
     "height_m": 2.4,
