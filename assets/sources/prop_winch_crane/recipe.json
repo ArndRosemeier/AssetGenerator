@@ -1,0 +1,36 @@
+{
+  "about": "prop_winch_crane: the winch lift at the lip of the chasm, its rope cut through (Solvane, the Chasm of Falling Roots). The concept is a Meta Muse 2 product shot (Solvane calibration/regions/chasm/wild/concept).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 9000,
+    "texture_size": 512,
+    "lods": [
+      {
+        "max_triangles": 3000,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 1125,
+        "texture_size": 128
+      }
+    ],
+    "bake": true,
+    "remesh": 0.004,
+    "folds": 0.03
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a993/J899p2a6jlDfKawzxb5QJ_model.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 498590
+  }
+}
