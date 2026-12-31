@@ -1,0 +1,34 @@
+{
+  "about": "prop_ox_larder: the Ox-Thief's nest: a whole ship carried up the cliff and woven into a bowl, for the Sundered Coast (Solvane). The concept is a Meta Muse product shot.",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 13000,
+    "texture_size": 512,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 4500,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 2000,
+        "texture_size": 128
+      }
+    ],
+    "remesh": 0.0045,
+    "folds": 0.02,
+    "lighten": 0.75
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8ab21/HW-wB3yLqwfLD6P6cMaxq_trellis2_dde2b0840bc74784a0b92fe48ca8077a.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 494221
+  }
+}
