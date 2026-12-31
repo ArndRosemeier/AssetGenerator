@@ -1,9 +1,11 @@
-"""Writes the wells of the Red Crags (Solvane): `python tools/props/clan_wells.py`.
+"""Writes the wells and the dew net of the Red Crags (Solvane): `python tools/props/clan_wells.py`.
 
 The ground is z = 0; the lowest course goes 0.2 m into it, so they stand on a slope too.
 `prop_clan_well`: a ring of worn red blocks round dark water, eleven notches in its rim, a tripod
 with rope and bucket, a trough. `prop_shaft_lid`: a capped air shaft of an old water gallery, a collar
 of pale fitted stone under a squat dome. `prop_shaft_open`: the same with its lid pushed off and broken.
+`prop_dew_net`: a net of cords between two juniper poles that catches the fog of the sea, with a hollowed log
+under it that drips into a jar. The net faces -y, where the fog comes from.
 """
 import json
 import math
@@ -164,7 +166,80 @@ def shaft_open():
     spec("prop_shaft_open", {"pale": PALE, "iron": IRON, "dark": DARK}, pieces, 8000, 0.018)
 
 
+NET = {"base_color": [0.075, 0.062, 0.045, 1], "roughness": 0.7, "metallic": 0.0,
+       "pattern": {"layers": [{"mottle": {"color": [0.16, 0.135, 0.10], "scale": 7, "coverage": 0.4}}]}}
+CLAY = {"base_color": [0.27, 0.115, 0.06, 1], "roughness": 0.8, "metallic": 0.0,
+        "pattern": {"layers": [
+            {"mottle": {"color": [0.13, 0.055, 0.03], "scale": 5, "coverage": 0.45, "amount": 0.7}},
+            {"grain": {"color": [0.17, 0.075, 0.04], "spacing": 0.03, "axis": "z", "warp": 0.3, "relief": -0.002}},
+            {"gradient": {"color": [0.10, 0.045, 0.025], "axis": "z", "from": 0.35, "to": 0.0, "breakup": 0.6, "amount": 0.7}}]}}
+
+
+def rag(base, seed):
+    return {"base_color": [*base, 1], "roughness": 0.95, "metallic": 0.0,
+            "pattern": {"layers": [{"mottle": {"color": [c * 0.45 for c in base], "scale": 11, "coverage": 0.45, "seed": seed}}]}}
+
+
+def dew_net():
+    rng = random.Random(777)
+    half, top, low = 1.3, 3.05, 0.62
+
+    def hung(u, v):
+        """A point of the net: `u` -1 to 1 from pole to pole, `v` 0 at the beam to 1 at its lower edge."""
+        sag = (1 - u * u) * (0.10 + 0.22 * v)
+        return [u * half * (1 - 0.10 * v * (1 - v) * 4 * abs(u)), -0.10 - 0.62 * v ** 2.2 - 0.18 * math.sin(math.pi * v) * (1 - u * u), top - (top - low) * v - sag * 0.6]
+
+    pieces = []
+    for side in (-1, 1):
+        x = side * (half + 0.1)
+        # A crooked stem with a fork at its head, in which the beam lies.
+        pieces.append({"tube": {"path": [[x + 0.05 * side, 0.03, -0.3], [x - 0.03, -0.02, 0.9], [x + 0.045 * side, 0.03, 1.9], [x, 0, 3.0], [x + 0.03, -0.09, 3.42]], "radius": 0.085}, "slot": "wood", "segments": 9})
+        pieces.append({"cylinder": {"a": [x, 0.0, 2.85], "b": [x - 0.03, 0.17, 3.46], "radius": 0.06, "radius_b": 0.045}, "slot": "wood", "segments": 8})
+        for z in (0.95, 1.0, 2.94, 2.99, 3.04):
+            pieces.append({"torus": {"centre": [x + 0.02 * side, 0.0, z], "radius": 0.098, "thickness": 0.019, "axis": "z"}, "slot": "rope", "segments": 12})
+        # Guy ropes to stones before and behind.
+        for y in (-1.75, 1.6):
+            foot = [x + side * 0.95, y, 0.12]
+            pieces.append({"tube": {"path": [[x, 0.0, 3.0], [(x + foot[0]) / 2, y / 2, 1.48], foot], "radius": 0.014, "smooth": False}, "slot": "rope", "segments": 5, "bevel": False})
+            for k, z in enumerate((-0.03, 0.12, 0.22)):
+                w = 0.36 - 0.07 * k
+                pieces.append({"box": {"size": [w, w * 0.8, 0.15 if k < 2 else 0.09]}, "slot": "red", "rotate": [rng.uniform(-5, 5), rng.uniform(-5, 5), rng.uniform(0, 90)], "at": [foot[0], foot[1], z]})
+    pieces.append({"tube": {"path": [[-half - 0.42, 0.04, 3.1], [-0.4, 0.05, 3.05], [0.5, 0.03, 3.09], [half + 0.4, 0.06, 3.12]], "radius": 0.058}, "slot": "wood", "segments": 8})
+    for i in range(19):
+        u = -1 + 2 * i / 18
+        path = [hung(u + rng.uniform(-0.012, 0.012), v / 8) for v in range(9)]
+        pieces.append({"tube": {"path": [[path[0][0], 0.04, top + 0.10], *path], "radius": 0.015, "smooth": False}, "slot": "net", "segments": 4, "bevel": False})
+    for j in range(1, 23):
+        if j in (9, 15):  # torn, and never mended
+            spans = [(0, 5), (7, 10)]
+        else:
+            spans = [(0, 10)]
+        v = j / 22 + rng.uniform(-0.006, 0.006)
+        for a, b in spans:
+            pieces.append({"tube": {"path": [hung(-1 + 2 * k / 10, min(1, v)) for k in range(a, b + 1)], "radius": 0.021 if j == 22 else 0.014, "smooth": False}, "slot": "net", "segments": 4, "bevel": False})
+    # Rags knotted over the holes.
+    for u, v, w, h, slot, turn in ((-0.55, 0.42, 0.17, 0.42, "rag_red", 6), (-0.38, 0.38, 0.13, 0.34, "rag_pale", -8), (0.35, 0.40, 0.15, 0.40, "rag_red", 9),
+                                   (0.12, 0.68, 0.22, 0.32, "rag_pale", -5), (0.7, 0.66, 0.12, 0.30, "rag_red", 4)):
+        x, y, z = hung(u, v)
+        pieces.append({"extrude": {"outline": [[-w / 2, 0], [w / 2, 0.02], [w * 0.42, -h * 0.55], [w * 0.55, -h * 0.94], [w * 0.1, -h * 0.82], [-w * 0.3, -h], [-w * 0.45, -h * 0.5]], "height": 0.012},
+                       "slot": slot, "rotate": [78, turn, turn * 1.5], "at": [x, y - 0.035, z]})
+    # The gutter: half a log, hollowed, on two stones, lower towards the jar.
+    log = {"cylinder": {"a": [-1.55, 0, 0], "b": [1.6, 0, 0], "radius": 0.21, "radius_b": 0.19}, "slot": "wood", "segments": 14,
+           "cut": [{"box": {"lower": [-2, -0.4, 0.07], "upper": [2, 0.4, 0.5]}}, {"cylinder": {"a": [-1.43, 0, 0.07], "b": [2, 0, 0.05], "radius": 0.145}}]}
+    pieces.append({"group": [log, {"box": {"lower": [-1.42, -0.115, -0.03], "upper": [1.55, 0.115, -0.015]}, "slot": "water", "bevel": False}],
+                   "rotate": [0, 3.2, 0], "at": [0, -0.80, 0.44]})
+    for x, h in ((-1.15, 0.34), (1.1, 0.24)):
+        pieces.append({"box": {"size": [0.34, 0.42, h + 0.1]}, "slot": "red", "rotate": [0, 0, rng.uniform(-14, 14)], "at": [x, -0.80, h / 2 - 0.04]})
+    jar = [[0.0, 0], [0.17, 0.0], [0.27, 0.13], [0.30, 0.27], [0.24, 0.40], [0.175, 0.45], [0.215, 0.49], [0.20, 0.50], [0.155, 0.455], [0.19, 0.38], [0.0, 0.38]]
+    pieces.append({"group": [{"lathe": {"profile": jar}, "slot": "clay", "segments": 20, "bevel": False},
+                             {"cylinder": {"a": [0, 0, 0.385], "b": [0, 0, 0.40], "radius": 0.2}, "slot": "water", "segments": 16, "bevel": False}],
+                   "at": [1.86, -0.82, -0.12], "rotate": [2, -3, 0]})
+    spec("prop_dew_net", {"wood": WOOD, "rope": ROPE, "net": NET, "red": RED, "clay": CLAY, "water": WATER,
+                          "rag_red": rag([0.27, 0.05, 0.028], 3), "rag_pale": rag([0.42, 0.36, 0.27], 4)}, pieces, 14000, 0.012)
+
+
 if __name__ == "__main__":
+    dew_net()
     clan_well()
     shaft_lid()
     shaft_open()
