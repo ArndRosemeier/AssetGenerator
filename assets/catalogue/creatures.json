@@ -3638,6 +3638,46 @@
       }
     }
   },
+  "creature_stone_sitter": {
+    "name": "Stone sitter",
+    "height_m": 3.4,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.3,
+        "loop": true,
+        "speed_mps": 1.202
+      },
+      "Run": {
+        "seconds": 0.7,
+        "loop": true,
+        "speed_mps": 5.442
+      },
+      "Attack": {
+        "seconds": 1.3,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Perch": {
+        "seconds": 1.0,
+        "loop": true
+      },
+      "Wake": {
+        "seconds": 1.5,
+        "loop": false
+      }
+    }
+  },
   "creature_stone_watchman": {
     "name": "Stone watchman",
     "height_m": 2.5,

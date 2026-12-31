@@ -5,12 +5,12 @@
  "materials": {
   "skin": {
    "base_color": [
-    1,
-    1,
-    1,
+    0.26,
+    0.27,
+    0.31,
     1
    ],
-   "roughness": 0.45,
+   "roughness": 0.14,
    "metallic": 0.0
   }
  },
