@@ -111,12 +111,14 @@ def _object_to_uv_frame(mesh: bpy.types.Mesh, baked: np.ndarray) -> np.ndarray:
 
 
 def bake(
-    high: bpy.types.Object, low: bpy.types.Object, size: int, folds: float | None = None, lighten: float = 1.0
+    high: bpy.types.Object, low: bpy.types.Object, size: int, folds: float | None = None, lighten: float = 1.0,
+    fade: float = 0.0,
 ) -> dict[str, float]:
     """Bake `high` (its own material) into new maps of `low` and give it a material that shows
     them. `folds`: how far away something may stand and still darken a spot, as a share of the
     longest side (none: any distance, so the inside of a cask is black).
-    `lighten`: the power the colours are raised to (under 1: lighter). Returns figures for the report."""
+    `lighten`: the power the colours are raised to (under 1: lighter).
+    `fade`: how much of their colour goes, from 0 (none) to 1 (grey). Returns figures for the report."""
     if size & (size - 1):
         raise RuntimeError(f"texture_size {size}: baking needs a power of two")
     scene = bpy.context.scene
@@ -191,6 +193,10 @@ def bake(
     if not 0.5 <= lighten <= 1.0:
         raise RuntimeError(f"lighten {lighten}: 0.5 to 1")
     color[..., :3] = np.clip(color[..., :3], 0.0, 1.0) ** lighten
+    if not 0.0 <= fade <= 1.0:
+        raise RuntimeError(f"fade {fade}: 0 to 1")
+    grey = color[..., :3] @ np.array((0.2126, 0.7152, 0.0722), color.dtype)
+    color[..., :3] += (grey[..., None] - color[..., :3]) * fade
 
     covered = float((color[..., 3] > 0).mean())
     vectors = fill(normal)[..., :3] * 2.0 - 1.0

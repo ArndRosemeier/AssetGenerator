@@ -308,24 +308,26 @@ def canopy() -> list:
         s = 1.1
         out.append(rod([x, y, -0.5], [x + dx * s, y + dy * s, h * s], 0.062, "pile", 0.042))
         out.append({"torus": {"centre": r3(tops[k]), "radius": 0.06, "thickness": 0.016, "axis": "z"}, "slot": "rope", "segments": 10})
-    n, m = 15, 15
-    rows, gone = [], []
-    for i in range(n):
-        v = i / (n - 1)
-        row = []
-        for j in range(m):
-            u = j / (m - 1)
-            a, b, c, d = tops[-1, -1], tops[1, -1], tops[-1, 1], tops[1, 1]
-            p = [(a[q] * (1 - u) + b[q] * u) * (1 - v) + (c[q] * (1 - u) + d[q] * u) * v for q in range(3)]
-            hang = 0.62 * 16 * u * (1 - u) * v * (1 - v) + 0.2 * 4 * (u * (1 - u) + v * (1 - v)) * 0.5
-            p[2] -= hang + 0.05 * math.sin(7 * u + 3 * v) * math.sin(5 * v + 1) - 0.02
-            row.append(r3(p))
-        rows.append(row)
-    centre = [(4, 9), (9, 5), (10, 11)]
-    for i in range(n - 1):
-        for j in range(m - 1):
-            if any((i - a) ** 2 + ((j - b) * 1.2) ** 2 < 2.6 + 0.8 * ((i * 7 + j * 3) % 3) for a, b in centre):
-                gone.append([i, j])
+    n, m = 23, 23
+
+    def cloth(v: float, u: float) -> list:
+        a, b, c, d = tops[-1, -1], tops[1, -1], tops[-1, 1], tops[1, 1]
+        p = [(a[q] * (1 - u) + b[q] * u) * (1 - v) + (c[q] * (1 - u) + d[q] * u) * v for q in range(3)]
+        hang = 0.62 * 16 * u * (1 - u) * v * (1 - v) + 0.2 * 4 * (u * (1 - u) + v * (1 - v)) * 0.5
+        p[2] -= hang + 0.05 * math.sin(7 * u + 3 * v) * math.sin(5 * v + 1) - 0.02
+        return r3(p)
+
+    # Torn holes: the cloth's own squares, with their corners drawn onto a ragged outline.
+    centre = [(6, 14, 2.4), (13, 7, 3.3), (15, 17, 1.7)]
+
+    def edge(i: float, j: float, hole: tuple) -> float:
+        """How far out (i, j) lies, 1 on the hole's outline."""
+        a, b, r = hole
+        x, y = i - a, (j - b) * 1.3 + 0.5 * (i - a)
+        turn = math.atan2(y, x)
+        return math.hypot(x, y) / (r * (1 + 0.2 * math.sin(3 * turn + a) + 0.1 * math.sin(7 * turn + b)))
+
+    gone = [[i, j] for i in range(n - 1) for j in range(m - 1) if any(edge(i + 0.5, j + 0.5, h) < 1 for h in centre)]
     # Two open cells may not touch at a corner alone.
     cells = {tuple(c) for c in gone}
     changed = True
@@ -336,6 +338,21 @@ def canopy() -> list:
                 if (i + a, j + b) in cells and (i + a, j) not in cells and (i, j + b) not in cells:
                     cells.add((i + a, j))
                     changed = True
+    rows = []
+    for i in range(n):
+        row = []
+        for j in range(m):
+            around = [(a, b) in cells for a in (i - 1, i) for b in (j - 1, j)]
+            at = [float(i), float(j)]
+            if any(around) and not all(around):
+                a, b, r = hole = min(centre, key=lambda h: abs(edge(i, j, h) - 1))
+                # (Not farther than half a square, or squares fold over each other.)
+                k = 1 / max(edge(i, j, hole), 0.2)
+                go = [(a - i) * (1 - k), (b - j) * (1 - k)]
+                far = max(1.0, math.hypot(*go) / 0.48)
+                at = [i + go[0] / far, j + go[1] / far]
+            row.append(cloth(at[0] / (n - 1), at[1] / (m - 1)))
+        rows.append(row)
     out.append({"skin": {"rows": rows, "thickness": 0.012, "open": sorted([list(c) for c in cells])}, "slot": "cloth"})
     # Strips that hang from its edges, narrower downwards.
     for side in range(4):

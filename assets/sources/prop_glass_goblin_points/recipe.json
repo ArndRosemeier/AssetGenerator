@@ -1,0 +1,36 @@
+{
+  "about": "Solvane, Soot-Glass Caldera: a goblin prospector turned to volcanic glass, half risen, pointing. Concept drawn with Meta Muse (meta/muse-image-2) after the scene's concept view (Solvane calibration/sootglass/concept).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 9000,
+    "texture_size": 512,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 2600,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 800,
+        "texture_size": 128,
+        "remesh": 0.014
+      }
+    ],
+    "remesh": 0.005,
+    "folds": 0.02
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a972/2D9TqH1ekbbS4mVYfarmt_trellis2_f2e1bf5200ad4eed820a34cc7f1a4571.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 456998
+  }
+}
