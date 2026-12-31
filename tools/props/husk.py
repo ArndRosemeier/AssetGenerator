@@ -5,6 +5,8 @@
 - `prop_wyrm_husk_1` to `_4`: its shed skin, 27 m long and 5 m high, torn open so that one walks through.
   Four parts from tail to head, made in one place: set them down with the same place and heading.
 - `prop_wyrm_scales`: a few loose scales, for the ground round it and along its way.
+- `prop_wyrm_nest`: a plundered nest of black rock and charred branches, 6 m wide, with three cold eggs,
+  the shells of nobody, two empty hollows and the gap a sledge runner broke through its rim (at -Y).
 
 Metres, Z up, front -Y, feet at the origin. The husk lies along X, its head at +X.
 """
@@ -218,44 +220,119 @@ def scale(rng: random.Random, at: list, size: float) -> dict:
 def scales() -> dict:
     rng = random.Random(7)
     out = [scale(rng, [rng.uniform(-0.9, 0.9), rng.uniform(-0.8, 0.8), 0.02 + 0.03 * k], rng.uniform(0.32, 0.75)) for k in range(6)]
-    return {"pieces": out, "slots": ["scale"], "qa": 1500, "dim": 3.0}
+    return {"pieces": out, "slots": ["scale"], "qa": 1500, "dim": 3.0, "more": {"settle": True}}
 
 
-def horn(base: list, rough: float, *layers: dict, glow: float = 0.0) -> dict:
-    out = {"base_color": [*base, 1.0], "roughness": rough, "metallic": 0.0, "pattern": {"layers": list(layers)}}
-    return {**out, "emission": glow} if glow else out
+EGG = [[0.0, 0.0], [0.17, 0.05], [0.3, 0.17], [0.37, 0.34], [0.375, 0.52], [0.33, 0.71], [0.245, 0.9], [0.13, 1.04], [0.0, 1.11]]
 
 
-DARK = [0.16, 0.045, 0.012]
+def nest() -> dict:
+    rng = random.Random(23)
+    hollows = [[1.05 * math.cos(a), 1.0 * math.sin(a)] for a in (0.5, 1.75, 2.9, 4.1, 5.35)]
+    bed = {"loft": {"sections": [[0.0, 2.75, 2.7, 0.0, 0.0], [0.25, 2.6, 2.55, 0.03, -0.04], [0.55, 2.2, 2.15, 0.0, 0.0], [0.68, 1.8, 1.75, 0.0, 0.0]], "power": 2.2}, "slot": "ash", "segments": 26}
+    dish = [{"sphere": {"centre": [0, 0, 0], "radius": 1.0}, "scale": [1.95, 1.9, 0.45], "at": [0, 0, 0.8], "slot": "ash", "segments": 18}]
+    dish += [{"sphere": {"centre": [0, 0, 0], "radius": 1.0}, "scale": [0.45, 0.45, 0.24], "at": r3([x, y, 0.4]), "slot": "ash", "segments": 12} for x, y in hollows]
+    out: list = [{"boolean": {"op": "cut", "base": bed, "tools": dish}}]
+
+    def block(a: float, far: float, size: float, z: float, lean: float) -> dict:
+        w, d, h = size * rng.uniform(0.8, 1.15), size * rng.uniform(0.7, 1.0), size * rng.uniform(0.9, 1.5)
+        off = [rng.uniform(-0.08, 0.08) * size for _ in range(4)]
+        return {"loft": {"sections": [[0.0, w * 0.5, d * 0.5, 0.0, 0.0], [h * 0.55, w * 0.55, d * 0.52, off[0], off[1]], [h, w * 0.3, d * 0.32, off[2], off[3]]], "power": 4.5},
+                "slot": "basalt", "segments": 6, "rotate": [round(rng.uniform(-9, 9), 1), round(lean, 1), round(math.degrees(a) + rng.uniform(-14, 14), 1)],
+                "at": r3([far * math.cos(a), far * math.sin(a), z])}
+
+    def broken(a: float) -> bool:
+        """Where the runner went through: a gap at -Y."""
+        return abs((a - 1.5 * math.pi + math.pi) % (2 * math.pi) - math.pi) < 0.27
+
+    for ring, (far, count, size, z) in enumerate(((2.55, 19, 0.92, -0.08), (2.1, 15, 0.62, 0.42))):
+        for k in range(count):
+            a = 2 * math.pi * (k + 0.5 * ring + rng.uniform(-0.15, 0.15)) / count
+            if not broken(a):
+                out.append(block(a, far + rng.uniform(-0.1, 0.1), size, z, rng.uniform(-14, 6)))
+    for _ in range(9):  # what the runner broke lies in front
+        a = 1.5 * math.pi + rng.uniform(-0.3, 0.3)
+        out.append(block(a, rng.uniform(2.5, 3.0), rng.uniform(0.14, 0.32), 0.0, rng.uniform(-40, 40)))
+    for k in range(46):  # branches laid along the rim, burnt black, some standing out
+        a, far = 2 * math.pi * (k + rng.uniform(-0.4, 0.4)) / 46, rng.uniform(1.95, 2.65)
+        if broken(a):
+            continue
+        turn, path = rng.uniform(0.5, 1.0) * rng.choice((-1, 1)), []
+        z = rng.uniform(0.95, 1.3)
+        for n in range(5):
+            b, u = a + turn * (n / 4 - 0.5), n / 4
+            r = far + rng.uniform(-0.12, 0.12) + 0.45 * max(0.0, u - 0.7)
+            path.append(r3([r * math.cos(b), r * math.sin(b), z + rng.uniform(-0.07, 0.07) + 0.9 * max(0.0, u - 0.75)]))
+        thick = rng.uniform(0.035, 0.08)
+        out.append({"tube": {"path": path, "radius": round(thick, 3)}, "slot": "charred", "segments": 5})
+        p, q = path[2], path[3]
+        tip = [q[0] + rng.uniform(-0.3, 0.3), q[1] + rng.uniform(-0.3, 0.3), q[2] + rng.uniform(0.15, 0.45)]
+        out.append({"cylinder": {"a": p, "b": r3(tip), "radius": round(thick * 0.6, 3), "radius_b": 0.006}, "slot": "charred", "segments": 4})
+    for (x, y), way in zip([hollows[0], hollows[1], hollows[2]], ([12, -14, 20], [-10, 16, 80], [78, 6, 140]), strict=True):
+        z = 0.2 if abs(way[0]) < 40 else 0.5
+        out.append({"lathe": {"profile": EGG}, "slot": "egg", "segments": 20, "rotate": way, "at": r3([x, y, z])})
+    for _ in range(12):  # shards of the two that broke on the way out
+        a = 1.5 * math.pi + rng.uniform(-0.45, 0.45)
+        far = rng.uniform(1.0, 3.0)
+        shard = scale(rng, [far * math.cos(a), far * math.sin(a), 0.44 if far < 1.7 else 0.7 if far < 2.2 else 0.05], rng.uniform(0.12, 0.3))
+        out.append({**shard, "slot": "egg"})
+    return {"pieces": out, "slots": ["basalt", "ash", "charred", "egg"], "qa": 14000, "dim": 7.4, "more": {"detail": 0.5, "settle": True}}
+
+
+def horn(base: list, rough: float, *layers: dict) -> dict:
+    return {"base_color": [*base, 1.0], "roughness": rough, "metallic": 0.0, "pattern": {"layers": list(layers)}}
+
+
+DARK = [0.055, 0.02, 0.009]
 SLOTS = {
-    # Thin and dry: what light falls through it is a little glow of its own.
-    "skin": horn([0.62, 0.235, 0.05], 0.5,
-                 {"cells": {"color": DARK, "size": 0.27, "width": 0.028, "fill": 0.42, "seed": 3, "relief": -0.007}},
-                 mottle([0.82, 0.42, 0.13], 1.1, 0.42, 5, amount=0.7),
-                 mottle([0.25, 0.075, 0.02], 0.7, 0.3, 9, amount=0.75, stretch=[1.0, 1.0, 3.0]),
-                 {"cavities": {"color": DARK, "radius": 0.12, "amount": 0.6}},
-                 {"gradient": {"color": [0.05, 0.035, 0.028], "axis": "z", "from": -0.1, "to": 0.7, "breakup": 0.8, "amount": 0.85}},
-                 glow=0.3),
-    "rib": horn([0.34, 0.13, 0.038], 0.62,
-                {"grain": {"color": [0.1, 0.034, 0.012], "axis": "z", "spacing": 0.05, "warp": 1.4, "sharpness": 2.2, "relief": -0.002}},
-                mottle([0.55, 0.27, 0.1], 5.0, 0.35, 4, amount=0.6)),
-    "scale": horn([0.7, 0.26, 0.05], 0.42,
-                  {"grain": {"color": [0.3, 0.085, 0.016], "axis": "x", "spacing": 0.05, "warp": 0.8, "sharpness": 1.8, "relief": -0.0015}},
-                  mottle([0.9, 0.5, 0.15], 6.0, 0.35, 2, amount=0.6),
-                  {"edges": {"color": [0.95, 0.62, 0.25], "radius": 0.03, "amount": 0.5, "breakup": 0.5}}, glow=0.45),
+    # Dry horn, never a glow of its own: beside a low sun even a little emission looks like a lamp.
+    # A part is up to 8 m long on one 512 texture, so the scales are half a metre and their gaps broad.
+    "skin": horn([0.5, 0.17, 0.03], 0.55,
+                 mottle([0.72, 0.34, 0.08], 0.9, 0.42, 5, amount=0.75),
+                 mottle([0.13, 0.05, 0.02], 0.6, 0.36, 9, amount=0.8, stretch=[1.0, 1.0, 3.0]),
+                 {"cells": {"color": DARK, "size": 0.5, "width": 0.085, "fill": 0.5, "seed": 3, "relief": -0.02}},
+                 mottle([0.78, 0.52, 0.27], 2.6, 0.2, 13, amount=0.55),
+                 {"edges": {"color": [0.7, 0.46, 0.22], "radius": 0.08, "amount": 0.6, "breakup": 0.5}},
+                 {"cavities": {"color": DARK, "radius": 0.16, "amount": 0.8}},
+                 {"gradient": {"color": [0.04, 0.03, 0.025], "axis": "z", "from": -0.1, "to": 0.9, "breakup": 0.8, "amount": 0.85}}),
+    "rib": horn([0.13, 0.055, 0.022], 0.6,
+                {"grain": {"color": [0.045, 0.02, 0.01], "axis": "z", "spacing": 0.1, "warp": 1.4, "sharpness": 2.0, "relief": -0.004}},
+                mottle([0.34, 0.18, 0.08], 4.0, 0.35, 4, amount=0.6)),
+    "scale": horn([0.52, 0.18, 0.03], 0.45,
+                  {"grain": {"color": [0.16, 0.05, 0.015], "axis": "x", "spacing": 0.05, "warp": 0.8, "sharpness": 1.8, "relief": -0.0015}},
+                  mottle([0.6, 0.34, 0.12], 6.0, 0.35, 2, amount=0.6),
+                  {"edges": {"color": [0.72, 0.48, 0.22], "radius": 0.03, "amount": 0.5, "breakup": 0.5}}),
+    "basalt": horn([0.034, 0.03, 0.031], 0.82,
+                   {"grain": {"color": [0.014, 0.012, 0.013], "axis": "z", "spacing": 0.16, "warp": 1.5, "sharpness": 2.5, "relief": -0.008}},
+                   mottle([0.075, 0.062, 0.06], 5.0, 0.35, 3, amount=0.7),
+                   mottle([0.12, 0.05, 0.022], 2.2, 0.18, 8, amount=0.6),
+                   {"edges": {"color": [0.15, 0.125, 0.115], "radius": 0.05, "amount": 0.6, "breakup": 0.5}}),
+    "ash": horn([0.07, 0.058, 0.052], 0.96,
+                mottle([0.17, 0.15, 0.14], 3.0, 0.4, 6, amount=0.7),
+                {"spots": {"color": [0.018, 0.014, 0.013], "size": 0.12, "spacing": 0.24, "density": 0.6, "softness": 0.6, "amount": 0.7}},
+                {"cavities": {"color": [0.02, 0.016, 0.014], "radius": 0.2, "amount": 0.8}}),
+    "charred": horn([0.014, 0.011, 0.01], 0.9,
+                    {"cells": {"color": [0.004, 0.003, 0.003], "size": 0.08, "width": 0.012, "fill": 0.3, "relief": -0.005}},
+                    mottle([0.07, 0.06, 0.055], 7.0, 0.32, 2, amount=0.6)),
+    # Cold: the ember colour has gone out of them.
+    "egg": horn([0.2, 0.175, 0.16], 0.5,
+                {"cells": {"color": [0.06, 0.05, 0.047], "size": 0.13, "width": 0.018, "fill": 0.35, "seed": 9, "relief": -0.006}},
+                mottle([0.34, 0.3, 0.27], 5.0, 0.36, 4, amount=0.7),
+                {"gradient": {"color": [0.22, 0.075, 0.03], "axis": "z", "from": 0.35, "to": 0.75, "breakup": 0.6, "amount": 0.5}}),
 }
 
 
 def main() -> None:
-    for name, made in [*((f"prop_wyrm_husk_{k}", m) for k, m in enumerate(husk(), 1)), ("prop_wyrm_scales", scales())]:
+    for name, made in [*((f"prop_wyrm_husk_{k}", m) for k, m in enumerate(husk(), 1)), ("prop_wyrm_scales", scales()), ("prop_wyrm_nest", nest())]:
         spec = {
             "spec_version": 1, "id": name, "generator": "prop.assembly",
-            "params": {"pieces": made["pieces"], "sharp_angle": 55, "settle": False},
+            "params": {"pieces": made["pieces"], "sharp_angle": 55, "settle": False, **made.get("more", {})},
             "materials": {s: SLOTS[s] for s in made["slots"]},
             "textures": {"texels_per_metre": 300, "max_size": 512},
             "qa": {
                 "max_triangles": made["qa"], "require_uvs": True, "require_manifold": True,
-                "require_origin_at_base": True, "max_dimension_m": made["dim"],
+                # The four parts of the husk share one place, so none has its own foot at the origin.
+                "require_origin_at_base": "husk" not in name, "max_dimension_m": made["dim"],
             },
         }
         (ROOT / "assets/specs" / f"{name}.json").write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
