@@ -14,7 +14,9 @@ map and its folds in an occlusion map. Needs xatlas and takes a minute or two.
 
 Payload: `in` (raw .glb), `out` (.glb), `max_triangles`, `texture_size` (longest side, pixels),
 `bake` (default false), `box` (optional, `[[x0, y0], [x1, y1]]` in plan, Z up: only what
-stands inside it is kept, one thing out of a model of several).
+stands inside it is kept, one thing out of a model of several), `cut` (optional, boxes `[[x, y, z], [x, y, z]]`: what stands
+in them is taken away), `remesh` (optional, with `bake`:
+the grain of a skin drawn over the raw model, as a share of its longest side).
 """
 
 from __future__ import annotations
@@ -41,6 +43,14 @@ def _triangles(objects: list[bpy.types.Object]) -> int:
         obj.data.calc_loop_triangles()
         total += len(obj.data.loop_triangles)
     return total
+
+
+def _as_png(image: bpy.types.Image) -> None:
+    """Some models come with WebP pictures; the generators read PNG, and a file keeps its own kind."""
+    image.file_format = "PNG"
+    image.pack()
+    if not bytes(image.packed_file.data[:4]).startswith(b"\x89PNG"):
+        raise RuntimeError(f"{image.name}: could not be packed as PNG")
 
 
 def _bake(high: bpy.types.Object, low: bpy.types.Object, size: int) -> dict[str, float]:
@@ -100,6 +110,11 @@ def handle(payload: Mapping[str, object]) -> Report:
         bmesh.ops.delete(welded, geom=outside, context="VERTS")
         if not welded.faces:
             raise RuntimeError(f"nothing of {source.name} stands in the box {payload['box']}")
+    for low, top in payload.get("cut") or []:  # type: ignore[attr-defined]
+        inside = [v for v in welded.verts if all(a <= c <= b for a, c, b in zip(low, v.co, top, strict=True))]
+        if not inside:
+            raise RuntimeError(f"cut: nothing of {source.name} is in the box {low} to {top}")
+        bmesh.ops.delete(welded, geom=inside, context="VERTS")
     loose = len(welded.verts)
     bmesh.ops.remove_doubles(welded, verts=welded.verts, dist=max(mesh.dimensions) * 1e-6)
     joined = loose - len(welded.verts)
@@ -120,6 +135,10 @@ def handle(payload: Mapping[str, object]) -> Report:
         for layer in list(mesh.data.uv_layers):
             mesh.data.uv_layers.remove(layer)
         crumbs = rebake.drop_crumbs(mesh.data, 0.012 * max(high.dimensions))
+        if grain := float(payload.get("remesh") or 0.0):  # type: ignore[arg-type]
+            skin = mesh.modifiers.new(name="Skin", type="REMESH")
+            skin.mode, skin.voxel_size = "VOXEL", grain * max(high.dimensions)
+            bpy.ops.object.modifier_apply(modifier=skin.name)
     if _triangles([mesh]) > budget:
         modifier = mesh.modifiers.new(name="Reduce", type="DECIMATE")
         modifier.decimate_type = "COLLAPSE"
@@ -164,15 +183,15 @@ def handle(payload: Mapping[str, object]) -> Report:
                 loop_uv.uv = (min(1.0, max(0.0, u)), min(1.0, max(0.0, v)))
 
     resized = []
-    for image in bpy.data.images:
+    for image in list(bpy.data.images):
         if image.size[0] == 0:
             continue
         w, h = image.size
         scale = min(1.0, size / max(w, h))
         if scale < 1.0:
             image.scale(max(1, round(w * scale)), max(1, round(h * scale)))
-        image.file_format = "PNG"
         resized.append(f"{image.name} {w}x{h} -> {image.size[0]}x{image.size[1]}")
+        _as_png(image)
 
     export_glb([mesh], out, image_format="AUTO")
     checks = [

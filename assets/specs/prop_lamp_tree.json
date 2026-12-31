@@ -1,0 +1,29 @@
+{
+ "spec_version": 1,
+ "id": "prop_lamp_tree",
+ "generator": "mesh.source",
+ "params": {
+  "source": "assets/sources/prop_lamp_tree/mesh.glb",
+  "slot": "surface",
+  "height": 8.5
+ },
+ "materials": {
+  "surface": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "qa": {
+  "max_triangles": 16500,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 11
+ }
+}
