@@ -1369,6 +1369,110 @@
       }
     }
   },
+  "creature_goblin_crier": {
+    "name": "Goblin crier",
+    "height_m": 1.15,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.394
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 1.647
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 4.0,
+        "loop": true
+      }
+    }
+  },
+  "creature_goblin_dunner": {
+    "name": "Goblin dunner",
+    "height_m": 1.2,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.45
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 1.881
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 4.0,
+        "loop": true
+      }
+    }
+  },
+  "creature_goblin_landlord": {
+    "name": "Goblin landlord",
+    "height_m": 1.35,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 0.394
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 1.647
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      }
+    }
+  },
   "creature_goblin_scavenger": {
     "name": "Goblin scavenger",
     "height_m": 1.1,
@@ -2724,6 +2828,42 @@
       "Release": {
         "seconds": 1.2,
         "loop": false
+      }
+    }
+  },
+  "creature_rent_collector": {
+    "name": "Rent collector",
+    "height_m": 2.1,
+    "clips": {
+      "Idle": {
+        "seconds": 3.0,
+        "loop": true
+      },
+      "Walk": {
+        "seconds": 1.0,
+        "loop": true,
+        "speed_mps": 1.013
+      },
+      "Run": {
+        "seconds": 0.6,
+        "loop": true,
+        "speed_mps": 4.234
+      },
+      "Attack": {
+        "seconds": 1.2,
+        "loop": false
+      },
+      "Death": {
+        "seconds": 2.0,
+        "loop": false
+      },
+      "Watch": {
+        "seconds": 9.0,
+        "loop": true
+      },
+      "Chant": {
+        "seconds": 4.0,
+        "loop": true
       }
     }
   },
