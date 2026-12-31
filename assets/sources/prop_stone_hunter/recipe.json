@@ -21,7 +21,9 @@
         "texture_size": 256,
         "remesh": 0.02
       }
-    ]
+    ],
+    "lighten": 0.62,
+    "fade": 0.55
   },
   "made": {
     "raw_url": "https://v3b.fal.media/files/b/0ab8a86c/iFBMKCLKORSt3Az9bLUHX_trellis2_8ddd881a17094efa9d08d924b02d692c.glb",

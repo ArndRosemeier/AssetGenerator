@@ -221,6 +221,7 @@ def reduce(folder: Path, recipe: dict) -> None:
             "close": step.get("close"),
             "folds": step.get("folds"),
             "lighten": step.get("lighten"),
+            "fade": step.get("fade"),
         },
     ).report
     if not report.get("ok"):
@@ -247,6 +248,7 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "close": step.get("close"),
                 "folds": step.get("folds"),
                 "lighten": step.get("lighten"),
+                "fade": step.get("fade"),
             },
         ).report
         if not report.get("ok"):
