@@ -32,6 +32,9 @@ boxes from low to high corner in the raw model's metres, Z up.
 `reduce.remesh` (optional, with `bake`; 0.004 is a good start, a level of `lods` may have a coarser one) is
 the same for figures and furniture: a thin skin round every sheet, so what is hollow stays hollow.
 
+`reduce.folds` (optional, with `bake`; 0.03 is a good start) is how near something must be to darken a spot,
+for things one looks into: without it the inside of a cask is black.
+
 `reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large, at least 128 px,
 per level unless a level gives `texture_size`); the spec's `lods` name them with
 `"params": {"source": ".../mesh_lod1.glb"}`.
@@ -216,6 +219,7 @@ def reduce(folder: Path, recipe: dict) -> None:
             "cut": step.get("cut"),
             "box": box,
             "close": step.get("close"),
+            "folds": step.get("folds"),
         },
     ).report
     if not report.get("ok"):
@@ -240,6 +244,7 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "cut": step.get("cut"),
                 "box": box,
                 "close": step.get("close"),
+                "folds": step.get("folds"),
             },
         ).report
         if not report.get("ok"):
