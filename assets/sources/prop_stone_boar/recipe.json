@@ -1,0 +1,34 @@
+{
+  "about": "prop_stone_boar: a wild boar turned to stone in full gallop. For the Verdant Rim Jungles (Solvane docs/overland/the_verdant_rim_jungles.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 7000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.006,
+    "lods": [
+      {
+        "max_triangles": 2600,
+        "texture_size": 512,
+        "remesh": 0.012
+      },
+      {
+        "max_triangles": 800,
+        "texture_size": 256,
+        "remesh": 0.02
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a849/Am2RmFd0ro6Gi2RbpVyPO_trellis2_52d34b11b29844bc923896dafd82e184.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 476860
+  }
+}

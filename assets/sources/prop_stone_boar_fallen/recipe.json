@@ -1,0 +1,34 @@
+{
+  "about": "prop_stone_boar_fallen: a wild boar turned to stone, lying on its back with stiff legs. For the Verdant Rim Jungles (Solvane docs/overland/the_verdant_rim_jungles.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 6000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.006,
+    "lods": [
+      {
+        "max_triangles": 2600,
+        "texture_size": 512,
+        "remesh": 0.012
+      },
+      {
+        "max_triangles": 800,
+        "texture_size": 256,
+        "remesh": 0.02
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a830/z9TJxYDQUm7zJ2vPOsWFj_trellis2_11adab2258574ff0bbc9fe001c1340cf.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 491168
+  }
+}
