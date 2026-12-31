@@ -1,0 +1,28 @@
+{
+  "about": "Solvane's hired diggers of the Flooded Dig: workers of fired clay and star-ash, brass hoops and a number plate, a pick in one hand and a shovel in the other. Concept: meta/muse-image-2 through OpenRouter, 2026-12-31.",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    },
+    "views": {
+      "left_image_url": "concept_left.jpg",
+      "back_image_url": "concept_back.jpg"
+    }
+  },
+  "reduce": {
+    "max_triangles": 16000,
+    "texture_size": 1024,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab89a88/6pHhsJm6WZusNHSXcKPH8_model.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.675
+    },
+    "triangles_raw": 497720
+  }
+}
