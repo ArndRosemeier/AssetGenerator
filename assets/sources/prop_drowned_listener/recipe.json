@@ -1,0 +1,26 @@
+{
+  "about": "Solvane, the Emerald Reef: a drowned scholar who still sits in the lecture. Concept drawn with Meta Muse (meta/muse-image-2).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 7000,
+    "texture_size": 1024,
+    "bake": true,
+    "lighten": 0.68,
+    "folds": 0.012
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8aa62/HffSMdZe6hZL0iP2cjOK__model.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.525
+    },
+    "triangles_raw": 485280
+  }
+}

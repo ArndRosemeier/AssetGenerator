@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_glass_goblin_points",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    0.26,
+    0.27,
+    0.31,
+    1
+   ],
+   "roughness": 0.14,
+   "metallic": 0.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_glass_goblin_points/mesh.glb",
+  "slot": "skin",
+  "height": 1.2,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 30100,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 16
+ },
+ "lods": [
+  {
+   "max_triangles": 7600,
+   "params": {
+    "source": "assets/sources/prop_glass_goblin_points/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 2242,
+   "params": {
+    "source": "assets/sources/prop_glass_goblin_points/mesh_lod2.glb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "about": "prop_ox_skull: the skull of a giant ox, for the ground round the Ox-Thief's nest on the Sundered Coast (Solvane). The concept is a Meta Muse product shot.",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 3000,
+    "texture_size": 512,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 1100,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 400,
+        "texture_size": 128
+      }
+    ],
+    "remesh": 0.006,
+    "folds": 0.02,
+    "lighten": 0.75,
+    "cut": [
+      [
+        [
+          0.388,
+          -0.262,
+          0.27
+        ],
+        [
+          0.446,
+          -0.215,
+          0.35
+        ]
+      ]
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8ab21/E_4cPA-TZCdB-Z3gFQWcN_trellis2_c4341e62c2364bab9c21049fde0fa197.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 469759
+  }
+}
