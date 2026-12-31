@@ -1,0 +1,255 @@
+{
+ "spec_version": 1,
+ "id": "prop_straw_skep",
+ "generator": "prop.assembly",
+ "params": {
+  "bevel": 0,
+  "pieces": [
+   {
+    "group": [
+     {
+      "lathe": {
+       "profile": [
+        [
+         0.231,
+         0.0012
+        ],
+        [
+         0.241,
+         0.0196
+        ],
+        [
+         0.231,
+         0.0403
+        ],
+        [
+         0.241,
+         0.0587
+        ],
+        [
+         0.231,
+         0.0795
+        ],
+        [
+         0.241,
+         0.0979
+        ],
+        [
+         0.2307,
+         0.1187
+        ],
+        [
+         0.2407,
+         0.1371
+        ],
+        [
+         0.228,
+         0.1578
+        ],
+        [
+         0.238,
+         0.1762
+        ],
+        [
+         0.2225,
+         0.197
+        ],
+        [
+         0.2325,
+         0.2154
+        ],
+        [
+         0.214,
+         0.2362
+        ],
+        [
+         0.224,
+         0.2546
+        ],
+        [
+         0.2021,
+         0.2753
+        ],
+        [
+         0.2121,
+         0.2937
+        ],
+        [
+         0.1861,
+         0.3145
+        ],
+        [
+         0.1961,
+         0.3329
+        ],
+        [
+         0.1651,
+         0.3537
+        ],
+        [
+         0.1751,
+         0.3721
+        ],
+        [
+         0.1366,
+         0.3928
+        ],
+        [
+         0.1466,
+         0.4113
+        ],
+        [
+         0.0944,
+         0.432
+        ],
+        [
+         0.1044,
+         0.4504
+        ],
+        [
+         0.018,
+         0.47
+        ]
+       ]
+      },
+      "slot": "straw",
+      "segments": 18,
+      "bevel": false
+     },
+     {
+      "sphere": {
+       "centre": [
+        0,
+        0,
+        0.4794
+       ],
+       "radius": 0.034
+      },
+      "slot": "straw",
+      "segments": 8,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0,
+         -0.15,
+         0.062
+        ],
+        [
+         0,
+         -0.2445,
+         0.062
+        ]
+       ],
+       "radius": 0.032
+      },
+      "slot": "dark",
+      "segments": 10,
+      "bevel": false
+     }
+    ],
+    "rotate": [
+     0,
+     0,
+     0
+    ],
+    "at": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "straw": {
+   "base_color": [
+    0.42,
+    0.29,
+    0.12,
+    1
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.2,
+        0.12,
+        0.045
+       ],
+       "spacing": 0.012,
+       "axis": "z",
+       "warp": 0.5,
+       "sharpness": 2.0,
+       "amount": 0.5
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.55,
+        0.42,
+        0.22
+       ],
+       "spacing": 0.055,
+       "axis": "x",
+       "warp": 0.35,
+       "sharpness": 6,
+       "amount": 0.5
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.27,
+        0.22,
+        0.14
+       ],
+       "scale": 9,
+       "coverage": 0.4,
+       "contrast": 2,
+       "amount": 0.6
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.07,
+        0.045,
+        0.02
+       ],
+       "radius": 0.02,
+       "amount": 0.9
+      }
+     }
+    ]
+   }
+  },
+  "dark": {
+   "base_color": [
+    0.012,
+    0.01,
+    0.008,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  }
+ },
+ "textures": {
+  "texels_per_metre": 400,
+  "max_size": 512
+ },
+ "qa": {
+  "max_triangles": 1500,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 1.5
+ }
+}
