@@ -1,0 +1,34 @@
+{
+  "about": "prop_great_tun: a cider cask as big as a cottage, its front staved in. For Brambleford Vale's open land (Solvane docs/overland/brambleford_vale.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 14000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 5000,
+        "texture_size": 512,
+        "remesh": 0.008
+      },
+      {
+        "max_triangles": 1500,
+        "texture_size": 256,
+        "remesh": 0.014
+      }
+    ],
+    "remesh": 0.004
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a41e/IscZo_1m6PtglfqLk-NhN_trellis2_e3532446013c418eaad8b6ff0f70c410.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 482421
+  }
+}

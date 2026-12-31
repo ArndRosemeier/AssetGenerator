@@ -1,0 +1,34 @@
+{
+  "about": "prop_scarecrow_feather: an old scarecrow on a chair, a crow feather in its hat, hands out over the table. For Brambleford Vale's open land (Solvane docs/overland/brambleford_vale.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 9000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 3500,
+        "texture_size": 512,
+        "remesh": 0.012
+      },
+      {
+        "max_triangles": 1000,
+        "texture_size": 256,
+        "remesh": 0.02
+      }
+    ],
+    "remesh": 0.007
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a426/WkFVNDwMKj87vpfc-AEhB_trellis2_9a95adba3a3c47c2ad9bc3d99a30f7b4.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 497921
+  }
+}

@@ -239,6 +239,7 @@ with its own material slot, placed, repeated, mirrored and grouped. A new prop i
 | `tube` | `path` [[x, y, z], ...], `radius`, `smooth` (default true): bent rods, bails, wires |
 | `extrude` | `outline` [[x, y], ...] raised `height` from z = 0: plates, blades, brackets. Any simple outline, concave too (its caps are cut into triangles). Optional `holes` (list of 2D cutout loops) and `bevel` (chamfer width in metres) use `assetkit.csg` (`manifold3d`) for watertight holed plates, frames and keyholes |
 | `sheet` | `size` [w, h], `thickness` (4 mm), `divisions` [nx, nz] (about 6 cm squares): a thin panel facing -Y, centred on the origin: cloth, banners, sails, paper. Divided so it can bend when rigged |
+| `skin` | `rows` of points [[[x, y, z], ...], ...], as many in each row, `thickness` (4 mm), `open` [[row, column], ...]: a thin skin through a grid of points, torn where cells are open: hide over ribs, a shed skin, a ragged awning. Two open cells may not meet at a corner alone |
 | `loft` | `sections` [[z, half_y, half_x, y?, x?], ...] stacked up Z, `power` (2 an ellipse, 4 or more a rounded box; a half size of 0 closes to a point): grips, pommels, axe heads, stocks, guards. `flat`: `front` or `back` cuts every section flat through its middle on the -Y or +Y side: a lute's bowl, a neck |
 | `blade` | `stations` [[z, front, back, thick, y?], ...] up Z, sharp toward -Y; `edge` (0.8 mm), `back` `edge` or `spine`, `grind` (share of each half that is ground to the edge: 1 a diamond, 0.3 flat with ground edges), `round` (a lens), `fuller` {`from`, `to`, `width`, `depth`, `at`?}, `edge_slot` (the ground edges take this material: a polished bevel), `curl` (bends it across its width, for a dished shield board). Front + back 0 at a station is a point. Swords, daggers, axe bits, spear heads |
 | `boolean` | `op` (`cut`, `union`, or `intersect`), `base` (a piece or list of pieces), and `tools` (a piece or list of pieces): real watertight manifold CSG backed by `manifold3d` (`assetkit/csg.py`). Tool pieces without their own `slot` inherit the boolean's slot; a tool with its own `slot` paints the newly cut inner faces with that material |
@@ -544,6 +545,13 @@ needs `pip install xatlas` in Blender's Python. The normal map is written for a 
 takes its frame from the UVs (Engine, three.js without tangents). `made.raw_url` in the recipe
 says where fal keeps the raw model, and `--reduce` fetches it from there when `raw/` is empty.
 
+**A model that will not get small** (`"remesh": 0.004` in the recipe's `reduce`, with `bake`): Trellis models are thousands of loose, crossing
+sheets, and thinning stops at three to five times the budget (`within_budget` fails). `remesh` first draws one closed skin round them, a grid of
+that share of the longest side, and thins the skin; the maps are baked from the raw model as always. 0.004 keeps mugs on a table, 0.007
+the straw of a scarecrow. Each entry of `lods` may have a coarser one of its own (0.012, 0.02). For heaps, nests and rubble that should be solid inside use
+`close` instead. Look at thin things afterwards: leaves of ivy
+turn into thick ones (`prop_great_tun`, `prop_scarecrow_feather`).
+
 **Several small things from one call** (a sheet): paint five small things side by side in one picture,
 well apart, and have it modelled once (`"reduce": null` in that recipe: it only makes the raw model,
 `assets/sources/strewn_sheet_a`). Each thing then has a source of its own whose recipe says
@@ -573,6 +581,9 @@ Props made this way (the Nomad Caravan Oasis set: `prop_orc_yurt`, `prop_caravan
   no exact shape).
 - `tilt` (degrees about X) lays down a model made upright from a top-down picture (a rug), and
   `flatten` scales its heights only.
+- Heaps, nests and rubble come back as thousands of loose scraps, open below, that thin no further:
+  `"close": 0.0055` in the recipe's `reduce` wraps them in one skin first (cells of that share of the
+  longest side; `prop_refuse_heap`).
 - Distance versions: the recipe's `reduce.lods` writes `mesh_lod1.glb`, ... from the raw model,
   and the spec's `lods` name them: `{"max_triangles": N, "params": {"source": ".../mesh_lod1.glb"}}`.
   A level below a few thousand triangles may miss its budget (UV seams hold the decimation):

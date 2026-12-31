@@ -22,6 +22,16 @@ The recipe is `assets/sources/<id>/recipe.json`:
 (a normal map) and folds (occlusion) into its maps: much sharper than its old maps shrunk, with
 the same triangles. A minute or two each; needs `pip install xatlas` in Blender's Python.
 
+`reduce.close` (optional, with `bake`; 0.006 is a good start) wraps the raw model's loose
+scraps in one skin with cells of that share of its longest side: for heaps, nests and rubble, whose
+thousand pieces thin no further and are open below.
+
+`reduce.cut` (optional) takes parts away that the game adds as models of their own (lamps in a tree):
+boxes from low to high corner in the raw model's metres, Z up.
+
+`reduce.remesh` (optional, with `bake`; 0.004 is a good start, a level of `lods` may have a coarser one) is
+the same for figures and furniture: a thin skin round every sheet, so what is hollow stays hollow.
+
 `reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large, at least 128 px,
 per level unless a level gives `texture_size`); the spec's `lods` name them with
 `"params": {"source": ".../mesh_lod1.glb"}`.
@@ -94,9 +104,20 @@ def _request(url: str, body: dict | None = None) -> dict:
         raise SystemExit(f"fal.ai said {exc.code} for {url}: {exc.read().decode(errors='replace')[:800]}") from exc
 
 
-def run(model: str, args: dict, wait_s: float = 900.0) -> dict:
-    """Queue a fal.ai call and wait for its result."""
-    queued = _request(f"{QUEUE}/{model}", args)
+def run(model: str, args: dict, wait_s: float = 3600.0, kept: Path | None = None) -> dict:
+    """Queue a fal.ai call and wait for its result.
+
+    `kept` is a file that remembers a call still in fal's queue: when the wait was cut short, the
+    next run picks that call up instead of paying for a second one.
+    """
+    if kept and kept.is_file():
+        queued = json.loads(kept.read_text(encoding="utf-8"))
+        print(f"  {model}: picking up the call from before ({kept})", flush=True)
+    else:
+        queued = _request(f"{QUEUE}/{model}", args)
+        if kept:
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.write_text(json.dumps(queued), encoding="utf-8")
     status_url, response_url = queued["status_url"], queued["response_url"]
     started = time.monotonic()
     while True:
@@ -104,10 +125,14 @@ def run(model: str, args: dict, wait_s: float = 900.0) -> dict:
         if status.get("status") == "COMPLETED":
             break
         if time.monotonic() - started > wait_s:
-            raise SystemExit(f"{model}: still {status.get('status')} after {wait_s:.0f} s")
+            again = "; run it again to go on waiting" if kept else ""
+            raise SystemExit(f"{model}: still {status.get('status')} after {wait_s:.0f} s{again}")
         time.sleep(3.0)
     print(f"  {model}: {time.monotonic() - started:.0f} s")
-    return _request(response_url)
+    result = _request(response_url)
+    if kept:
+        kept.unlink()
+    return result
 
 
 def _download(url: str, path: Path) -> None:
@@ -146,7 +171,7 @@ def model(folder: Path, recipe: dict) -> None:
         if not view.is_file():
             raise SystemExit(f"No {view} (named in the recipe's mesh.views)")
         args[arg] = _data_url(view)
-    result = run(step["model"], args)
+    result = run(step["model"], args, kept=folder / "raw" / "queued.json")
     found = result.get("model_glb") or result.get("model_mesh")
     if not found:
         raise SystemExit(f"{step['model']} sent no model: {sorted(result)}")
@@ -187,7 +212,10 @@ def reduce(folder: Path, recipe: dict) -> None:
             "max_triangles": int(step.get("max_triangles", 12000)),
             "texture_size": int(step.get("texture_size", 1024)),
             "bake": bake,
+            "remesh": step.get("remesh"),
+            "cut": step.get("cut"),
             "box": box,
+            "close": step.get("close"),
         },
     ).report
     if not report.get("ok"):
@@ -208,7 +236,10 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "max_triangles": int(lod["max_triangles"]),
                 "texture_size": int(lod.get("texture_size", max(128, int(step.get("texture_size", 1024)) // 2**level))),
                 "bake": bake,
+                "remesh": lod.get("remesh", step.get("remesh")),
+                "cut": step.get("cut"),
                 "box": box,
+                "close": step.get("close"),
             },
         ).report
         if not report.get("ok"):

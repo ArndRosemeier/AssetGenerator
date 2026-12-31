@@ -1,0 +1,34 @@
+{
+  "about": "prop_scarecrow_listener: a scarecrow in a flat cap on a stump, hands on a stick, listening. For Brambleford Vale's open land (Solvane docs/overland/brambleford_vale.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 9000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 3500,
+        "texture_size": 512,
+        "remesh": 0.012
+      },
+      {
+        "max_triangles": 1000,
+        "texture_size": 256,
+        "remesh": 0.02
+      }
+    ],
+    "remesh": 0.007
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a42d/csuHe9Wdy-o0rfm4RLz4H_trellis2_d8b9df1da22a409294df9b05ed0176cd.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 477516
+  }
+}

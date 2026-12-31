@@ -164,6 +164,11 @@ def _prepare(spec: AssetSpec) -> tuple[np.ndarray, np.ndarray, np.ndarray, Textu
         points, triangles, uvs = _drop(points, triangles, uvs, raw["drop"])
     if raw.get("rejoin"):
         points = _rejoin(points, triangles, raw["rejoin"])
+    # A thinned model may keep a triangle or two squeezed to a line: nobody sees one, and the gate refuses it.
+    a, b, c = (points[triangles[:, k]] for k in range(3))
+    flat = np.linalg.norm(np.cross(b - a, c - a), axis=1) < 4e-10
+    if flat.any():
+        points, triangles, uvs = _with_their_points(points, triangles[~flat], uvs)
     return points, triangles, uvs, source.textures
 
 

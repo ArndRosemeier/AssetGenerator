@@ -1,0 +1,34 @@
+{
+  "about": "prop_moot_table: the scarecrows' long table with mugs, jug, bowl and lantern. For Brambleford Vale's open land (Solvane docs/overland/brambleford_vale.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 7000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 2500,
+        "texture_size": 512,
+        "remesh": 0.008
+      },
+      {
+        "max_triangles": 900,
+        "texture_size": 256,
+        "remesh": 0.014
+      }
+    ],
+    "remesh": 0.004
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a42b/AZS89lAURfiXUVwPw6vI6_trellis2_df1838b97635451f8209fa2464788523.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 488659
+  }
+}

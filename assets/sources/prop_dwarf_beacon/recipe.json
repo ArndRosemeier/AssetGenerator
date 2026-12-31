@@ -1,0 +1,23 @@
+{
+  "about": "Solvane, Khaz-Dûrn: an old signal beacon of the dwarves on a hill, broken at one corner. Concept drawn with Meta Muse (meta/muse-image-2).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 14000,
+    "texture_size": 1024,
+    "bake": true
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a3d6/WkI81tX4ZqplaixQkhdDZ_trellis2_b53774c30ace43f3826156c4ba3a7b93.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 496399
+  }
+}
