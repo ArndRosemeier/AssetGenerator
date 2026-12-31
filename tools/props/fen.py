@@ -308,7 +308,7 @@ def canopy() -> list:
         s = 1.1
         out.append(rod([x, y, -0.5], [x + dx * s, y + dy * s, h * s], 0.062, "pile", 0.042))
         out.append({"torus": {"centre": r3(tops[k]), "radius": 0.06, "thickness": 0.016, "axis": "z"}, "slot": "rope", "segments": 10})
-    n, m = 15, 15
+    n, m = 23, 23
     rows, gone = [], []
     for i in range(n):
         v = i / (n - 1)
@@ -321,10 +321,10 @@ def canopy() -> list:
             p[2] -= hang + 0.05 * math.sin(7 * u + 3 * v) * math.sin(5 * v + 1) - 0.02
             row.append(r3(p))
         rows.append(row)
-    centre = [(4, 9), (9, 5), (10, 11)]
+    centre = [(6, 14, 2.4), (13, 7, 3.3), (15, 17, 1.7)]
     for i in range(n - 1):
         for j in range(m - 1):
-            if any((i - a) ** 2 + ((j - b) * 1.2) ** 2 < 2.6 + 0.8 * ((i * 7 + j * 3) % 3) for a, b in centre):
+            if any(math.hypot(i - a, (j - b) * 1.3 + 0.5 * (i - a)) < r * (1 + 0.45 * math.sin(3 * math.atan2(i - a, j - b) + a)) for a, b, r in centre):
                 gone.append([i, j])
     # Two open cells may not touch at a corner alone.
     cells = {tuple(c) for c in gone}

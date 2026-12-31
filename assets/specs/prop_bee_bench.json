@@ -1,0 +1,153 @@
+{
+ "spec_version": 1,
+ "id": "prop_bee_bench",
+ "generator": "prop.assembly",
+ "params": {
+  "bevel": 0.012,
+  "pieces": [
+   {
+    "box": {
+     "size": [
+      1.7,
+      0.42,
+      0.13
+     ]
+    },
+    "at": [
+     0,
+     0,
+     0.44
+    ],
+    "rotate": [
+     0,
+     1.2,
+     0
+    ],
+    "slot": "stone"
+   },
+   {
+    "box": {
+     "size": [
+      0.24,
+      0.36,
+      0.41
+     ]
+    },
+    "at": [
+     -0.58,
+     0,
+     0.2
+    ],
+    "rotate": [
+     0,
+     0,
+     4
+    ],
+    "slot": "stone"
+   },
+   {
+    "box": {
+     "size": [
+      0.26,
+      0.34,
+      0.4
+     ]
+    },
+    "at": [
+     0.56,
+     0.01,
+     0.195
+    ],
+    "rotate": [
+     0,
+     0,
+     -5
+    ],
+    "slot": "stone"
+   }
+  ]
+ },
+ "materials": {
+  "stone": {
+   "base_color": [
+    0.33,
+    0.31,
+    0.27,
+    1
+   ],
+   "roughness": 0.92,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.19,
+        0.16
+       ],
+       "scale": 7,
+       "coverage": 0.5,
+       "contrast": 2,
+       "amount": 0.7,
+       "relief": -0.004
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.55,
+        0.53,
+        0.47
+       ],
+       "scale": 5,
+       "coverage": 0.35,
+       "contrast": 4,
+       "amount": 0.7,
+       "seed": 4
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.5,
+        0.48,
+        0.43
+       ],
+       "radius": 0.02,
+       "breakup": 0.6
+      }
+     },
+     {
+      "facing": {
+       "color": [
+        0.42,
+        0.41,
+        0.38
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "angle": 35,
+       "breakup": 0.6,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 400,
+  "max_size": 512
+ },
+ "qa": {
+  "max_triangles": 2600,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": true,
+  "max_dimension_m": 2.0
+ }
+}

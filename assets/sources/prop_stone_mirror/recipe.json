@@ -1,0 +1,28 @@
+{
+  "about": "prop_stone_mirror for the stone figures of the Veil-Scarred Basin (Solvane): a scholar who brought a mirror and held it the wrong way round. The concept is a Meta Muse product shot.",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 5200,
+    "texture_size": 512,
+    "bake": true,
+    "remesh": 0.005,
+    "lods": [
+      {
+        "max_triangles": 1800,
+        "texture_size": 256
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a9e3/2cGKpb-o8RlLdVv1R3rs5_trellis2_3aa7799de2ed46fe947efdc35802c19e.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 491890
+  }
+}

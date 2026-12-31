@@ -166,7 +166,8 @@ MATERIALS = {
                    {"grain": {"color": [0.55, 0.42, 0.22], "spacing": 0.055, "axis": "x", "warp": 0.35, "sharpness": 6, "amount": 0.5}},
                    {"mottle": {"color": [0.27, 0.22, 0.14], "scale": 9, "coverage": 0.4, "contrast": 2, "amount": 0.6}},
                    {"cavities": {"color": [0.07, 0.045, 0.02], "radius": 0.02, "amount": 0.9}}),
-    "honey": rough([0.2, 0.062, 0.008], 0.22, {"mottle": {"color": [0.1, 0.03, 0.006], "scale": 14, "coverage": 0.5, "contrast": 2, "amount": 0.8}}),
+    "honey": rough([0.3, 0.145, 0.022], 0.22, {"mottle": {"color": [0.12, 0.05, 0.008], "scale": 14, "coverage": 0.5, "contrast": 2, "amount": 0.8}}),
+    "paper": rough([0.52, 0.45, 0.31], 0.95, {"mottle": {"color": [0.3, 0.24, 0.15], "scale": 12, "coverage": 0.4, "contrast": 2, "amount": 0.6}}),
     "crape": rough([0.018, 0.017, 0.02], 0.85),
     "dark": rough([0.012, 0.01, 0.008], 1.0),
 }
@@ -193,10 +194,35 @@ def lying_open() -> list[dict]:
     return out
 
 
+def table(rng: random.Random) -> list[dict]:
+    """The stone table: a round slab out of true on a drum, chipped, with a hive, a comb and the keeper's things on it."""
+    rim = []
+    for i in range(22):
+        a, r = 2 * math.pi * i / 22, 0.74 * (rng.uniform(0.9, 0.95) if i in (3, 4, 13) else rng.uniform(0.985, 1.01))
+        rim.append([round(r * math.cos(a), 3), round(r * math.sin(a), 3)])
+    out = [{"extrude": {"outline": rim, "height": 0.12}, "at": [0, 0, 0.7], "rotate": [0.8, -0.6, 0], "slot": "stone"},
+           {"lathe": {"profile": [[0.42, 0], [0.43, 0.1], [0.32, 0.16], [0.27, 0.4], [0.31, 0.62], [0.4, 0.72]]}, "slot": "stone", "segments": 14}]
+    out += skep([-0.3, 0.2, 0.815], 0.8, 0)
+    out.append({"box": {"size": [0.3, 0.2, 0.035]}, "rotate": [0, 0, 24], "at": [0.24, -0.26, 0.838], "slot": "honey"})
+    out.append({"box": {"size": [0.23, 0.31, 0.006]}, "rotate": [0, 0, -17], "at": [0.24, 0.24, 0.825], "slot": "paper"})
+    out.append({"box": {"size": [0.09, 0.07, 0.05]}, "rotate": [0, 0, 40], "at": [0.2, 0.33, 0.85], "slot": "stone"})
+    return out
+
+
+def bench() -> list[dict]:
+    return [{"box": {"size": [1.7, 0.42, 0.13]}, "at": [0, 0, 0.44], "rotate": [0, 1.2, 0], "slot": "stone"},
+            {"box": {"size": [0.24, 0.36, 0.41]}, "at": [-0.58, 0, 0.2], "rotate": [0, 0, 4], "slot": "stone"},
+            {"box": {"size": [0.26, 0.34, 0.4]}, "at": [0.56, 0.01, 0.195], "rotate": [0, 0, -5], "slot": "stone"}]
+
+
 def main() -> None:
     specs = [section(k, v) for k, v in SECTIONS.items()]
     specs.append(alone("prop_straw_skep", skep([0, 0, 0], 1.0, 0, 18), 1500))
     specs.append(alone("prop_straw_skep_open", lying_open(), 1800))
+    for name, pieces in (("prop_bee_table", table(random.Random(21))), ("prop_bee_bench", bench())):
+        spec = alone(name, pieces, 2600)
+        spec["params"]["bevel"], spec["qa"]["max_dimension_m"] = 0.012, 2.0
+        specs.append(spec)
     for s in specs:
         (SPECS / f"{s['id']}.json").write_text(json.dumps(s, indent=1, ensure_ascii=False, default=float) + "\n", encoding="utf-8")
         print(s["id"])

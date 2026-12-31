@@ -23,6 +23,7 @@ thin skin round every sheet instead of a solid, for figures and furniture (mugs 
 `folds` (optional, needs `bake`: a share of the longest side, such as 0.03): only what is nearer than that darkens
 a spot. For things one looks into: without it the inside of a cask is black.
 `lighten` (optional, needs `bake`: 0.5 to 1): the colours are raised to this power, for a model that came back too dark.
+`fade` (optional, needs `bake`: 0 to 1): how much of their colour goes (1: grey), for stone that came back green.
 """
 
 from __future__ import annotations
@@ -62,7 +63,7 @@ def _as_png(image: bpy.types.Image) -> None:
 
 
 def _bake(
-    high: bpy.types.Object, low: bpy.types.Object, size: int, folds: float | None, lighten: float
+    high: bpy.types.Object, low: bpy.types.Object, size: int, folds: float | None, lighten: float, fade: float
 ) -> dict[str, float]:
     """The reduced mesh smoothed, unwrapped and given maps baked from the raw one, which goes."""
     import bmesh  # after bpy: as a Python module, Blender offers it only then
@@ -81,7 +82,7 @@ def _bake(
     shape.to_mesh(low.data)
     shape.free()
     charts = rebake.unwrap(low.data, size)
-    figures = rebake.bake(high, low, size, folds, lighten)
+    figures = rebake.bake(high, low, size, folds, lighten, fade)
     bpy.data.objects.remove(high)
     activate(low)
     return {"charts": charts, "open_edges": open_edges, **figures}
@@ -236,7 +237,8 @@ def handle(payload: Mapping[str, object]) -> Report:
 
     if high is not None:
         folds = None if payload.get("folds") is None else float(payload["folds"])  # type: ignore[arg-type]
-        baked = _bake(high, mesh, size, folds, float(payload.get("lighten") or 1.0))  # type: ignore[arg-type]
+        lighten, fade = float(payload.get("lighten") or 1.0), float(payload.get("fade") or 0.0)  # type: ignore[arg-type]
+        baked = _bake(high, mesh, size, folds, lighten, fade)
         export_glb([mesh], out, image_format="AUTO")
         checks = [
             check("within_budget", after <= budget * 1.02, f"{before} -> {after} triangles (budget {budget})"),
