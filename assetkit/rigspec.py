@@ -36,8 +36,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 from assetkit import sdf
-from assetkit.motion import MotionError, build_clips
-from assetkit.rig import Bone, Clip, Leg, Skeleton, Vec, add, mirror, twin_name
+from assetkit.motion import MotionError, build_clips, read_legs
+from assetkit.rig import Bone, Clip, Leg, Skeleton, Vec, add, twin_name
 
 
 class RigError(ValueError):
@@ -118,28 +118,10 @@ def build_rig(
         if name.endswith(".L") and twin is not None:
             carriers[twin] = [sdf.flip_x(s) for s in shapes]
 
-    legs: dict[str, Leg] = {}
-    for name, value in _object(spec.get("legs", {}), f"{path}.legs").items():
-        here = f"{path}.legs.{name}"
-        fields = _object(value, here)
-        _only(fields, ("upper", "lower", "foot", "knee"), here)
-        for key in ("upper", "lower", "foot"):
-            bone = fields.get(key)
-            if bone is None and key == "foot":
-                continue
-            if not isinstance(bone, str) or bone not in skeleton:
-                raise RigError(f"{here}.{key}: no bone {bone!r}; bones are {list(skeleton.names)}")
-        knee = _vec(fields["knee"], f"{here}.knee") if "knee" in fields else None
-        leg = Leg(fields["upper"], fields["lower"], fields.get("foot"), knee)
-        legs[name] = leg
-        twin = twin_name(name)
-        if name.endswith(".L") and twin is not None:
-            legs[twin] = Leg(
-                twin_name(leg.upper) or leg.upper,
-                twin_name(leg.lower) or leg.lower,
-                (twin_name(leg.foot) or leg.foot) if leg.foot else None,
-                mirror(knee) if knee else None,
-            )
+    try:
+        legs = read_legs(spec.get("legs", {}), skeleton, f"{path}.legs")
+    except MotionError as exc:
+        raise RigError(str(exc)) from exc
     softness_raw = spec.get("softness", 0.02 * size)
     if isinstance(softness_raw, int | float) and not isinstance(softness_raw, bool):
         default_softness, softness = float(softness_raw), {}

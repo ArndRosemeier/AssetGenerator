@@ -343,8 +343,11 @@ below, and two made for mechanisms:
   it, and a `wave` (`pitch`, `yaw`, `roll` degrees; `cycles`; `lag`, the delay per bone in
   cycles; `grow`, the swing's growth bone to bone so the free end flaps most).
 
+- **A body of hard parts that walks** (a statue, a suit of armour): `legs` as in a sculpt's rig, so
+  `gait` and `feet` keep its soles on the ground.
+
 Examples: `prop_mill_waterwheel` (a wheel on a frame), `prop_hanging_banner` (cloth on six
-bones). `generate` holds Blender's skinning to the kit's (`rig_matches_kit`).
+bones), `creature_sun_guard` (stone blocks with legs, `tools/props/sun_guard.py`). `generate` holds Blender's skinning to the kit's (`rig_matches_kit`).
 
 ### Ship's boats: `prop.boat`
 

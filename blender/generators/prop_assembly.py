@@ -57,7 +57,7 @@ from assetkit import Asset, Bevel, MeshBuilder, Part, ShadeSmooth, Unwrap
 from assetkit.assembly import AssemblyError, bevelled_triangles, build_pieces
 from assetkit.marks import HELD, Mark, MarkError, handle_width, parse_marks
 from assetkit.mesh import Mesh
-from assetkit.motion import MotionError, build_clips
+from assetkit.motion import MotionError, build_clips, read_legs
 from assetkit.rig import Bone, Skeleton, Skin, Vec, add, dot, length, scale, sub
 from blender.lib.spec import AssetSpec, SpecError, as_bool, as_float, as_mapping, reject_unknown, require_key
 
@@ -231,9 +231,9 @@ def _rig(
     metres; a piece with neither moves with the root bone."""
     if not isinstance(raw, dict):
         raise MotionError(f"{path}: expected an object with `bones` and `clips`")
-    unknown = sorted(set(raw) - {"bones", "softness", "fps", "clips"})
+    unknown = sorted(set(raw) - {"bones", "legs", "softness", "fps", "clips"})
     if unknown:
-        raise MotionError(f"{path}: unknown key(s) {unknown}; a rig takes bones, softness, fps, clips")
+        raise MotionError(f"{path}: unknown key(s) {unknown}; a rig takes bones, legs, softness, fps, clips")
     bones_raw = raw.get("bones")
     if not isinstance(bones_raw, dict) or not bones_raw:
         raise MotionError(f"{path}.bones: a rig needs bones")
@@ -292,7 +292,8 @@ def _rig(
             indices.append(tuple(index[binding[k]] for k in kept))
             weights.append(tuple(normed))
     skin = Skin(bones=tuple(skeleton.names), indices=tuple(indices), weights=tuple(weights))
-    clips = build_clips(raw, skeleton, {}, path)
+    legs = read_legs(raw.get("legs", {}), skeleton, f"{path}.legs")
+    clips = build_clips(raw, skeleton, legs, path)
     if resting := [c.name for c in clips if c.rest]:
         raise MotionError(f"{path}.clips.{resting[0]}.rest: only a skinned body comes to rest")
     return skeleton, skin, clips
