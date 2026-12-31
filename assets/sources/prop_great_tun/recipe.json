@@ -21,7 +21,8 @@
         "remesh": 0.014
       }
     ],
-    "remesh": 0.004
+    "remesh": 0.004,
+    "folds": 0.012
   },
   "made": {
     "raw_url": "https://v3b.fal.media/files/b/0ab8a41e/IscZo_1m6PtglfqLk-NhN_trellis2_e3532446013c418eaad8b6ff0f70c410.glb",
