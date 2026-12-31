@@ -21,7 +21,9 @@
         "texture_size": 128
       }
     ],
-    "remesh": 0.005
+    "remesh": 0.005,
+    "folds": 0.02,
+    "lighten": 0.72
   },
   "made": {
     "raw_url": "https://v3b.fal.media/files/b/0ab8a855/UOU0NpSrGjvIC512fMYyL_trellis2_fd356b086793435eaefec3d83182db6b.glb",
