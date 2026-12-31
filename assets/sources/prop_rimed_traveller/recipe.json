@@ -1,0 +1,36 @@
+{
+  "about": "prop_rimed_traveller: a traveller frozen sitting, hands folded, under hoar frost. For the Glacial Spine & Rune-Road (Solvane docs/overland/the_glacial_spine_rune_road.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 5500,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.006,
+    "lods": [
+      {
+        "max_triangles": 2000,
+        "texture_size": 512,
+        "remesh": 0.012
+      },
+      {
+        "max_triangles": 600,
+        "texture_size": 256,
+        "remesh": 0.02
+      }
+    ],
+    "folds": 0.02,
+    "lighten": 0.6
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8ab05/pJPvDL94xfD452vvg7smz_trellis2_93772e9adaca4562b76d0aa66a025045.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 496810
+  }
+}

@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_golem_asleep",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_golem_asleep/mesh.glb",
+  "slot": "skin",
+  "height": 2.0,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 9200,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 5
+ },
+ "lods": [
+  {
+   "max_triangles": 3350,
+   "params": {
+    "source": "assets/sources/prop_golem_asleep/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 1050,
+   "params": {
+    "source": "assets/sources/prop_golem_asleep/mesh_lod2.glb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "about": "prop_golem_broom: a broom of birch twigs for a golem, tied with chain. For the Glacial Spine & Rune-Road (Solvane docs/overland/the_glacial_spine_rune_road.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 4000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.006,
+    "lods": [
+      {
+        "max_triangles": 1400,
+        "texture_size": 512,
+        "remesh": 0.012
+      },
+      {
+        "max_triangles": 400,
+        "texture_size": 256,
+        "remesh": 0.02
+      }
+    ],
+    "folds": 0.02
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8ab5d/7NGkjnaXf9odhANLyaz2t_trellis2_39058225a505460f9a5e2295873759cf.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 479117
+  }
+}
