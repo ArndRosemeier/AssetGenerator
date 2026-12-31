@@ -1,0 +1,26 @@
+{
+  "about": "The pine at which Old Ironhide, the giant grizzly of the Pineward March (Solvane), rubs himself. The concept is a Muse picture of the single thing after the scene's concept view (Solvane calibration/pineward/concept/wild).",
+  "mesh": {
+    "model": "fal-ai/hunyuan3d-v3/image-to-3d",
+    "image_arg": "input_image_url",
+    "args": {
+      "generate_type": "Normal",
+      "enable_pbr": true
+    }
+  },
+  "reduce": {
+    "max_triangles": 14000,
+    "texture_size": 512,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 3500,
+        "texture_size": 256
+      },
+      {
+        "max_triangles": 1000,
+        "texture_size": 128
+      }
+    ]
+  }
+}
