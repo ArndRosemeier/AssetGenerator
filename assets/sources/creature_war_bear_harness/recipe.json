@@ -1,0 +1,33 @@
+{
+  "about": "creature_war_bear_harness: an old white war bear in what is left of an army's harness. For the Glacial Spine & Rune-Road (Solvane docs/overland/the_glacial_spine_rune_road.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 14000,
+    "texture_size": 1024,
+    "bake": true,
+    "lods": [
+      {
+        "max_triangles": 4500,
+        "texture_size": 1024
+      },
+      {
+        "max_triangles": 1300,
+        "texture_size": 512
+      }
+    ],
+    "close": 0.0045
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8ab72/QFe5cC767_BetTnxcvcWj_trellis2_fa30b937763748f68382497cdadd601f.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 488334,
+    "touched": "Baked at 2048 and scaled down to 1024: a creature of the game has no more."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "about": "prop_golem_nest: a star-ash golem that stopped long ago, a bird nest on its head. For the Glacial Spine & Rune-Road (Solvane docs/overland/the_glacial_spine_rune_road.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 9000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.005,
+    "lods": [
+      {
+        "max_triangles": 3200,
+        "texture_size": 512,
+        "remesh": 0.012
+      },
+      {
+        "max_triangles": 900,
+        "texture_size": 256,
+        "remesh": 0.02
+      }
+    ],
+    "folds": 0.02
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8aaec/xdq9eakQAYMllh6RJIttM_trellis2_1b6f327dc3a140aeb93617ae8567d4bc.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 448045
+  }
+}

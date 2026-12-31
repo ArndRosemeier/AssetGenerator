@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_rune_waymarker",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 1.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_rune_waymarker/mesh.glb",
+  "slot": "skin",
+  "height": 4.6,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 2800,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 5
+ },
+ "lods": [
+  {
+   "max_triangles": 1050,
+   "params": {
+    "source": "assets/sources/prop_rune_waymarker/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 410,
+   "params": {
+    "source": "assets/sources/prop_rune_waymarker/mesh_lod2.glb"
+   }
+  }
+ ]
+}

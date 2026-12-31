@@ -1,0 +1,34 @@
+{
+  "about": "prop_rune_waymarker: a leaning waymarker stone of the Rune-Road, runes of blue glass. For the Glacial Spine & Rune-Road (Solvane docs/overland/the_glacial_spine_rune_road.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 2600,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.006,
+    "lods": [
+      {
+        "max_triangles": 900,
+        "texture_size": 512,
+        "remesh": 0.012
+      },
+      {
+        "max_triangles": 260,
+        "texture_size": 256,
+        "remesh": 0.02
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8aaaf/5TfRWIVd0b90HLXMFZibO_trellis2_72d5d06f73a74632b0c087d6ada54b95.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 485863
+  }
+}
