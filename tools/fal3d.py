@@ -26,6 +26,9 @@ the same triangles. A minute or two each; needs `pip install xatlas` in Blender'
 scraps in one skin with cells of that share of its longest side: for heaps, nests and rubble, whose
 thousand pieces thin no further and are open below.
 
+`reduce.cut` (optional) takes parts away that the game adds as models of their own (lamps in a tree):
+boxes from low to high corner in the raw model's metres, Z up.
+
 `reduce.lods` (optional) also writes `mesh_lod1.glb`, ... from the raw model (maps half as large, at least 128 px,
 per level unless a level gives `texture_size`); the spec's `lods` name them with
 `"params": {"source": ".../mesh_lod1.glb"}`.
@@ -191,6 +194,7 @@ def reduce(folder: Path, recipe: dict) -> None:
             "max_triangles": int(step.get("max_triangles", 12000)),
             "texture_size": int(step.get("texture_size", 1024)),
             "bake": bake,
+            "cut": step.get("cut"),
             "box": box,
             "close": step.get("close"),
         },
@@ -213,6 +217,7 @@ def reduce(folder: Path, recipe: dict) -> None:
                 "max_triangles": int(lod["max_triangles"]),
                 "texture_size": int(lod.get("texture_size", max(128, int(step.get("texture_size", 1024)) // 2**level))),
                 "bake": bake,
+                "cut": step.get("cut"),
                 "box": box,
                 "close": step.get("close"),
             },
