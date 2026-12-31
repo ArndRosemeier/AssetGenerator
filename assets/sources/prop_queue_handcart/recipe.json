@@ -1,0 +1,36 @@
+{
+  "about": "prop_queue_handcart: a handcart with a cradle, a spinning wheel, a birdcage and blue linen. One of the carts of the Queue in the Ashen Marches (Solvane docs/overland/the_ashen_marches.md). The concept is a Meta Muse picture (muse-image-2, 2026-12-31).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {}
+  },
+  "reduce": {
+    "max_triangles": 12000,
+    "texture_size": 1024,
+    "bake": true,
+    "remesh": 0.004,
+    "folds": 0.02,
+    "lighten": 0.72,
+    "lods": [
+      {
+        "max_triangles": 4500,
+        "texture_size": 512,
+        "remesh": 0.006
+      },
+      {
+        "max_triangles": 1300,
+        "texture_size": 256,
+        "remesh": 0.012
+      }
+    ]
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a8b4/OPkFFeS0eZtsD7vE9FC6b_trellis2_780d0c08c5cc4b86a2dd7f16127f1bda.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 476218
+  }
+}
