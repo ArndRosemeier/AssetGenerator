@@ -1,0 +1,888 @@
+{
+  "spec_version": 1,
+  "id": "creature_stag_beetle",
+  "generator": "mesh.source",
+  "materials": {
+    "shell": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "source": "assets/sources/creature_stag_beetle/mesh.glb",
+    "slot": "shell",
+    "height": 0.95,
+    "parts": {
+      "back": {
+        "ellipsoid": {
+          "centre": [
+            0,
+            0.72,
+            0.5
+          ],
+          "radii": [
+            0.6,
+            0.78,
+            0.36
+          ]
+        }
+      },
+      "thorax": {
+        "ellipsoid": {
+          "centre": [
+            0,
+            -0.15,
+            0.58
+          ],
+          "radii": [
+            0.55,
+            0.32,
+            0.3
+          ]
+        }
+      },
+      "skull": {
+        "ellipsoid": {
+          "centre": [
+            0,
+            -0.52,
+            0.62
+          ],
+          "radii": [
+            0.46,
+            0.2,
+            0.18
+          ]
+        }
+      },
+      "palp": {
+        "capsule": {
+          "a": [
+            0.5,
+            -0.62,
+            0.44
+          ],
+          "b": [
+            0.68,
+            -0.92,
+            0.45
+          ],
+          "radius": 0.05
+        }
+      },
+      "antenna": {
+        "capsule": {
+          "a": [
+            0.18,
+            -0.66,
+            0.62
+          ],
+          "b": [
+            0.2,
+            -1.0,
+            0.62
+          ],
+          "radius": 0.05
+        }
+      },
+      "antler1": {
+        "capsule": {
+          "a": [
+            0.4,
+            -0.68,
+            0.68
+          ],
+          "b": [
+            0.53,
+            -1.05,
+            0.7
+          ],
+          "radius": 0.1
+        }
+      },
+      "antler2": {
+        "capsule": {
+          "a": [
+            0.53,
+            -1.05,
+            0.7
+          ],
+          "b": [
+            0.25,
+            -1.45,
+            0.6
+          ],
+          "radius": 0.1
+        }
+      },
+      "tooth": {
+        "capsule": {
+          "a": [
+            0.5,
+            -1.15,
+            0.68
+          ],
+          "b": [
+            0.3,
+            -1.17,
+            0.66
+          ],
+          "radius": 0.05
+        }
+      },
+      "femur1": {
+        "capsule": {
+          "a": [
+            0.32,
+            -0.18,
+            0.32
+          ],
+          "b": [
+            0.66,
+            -0.2,
+            0.42
+          ],
+          "radius": 0.09
+        }
+      },
+      "tibia1": {
+        "capsule": {
+          "a": [
+            0.67,
+            -0.22,
+            0.4
+          ],
+          "b": [
+            0.69,
+            -0.62,
+            0.12
+          ],
+          "radius": 0.08
+        }
+      },
+      "tarsus1": {
+        "capsule": {
+          "a": [
+            0.68,
+            -0.66,
+            0.1
+          ],
+          "b": [
+            0.73,
+            -0.98,
+            0.05
+          ],
+          "radius": 0.05
+        }
+      },
+      "femur2": {
+        "capsule": {
+          "a": [
+            0.32,
+            0.25,
+            0.3
+          ],
+          "b": [
+            0.6,
+            0.14,
+            0.44
+          ],
+          "radius": 0.08
+        }
+      },
+      "tibia2": {
+        "capsule": {
+          "a": [
+            0.62,
+            0.15,
+            0.42
+          ],
+          "b": [
+            0.92,
+            0.25,
+            0.1
+          ],
+          "radius": 0.08
+        }
+      },
+      "tarsus2": {
+        "capsule": {
+          "a": [
+            0.95,
+            0.26,
+            0.09
+          ],
+          "b": [
+            1.33,
+            0.29,
+            0.05
+          ],
+          "radius": 0.05
+        }
+      },
+      "femur3": {
+        "capsule": {
+          "a": [
+            0.34,
+            0.66,
+            0.24
+          ],
+          "b": [
+            0.64,
+            0.5,
+            0.4
+          ],
+          "radius": 0.09
+        }
+      },
+      "tibia3": {
+        "capsule": {
+          "a": [
+            0.68,
+            0.52,
+            0.38
+          ],
+          "b": [
+            0.74,
+            0.97,
+            0.08
+          ],
+          "radius": 0.08
+        }
+      },
+      "tarsus3": {
+        "capsule": {
+          "a": [
+            0.76,
+            1.0,
+            0.08
+          ],
+          "b": [
+            1.04,
+            1.28,
+            0.12
+          ],
+          "radius": 0.05
+        }
+      }
+    },
+    "apart": [
+      [
+        "tibia1.L",
+        "body"
+      ],
+      [
+        "tibia1.L",
+        "head"
+      ],
+      [
+        "tibia1.L",
+        "antler.L"
+      ],
+      [
+        "tibia2.L",
+        "body"
+      ],
+      [
+        "tibia2.L",
+        "abdomen"
+      ],
+      [
+        "tibia3.L",
+        "abdomen"
+      ],
+      [
+        "tibia3.L",
+        "body"
+      ]
+    ],
+    "rig": {
+      "bones": {
+        "abdomen": {
+          "head": [
+            0,
+            0.12,
+            0.5
+          ],
+          "tail": [
+            0,
+            1.2,
+            0.5
+          ]
+        },
+        "body": {
+          "parent": "abdomen",
+          "head": [
+            0,
+            0.12,
+            0.55
+          ],
+          "tail": [
+            0,
+            -0.35,
+            0.58
+          ]
+        },
+        "head": {
+          "parent": "body",
+          "head": [
+            0,
+            -0.36,
+            0.6
+          ],
+          "tail": [
+            0,
+            -0.66,
+            0.62
+          ]
+        },
+        "antler.L": {
+          "parent": "head",
+          "head": [
+            0.4,
+            -0.66,
+            0.68
+          ],
+          "tail": [
+            0.4,
+            -1.4,
+            0.64
+          ]
+        },
+        "femur1.L": {
+          "parent": "body",
+          "from": "femur1"
+        },
+        "femur2.L": {
+          "parent": "body",
+          "from": "femur2"
+        },
+        "femur3.L": {
+          "parent": "abdomen",
+          "from": "femur3"
+        },
+        "tibia1.L": {
+          "parent": "femur1.L",
+          "head": [
+            0.67,
+            -0.22,
+            0.4
+          ],
+          "tail": [
+            0.73,
+            -0.98,
+            0.05
+          ]
+        },
+        "tibia2.L": {
+          "parent": "femur2.L",
+          "head": [
+            0.62,
+            0.15,
+            0.42
+          ],
+          "tail": [
+            1.33,
+            0.29,
+            0.05
+          ]
+        },
+        "tibia3.L": {
+          "parent": "femur3.L",
+          "head": [
+            0.68,
+            0.52,
+            0.38
+          ],
+          "tail": [
+            1.04,
+            1.28,
+            0.12
+          ]
+        }
+      },
+      "carry": {
+        "abdomen": [
+          "back"
+        ],
+        "body": [
+          "thorax"
+        ],
+        "head": [
+          "skull",
+          "palp",
+          "antenna"
+        ],
+        "antler.L": [
+          "antler1",
+          "antler2",
+          "tooth"
+        ],
+        "tibia1.L": [
+          "tibia1",
+          "tarsus1"
+        ],
+        "tibia2.L": [
+          "tibia2",
+          "tarsus2"
+        ],
+        "tibia3.L": [
+          "tibia3",
+          "tarsus3"
+        ]
+      },
+      "legs": {
+        "leg1.L": {
+          "upper": "femur1.L",
+          "lower": "tibia1.L"
+        },
+        "leg2.L": {
+          "upper": "femur2.L",
+          "lower": "tibia2.L"
+        },
+        "leg3.L": {
+          "upper": "femur3.L",
+          "lower": "tibia3.L"
+        }
+      },
+      "softness": {
+        "default": 0.05,
+        "body": 0.06,
+        "abdomen": 0.05,
+        "head": 0.05
+      },
+      "clips": {
+        "Idle": {
+          "seconds": 4.0,
+          "loop": true,
+          "motions": [
+            {
+              "move": {
+                "z": 0.008,
+                "cycles": 2
+              }
+            },
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0,
+                  "leg2.L": 0,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "cycles": 1,
+                "yaw": 5
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "cycles": 2,
+                "pitch": 2.5,
+                "phase": 0.2
+              }
+            },
+            {
+              "turn": {
+                "bone": "antler.L",
+                "cycles": 2,
+                "yaw": 3
+              }
+            },
+            {
+              "turn": {
+                "bone": "antler.R",
+                "cycles": 2,
+                "yaw": -3
+              }
+            }
+          ]
+        },
+        "Walk": {
+          "seconds": 1.5,
+          "loop": true,
+          "motions": [
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0.5,
+                  "leg2.L": 0.5,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0.5
+                },
+                "stride": 0.36,
+                "lift": 0.12,
+                "duty": 0.62,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "cycles": 1,
+                "yaw": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "cycles": 1,
+                "roll": 1.6,
+                "phase": 0.25
+              }
+            },
+            {
+              "move": {
+                "z": 0.018,
+                "wave": "bounce",
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "cycles": 1,
+                "yaw": 4,
+                "phase": 0.3
+              }
+            }
+          ]
+        },
+        "Run": {
+          "seconds": 0.6,
+          "loop": true,
+          "motions": [
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0.5,
+                  "leg2.L": 0.5,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0.5
+                },
+                "stride": 0.72,
+                "lift": 0.16,
+                "duty": 0.55,
+                "cycles": 1
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "cycles": 1,
+                "yaw": 3
+              }
+            },
+            {
+              "turn": {
+                "bone": "abdomen",
+                "cycles": 1,
+                "roll": 2.4,
+                "phase": 0.25
+              }
+            },
+            {
+              "move": {
+                "z": 0.028,
+                "wave": "bounce",
+                "cycles": 2
+              }
+            },
+            {
+              "turn": {
+                "bone": "head",
+                "cycles": 2,
+                "pitch": 3
+              }
+            }
+          ]
+        },
+        "Attack": {
+          "seconds": 1.5,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.38,
+                    "turns": {
+                      "body": {
+                        "pitch": -5
+                      },
+                      "head": {
+                        "pitch": -9
+                      },
+                      "antler.L": {
+                        "yaw": 10
+                      },
+                      "antler.R": {
+                        "yaw": -10
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.16,
+                      -0.02
+                    ]
+                  },
+                  {
+                    "t": 0.52,
+                    "turns": {
+                      "body": {
+                        "pitch": -2
+                      },
+                      "head": {
+                        "pitch": -6
+                      },
+                      "antler.L": {
+                        "yaw": -8
+                      },
+                      "antler.R": {
+                        "yaw": 8
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.26,
+                      0
+                    ]
+                  },
+                  {
+                    "t": 0.66,
+                    "turns": {
+                      "abdomen": {
+                        "pitch": 5
+                      },
+                      "body": {
+                        "pitch": 10
+                      },
+                      "head": {
+                        "pitch": 22
+                      },
+                      "antler.L": {
+                        "yaw": -8
+                      },
+                      "antler.R": {
+                        "yaw": 8
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.2,
+                      0.05
+                    ]
+                  },
+                  {
+                    "t": 0.8,
+                    "turns": {
+                      "abdomen": {
+                        "pitch": 3
+                      },
+                      "body": {
+                        "pitch": 7
+                      },
+                      "head": {
+                        "pitch": 15
+                      }
+                    },
+                    "move": [
+                      0,
+                      -0.12,
+                      0.02
+                    ]
+                  },
+                  {
+                    "t": 1.0
+                  }
+                ]
+              }
+            },
+            {
+              "gait": {
+                "legs": {
+                  "leg1.L": 0,
+                  "leg1.R": 0,
+                  "leg2.L": 0,
+                  "leg2.R": 0,
+                  "leg3.L": 0,
+                  "leg3.R": 0
+                },
+                "stride": 0.0,
+                "lift": 0.0,
+                "duty": 0.95
+              }
+            }
+          ]
+        },
+        "Death": {
+          "rest": true,
+          "seconds": 2.0,
+          "loop": false,
+          "motions": [
+            {
+              "keys": {
+                "at": [
+                  {
+                    "t": 0.0
+                  },
+                  {
+                    "t": 0.18,
+                    "turns": {
+                      "body": {
+                        "pitch": 7
+                      },
+                      "head": {
+                        "pitch": 10
+                      }
+                    },
+                    "move": [
+                      0,
+                      0.03,
+                      0.03
+                    ]
+                  },
+                  {
+                    "t": 0.45,
+                    "turns": {
+                      "femur1.*": {
+                        "roll": 13.200000000000001
+                      },
+                      "femur2.*": {
+                        "roll": 14.3
+                      },
+                      "femur3.*": {
+                        "roll": 11.0
+                      },
+                      "tibia1.*": {
+                        "roll": -24.200000000000003
+                      },
+                      "tibia2.*": {
+                        "roll": -27.500000000000004
+                      },
+                      "tibia3.*": {
+                        "roll": -22.0
+                      },
+                      "head": {
+                        "pitch": -3
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.1
+                    ]
+                  },
+                  {
+                    "t": 0.62,
+                    "turns": {
+                      "femur1.*": {
+                        "roll": 19.200000000000003
+                      },
+                      "femur2.*": {
+                        "roll": 20.8
+                      },
+                      "femur3.*": {
+                        "roll": 16.0
+                      },
+                      "tibia1.*": {
+                        "roll": -35.2
+                      },
+                      "tibia2.*": {
+                        "roll": -40.0
+                      },
+                      "tibia3.*": {
+                        "roll": -32.0
+                      },
+                      "head": {
+                        "pitch": -5
+                      },
+                      "abdomen": {
+                        "roll": 3
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.155
+                    ]
+                  },
+                  {
+                    "t": 1.0,
+                    "turns": {
+                      "femur1.*": {
+                        "roll": 24
+                      },
+                      "femur2.*": {
+                        "roll": 26
+                      },
+                      "femur3.*": {
+                        "roll": 20
+                      },
+                      "tibia1.*": {
+                        "roll": -44
+                      },
+                      "tibia2.*": {
+                        "roll": -50
+                      },
+                      "tibia3.*": {
+                        "roll": -40
+                      },
+                      "head": {
+                        "pitch": -7
+                      },
+                      "abdomen": {
+                        "roll": 5
+                      },
+                      "antler.L": {
+                        "yaw": -6
+                      },
+                      "antler.R": {
+                        "yaw": 6
+                      }
+                    },
+                    "move": [
+                      0,
+                      0,
+                      -0.17
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 4
+  }
+}

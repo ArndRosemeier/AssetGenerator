@@ -1,0 +1,24 @@
+{
+  "about": "Solvane, the Whispering Deepwood: a giant's stump with the silver sickness in its wood. Concept drawn with Meta Muse (meta/muse-image-2).",
+  "mesh": {
+    "model": "fal-ai/trellis-2",
+    "image_arg": "image_url",
+    "args": {
+      "resolution": 1024
+    }
+  },
+  "reduce": {
+    "max_triangles": 7000,
+    "texture_size": 1024,
+    "bake": true,
+    "close": 0.0035
+  },
+  "made": {
+    "raw_url": "https://v3b.fal.media/files/b/0ab8a75d/bXvuHjVf1UnlgTxAv6Qrj_trellis2_b049bfee445b4950b8e125f5200f8f87.glb",
+    "date": "2026-12-31",
+    "cost_usd": {
+      "mesh": 0.3
+    },
+    "triangles_raw": 488994
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "spec_version": 1,
+  "id": "creature_forest_spider_moth",
+  "generator": "mesh.source",
+  "materials": {
+    "hide": {
+      "base_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 1.0
+    }
+  },
+  "params": {
+    "base": "creature_forest_spider",
+    "mutate": {
+      "scale": 1.0,
+      "bulk": 1.0,
+      "bones": {
+        "legs": 1.12
+      },
+      "recolour": [
+        {
+          "hue": [
+            0.0,
+            70.0
+          ],
+          "to": "#cfcabd"
+        }
+      ]
+    }
+  },
+  "qa": {
+    "max_triangles": 16000,
+    "require_uvs": true,
+    "require_manifold": false,
+    "require_origin_at_base": true,
+    "max_dimension_m": 1.65
+  }
+}
