@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "id": "prop_mammoth_skull",
+ "generator": "mesh.source",
+ "materials": {
+  "skin": {
+   "base_color": [
+    1.0,
+    1.0,
+    1.0,
+    1
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  }
+ },
+ "params": {
+  "source": "assets/sources/prop_mammoth_skull/mesh.glb",
+  "slot": "skin",
+  "height": 2.3,
+  "turn": 0
+ },
+ "qa": {
+  "max_triangles": 7050,
+  "require_uvs": true,
+  "require_manifold": false,
+  "require_origin_at_base": true,
+  "max_dimension_m": 8.0
+ },
+ "lods": [
+  {
+   "max_triangles": 2650,
+   "params": {
+    "source": "assets/sources/prop_mammoth_skull/mesh_lod1.glb"
+   }
+  },
+  {
+   "max_triangles": 1050,
+   "params": {
+    "source": "assets/sources/prop_mammoth_skull/mesh_lod2.glb"
+   }
+  }
+ ]
+}
