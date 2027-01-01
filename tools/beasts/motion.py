@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import struct
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -324,6 +325,14 @@ def record(frames):
 SHUT = -1.35  # degrees: the mouth is modelled a little open; this closes it
 
 
+def _lid(m):
+    across = np.cross(cb.HU, cb.EYE_OUT * [m, 1, 1])
+    return R.from_rotvec(across / np.linalg.norm(across) * np.radians(96))
+
+
+LID = {"l": _lid(1), "r": _lid(-1)}  # a lid, shut
+
+
 def details(p, t, seconds, jaw=0.0, blinks=(), breath=3, gaze=(0.0, 0.0), deep=1.0):
     """What every clip carries: breath, blinks, the jaw and where the eyes rest."""
     u = (t / seconds * breath) % 1
@@ -342,63 +351,300 @@ def details(p, t, seconds, jaw=0.0, blinks=(), breath=3, gaze=(0.0, 0.0), deep=1
     return full
 
 
-def walk(horse, seconds=1.9, stride=1.95, duty=0.655):
-    """In place, at stride/seconds metres a second. Order of feet as the horse's walk: hind, fore of one side, then the other."""
-    n = round(seconds * FPS)
+class Hide:
+    """A light skin to feel the ground with: where the body would sink in."""
+
+    def __init__(self, v, joints, weight):
+        self.v, self.j, self.w = v, joints.astype(int), weight
+        legs = np.array([n.startswith(("front_", "back_")) and "scapula" not in n and "pelvis" not in n for n in NAMES])
+        self.trunk = (weight * ~legs[self.j]).sum(1) > 0.75
+
+    def at(self, pose):
+        rot = np.array([r.as_matrix() for r in pose.world_rot])
+        out = np.zeros_like(self.v)
+        for k in range(4):
+            j = self.j[:, k]
+            out += self.w[:, k : k + 1] * (np.einsum("nij,nj->ni", rot[j], self.v - HEADS[j]) + pose.pos[j])
+        return out
+
+    def lowest(self, pose, trunk=True):
+        return float(self.at(pose)[self.trunk if trunk else slice(None), 1].min())
+
+    def clear(self, pose, feet=None, floor=-0.025):
+        """Lift every foot that is in the ground, its leg bending for it."""
+        for kind, side in feet or [(k, s) for k in ("back", "front") for s in "lr"]:
+            i = [INDEX[f"{n}_{side}"] for n in (("back_leg_ankle", "back_leg_foot") if kind == "back" else ("front_leg_lower", "front_leg_ankle"))]
+            mine = (self.w * np.isin(self.j, i)).sum(1) > 0.5
+            for _ in range(2):
+                low = Hide.at(self, pose)[mine, 1].min()
+                if low < floor:
+                    pose.leg(side, kind, pose.pos[i[1]] + [0, floor - low, 0], pose.world_rot[i[0]], pose.world_rot[i[1]])
+
+
+@dataclass(frozen=True)
+class Gait:
+    """A way to go on four feet, in place. Foot phases are (hind left, fore left, hind right, fore right)."""
+
+    name: str
+    seconds: float
+    stride: float  # metres a cycle; 0 when it turns on the spot
+    duty: float  # share of the cycle a foot is down
+    phase: tuple
+    clip: str  # of the horse, for the small play of the trunk
+    low: float = 0.040  # how far the body sinks
+    bounce: float = 0.026
+    play: float = 0.55
+    sway: float = 0.045
+    roll: float = 1.0  # of hips and trunk
+    rise: tuple = (0.20, 0.17)  # height of a swinging foot, hind and fore
+    push: tuple = (38.0, 34.0)  # degrees of heel as a foot leaves
+    fold: tuple = (16.0, 28.0)  # and how much further it folds in the air
+    neck: float = 0.0  # degrees the neck is carried lower (and the head level again)
+    turn: float = 0.0  # degrees to the left a cycle
+    tail: float = 7.5
+
+
+WALK = Gait("Walk", 1.9, 1.95, 0.655, (0.0, 0.27, 0.5, 0.77), "Walk")
+RUN = Gait("Run", 0.94, 3.75, 0.43, (0.0, 0.56, 0.5, 0.06), "Trot", low=0.085, bounce=0.050, play=0.45, sway=0.020, roll=0.75, rise=(0.36, 0.30), push=(52.0, 50.0), fold=(30.0, 42.0), neck=7.0, tail=5.0)
+TURN = Gait("TurnLeft", 2.3, 0.0, 0.68, (0.0, 0.27, 0.5, 0.77), "Walk", low=0.045, bounce=0.016, play=0.35, sway=0.055, roll=0.5, rise=(0.17, 0.16), push=(16.0, 14.0), fold=(16.0, 30.0), turn=46.0)
+PIVOT = -0.45  # where along the body it turns: near the hips, which carry the weight
+
+
+def gait(horse, hide, g: Gait):
+    """One cycle of `g`. Order of feet as the horse's walk: hind, fore of one side, then the other."""
+    n = round(g.seconds * FPS)
     frames, worst = [], 0.0
-    phase = {("back", "l"): 0.0, ("front", "l"): 0.27, ("back", "r"): 0.5, ("front", "r"): 0.77}
+    duty, span = g.duty, g.stride * g.duty
+    phase = {("back", "l"): g.phase[0], ("front", "l"): g.phase[1], ("back", "r"): g.phase[2], ("front", "r"): g.phase[3]}
+    k_, lead = g.roll, np.sign(g.turn)
     for i in range(n + 1):
         u = i / n % 1.0
         p = Pose()
         c = lambda x: np.cos(2 * np.pi * x)
         s = lambda x: np.sin(2 * np.pi * x)
         # The horse gives the small play of the trunk; the weight and the sway of a deep body go on top.
-        from_horse(p, horse, "Walk", u + 0.02, body=0.55, neck=0.45, bob=0.0)
+        from_horse(p, horse, g.clip, u + 0.02, body=g.play, neck=g.play * 0.8, bob=0.0)
         mid = duty / 2
-        p.shift = np.array([0.045 * c(u - mid), -0.040 + 0.026 * c(2 * (u - mid) ), 0.018 * s(2 * u)])
-        p.turn["hips"] = euler(0.8 * s(2 * (u - 0.1)), 4.2 * c(u - 0.02), -3.0 * c(u - mid + 0.03)) * p.turn["hips"]
-        for k, name in enumerate(TRUNK):
-            p.turn[name] = euler(0, -2.7 * c(u - 0.02), 1.3 * c(u - mid + 0.03)) * p.turn[name]
+        p.shift = np.array([g.sway * c(u - mid), -g.low + g.bounce * c(2 * (u - mid)), 0.018 * s(2 * u)])
+        p.turn["hips"] = euler(0.8 * s(2 * (u - 0.1)), 4.2 * k_ * c(u - 0.02), -3.0 * k_ * c(u - mid + 0.03)) * p.turn["hips"]
+        for name in TRUNK:
+            p.turn[name] = euler(0, -2.7 * k_ * c(u - 0.02) + 2.0 * lead, 1.3 * k_ * c(u - mid + 0.03)) * p.turn[name]
         for k, name in enumerate(NECKS):
-            p.turn[name] = euler(1.5 * c(2 * (u - 0.42 - 0.03 * k)) - 1.0, 1.9 * c(u - 0.10 - 0.05 * k), 0) * p.turn[name]
-        p.turn["neck_top"] = euler(-1.2 * c(2 * (u - 0.50)), 1.2 * c(u - 0.28))
-        p.turn["head"] = euler(-2.2 * c(2 * (u - 0.56)) + 1.5, -2.0 * c(u - 0.22)) * p.turn["head"]
-        for side, m in (("l", 1), ("r", -1)):
+            p.turn[name] = euler(1.5 * c(2 * (u - 0.42 - 0.03 * k)) - 1.0 - g.neck, 1.9 * c(u - 0.10 - 0.05 * k) + 7.0 * lead, 0) * p.turn[name]
+        p.turn["neck_top"] = euler(-1.2 * c(2 * (u - 0.50)) + g.neck, 1.2 * c(u - 0.28) + 4.0 * lead)
+        p.turn["head"] = euler(-2.2 * c(2 * (u - 0.56)) + 1.5 + g.neck, -2.0 * c(u - 0.22) + 5.0 * lead) * p.turn["head"]
+        for side in "lr":
             a = (u - phase[("front", side)]) % 1
             reach = 1 - 2 * a / duty if a < duty else -1 + 2 * smooth((a - duty) / (1 - duty))
-            p.turn[f"front_scapula_{side}"] = euler(9.0 * reach, 0, 0)
-            b = (u - phase[("back", side)]) % 1
+            p.turn[f"front_scapula_{side}"] = euler(9.0 * reach * (1 if g.stride else 0.2) * max(span / 1.28, 1) ** 0.7, 0, 0)
             p.turn[f"back_leg_pelvis_{side}"] = R.identity()
         p.solve()
         for (kind, side), ph in phase.items():
-            a = (u - ph) % 1
-            span = stride * duty
-            ahead = {"back": 0.06, "front": 0.03}[kind]
+            a, hind = (u - ph) % 1, kind == "back"
+            push = g.push[0 if hind else 1]
             if a < duty:
-                g = a / duty
-                z = span * (0.5 - g) + ahead
-                off = np.clip((g - 0.70) / 0.30, 0, 1) ** 1.6
-                heel = (38 if kind == "back" else 34) * off
-                y, toes = 0.0, 0.0
-                land = np.clip(1 - g / 0.07, 0, 1)
-                toes -= 9 * land
+                t = a / duty
+                go = 0.5 - t
+                heel = push * np.clip((t - 0.70) / 0.30, 0, 1) ** 1.6
+                y, toes = 0.0, -9 * np.clip(1 - t / 0.07, 0, 1)
             else:
-                g = (a - duty) / (1 - duty)
-                z = -span / 2 + span * (g - np.sin(2 * np.pi * g) / (2 * np.pi)) * 1.0 + ahead
-                high = {"back": 0.20, "front": 0.17}[kind]
-                y = high * np.sin(np.pi * g ** 0.82) ** 1.15
-                hold = (38 if kind == "back" else 34)
-                heel = np.interp(g, [0, 0.22, 0.5, 0.8, 1.0], [hold, hold + (16 if kind == "back" else 28), 22, -4, 0])
-                toes = np.interp(g, [0, 0.25, 0.55, 0.85, 1.0], [0, 46, 26, -10, -9])
+                t = (a - duty) / (1 - duty)
+                go = -0.5 + t - np.sin(2 * np.pi * t) / (2 * np.pi)
+                y = g.rise[0 if hind else 1] * np.sin(np.pi * t ** 0.82) ** 1.15
+                heel = np.interp(t, [0, 0.22, 0.5, 0.8, 1.0], [push, push + g.fold[0 if hind else 1], push * 0.6, -4, 0])
+                toes = np.interp(t, [0, 0.25, 0.55, 0.85, 1.0], [0, 46, 26, -10, -9])
+            z, x, yaw = span * go, -0.085 if hind else -0.07, 0.0
+            if g.turn:  # a planted foot goes round the pivot, against the turn
+                yaw = g.turn * duty * go
+                m = 1 if side == "l" else -1
+                at = BALLS[kind] * [m, 0, 1] - [0, 0, PIVOT]
+                to = R.from_euler("y", yaw, degrees=True).apply(at) - at
+                x, z = to[0] * m - 0.03, to[2]
+            else:
+                z += 0.06 if hind else 0.03
             # While the heel rises the ball pivots over the toes.
-            lift = (np.sin(np.radians(heel)) * 0.02 if a < duty else 0.0)
-            worst = max(worst, plant(p, side, kind, z=z, y=y + lift, x=-0.085 if kind == "back" else -0.07, heel=heel, toes=toes))
-        yaw = lambda d: 7.5 * c(u - 0.10 + d)
-        pit = lambda d: 1.6 * c(2 * (u - 0.2 + d)) + 0.5
-        tail_wave(p, yaw, pit, 0.055)
-        details(p, i / FPS, seconds, breath=1, deep=0.7, blinks=(0.9,))
+            lift = np.sin(np.radians(heel)) * 0.02 if a < duty else 0.0
+            worst = max(worst, plant(p, side, kind, z=z, y=y + lift, x=x, heel=heel, toes=toes, yaw=yaw))
+        hide.clear(p)
+        pit = lambda d: 1.6 * c(2 * (u - 0.2 + d)) + 0.5 + (2.0 if g.neck else 0.0)
+        tail_wave(p, lambda d: g.tail * c(u - 0.10 + d) - 5.0 * lead, pit, 0.055)
+        details(p, i / FPS, g.seconds, breath=1, deep=0.7, blinks=(0.9,) if g.seconds > 1.5 else ())
         frames.append(p)
-    print(f"  Walk: feet off their mark by at most {worst * 1000:.0f} mm, {stride / seconds:.2f} m/s")
+    went = f"{g.stride / g.seconds:.2f} m/s" if g.stride else f"{g.turn / g.seconds:.0f} degrees a second"
+    print(f"  {g.name}: feet off their mark by at most {worst * 1000:.0f} mm, {went}")
+    return record(frames)
+
+
+def mirrored(c):
+    """The same clip for the other side."""
+    other = lambda n: n[:-1] + {"l": "r", "r": "l"}[n[-1]] if n[-2:] in ("_l", "_r") else n
+    return {"turn": {n: c["turn"][other(n)] * [1, -1, -1, 1] for n in c["turn"]}, "shift": c["shift"] * [-1, 1, 1], "scale": c["scale"]}
+
+
+# --- down and up -----------------------------------------------------------------------------------------
+TAIL_BONES = [f"tail_{i}" for i in range(1, 9)]
+DEEP = (0.47, 0.40, 0.33, 0.265, 0.205, 0.155, 0.115, 0.075, 0.035)  # from the tail's joints to its underside
+WIDE = (0.34, 0.27, 0.21, 0.165, 0.128, 0.098, 0.074, 0.050, 0.025)  # and to its side
+
+
+def lay(pose, bones, radii, amount, most=16.0, ease=2.0):
+    """Let a chain of bones sink to the ground, each bending `most` degrees at the most. `ease`: over how many
+    bones it comes down."""
+    for k, name in enumerate(bones):
+        i = INDEX[name]
+        tip = pose.pos[i] + pose.world_rot[i].apply(TAILS[i] - HEADS[i])
+        d = tip - pose.pos[i]
+        long = np.linalg.norm(d)
+        want = np.clip((radii[k + 1] - pose.pos[i][1]) / (long * ease), -0.95, 0.35)
+        flat = np.array([d[0], 0, d[2]])
+        to = flat / np.linalg.norm(flat) * np.sqrt(1 - want**2) + [0, want, 0]
+        q = swing(d, to).as_rotvec()
+        size = np.degrees(np.linalg.norm(q))
+        q = R.from_rotvec(q * min(1, most / max(size, 1e-6)) * amount)
+        pose.turn[name] = pose.world_rot[PARENT[i]].inv() * q * pose.world_rot[i]
+        pose.solve()
+
+
+SINK = 0.88  # how far the body goes down to lie on its belly
+
+
+def crouch(p, hide, back, front, left, right, tuck):
+    """Down on folded legs. `back`, `front`: how far each end is down; `left`, `right`: each hand put forward;
+    `tuck`: the hind feet drawn in."""
+    p.shift = p.shift + [0, -SINK * back, 0.05 * back]
+    p.turn["hips"] = euler(-np.degrees(np.arctan((front - back) * SINK / 2.0))) * p.turn.get("hips", R.identity())
+    p.solve()
+    under = hide.lowest(p)
+    if under < -0.02:
+        p.shift = p.shift + [0, -0.02 - under, 0]
+        p.solve()
+    worst = 0.0
+    for side, hand in (("l", left), ("r", right)):
+        z0 = {"l": 0.0, "r": 0.10}[side]
+        worst = max(worst, plant(p, side, "back", z=z0 * (1 - tuck) + 0.30 * tuck, y=-0.015 * back, x=0.10 * back, heel=-64 * back, toes=0, yaw=(9 if side == "l" else -9) * back))
+        z1 = {"l": -0.07, "r": 0.0}[side]
+        step = np.sin(np.pi * np.clip(hand, 0, 1)) * 0.16
+        worst = max(worst, plant(p, side, "front", z=z1 * (1 - hand) + 0.66 * hand, y=step - 0.045 * front, x=0.02 * front, heel=-78 * front * hand, toes=0))
+    return worst
+
+
+def lying(p, hide, t, seconds, amount, u):
+    """What an animal on its belly does with neck and tail."""
+    for k, g in zip((*NECKS, "neck_top"), (-7, -6, -2, 3)):
+        p.turn[k] = euler(g * amount, 2.0 * amount * np.sin(2 * np.pi * u)) * p.turn.get(k, R.identity())
+    p.turn["head"] = euler(7 * amount, 3.0 * amount * np.sin(2 * np.pi * u - 0.5)) * p.turn.get("head", R.identity())
+
+
+def rest(horse, hide, seconds=10.0):
+    n = round(seconds * FPS)
+    chew = lambda t: 2.8 * max(np.sin(2 * np.pi * 1.1 * t), 0) * smooth((t - 1.0) / 0.5) * smooth((6.4 - t) / 0.5)
+    frames = []
+    for i in range(n + 1):
+        t = i / FPS
+        p = Pose()
+        from_horse(p, horse, "Idle", t / seconds % 1, body=0.25, neck=0.3, bob=0.0)
+        lying(p, hide, t, seconds, 1.0, t / seconds)
+        crouch(p, hide, 1, 1, 1, 1, 1)
+        lay(p, TAIL_BONES, DEEP, 1.0)
+        details(p, t, seconds, jaw=chew(t), blinks=(1.2, 3.9, 7.0, 8.6), breath=2, deep=1.3)
+        frames.append(p)
+    return record(frames)
+
+
+def lie_down(horse, hide, seconds=5.5, up=False):
+    """Hands first, as cattle do; getting up goes the other way, hind legs first."""
+    n = round(seconds * FPS)
+    if not up:
+        right = over([(0, 0), (0.5, 0), (1.3, 1), (9, 1)])
+        left = over([(0, 0), (1.2, 0), (2.0, 1), (9, 1)])
+        front = over([(0, 0), (0.5, 0), (1.3, 0.22), (2.0, 0.50), (2.9, 0.97), (4.6, 1.0), (9, 1)])
+        back = over([(0, 0), (1.6, 0.04), (2.6, 0.20), (3.3, 0.55), (4.2, 1.0), (9, 1)])
+        tuck = over([(0, 0), (1.9, 0), (3.8, 1), (9, 1)])
+        rest_ = over([(0, 0), (3.6, 0), (5.2, 1), (9, 1)])
+        nod = over([(0, 0), (0.7, 1), (2.2, 0.9), (3.6, 0), (9, 0)])
+    else:
+        back = over([(0, 1), (0.5, 1), (0.9, 0.93), (1.9, 0.22), (2.5, 0.05), (3.4, 0), (9, 0)])
+        front = over([(0, 1), (1.3, 1), (1.9, 0.90), (2.6, 0.55), (3.3, 0.18), (4.0, 0), (9, 0)])
+        tuck = over([(0, 1), (0.9, 1), (2.3, 0), (9, 0)])
+        left = over([(0, 1), (2.2, 1), (2.9, 0), (9, 0)])
+        right = over([(0, 1), (2.9, 1), (3.6, 0), (9, 0)])
+        rest_ = over([(0, 1), (0.2, 1), (1.5, 0), (9, 0)])
+        nod = over([(0, 0), (0.35, 0), (1.1, 1), (2.0, 0.5), (3.0, -0.3), (4.0, 0), (9, 0)])
+    frames, worst = [], 0.0
+    for i in range(n + 1):
+        t = i / FPS
+        p = Pose()
+        d, r = float(nod(t)), float(rest_(t))
+        from_horse(p, horse, "Idle", 0.0, body=0.5 - 0.25 * r, neck=0.35 - 0.05 * r, bob=0.3 * (1 - r))
+        for k, g in zip((*NECKS, "neck_top"), (-7, -7, -5, -2)):
+            p.turn[k] = euler(g * d) * p.turn.get(k, R.identity())
+        p.turn["head"] = euler(6 * d) * p.turn["head"]
+        lying(p, hide, t, seconds, r, 0.0)
+        sides = 0.04 * np.sin(np.pi * np.clip(float(right(t)) - float(left(t)), 0, 1)) * (1 if not up else -1)
+        p.shift = p.shift + [sides, 0, 0]
+        b = float(back(t))
+        worst = max(worst, crouch(p, hide, b, float(front(t)), float(left(t)), float(right(t)), float(tuck(t))))
+        if b > 0.05:
+            lay(p, TAIL_BONES, DEEP, smooth(b) if up else smooth((b - 0.1) / 0.9))
+        else:
+            p.solve()
+        details(p, t, seconds, blinks=(1.0, 3.2), breath=2, deep=1.0 + 0.3 * r)
+        frames.append(p)
+    print(f"  {'GetUp' if up else 'LieDown'}: feet off their mark by at most {worst * 1000:.0f} mm")
+    return record(frames)
+
+
+def die(horse, hide, seconds=5.0):
+    """The forelegs give way, the body goes down and over on its right side; neck and tail follow, later."""
+    n = round(seconds * FPS)
+    jolt = over([(0, 0), (0.18, 1), (0.55, 0.55), (1.1, 0), (9, 0)])
+    front = over([(0, 0), (0.35, 0.05), (0.85, 0.45), (1.35, 0.85), (1.7, 0.95), (9, 1)])
+    back = over([(0, 0), (0.7, 0.06), (1.3, 0.35), (1.9, 0.80), (2.3, 0.95), (9, 1)])
+    roll = over([(0, 0), (0.9, -2), (1.5, 6), (1.95, 24), (2.45, 72), (2.72, 92), (2.88, 88), (3.08, 90), (9, 90)])
+    limp = over([(0, 0), (1.5, 0), (2.6, 1), (9, 1)])
+    fall = over([(0, 0), (1.9, 0), (2.85, 0.9), (3.1, 1), (9, 1)])
+    jaw = over([(0, 0), (0.2, 11), (0.9, 7), (1.6, 3), (3.0, 7), (3.8, 4.5), (9, 4.5)])
+    shut = over([(0, 0), (2.9, 0), (3.9, 0.72), (9, 0.72)])
+    frames = []
+    for i in range(n + 1):
+        t = i / FPS
+        p = Pose()
+        j, a, k, f = float(jolt(t)), float(roll(t)), float(limp(t)), float(fall(t))
+        b, fr = float(back(t)), float(front(t))
+        from_horse(p, horse, "Idle", 0.0, body=0.5 * (1 - k), neck=0.35 * (1 - k), bob=0.0)
+        for bone, g in zip((*NECKS, "neck_top"), (5, 7, 6, 3)):
+            p.turn[bone] = euler(g * j - 4 * fr * (1 - f) + 2.5 * f, -7 * j) * p.turn.get(bone, R.identity())
+        p.turn["head"] = euler(-9 * j + 6 * fr * (1 - f) - 8 * f, -4 * j, 7 * j) * p.turn["head"]
+        over_ = np.clip(a / 90, 0, 1)
+        p.turn["hips"] = euler(0, 7 * over_, a) * p.turn["hips"]
+        p.turn["spine_2"] = euler(0, -3 * over_, -5 * np.sin(np.pi * over_)) * p.turn.get("spine_2", R.identity())
+        p.shift = p.shift + [-0.05 * j - 1.30 * over_, 0, 0.04 * j]
+        crouch(p, hide, b * (1 - 0.0 * k), fr, fr * 0.35, fr * 0.5, 0.25 * b)
+        planted = {q: p.turn[q] for q in NAMES if q.startswith(("front_", "back_")) and q in p.turn}
+        # Loose legs: near their resting bend, the upper ones sunk onto the lower.
+        twitch = 5 * np.exp(-(((t - 3.55) / 0.10) ** 2)) + 3 * np.exp(-(((t - 3.85) / 0.08) ** 2))
+        for side, drop in (("l", -24), ("r", 9)):
+            loose = {f"front_scapula_{side}": euler(4), f"front_humerus_{side}": euler(-6 + (9 if side == "l" else 0), 0, drop), f"front_leg_upper_{side}": euler(-16 - twitch), f"front_leg_lower_{side}": euler(-30),
+                     f"front_leg_ankle_{side}": euler(-16), f"back_leg_pelvis_{side}": R.identity(), f"back_leg_upper_{side}": euler((6 if side == "l" else -5), 0, drop * 0.9), f"back_leg_lower_{side}": euler(-10 + twitch),
+                     f"back_leg_ankle_{side}": euler(12), f"back_leg_foot_{side}": euler(-24 - 2 * twitch)}
+            for q, turn in loose.items():
+                was = planted.get(q, R.identity())
+                p.turn[q] = was * gain(was.inv() * turn, smooth(k))
+        p.solve()
+        low = hide.lowest(p)  # the trunk on the ground, whichever part of it is under it now
+        want = -0.045 * over_
+        if low < want or over_ > 0.3:
+            p.shift = p.shift + [0, (want - low) * (1 if low < want else smooth((over_ - 0.3) / 0.4)), 0]
+            p.solve()
+        hide.clear(p)
+        lay(p, TAIL_BONES, np.array(DEEP) * (1 - over_) + np.array(WIDE) * over_, max(smooth(b), f), most=18)
+        if f > 0:
+            lay(p, (*NECKS, "neck_top"), (0.33, 0.27, 0.24, 0.215, 0.20), smooth(f), most=15, ease=1.5)
+            lay(p, ("head",), (0.20, 0.135), smooth(f), most=30, ease=1.0)
+        details(p, t, seconds, jaw=float(jaw(t)), breath=1, deep=1.2 * max(1 - t / 3.5, 0))
+        for side in "lr":  # the lids come half down and stay
+            p.turn[f"lid_{side}"] = gain(LID[side], float(shut(t)))
+        frames.append(p)
     return record(frames)
 
 
@@ -498,6 +744,8 @@ def bellow(horse, seconds=6.0):
     return record(frames)
 
 
-def clips(horse_glb: Path):
+def clips(horse_glb: Path, hide: Hide):
     h = Horse(horse_glb)
-    return {"Idle": idle(h), "Walk": walk(h), "Eat": eat(h), "Bellow": bellow(h)}
+    left = gait(h, hide, TURN)
+    return {"Idle": idle(h), "Walk": gait(h, hide, WALK), "Run": gait(h, hide, RUN), "TurnLeft": left, "TurnRight": mirrored(left), "Eat": eat(h), "Bellow": bellow(h),
+            "LieDown": lie_down(h, hide), "Rest": rest(h, hide), "GetUp": lie_down(h, hide, 4.5, up=True), "Die": die(h, hide)}
