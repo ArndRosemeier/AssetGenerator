@@ -41,6 +41,29 @@ class CrestbackTest(unittest.TestCase):
                         miss = motion.plant(pose, side, kind, z=z, heel=heel)
                         self.assertLess(miss, 0.001, (hips, side, kind, z))
 
+    def test_a_turn_to_the_right_mirrors_the_left(self) -> None:
+        from tools.beasts import motion
+
+        pose = motion.Pose()
+        pose.turn["front_humerus_l"] = motion.euler(10, 20, 30)
+        pose.shift = motion.np.array([0.1, 0.2, 0.3])
+        there = motion.mirrored(motion.record([pose]))
+        self.assertGreater(abs(there["turn"]["front_humerus_r"][0][0]), 0.01)
+        back = motion.mirrored(there)
+        self.assertTrue(motion.np.allclose(back["turn"]["front_humerus_l"], motion.record([pose])["turn"]["front_humerus_l"]))
+        self.assertTrue(motion.np.allclose(back["shift"], motion.record([pose])["shift"]))
+
+    def test_a_tail_let_go_lies_on_the_ground(self) -> None:
+        from tools.beasts import motion
+
+        pose = motion.Pose()
+        pose.shift = motion.np.array([0, -motion.SINK, 0.0])
+        pose.solve()
+        motion.lay(pose, motion.TAIL_BONES, motion.DEEP, 1.0)
+        tip = pose.pos[motion.INDEX["tail_8"]][1]
+        self.assertGreater(tip, 0.0)
+        self.assertLess(tip, 0.25)
+
 
 if __name__ == "__main__":
     unittest.main()

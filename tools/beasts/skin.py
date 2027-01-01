@@ -14,6 +14,7 @@ from numba import njit, prange
 from scipy.spatial import cKDTree
 
 from tools.beasts import crestback as cb
+from tools.beasts.coats import COATS
 
 
 # --- noise ------------------------------------------------------------------------------------------
@@ -273,8 +274,8 @@ class Skin:
         fold = _fold_height(p, near_f, dist_f, self.folds)
         return h, e, who, fold
 
-    def texels(self, p, geo_n):
-        """Colour, roughness, occlusion and the fine normal at each place."""
+    def texels(self, p, coats):
+        """The colour of each coat, roughness, occlusion and the fine normal at each place."""
         n, marks = self.sample(p)
         m = dict(zip(self.d["names"], marks.T))
         bare = np.clip(np.maximum.reduce([m["beak"], m["nail"], m["inside"]]), 0, 1)
@@ -307,54 +308,75 @@ class Skin:
         g1, g2 = np.clip((h1 - h0) / eps, -1.6, 1.6), np.clip((h2 - h0) / eps, -1.6, 1.6)
         fine = n - t * g1[:, None] - b * g2[:, None]
         fine /= np.linalg.norm(fine, axis=1, keepdims=True)
-        colour, rough, ao = self.paint(p, n, m, edge * flat, who, fold, flat, eye, g1, g2)
-        return colour, rough, ao, fine
+        out = [self.paint(COATS[c], p, n, m, edge * flat, who, fold, flat, eye) for c in coats]
+        return [o[0] for o in out], out[0][1], out[0][2], fine
 
-    def paint(self, p, n, m, edge, who, fold, flat, eye, g1, g2):
+    def claws(self, coat):
+        """Old wounds: rakes of three or four lines across the flanks, neck and haunches. [(x, y, z, width)], close together."""
+        rng = np.random.default_rng(coat.life + 7)
+        v, n = self.d["v"], self.d["n"]
+        where = np.nonzero((np.abs(n[:, 0]) > 0.6) & (v[:, 1] > 1.25) & (v[:, 2] > -3.2) & (v[:, 2] < 2.0))[0]
+        rows = []
+        for _ in range(coat.scars):
+            at = rng.choice(where)
+            a = np.radians(rng.uniform(-75, 35))
+            way = np.array([0, np.sin(a), np.cos(a)])
+            way -= n[at] * (way @ n[at])
+            aside = np.cross(n[at], way)
+            long, wide = rng.uniform(0.18, 0.55), rng.uniform(0.004, 0.0085)
+            for k in range(rng.integers(1, 5)):
+                t = np.linspace(-0.5, 0.5, 260)
+                bow = 0.10 * long * (t * 2) ** 2 * rng.uniform(0.4, 1)
+                q = v[at] + np.outer(t * long * rng.uniform(0.7, 1), way) + np.outer(k * rng.uniform(0.032, 0.045) + bow, aside)
+                q = v[self.tree.query(q, workers=-1)[1]]
+                rows.append(np.column_stack([q, wide * np.sqrt(np.clip(1 - (2 * t) ** 2, 0.02, 1))]))
+        return np.vstack(rows)
+
+    def paint(self, coat, p, n, m, edge, who, fold, flat, eye):
         y, z = p[:, 1], p[:, 2]
         up = n[:, 1]
         tone, tone2 = self.tone[who, 0] * 2 - 1, self.tone[who, 1]
         big = self.big[who]
-        wide, mid, fine = fbm(p, 1.6, 3, 21), fbm(p, 6.0, 3, 22), fbm(p, 30.0, 2, 23)
+        wide, mid, fine = fbm(p, 1.6, 3, 21 + coat.life), fbm(p, 6.0, 3, 22 + coat.life), fbm(p, 30.0, 2, 23)
         mix = lambda a, c, t: a + (np.asarray(c, np.float32) - a) * np.clip(t, 0, 1)[:, None]
         along = (p - cb.HEAD_AT) @ cb.HF
         # Where on the animal: 1 along the spine, 0 halfway down the side, -1 under the belly.
         spine_y = np.interp(z, [-5.5, -4.1, -2.5, -1.4, -0.4, 0.5, 1.4, 2.1, 3.3], [1.47, 1.60, 1.97, 2.12, 1.95, 1.90, 2.02, 2.38, 2.05])
         tall = np.interp(z, [-5.5, -4.1, -2.5, -1.4, -0.4, 0.5, 1.4, 2.1, 3.3], [0.06, 0.17, 0.40, 0.55, 0.85, 0.72, 0.42, 0.28, 0.22])
         high = np.clip((y - spine_y) / tall, -1.3, 1.2) + 0.16 * wide + 0.08 * mid
-        col = np.tile(np.array([0.185, 0.148, 0.058], np.float32), (len(p), 1))  # flank: olive ochre
-        col = mix(col, [0.052, 0.046, 0.028], step(0.05, 0.85, high))  # back: dark umber
-        col = mix(col, [0.430, 0.345, 0.200], step(-0.25, -0.95, high))  # belly: pale clay
-        col = mix(col, [0.150, 0.082, 0.032], 0.50 * step(0.1, 0.9, wide + 0.3 * mid) * step(-0.6, 0.1, high))  # rusty drift
+        col = np.tile(np.array(coat.flank, np.float32), (len(p), 1))  # flank: olive ochre
+        col = mix(col, coat.back, step(0.05, 0.85, high))  # back: dark umber
+        col = mix(col, coat.belly, step(-0.25, -0.95, high))  # belly: pale clay
+        col = mix(col, coat.drift, 0.50 * step(0.1, 0.9, wide + 0.3 * mid) * step(-0.6, 0.1, high))  # rusty drift
         # Saddles: dark bands from the back down the sides, ragged and paler at their rims.
-        w = z * 1.0 + 0.16 * fbm(p, 2.3, 3, 31) + 0.05 * fbm(p, 9.0, 2, 32) - 0.22 * np.maximum(0.8 - high, 0) * np.sign(-z - 0.4) * 0.5
-        period = np.interp(z, [-5.5, -1.5, 2.0], [0.40, 0.56, 0.44])
-        wave = np.cos(2 * np.pi * w / period)
+        w = z + coat.life * 0.37 + 0.16 * fbm(p, 2.3, 3, 31 + coat.life) + 0.05 * fbm(p, 9.0, 2, 32) - 0.22 * np.maximum(0.8 - high, 0) * np.sign(-z - 0.4) * 0.5
+        period = np.interp(z, [-5.5, -1.5, 2.0], [0.40, 0.56, 0.44]) * coat.spacing
+        wave = np.cos(2 * np.pi * w / period) - coat.broken * (0.35 + 1.5 * fbm(p, 4.2, 2, 34 + coat.life))
         reach = step(-0.55, 0.25, high + 0.35 * fbm(p, 2.0, 2, 33)) * step(0.25, -0.15, along)
         band = step(0.15, 0.55, wave) * reach
         rim = step(-0.25, 0.12, wave) * (1 - step(0.12, 0.45, wave)) * reach
-        col = mix(col, [0.270, 0.205, 0.080], 0.60 * rim)
-        col = mix(col, [0.026, 0.023, 0.017], 0.80 * band)
+        col = mix(col, coat.rim, 0.60 * rim * min(coat.bands * 1.2, 1))
+        col = mix(col, coat.band, 0.80 * band * coat.bands)
         # Legs: darker downwards, the inside paler.
         limb = step(1.25, 0.55, y) * (np.abs(p[:, 0]) > 0.18)
         col = mix(col, [0.120, 0.092, 0.046], 0.30 * limb)
         # Face: rust on the casque, a dark streak through the eye, pale lips, brick-red pouch.
         head = step(-0.22, 0.05, along)
-        col = mix(col, [0.175, 0.138, 0.055], 0.55 * head)
+        col = mix(col, coat.face, 0.55 * head)
         cas = np.clip(m["casque"] * 1.25, 0, 1) * step(-0.02, 0.10, (p - cb.HEAD_AT) @ cb.HU) * head
-        col = mix(col, [0.470, 0.120, 0.018], 0.88 * cas * (0.72 + 0.35 * mid))
-        col = mix(col, [0.045, 0.020, 0.014], 0.55 * step(0.20, 0.30, (p - cb.HEAD_AT) @ cb.HU + 0.03 * mid) * cas)
+        col = mix(col, coat.casque, coat.casque_amount * cas * (0.72 + 0.35 * mid))
+        col = mix(col, [0.045, 0.020, 0.014], 0.55 * step(0.27, 0.40, (p - cb.HEAD_AT) @ cb.HU + 0.03 * mid) * cas)
         b_ = ((p - cb.EYE) @ cb.HU) / cb.HS - 0.10 * ((p - cb.EYE) @ cb.HF) + 0.012 * mid
         a_ = (p - cb.EYE) @ cb.HF
         streak = np.exp(-((b_ / 0.040) ** 2)) * step(0.40, 0.05, a_) * step(-0.55, -0.15, a_) * head
         col = mix(col, [0.022, 0.018, 0.014], 0.82 * streak)
         col = mix(col, [0.300, 0.230, 0.140], 0.55 * np.clip(m["lip"], 0, 1) * head * (1 - m["beak"]))
         pouch = np.clip(m["pouch"] * 1.3, 0, 1) * step(-0.05, -0.18, (p - cb.HEAD_AT) @ cb.HU)
-        col = mix(col, [0.400, 0.075, 0.038], 0.85 * pouch * (0.8 + 0.3 * mid))
+        col = mix(col, coat.pouch, 0.85 * pouch * (0.8 + 0.3 * mid))
         col = mix(col, [0.030, 0.024, 0.020], 0.8 * step(0.085, 0.060, eye))
         # Each scale its own shade; large ones paler, grooves dark.
         col = col * (1 + 0.16 * tone * flat + 0.10 * mid + 0.08 * fine)[:, None]
-        col = mix(col, [0.270, 0.215, 0.105], 0.36 * big * flat * (0.4 + 0.6 * tone2) * step(-0.5, 0.0, high))
+        col = mix(col, coat.big_scale, 0.36 * big * flat * (0.4 + 0.6 * tone2) * step(-0.5, 0.0, high))
         col = mix(col, [0.20, 0.155, 0.085], 0.22 * (tone2 > 0.93) * flat)
         groove = (1 - step(0.0, 0.75, edge)) * flat
         col = col * (1 - 0.50 * groove)[:, None]
@@ -381,11 +403,23 @@ class Skin:
             col = col * (1 + 0.45 * grain * x)[:, None]
             rough = rough + (0.55 - rough) * x
         tip = np.clip(m["plate"], 0, 1) * step(0.05, 0.16, y - np.interp(z, [-4.7, -2.5, -1.5, -0.4, 0.3, 1.3, 2.0], [1.74, 2.33, 2.60, 2.79, 2.70, 2.47, 2.66]))
-        col = mix(col, [0.240, 0.110, 0.042], 0.45 * tip)
+        col = mix(col, coat.plate_tip, 0.45 * tip)
         # Algae: nothing dries in this jungle. It sits in the grooves of the back and on the plates.
-        damp = step(0.15, 0.85, up) * step(-0.05, 0.45, 0.6 * wide + 0.5 * mid + 0.25 * fine) * step(1.6, 2.0, y) * (1 - 0.8 * head)
+        damp = step(0.15, 0.85, up) * step(-0.05, 0.45, 0.6 * wide + 0.5 * mid + 0.25 * fine) * step(1.6, 2.0, y) * (1 - 0.8 * head) * coat.algae
         col = mix(col, [0.050, 0.070, 0.018], damp * (0.30 + 0.45 * groove + 0.25 * np.clip(deep, 0, 1)))
         rough = rough + 0.12 * damp
+        if coat.scars:  # healed pale and smooth, with a dark lip
+            s = self.claws(coat)
+            far, i = cKDTree(s[:, :3]).query(p, distance_upper_bound=0.04, workers=-1)
+            x = np.where(np.isfinite(far), far / s[np.minimum(i, len(s) - 1), 3], 9.0) * (1 + 0.25 * fine) + 0.15 * mid
+            col = mix(col, col * 0.55, step(2.4, 1.4, x) * step(0.6, 1.3, x))
+            col = mix(col, [0.400, 0.275, 0.205], 0.72 * step(1.25, 0.5, x))
+        if coat.wallow:  # it has lain in mud, now drying: pale and cracked, gone where the skin works
+            level = y + 0.16 * wide + 0.10 * mid + 0.05 * fine
+            on = step(coat.wallow, coat.wallow - 0.16, level) * (1 - head) * (0.60 + 0.40 * step(-0.35, 0.15, mid + 0.6 * fine))
+            dry = step(-0.3, 0.5, fbm(p, 3.1, 3, 52))[:, None]
+            cake = np.array([0.100, 0.068, 0.042]) * (1 - dry) + np.array([0.235, 0.178, 0.118]) * dry
+            col = col + (cake * (1 + 0.18 * fine - 0.45 * groove)[:, None] - col) * (0.86 * on * (1 - 0.35 * np.clip(-bend, 0, 1)))[:, None]
         # Mud: caked on the feet, splashed up the legs and the belly.
         splash = fbm(p, 14.0, 3, 51)
         mud = step(0.42, 0.05, y + 0.20 * wide + 0.10 * splash) + 0.8 * step(0.25, 0.5, splash) * step(1.15, 0.35, y)
@@ -396,6 +430,7 @@ class Skin:
         flesh = np.clip(m["inside"], 0, 1)
         col = mix(col, np.array([0.240, 0.070, 0.058]), 0.95 * flesh)
         col = col * (1 + 0.15 * mid * flesh)[:, None]
+        col = mix(col, [0.030, 0.019, 0.015], 0.90 * np.clip(m["seam"] * 1.4, 0, 1) * (1 - np.clip(m["beak"], 0, 1)))  # dark lips
         rough = rough + (0.26 - rough) * flesh
         wet_eye = step(0.075, 0.055, eye)
         rough = rough + (0.28 - rough) * wet_eye
@@ -403,8 +438,8 @@ class Skin:
         return np.clip(col, 0.004, 0.75), np.clip(rough, 0.15, 0.97), np.clip(ao, 0.05, 1)
 
 
-def bake(skin: Skin, g, size, out: Path, name, chunk=1_500_000):
-    """One texture set: colour (sRGB), normal (glTF, green up), ORM."""
+def bake(skin: Skin, g, size, out: Path, name, coats=("bull",), chunk=1_500_000):
+    """One texture set: a colour map for each coat (sRGB), one normal (glTF, green up) and one ORM for all of them."""
     from PIL import Image
 
     v, n, uv, f = g["v"], g["n"], g["uv"], g["f"]
@@ -412,7 +447,8 @@ def bake(skin: Skin, g, size, out: Path, name, chunk=1_500_000):
     covered = who >= 0
     ys, xs = np.nonzero(covered)
     t4 = tangents(v, n, uv, f)
-    col, nrm, orm = np.zeros((size, size, 3), np.uint8), np.zeros((size, size, 3), np.uint8), np.zeros((size, size, 3), np.uint8)
+    cols = [np.zeros((size, size, 3), np.uint8) for _ in coats]
+    nrm, orm = np.zeros((size, size, 3), np.uint8), np.zeros((size, size, 3), np.uint8)
     rng = np.random.default_rng(1)
     for s in range(0, len(ys), chunk):
         y, x = ys[s : s + chunk], xs[s : s + chunk]
@@ -425,15 +461,16 @@ def bake(skin: Skin, g, size, out: Path, name, chunk=1_500_000):
         gt -= gn * (gt * gn).sum(1, keepdims=True)
         gt /= np.maximum(np.linalg.norm(gt, axis=1, keepdims=True), 1e-9)
         gb = np.cross(gn, gt) * t4[t[:, 0], 3:4]
-        c, r, ao, fine = skin.texels(p, gn)
+        cs, r, ao, fine = skin.texels(p, coats)
         local = np.stack([(fine * gt).sum(1), (fine * gb).sum(1), np.maximum((fine * gn).sum(1), 0.05)], 1)
         local /= np.linalg.norm(local, axis=1, keepdims=True)
-        srgb = np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - 0.055)
         dither = rng.random((len(y), 3)) - 0.5
-        col[y, x] = np.clip(srgb * 255 + 0.5 + dither * 0.6, 0, 255)
+        for col, c in zip(cols, cs):
+            srgb = np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - 0.055)
+            col[y, x] = np.clip(srgb * 255 + 0.5 + dither * 0.6, 0, 255)
         nrm[y, x] = np.clip(local * 127.5 + 128, 0, 255)
         orm[y, x] = np.clip(np.stack([ao, r, 0 * r], 1) * 255 + 0.5, 0, 255)
-    for img, kind in ((col, "colour"), (nrm, "normal"), (orm, "orm")):
+    for img, kind in (*((col, f"{coat}_colour") for col, coat in zip(cols, coats)), (nrm, "normal"), (orm, "orm")):
         Image.fromarray(grow(img, covered, 0)).save(out / f"{name}_{kind}.png", compress_level=1)
 
 
@@ -441,11 +478,13 @@ if __name__ == "__main__":
     import sys
     import time
 
-    out, size, sets = Path(sys.argv[1]), int(sys.argv[2]), [int(s) for s in sys.argv[3].split(",")]
+    # <out> <coat,coat..|all> <mesh:size> ...
+    out, coats = Path(sys.argv[1]), list(COATS) if sys.argv[2] == "all" else sys.argv[2].split(",")
     t = time.time()
     skin = Skin(out)
-    print(f"  {time.time() - t:.0f} s", flush=True)
-    g = np.load(out / "game.npz")
-    for s in sets:
-        bake(skin, {k: g[f"{k}{s}"] for k in ("v", "n", "uv", "f")}, size, out, f"set{s}")
-        print(f"  set {s}: {time.time() - t:.0f} s", flush=True)
+    for job in sys.argv[3:]:
+        mesh, size = job.split(":")
+        g = np.load(out / f"{mesh}.npz")
+        for s in range(3):
+            bake(skin, {k: g[f"{k}{s}"] for k in ("v", "n", "uv", "f")}, int(size), out, f"{mesh}{s}", coats)
+        print(f"  {mesh} at {size}: {time.time() - t:.0f} s", flush=True)

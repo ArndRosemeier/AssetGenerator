@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import pickle
 import struct
 from pathlib import Path
 
@@ -173,8 +174,8 @@ class Glb:
             h.write(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(self.blob)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(self.blob), b"BIN\0") + bytes(self.blob))
 
 
-def ship(out: Path, horse: Path, path: Path, texture=4096, name="game", clips=None):
-    from PIL import Image
+def skinned(out: Path, name):
+    """The three texture sets of a level with each vertex's bones."""
     from scipy.spatial import cKDTree
 
     g, d = np.load(out / f"{name}.npz"), np.load(out / "dense.npz")
@@ -189,6 +190,26 @@ def ship(out: Path, horse: Path, path: Path, texture=4096, name="game", clips=No
     off = np.cumsum([0] + [len(s["v"]) for s in sets])
     faces = inv[np.vstack([s["f"] + off[i] for i, s in enumerate(sets)])]
     joints, weight = motion.weights(every[first], faces, pouch[tree.query(every[first], workers=-1)[1]])
+    for i, s in enumerate(sets):
+        s["j"], s["w"] = joints[inv[off[i] : off[i + 1]]], weight[inv[off[i] : off[i + 1]]]
+    return sets
+
+
+def hide(sets):
+    return motion.Hide(*(np.vstack([s[k] for s in sets]) for k in "vjw"))
+
+
+# A calf is not a small adult: a big head, short in the snout's pouch, on the same skeleton and clips.
+CALF = {"head": 1.30, "neck_top": 1.06, "pouch": 0.6}
+ROUND = {"near": (24, 40), "mid": (8, 14), "far": (4, 8)}
+# What of the eyes and the mouth each level keeps.
+PARTS = {"near": ("eye", "lid", "mouth"), "mid": ("eye", "lid"), "far": ("eye",)}
+
+
+def ship(out: Path, sets, clips, path: Path, level, coat="bull", texture=4096, build=None):
+    """One .glb: a level of detail in one coat. `build`: bones with a size of their own."""
+    from PIL import Image
+
     b = Glb()
     bones = motion.NAMES
     bi = motion.INDEX
@@ -196,7 +217,7 @@ def ship(out: Path, horse: Path, path: Path, texture=4096, name="game", clips=No
         p = motion.PARENT[i]
         at = motion.HEADS[i] - (motion.HEADS[p] if p >= 0 else 0)
         kids = [k for k in range(len(bones)) if motion.PARENT[k] == i]
-        b.g["nodes"].append({"name": n, "translation": at.tolist(), **({"children": kids} if kids else {})})
+        b.g["nodes"].append({"name": n, "translation": at.tolist(), **({"scale": [build[n]] * 3} if build and n in build else {}), **({"children": kids} if kids else {})})
     ibm = np.tile(np.eye(4, dtype=np.float32), (len(bones), 1, 1))
     ibm[:, 3, :3] = -motion.HEADS
     b.g["skins"].append({"joints": list(range(len(bones))), "skeleton": 0, "inverseBindMatrices": b.put(ibm.reshape(-1, 16), "MAT4")})
@@ -218,23 +239,24 @@ def ship(out: Path, horse: Path, path: Path, texture=4096, name="game", clips=No
         return b.image(im if im.width <= texture else im.resize((texture, texture), Image.LANCZOS), quality=quality)
 
     for s, what in enumerate(("head", "trunk", "legs")):
-        c, n, o = picture(out / f"set{s}_colour.png", 92), picture(out / f"set{s}_normal.png", 95), picture(out / f"set{s}_orm.png", 90)
+        c, n, o = picture(out / f"{level}{s}_{coat}_colour.png", 92), picture(out / f"{level}{s}_normal.png", 95), picture(out / f"{level}{s}_orm.png", 90)
         b.g["materials"].append({"name": what, "pbrMetallicRoughness": {"baseColorTexture": {"index": c}, "metallicRoughnessTexture": {"index": o}, "metallicFactor": 0.0}, "normalTexture": {"index": n}, "occlusionTexture": {"index": o}})
-        m = inv[off[s] : off[s + 1]]
-        prim(sets[s]["v"], sets[s]["n"], sets[s]["uv"], sets[s]["f"], joints[m], weight[m], s)
+        prim(sets[s]["v"], sets[s]["n"], sets[s]["uv"], sets[s]["f"], sets[s]["j"], sets[s]["w"], s)
     srgb = lambda c: (np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - 0.055).clip(0, 1) * 255 + 0.5).astype(np.uint8)
-    b.g["materials"].append({"name": "eye", "pbrMetallicRoughness": {"baseColorTexture": {"index": b.image(srgb(eye_picture()), quality=94)}, "metallicFactor": 0.0, "roughnessFactor": 0.06}})
+    b.g["materials"].append({"name": "eye", "pbrMetallicRoughness": {"baseColorTexture": {"index": b.image(srgb(eye_picture(1024 if level == "near" else 128)), quality=94)}, "metallicFactor": 0.0, "roughnessFactor": 0.06}})
     b.g["materials"].append({"name": "lid", "pbrMetallicRoughness": {"baseColorFactor": [0.050, 0.038, 0.026, 1], "metallicFactor": 0.0, "roughnessFactor": 0.42}})
     for side, m in (("l", 1), ("r", -1)):
         q = np.array([m, 1, 1])
         out_, at = cb.EYE_OUT * q, (cb.EYE + cb.EYE_OUT * 0.007) * q
-        v, n, uv, f = ball(cb.EYE_R, at, out_, cb.HU)
+        v, n, uv, f = ball(cb.EYE_R, at, out_, cb.HU, *ROUND[level])
         prim(v, n, uv, f, *one(v, f"eye_{side}"), 3)
         up = np.cos(np.radians(96)) * out_ + np.sin(np.radians(96)) * (cb.HU - out_ * (cb.HU @ out_))
-        v, n, uv, f = ball(cb.EYE_R * 1.02, at, up, -out_, span=np.radians(62))
+        v, n, uv, f = ball(cb.EYE_R * 1.02, at, up, -out_, *ROUND[level], span=np.radians(62))
+        if "lid" not in PARTS[level]:
+            continue
         prim(v, n, uv, f, *one(v, f"lid_{side}"), 4)
-    parts = mouthful()
-    for which, colour, rough in ((slice(0, -5), (0.50, 0.40, 0.24), 0.35), (slice(-5, None), (0.34, 0.10, 0.085), 0.28)):
+    parts = mouthful() if "mouth" in PARTS[level] else []
+    for which, colour, rough in ((slice(0, -5), (0.50, 0.40, 0.24), 0.35), (slice(-5, None), (0.34, 0.10, 0.085), 0.28)) if parts else ():
         k = len(b.g["materials"])
         b.g["materials"].append({"name": ("teeth", "tongue")[k - 5], "pbrMetallicRoughness": {"baseColorFactor": [*colour, 1], "metallicFactor": 0.0, "roughnessFactor": rough}})
         vs, fs, js, ws, at = [], [], [], [], 0
@@ -246,7 +268,7 @@ def ship(out: Path, horse: Path, path: Path, texture=4096, name="game", clips=No
     b.g["meshes"].append({"name": "crestback", "primitives": prims})
     b.g["nodes"].append({"name": "crestback", "mesh": 0, "skin": 0})
     b.g["scenes"][0]["nodes"] = [0, len(bones)]
-    for clip, c in (clips or motion.clips(horse)).items():
+    for clip, c in clips.items():
         n = len(c["shift"])
         time = b.put((np.arange(n) / motion.FPS).astype(np.float32), "SCALAR", None, True)
         a = {"name": clip, "channels": [], "samplers": []}
@@ -263,7 +285,7 @@ def ship(out: Path, horse: Path, path: Path, texture=4096, name="game", clips=No
                 channel(bone, "rotation", q, "VEC4")
         channel("hips", "translation", c["shift"], "VEC3")
         for bone, x in c["scale"].items():
-            channel(bone, "scale", x, "VEC3")
+            channel(bone, "scale", x * (build or {}).get(bone, 1), "VEC3")
         b.g["animations"].append(a)
     b.save(path)
     print(f"  {path.name}: {path.stat().st_size / 1e6:.0f} MB, {sum(len(s['f']) for s in sets)} triangles, {len(bones)} bones", flush=True)
@@ -272,4 +294,15 @@ def ship(out: Path, horse: Path, path: Path, texture=4096, name="game", clips=No
 if __name__ == "__main__":
     import sys
 
-    ship(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), int(sys.argv[4]))
+    # <out> <horse.glb> clips | <out> <horse.glb> <level:coat:texture> ...
+    out, horse, jobs = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]
+    kept = out / "clips.pickle"
+    if jobs[0] == "clips":
+        kept.write_bytes(pickle.dumps(motion.clips(horse, hide(skinned(out, "far")))))
+        jobs = jobs[1:]
+    clips, levels = pickle.loads(kept.read_bytes()), {}
+    for job in jobs:
+        level, coat, texture = job.split(":")
+        levels.setdefault(level, None)
+        levels[level] = levels[level] or skinned(out, level)
+        ship(out, levels[level], clips, out / f"crestback_{coat}_{level}.glb", level, coat, int(texture), CALF if coat == "calf" else None)
