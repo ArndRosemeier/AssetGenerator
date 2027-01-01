@@ -7,11 +7,17 @@ import unittest
 
 from tests.suites import slow
 
-HAVE = all(importlib.util.find_spec(m) for m in ("numba", "scipy", "bpy", "PIL"))
+
+def have() -> bool:
+    try:
+        return all(importlib.util.find_spec(m) for m in ("numba", "scipy", "PIL", "bpy"))
+    except ImportError:  # the kit's own run bars Blender's modules
+        return False
+
 
 
 @slow
-@unittest.skipUnless(HAVE, "needs numba, scipy, bpy and pillow (tools/tailor/README.md)")
+@unittest.skipUnless(HAVE, "needs numba, scipy, bpy and pillow; on its own: AG_SLOW=1 python -m unittest tests.test_tailor")
 class TailorTest(unittest.TestCase):
     def test_garments_have_names_of_their_own(self) -> None:
         from tools.tailor.wardrobe import CUTS, SHOES
