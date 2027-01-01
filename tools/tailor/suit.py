@@ -51,6 +51,9 @@ class Suit:
         self.head = np.array([0, 0.748, 0.062])
         self.look = np.array([0, 0.16, 0.987])
         self.look /= np.linalg.norm(self.look)
+        y, z = np.meshgrid(np.linspace(-0.25, 0.05, 121), np.linspace(-0.08, 0.10, 46), indexing="ij")
+        skin = self.F(np.stack([0 * y, y, z], -1).reshape(-1, 3)).reshape(y.shape).min(1)
+        self.crotch = y[:, 0][skin < 0].min()
         self.fine = True  # threads are drawn only where the map can hold them
 
     # --- places ---
@@ -62,6 +65,11 @@ class Suit:
         s, r, a = self.leg(q)
         return step(0.02, -0.06, q[:, 1]), s, a
 
+    def inseam(self, p, d):
+        """Two legs from just under the crotch on: cloth grown together between them would web when the legs part."""
+        gap = np.maximum(np.abs(p[:, 0]) - 0.006, p[:, 1] - self.crotch + 0.014)
+        return smax(d, -gap, 0.004)
+
     # --- the soft suit -------------------------------------------------------------------------------------
     def hull(self, p):
         q = mirror(p)
@@ -71,7 +79,7 @@ class Suit:
         t = t - 0.007 * np.exp(-(((q[:, 1] - WAIST) / 0.05) ** 2))
         d = self.S(p) - t
         d = smax(d, np.where(arm, sa - (WRIST + 0.006), -1), 0.004)
-        d = smax(d, SHIN - 0.02 - p[:, 1], 0.004)
+        d = self.inseam(p, smax(d, SHIN - 0.02 - p[:, 1], 0.004))
         return smax(d, (p - self.neck) @ self.tilt[1] + 0.004, 0.004)
 
     def soft_relief(self, q0, s):
@@ -534,7 +542,7 @@ class Suit:
 
     def boot_straps(self, p):
         """Two straps over the instep and a pull tab at the heel."""
-        t = self._foot(p)
+        t = self.boot(p) + 0.0230  # they hug the boot, not the foot
         d = np.full(len(p), 1.0)
         ankle = (p[:, 1] + 0.690 + 0.10 * (p[:, 2] - 0.045)) / np.hypot(1, 0.10)
         instep = (p[:, 2] - 0.088 - 0.42 * (p[:, 1] + 0.720)) / np.hypot(1, 0.42)  # down to the sole on both sides

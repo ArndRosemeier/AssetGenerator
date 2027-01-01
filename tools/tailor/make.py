@@ -245,8 +245,54 @@ def simplify(p: Part):
 
     v, f = fast_simplification.simplify(p.v.astype(np.float32), p.f, target_count=min(p.triangles, len(p.f)), agg=3) if p.triangles < len(p.f) else (p.v, p.f)
     v, f = v.astype(float), f.astype(np.int64)
-    a = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1)
-    return v, f[a > 1e-11]
+    return v, turn(v, f)
+
+
+def turn(v, f, rounds=6, bend=0.94):
+    """
+    Long thin triangles turned away: the long edge is swapped for the other diagonal where that gives better shapes
+    and the surface stays as it is. Leaving a flat one out instead would open a slit as soon as the cloth bends.
+    """
+    f = f.copy()
+
+    def look(t):
+        p = v[list(t)]
+        n = np.cross(p[1] - p[0], p[2] - p[0])
+        a = np.linalg.norm(n)
+        e = ((p - np.roll(p, 1, 0)) ** 2).sum()
+        return 3.46 * a / max(e, 1e-20), n / max(a, 1e-20)
+
+    for _ in range(rounds):
+        p = v[f]
+        e = np.stack([p[:, (k + 2) % 3] - p[:, (k + 1) % 3] for k in range(3)], 1)  # opposite each corner
+        le = (e**2).sum(2)
+        shape = 3.46 * np.linalg.norm(np.cross(e[:, 0], e[:, 1]), axis=1) / np.maximum(le.sum(1), 1e-20)
+        thin = np.nonzero(shape < 0.35)[0]
+        sides = {}
+        for i, t in enumerate(f.tolist()):
+            for k in range(3):
+                sides[t[k], t[(k + 1) % 3]] = i
+        touched, done = set(), 0
+        for i in thin[np.argsort(shape[thin])].tolist():
+            k = int(le[i].argmax())
+            c, a, b = (int(f[i, (k + j) % 3]) for j in range(3))
+            j = sides.get((b, a))
+            if j is None or i in touched or j in touched or len({c, a, b}) < 3:
+                continue
+            d = int(f[j].sum()) - a - b
+            if d == c or (c, d) in sides or (d, c) in sides:
+                continue
+            (q0, n0), (q1, n1) = look((c, a, b)), look((d, b, a))
+            (r0, m0), (r1, m1) = look((c, a, d)), look((d, b, c))
+            if min(r0, r1) <= min(q0, q1) * 1.05 or min(m0 @ n1, m1 @ n1) < (bend if q0 > 0.02 else 0.8):
+                continue
+            f[i], f[j] = (c, a, d), (d, b, c)
+            sides[c, d] = sides[d, c] = -1
+            touched |= {i, j}
+            done += 1
+        if not done:
+            break
+    return f
 
 
 def unwrap(pieces, size, margin=5):
@@ -361,12 +407,8 @@ def garment(name, parts, paint, out: Path, size=2048, glow=False, chunk=1_200_00
     rng = np.random.default_rng(1)
     vs, ns, us, fs, ids, at = [], [], [], [], [], 0
     for k, (p, d, (v, f), uvc) in enumerate(zip(parts, dense, low, uvs)):
+        # Actors works the normals out anew from the triangles of the fitted garment, so the map is baked against those.
         n = mesh.normals(v, f)
-        for _ in range(2):  # the dense surface's own normals, where they agree
-            s = d.at(v, n)
-            n = s["n"]
-        n = n + 0.35 * mesh.normals(v, f)
-        n /= np.linalg.norm(n, axis=1, keepdims=True)
         v, n, uv, f = split(v, f, uvc, n)
         t4 = tangents(v, n, uv, f)
         who, bar = _raster(uv, f, size)
@@ -428,3 +470,21 @@ def ship(name, out: Path, path: Path, extras=None, quality=92):
     b.g["nodes"].append({"name": name, "mesh": 0, "extras": extras or {}})
     b.g["scenes"][0]["nodes"] = [0]
     b.save(path)
+
+
+def hides(body, v, f, reach=0.05, rim=0.028):
+    """Skin nobody sees under this garment: cloth lies straight over it and no open edge is near."""
+    n = mesh.normals(body.v, body.f)
+    near = cKDTree(v)
+    d, i = near.query(body.v)
+    way = (v[i] - body.v) / np.maximum(d, 1e-9)[:, None]
+    c = v[f].mean(1)
+    rough = cKDTree(c).query(body.v + n * np.minimum(d, 0.03)[:, None])[0]
+    on = (d < reach) & ((way * n).sum(1) > 0.5) & (rough < 0.03)
+    on[np.setdiff1d(np.arange(len(body.v)), body.skin)] = False
+    on &= ~((body.v[:, 1] > 0.565) & (np.abs(body.v[:, 0]) < 0.085))  # the neck shows in an open collar
+    # Not near the edge of what is covered: a collar or a cuff lets one look in.
+    skin = body.skin
+    bare = skin[~on[skin]]
+    on[skin] &= cKDTree(body.v[bare]).query(body.v[skin])[0] > rim
+    return np.flatnonzero(on)
