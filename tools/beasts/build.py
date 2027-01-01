@@ -57,6 +57,7 @@ def dense(out: Path, cell=0.006):
         "pouch": at(lambda q: q == "pouch", 0.09),
         "lip": at(lambda q: q == "mouth", 0.030),
         "inside": inside,
+        "seam": at(lambda q: q == "mouth", 0.011),
     }
     print(f"  look {time.time() - t:.0f} s", flush=True)
     np.savez(out / "dense.npz", v=v, f=f, n=n, names=np.array(list(look)), look=np.stack([mesh.spread(x, a, 2) for x in look.values()], 1).astype(np.float32))
@@ -107,7 +108,7 @@ def warp(v, back=False):
     return z
 
 
-def game(out: Path, triangles=90_000, size=4096, name="game"):
+def game(out: Path, triangles=90_000, size=4096, name="near"):
     """The mesh that ships: shrunk from the dense one, unwrapped into three texture sets."""
     import fast_simplification
     import xatlas
@@ -140,9 +141,13 @@ def game(out: Path, triangles=90_000, size=4096, name="game"):
     np.savez(out / f"{name}.npz", **{f"{k}{s}": p[k] for s, p in enumerate(parts) for k in p})
 
 
+# Near is for where one can touch it; the others take over where its detail is finer than a pixel.
+STEPS = {"dense": dense, "folds": creases, "near": lambda out: game(out, 90_000, 4096, "near"), "mid": lambda out: game(out, 16_000, 1024, "mid"), "far": lambda out: game(out, 3_000, 512, "far")}
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     for step in sys.argv[2:]:
         t = time.time()
-        print(step, {"dense": dense, "folds": creases, "game": game}[step](out), f"{time.time() - t:.0f} s", flush=True)
+        print(step, STEPS[step](out), f"{time.time() - t:.0f} s", flush=True)
