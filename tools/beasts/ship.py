@@ -81,8 +81,31 @@ def tooth(at, along, down, tall, wide):
     return v, f
 
 
+def gum(s, bone, up):
+    """The flesh a row of teeth stands in, a little swollen round every tooth."""
+    a = np.linspace(0.425, 0.80, 120)
+    b = np.interp(a, [0.46, 0.62, 0.80], [-0.096, -0.112, -0.128])
+    x = (0.078 if bone == "head" else 0.058) * s
+    end = np.sqrt(np.clip(1 - np.abs(np.linspace(-1, 1, len(a))) ** 6, 0, 1))
+    swell = 1 + 0.10 * np.cos(2 * np.pi * (a - 0.455) / 0.0195)
+    k = 14
+    v = []
+    for i in range(len(a)):
+        c = cb.hp(a[i], b[i] - up * (0.030 if bone == "head" else 0.046), x)
+        for j in range(k):
+            t = 2 * np.pi * j / k
+            v.append(c + np.array([1.0, 0, 0]) * np.cos(t) * 0.024 * end[i] * swell[i] + cb.HU * np.sin(t) * 0.032 * end[i] * swell[i])
+    i, j = np.meshgrid(np.arange(len(a) - 1), np.arange(k), indexing="ij")
+    p, q, r, t = i * k + j, i * k + (j + 1) % k, (i + 1) * k + j, (i + 1) * k + (j + 1) % k
+    f = np.concatenate([np.stack([p, q, r], -1).reshape(-1, 3), np.stack([q, t, r], -1).reshape(-1, 3)])
+    v = np.array(v)
+    c = v.reshape(-1, k, 3).mean(1)[f[:, 0] // k]
+    fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    return v, np.where(((fn * (v[f[:, 0]] - c)).sum(1) < 0)[:, None], f[:, ::-1], f)
+
+
 def mouthful():
-    """Teeth in both jaws and a tongue: [(v, f, bone, colour)]."""
+    """Teeth in both jaws, then the flesh: a tongue and four gums. [(v, f, bone, colour)]."""
     rng = np.random.default_rng(2)
     out = []
     for s in (1, -1):
@@ -90,7 +113,7 @@ def mouthful():
             a = 0.455 + i * 0.0195
             b = np.interp(a, [0.46, 0.62, 0.80], [-0.096, -0.112, -0.128])
             for bone, up in (("head", -1), ("mouth", 1)):
-                x = (0.066 if bone == "head" else 0.058) * s
+                x = (0.078 if bone == "head" else 0.058) * s
                 tall = 0.034 * rng.uniform(0.85, 1.1)
                 v, f = tooth(cb.hp(a + rng.normal(0, 0.001), b - up * 0.024, x), cb.HF, up * cb.HU + np.array([-0.18 * s * up * -1, 0, 0]), tall, 0.0225)
                 out.append((v, f, bone, (0.50, 0.40, 0.24)))
@@ -99,6 +122,9 @@ def mouthful():
     narrow = np.sqrt(np.clip(1 - 0.25 * (b + 1), 0.2, 1))
     p = cb.hp(0.60, -0.150) + v[:, :1] * [0.050, 0, 0] * narrow[:, None] + (v[:, 1:2] * 0.019 + 0.014 * (b[:, None] ** 2)) * cb.HU + b[:, None] * 0.27 * cb.HF
     out.append((p, f, "mouth", (0.34, 0.10, 0.085)))
+    for s in (1, -1):
+        for bone, up in (("head", -1), ("mouth", 1)):
+            out.append((*gum(s, bone, up), bone, (0.34, 0.10, 0.085)))
     return out
 
 
@@ -208,7 +234,7 @@ def ship(out: Path, horse: Path, path: Path, texture=4096, name="game", clips=No
         v, n, uv, f = ball(cb.EYE_R * 1.02, at, up, -out_, span=np.radians(62))
         prim(v, n, uv, f, *one(v, f"lid_{side}"), 4)
     parts = mouthful()
-    for which, colour, rough in ((slice(0, -1), (0.50, 0.40, 0.24), 0.35), (slice(-1, None), (0.34, 0.10, 0.085), 0.28)):
+    for which, colour, rough in ((slice(0, -5), (0.50, 0.40, 0.24), 0.35), (slice(-5, None), (0.34, 0.10, 0.085), 0.28)):
         k = len(b.g["materials"])
         b.g["materials"].append({"name": ("teeth", "tongue")[k - 5], "pbrMetallicRoughness": {"baseColorFactor": [*colour, 1], "metallicFactor": 0.0, "roughnessFactor": rough}})
         vs, fs, js, ws, at = [], [], [], [], 0
