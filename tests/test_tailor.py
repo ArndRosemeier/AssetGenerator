@@ -17,7 +17,7 @@ def have() -> bool:
 
 
 @slow
-@unittest.skipUnless(HAVE, "needs numba, scipy, bpy and pillow; on its own: AG_SLOW=1 python -m unittest tests.test_tailor")
+@unittest.skipUnless(have(), "needs numba, scipy, bpy and pillow; on its own: AG_SLOW=1 python -m unittest tests.test_tailor")
 class TailorTest(unittest.TestCase):
     def test_garments_have_names_of_their_own(self) -> None:
         from tools.tailor.wardrobe import CUTS, SHOES
