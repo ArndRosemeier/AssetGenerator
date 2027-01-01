@@ -135,7 +135,7 @@ def tie(body: Body, v, f, part, main, rounds=14):
     return t, w, v + back - at
 
 
-def beneath(v, f, shell_v, shell_f, rim=0.008):
+def beneath(v, f, shell_v, shell_f, rim=0.022):
     """Which triangles of a garment lie well inside a rigid piece over it: it could come through there on another body."""
     import bpy  # noqa: F401 (brings mathutils)
     from mathutils.bvhtree import BVHTree
@@ -145,7 +145,7 @@ def beneath(v, f, shell_v, shell_f, rim=0.008):
     tree = BVHTree.FromPolygons(shell_v.tolist(), shell_f.tolist())
     under = np.array([tree.ray_cast((p - 0.004 * d).tolist(), d.tolist(), 0.09)[0] is not None for p, d in zip(c, cn)])
     edge = cKDTree(c[~under]).query(c)[0]
-    return under & (edge > rim) & (c[:, 1] < 0.42) & (np.abs(c[:, 0]) < 0.15) & (c[:, 2] > 0.03)  # the neck opening stays
+    return under & (edge > rim) & (c[:, 1] < 0.40) & (c[:, 1] > shell_v[shell_f][..., 1].min() + 0.072) & (np.abs(c[:, 0]) < 0.15) & (c[:, 2] > 0.03)  # the neck opening stays, and the belly: the shell sits higher on a taller body
 
 
 def rigid(body: Body, v, bones, where, top=1.0):
@@ -199,6 +199,12 @@ def bundle(src: Path, pack: Path, out: Path, want=None):
             g = {"v": v[used], "uv": g["uv"][used], "part": g["part"][used], "names": g["names"]}
             v = g["v"]
             print(f"  suit-body: {gone.sum()} triangles under the shell left out")
+        if name == "suit-shell":  # its latches at the waist ring would hang in the air on a taller body
+            low = (g["part"][f[:, 0]] == g["names"].tolist().index("latches")) & (v[f].mean(1)[:, 1] < 0.16)
+            used, f = np.unique(f[~low], return_inverse=True)
+            f = f.reshape(-1, 3).astype(np.uint32)
+            g = {"v": v[used], "uv": g["uv"][used], "part": g["part"][used], "names": g["names"]}
+            v = g["v"]
         tied = None
         if name in SUIT:
             row["label"], row["layer"], row["occupies"], row["fabric"], tied = SUIT[name]
@@ -231,17 +237,19 @@ def bundle(src: Path, pack: Path, out: Path, want=None):
             main = next((i for i, n in enumerate(names) if n in ("cloth", "upper")), int(np.bincount(part).argmax()))
             r, w, o = tie(body, p, inv.ravel()[f.astype(np.int64)], part, main)
         hide = np.zeros(0, np.int64) if tied else hides(body, v, f.astype(np.int64))
+        every = np.arange(len(body.v))  # the helpers too: other bodies find their skin by the nearest point of any kind
         if name == "suit-body":  # closed all round: only the head and the hands look out
             hands = [i for i, b in enumerate(body.names) if b.startswith(("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_"))]
             share = (np.isin(body.joints, hands) * body.weights).sum(1)
-            hide = np.union1d(hide, body.skin[(share[body.skin] < 0.3) & (body.v[body.skin, 1] < 0.47)])
+            neck = (np.isin(body.joints, [i for i, b in enumerate(body.names) if b.startswith(("neck", "head"))]) * body.weights).sum(1)
+            hide = np.union1d(hide, every[(share[every] < 0.3) & (neck[every] < 0.5) & (body.v[every, 1] < 0.60)])
         if name in cuts and cuts[name].kind != "top":  # between the legs no outward look meets the cloth
-            y = body.v[body.skin]
-            hide = np.union1d(hide, body.skin[(np.abs(y[:, 0]) < 0.09) & (y[:, 1] < 0.02) & (y[:, 1] > -0.25)])
+            y = body.v[every]
+            hide = np.union1d(hide, every[(np.abs(y[:, 0]) < 0.09) & (y[:, 1] < 0.02) & (y[:, 1] > -0.25)])
         if "shoes" in row["occupies"]:  # the foot inside is never seen
             feet = [i for i, b in enumerate(body.names) if b.startswith(("foot_", "ball_"))]
             share = (np.isin(body.joints, feet) * body.weights).sum(1)
-            hide = np.union1d(hide, body.skin[(share[body.skin] > 0.5) & (body.v[body.skin, 1] < v[:, 1].max() - 0.03)])
+            hide = np.union1d(hide, every[(share[every] > 0.5) & (body.v[every, 1] < v[:, 1].max() - 0.03)])
         blob, refs = b"", {}
         for k, a in {"refs": r.astype(np.uint32), "weights": w.astype(np.float32), "offsets": o.astype(np.float32), "baseIndex": inv.ravel().astype(np.uint32), "uv": (g["uv"] * [1, -1] + [0, 1]).astype(np.float32), "indices": f, "hides": hide.astype(np.uint32)}.items():
             refs[k] = [len(blob), int(a.size)]
