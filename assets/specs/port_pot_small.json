@@ -1,0 +1,200 @@
+{
+ "spec_version": 1,
+ "id": "port_pot_small",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.124,
+       0
+      ],
+      [
+       0.132,
+       0.008
+      ],
+      [
+       0.18000000000000002,
+       0.198
+      ],
+      [
+       0.19,
+       0.3024
+      ],
+      [
+       0.21200000000000002,
+       0.3096
+      ],
+      [
+       0.21600000000000003,
+       0.324
+      ],
+      [
+       0.21400000000000002,
+       0.35459999999999997
+      ],
+      [
+       0.20400000000000001,
+       0.36
+      ],
+      [
+       0.18600000000000003,
+       0.3564
+      ],
+      [
+       0.18000000000000002,
+       0.3096
+      ],
+      [
+       0.004,
+       0.3024
+      ],
+      [
+       0.004,
+       0.0
+      ]
+     ]
+    },
+    "slot": "clay",
+    "segments": 36,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.18000000000000002,
+       0.3132
+      ],
+      [
+       0.17600000000000002,
+       0.3258
+      ],
+      [
+       0.1,
+       0.3348
+      ],
+      [
+       0.02,
+       0.3312
+      ]
+     ]
+    },
+    "slot": "soil",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.17,
+       0.0
+      ],
+      [
+       0.19,
+       0.005
+      ],
+      [
+       0.2,
+       0.035
+      ],
+      [
+       0.19,
+       0.036
+      ],
+      [
+       0.18000000000000002,
+       0.012
+      ]
+     ]
+    },
+    "slot": "clay",
+    "segments": 32,
+    "bevel": false
+   }
+  ],
+  "bevel": 0.003
+ },
+ "materials": {
+  "clay": {
+   "base_color": [
+    0.34,
+    0.14,
+    0.075,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.48,
+        0.3,
+        0.2
+       ],
+       "scale": 6,
+       "coverage": 0.35,
+       "amount": 0.6
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.15,
+        0.08
+       ],
+       "scale": 4,
+       "coverage": 0.3,
+       "amount": 0.5,
+       "seed": 5
+      }
+     }
+    ]
+   }
+  },
+  "soil": {
+   "base_color": [
+    0.05,
+    0.034,
+    0.02,
+    1
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.09,
+        0.065,
+        0.04
+       ],
+       "scale": 40,
+       "coverage": 0.45,
+       "amount": 0.8
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 400,
+  "max_size": 512
+ },
+ "lods": [],
+ "qa": {
+  "max_triangles": 2500,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1
+ }
+}
