@@ -1,0 +1,383 @@
+{
+ "spec_version": 1,
+ "id": "hangar_cones",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "box": {
+     "lower": [
+      -0.19,
+      -0.19,
+      0
+     ],
+     "upper": [
+      0.19,
+      0.19,
+      0.028
+     ]
+    },
+    "slot": "rubber",
+    "bevel": true
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.15,
+       0.027
+      ],
+      [
+       0.14,
+       0.05
+      ],
+      [
+       0.032,
+       0.68
+      ],
+      [
+       0.026,
+       0.7
+      ]
+     ]
+    },
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "slot": "cone",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0965,
+       0.32
+      ],
+      [
+       0.099,
+       0.321
+      ],
+      [
+       0.0785,
+       0.44
+      ],
+      [
+       0.0755,
+       0.441
+      ]
+     ]
+    },
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "slot": "label",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "box": {
+     "lower": [
+      -0.186,
+      -0.187,
+      0.1
+     ],
+     "upper": [
+      0.194,
+      0.193,
+      0.128
+     ]
+    },
+    "slot": "rubber",
+    "bevel": true
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.15,
+       0.027
+      ],
+      [
+       0.14,
+       0.05
+      ],
+      [
+       0.032,
+       0.68
+      ],
+      [
+       0.026,
+       0.7
+      ]
+     ]
+    },
+    "at": [
+     0.004,
+     0.003,
+     0.1
+    ],
+    "slot": "cone",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0965,
+       0.32
+      ],
+      [
+       0.099,
+       0.321
+      ],
+      [
+       0.0785,
+       0.44
+      ],
+      [
+       0.0755,
+       0.441
+      ]
+     ]
+    },
+    "at": [
+     0.004,
+     0.003,
+     0.1
+    ],
+    "slot": "label",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "box": {
+     "lower": [
+      0.33,
+      -0.35,
+      0
+     ],
+     "upper": [
+      0.71,
+      0.03,
+      0.028
+     ]
+    },
+    "slot": "rubber",
+    "bevel": true
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.15,
+       0.027
+      ],
+      [
+       0.14,
+       0.05
+      ],
+      [
+       0.032,
+       0.68
+      ],
+      [
+       0.026,
+       0.7
+      ]
+     ]
+    },
+    "at": [
+     0.52,
+     -0.16,
+     0
+    ],
+    "slot": "cone",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0965,
+       0.32
+      ],
+      [
+       0.099,
+       0.321
+      ],
+      [
+       0.0785,
+       0.44
+      ],
+      [
+       0.0755,
+       0.441
+      ]
+     ]
+    },
+    "at": [
+     0.52,
+     -0.16,
+     0
+    ],
+    "slot": "label",
+    "segments": 24,
+    "bevel": false
+   }
+  ],
+  "bevel": 0.004
+ },
+ "materials": {
+  "cone": {
+   "base_color": [
+    0.62,
+    0.13,
+    0.02,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.496,
+        0.10400000000000001,
+        0.016
+       ],
+       "scale": 1.7,
+       "coverage": 0.45,
+       "amount": 0.55
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.7094,
+        0.16060000000000002,
+        0.0374
+       ],
+       "scale": 6.0,
+       "coverage": 0.3,
+       "amount": 0.35,
+       "seed": 3
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.36100000000000004,
+        0.09150000000000001,
+        0.031
+       ],
+       "spacing": 0.11,
+       "axis": "z",
+       "warp": 0.9,
+       "sharpness": 6,
+       "amount": 0.28
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.15,
+        0.065,
+        0.028
+       ],
+       "scale": 21.0,
+       "coverage": 0.0,
+       "amount": 0.85,
+       "seed": 4,
+       "roughness": 0.92
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.3,
+        0.26,
+        0.22
+       ],
+       "radius": 0.007,
+       "amount": 0.7,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "label": {
+   "base_color": [
+    0.66,
+    0.62,
+    0.52,
+    1
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.42,
+        0.36,
+        0.26
+       ],
+       "scale": 20,
+       "coverage": 0.35,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "rubber": {
+   "base_color": [
+    0.022,
+    0.022,
+    0.023,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.06,
+        0.056,
+        0.05
+       ],
+       "scale": 10,
+       "coverage": 0.4,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 360,
+  "max_size": 512
+ },
+ "lods": [],
+ "qa": {
+  "max_triangles": 3000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.2
+ }
+}

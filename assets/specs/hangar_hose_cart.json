@@ -1,0 +1,2161 @@
+{
+ "spec_version": 1,
+ "id": "hangar_hose_cart",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "box": {
+     "lower": [
+      -0.4,
+      -0.5,
+      0.26
+     ],
+     "upper": [
+      0.4,
+      0.5,
+      0.31
+     ]
+    },
+    "slot": "white",
+    "bevel": true
+   },
+   {
+    "box": {
+     "lower": [
+      -0.38,
+      -0.04,
+      0.31
+     ],
+     "upper": [
+      0.38,
+      0.48,
+      0.86
+     ]
+    },
+    "slot": "white",
+    "bevel": true
+   },
+   {
+    "box": {
+     "lower": [
+      -0.3,
+      -0.047,
+      0.4
+     ],
+     "upper": [
+      0.3,
+      -0.03,
+      0.76
+     ]
+    },
+    "slot": "dark",
+    "bevel": true
+   },
+   {
+    "box": {
+     "lower": [
+      -0.28,
+      -0.056,
+      0.43
+     ],
+     "upper": [
+      0.28,
+      -0.04,
+      0.455
+     ]
+    },
+    "slot": "white",
+    "bevel": true
+   },
+   {
+    "box": {
+     "lower": [
+      -0.28,
+      -0.056,
+      0.482
+     ],
+     "upper": [
+      0.28,
+      -0.04,
+      0.507
+     ]
+    },
+    "slot": "white",
+    "bevel": true
+   },
+   {
+    "box": {
+     "lower": [
+      -0.28,
+      -0.056,
+      0.534
+     ],
+     "upper": [
+      0.28,
+      -0.04,
+      0.559
+     ]
+    },
+    "slot": "white",
+    "bevel": true
+   },
+   {
+    "box": {
+     "lower": [
+      -0.28,
+      -0.056,
+      0.586
+     ],
+     "upper": [
+      0.28,
+      -0.04,
+      0.611
+     ]
+    },
+    "slot": "white",
+    "bevel": true
+   },
+   {
+    "box": {
+     "lower": [
+      -0.28,
+      -0.056,
+      0.638
+     ],
+     "upper": [
+      0.28,
+      -0.04,
+      0.663
+     ]
+    },
+    "slot": "white",
+    "bevel": true
+   },
+   {
+    "box": {
+     "lower": [
+      -0.28,
+      -0.056,
+      0.69
+     ],
+     "upper": [
+      0.28,
+      -0.04,
+      0.7150000000000001
+     ]
+    },
+    "slot": "white",
+    "bevel": true
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.52,
+      0.2,
+      0.2
+     ],
+     "b": [
+      -0.42,
+      0.2,
+      0.2
+     ],
+     "radius": 0.2
+    },
+    "slot": "rubber",
+    "segments": 28,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.524,
+      0.2,
+      0.2
+     ],
+     "b": [
+      -0.416,
+      0.2,
+      0.2
+     ],
+     "radius": 0.11
+    },
+    "slot": "yellow",
+    "segments": 20,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.53,
+      0.2,
+      0.2
+     ],
+     "b": [
+      -0.41,
+      0.2,
+      0.2
+     ],
+     "radius": 0.035
+    },
+    "slot": "steel",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.42,
+      0.2,
+      0.2
+     ],
+     "b": [
+      0.52,
+      0.2,
+      0.2
+     ],
+     "radius": 0.2
+    },
+    "slot": "rubber",
+    "segments": 28,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.416,
+      0.2,
+      0.2
+     ],
+     "b": [
+      0.524,
+      0.2,
+      0.2
+     ],
+     "radius": 0.11
+    },
+    "slot": "yellow",
+    "segments": 20,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.41,
+      0.2,
+      0.2
+     ],
+     "b": [
+      0.53,
+      0.2,
+      0.2
+     ],
+     "radius": 0.035
+    },
+    "slot": "steel",
+    "segments": 10,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.05,
+      -0.4,
+      0.07
+     ],
+     "b": [
+      0.05,
+      -0.4,
+      0.07
+     ],
+     "radius": 0.07
+    },
+    "slot": "rubber",
+    "segments": 18,
+    "bevel": false
+   },
+   {
+    "box": {
+     "lower": [
+      -0.07,
+      -0.43,
+      0.07
+     ],
+     "upper": [
+      0.07,
+      -0.37,
+      0.27
+     ]
+    },
+    "slot": "dark",
+    "bevel": true
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.31,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.33,
+     "thickness": 0.014,
+     "axis": "x"
+    },
+    "slot": "yellow",
+    "segments": 30
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.316,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      -0.304,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.16
+    },
+    "slot": "yellow",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      -0.31,
+      -0.010000000000000009,
+      0.72
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      -0.31,
+      -0.175,
+      1.0057883832488648
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      -0.31,
+      -0.5049999999999999,
+      1.0057883832488648
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      -0.31,
+      -0.67,
+      0.72
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      -0.31,
+      -0.5050000000000001,
+      0.4342116167511353
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      -0.31,
+      -0.175,
+      0.43421161675113523
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "box": {
+     "lower": [
+      -0.38,
+      -0.38,
+      0.3
+     ],
+     "upper": [
+      -0.33999999999999997,
+      -0.3,
+      0.76
+     ]
+    },
+    "slot": "dark",
+    "bevel": true
+   },
+   {
+    "torus": {
+     "centre": [
+      0.31,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.33,
+     "thickness": 0.014,
+     "axis": "x"
+    },
+    "slot": "yellow",
+    "segments": 30
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.304,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      0.316,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.16
+    },
+    "slot": "yellow",
+    "segments": 24,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      0.31,
+      -0.010000000000000009,
+      0.72
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      0.31,
+      -0.175,
+      1.0057883832488648
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      0.31,
+      -0.5049999999999999,
+      1.0057883832488648
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      0.31,
+      -0.67,
+      0.72
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      0.31,
+      -0.5050000000000001,
+      0.4342116167511353
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.31,
+      -0.34,
+      0.72
+     ],
+     "b": [
+      0.31,
+      -0.175,
+      0.43421161675113523
+     ],
+     "radius": 0.011
+    },
+    "slot": "yellow",
+    "segments": 7,
+    "bevel": false
+   },
+   {
+    "box": {
+     "lower": [
+      0.33999999999999997,
+      -0.38,
+      0.3
+     ],
+     "upper": [
+      0.38,
+      -0.3,
+      0.76
+     ]
+    },
+    "slot": "dark",
+    "bevel": true
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.27,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.21600000000000003,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.16200000000000003,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.10800000000000001,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.05400000000000002,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.0,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.05399999999999999,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.10799999999999998,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.16199999999999998,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.21599999999999997,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.27,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.2,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.27,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.21600000000000003,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.16200000000000003,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.10800000000000001,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      -0.05400000000000002,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.0,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.05399999999999999,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.10799999999999998,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.16199999999999998,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.21599999999999997,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "torus": {
+     "centre": [
+      0.27,
+      -0.34,
+      0.72
+     ],
+     "radius": 0.25,
+     "thickness": 0.026,
+     "axis": "x"
+    },
+    "slot": "rubber",
+    "segments": 26
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       0.27,
+       -0.6,
+       0.72
+      ],
+      [
+       0.28,
+       -0.63,
+       0.45
+      ],
+      [
+       0.3,
+       -0.68,
+       0.14
+      ],
+      [
+       0.36,
+       -0.8,
+       0.03
+      ],
+      [
+       0.55,
+       -0.95,
+       0.028
+      ],
+      [
+       0.72,
+       -0.85,
+       0.028
+      ],
+      [
+       0.66,
+       -0.66,
+       0.028
+      ]
+     ],
+     "radius": 0.025
+    },
+    "slot": "rubber",
+    "segments": 10
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.66,
+      -0.68,
+      0.032
+     ],
+     "b": [
+      0.6,
+      -0.5,
+      0.034
+     ],
+     "radius": 0.032
+    },
+    "slot": "steel",
+    "segments": 12,
+    "bevel": false
+   },
+   {
+    "tube": {
+     "path": [
+      [
+       -0.3,
+       0.46,
+       0.8
+      ],
+      [
+       -0.3,
+       0.72,
+       1.02
+      ],
+      [
+       0.3,
+       0.72,
+       1.02
+      ],
+      [
+       0.3,
+       0.46,
+       0.8
+      ]
+     ],
+     "radius": 0.017,
+     "smooth": false
+    },
+    "slot": "dark",
+    "segments": 8
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.2,
+      0.2,
+      0.86
+     ],
+     "b": [
+      -0.2,
+      0.2,
+      0.89
+     ],
+     "radius": 0.06
+    },
+    "slot": "steel",
+    "segments": 16,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      -0.02,
+      0.2,
+      0.86
+     ],
+     "b": [
+      -0.02,
+      0.2,
+      0.89
+     ],
+     "radius": 0.06
+    },
+    "slot": "steel",
+    "segments": 16,
+    "bevel": false
+   },
+   {
+    "cylinder": {
+     "a": [
+      0.22,
+      0.25,
+      0.86
+     ],
+     "b": [
+      0.22,
+      0.25,
+      0.98
+     ],
+     "radius": 0.035
+    },
+    "slot": "red",
+    "segments": 12,
+    "bevel": false
+   }
+  ],
+  "bevel": 0.004
+ },
+ "materials": {
+  "dark": {
+   "base_color": [
+    0.045,
+    0.047,
+    0.048,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.3,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.085,
+        0.085,
+        0.08
+       ],
+       "scale": 9,
+       "coverage": 0.4,
+       "amount": 0.6
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.24,
+        0.23,
+        0.21
+       ],
+       "radius": 0.006,
+       "amount": 0.6,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "red": {
+   "base_color": [
+    0.42,
+    0.018,
+    0.014,
+    1
+   ],
+   "roughness": 0.34,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.336,
+        0.0144,
+        0.011200000000000002
+       ],
+       "scale": 1.7,
+       "coverage": 0.45,
+       "amount": 0.55
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.48540000000000005,
+        0.03516,
+        0.030680000000000002
+       ],
+       "scale": 6.0,
+       "coverage": 0.3,
+       "amount": 0.35,
+       "seed": 3
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.251,
+        0.029900000000000003,
+        0.027700000000000002
+       ],
+       "spacing": 0.11,
+       "axis": "z",
+       "warp": 0.9,
+       "sharpness": 6,
+       "amount": 0.28
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.15,
+        0.065,
+        0.028
+       ],
+       "scale": 21.0,
+       "coverage": 0.0045,
+       "amount": 0.85,
+       "seed": 4,
+       "roughness": 0.92
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.3,
+        0.26,
+        0.22
+       ],
+       "radius": 0.007,
+       "amount": 0.7,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "rubber": {
+   "base_color": [
+    0.022,
+    0.022,
+    0.023,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.06,
+        0.056,
+        0.05
+       ],
+       "scale": 10,
+       "coverage": 0.4,
+       "amount": 0.7
+      }
+     }
+    ]
+   }
+  },
+  "steel": {
+   "base_color": [
+    0.34,
+    0.34,
+    0.33,
+    1
+   ],
+   "roughness": 0.42,
+   "metallic": 1.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.195,
+        0.185
+       ],
+       "scale": 12,
+       "coverage": 0.45,
+       "amount": 0.7,
+       "roughness": 0.6
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.16,
+        0.08,
+        0.035
+       ],
+       "scale": 18,
+       "coverage": 0.1,
+       "amount": 0.7,
+       "seed": 4,
+       "roughness": 0.9
+      }
+     }
+    ]
+   }
+  },
+  "white": {
+   "base_color": [
+    0.58,
+    0.56,
+    0.5,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.46399999999999997,
+        0.44800000000000006,
+        0.4
+       ],
+       "scale": 1.7,
+       "coverage": 0.45,
+       "amount": 0.55
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.6646000000000001,
+        0.6422000000000001,
+        0.5750000000000001
+       ],
+       "scale": 6.0,
+       "coverage": 0.3,
+       "amount": 0.35,
+       "seed": 3
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.339,
+        0.32800000000000007,
+        0.29500000000000004
+       ],
+       "spacing": 0.11,
+       "axis": "z",
+       "warp": 0.9,
+       "sharpness": 6,
+       "amount": 0.28
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.15,
+        0.065,
+        0.028
+       ],
+       "scale": 21.0,
+       "coverage": 0.0144,
+       "amount": 0.85,
+       "seed": 4,
+       "roughness": 0.92
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.3,
+        0.26,
+        0.22
+       ],
+       "radius": 0.007,
+       "amount": 0.6,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "yellow": {
+   "base_color": [
+    0.62,
+    0.36,
+    0.025,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.496,
+        0.288,
+        0.020000000000000004
+       ],
+       "scale": 1.7,
+       "coverage": 0.45,
+       "amount": 0.55
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.7094,
+        0.4182,
+        0.043000000000000003
+       ],
+       "scale": 6.0,
+       "coverage": 0.3,
+       "amount": 0.35,
+       "seed": 3
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.36100000000000004,
+        0.218,
+        0.03375
+       ],
+       "spacing": 0.11,
+       "axis": "z",
+       "warp": 0.9,
+       "sharpness": 6,
+       "amount": 0.28
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.15,
+        0.065,
+        0.028
+       ],
+       "scale": 21.0,
+       "coverage": 0.0144,
+       "amount": 0.85,
+       "seed": 4,
+       "roughness": 0.92
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.3,
+        0.26,
+        0.22
+       ],
+       "radius": 0.007,
+       "amount": 0.7,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 360,
+  "max_size": 1024
+ },
+ "lods": [
+  {
+   "max_triangles": 9200,
+   "params": {
+    "pieces": [
+     {
+      "box": {
+       "lower": [
+        -0.4,
+        -0.5,
+        0.26
+       ],
+       "upper": [
+        0.4,
+        0.5,
+        0.31
+       ]
+      },
+      "slot": "white",
+      "bevel": false
+     },
+     {
+      "box": {
+       "lower": [
+        -0.38,
+        -0.04,
+        0.31
+       ],
+       "upper": [
+        0.38,
+        0.48,
+        0.86
+       ]
+      },
+      "slot": "white",
+      "bevel": false
+     },
+     {
+      "box": {
+       "lower": [
+        -0.3,
+        -0.047,
+        0.4
+       ],
+       "upper": [
+        0.3,
+        -0.03,
+        0.76
+       ]
+      },
+      "slot": "dark",
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        -0.52,
+        0.2,
+        0.2
+       ],
+       "b": [
+        -0.42,
+        0.2,
+        0.2
+       ],
+       "radius": 0.2
+      },
+      "slot": "rubber",
+      "segments": 14,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        -0.524,
+        0.2,
+        0.2
+       ],
+       "b": [
+        -0.416,
+        0.2,
+        0.2
+       ],
+       "radius": 0.11
+      },
+      "slot": "yellow",
+      "segments": 10,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        -0.53,
+        0.2,
+        0.2
+       ],
+       "b": [
+        -0.41,
+        0.2,
+        0.2
+       ],
+       "radius": 0.035
+      },
+      "slot": "steel",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.42,
+        0.2,
+        0.2
+       ],
+       "b": [
+        0.52,
+        0.2,
+        0.2
+       ],
+       "radius": 0.2
+      },
+      "slot": "rubber",
+      "segments": 14,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.416,
+        0.2,
+        0.2
+       ],
+       "b": [
+        0.524,
+        0.2,
+        0.2
+       ],
+       "radius": 0.11
+      },
+      "slot": "yellow",
+      "segments": 10,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.41,
+        0.2,
+        0.2
+       ],
+       "b": [
+        0.53,
+        0.2,
+        0.2
+       ],
+       "radius": 0.035
+      },
+      "slot": "steel",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        -0.05,
+        -0.4,
+        0.07
+       ],
+       "b": [
+        0.05,
+        -0.4,
+        0.07
+       ],
+       "radius": 0.07
+      },
+      "slot": "rubber",
+      "segments": 9,
+      "bevel": false
+     },
+     {
+      "box": {
+       "lower": [
+        -0.07,
+        -0.43,
+        0.07
+       ],
+       "upper": [
+        0.07,
+        -0.37,
+        0.27
+       ]
+      },
+      "slot": "dark",
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.31,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.33,
+       "thickness": 0.014,
+       "axis": "x"
+      },
+      "slot": "yellow",
+      "segments": 15,
+      "bevel": false
+     },
+     {
+      "box": {
+       "lower": [
+        -0.38,
+        -0.38,
+        0.3
+       ],
+       "upper": [
+        -0.33999999999999997,
+        -0.3,
+        0.76
+       ]
+      },
+      "slot": "dark",
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.31,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.33,
+       "thickness": 0.014,
+       "axis": "x"
+      },
+      "slot": "yellow",
+      "segments": 15,
+      "bevel": false
+     },
+     {
+      "box": {
+       "lower": [
+        0.33999999999999997,
+        -0.38,
+        0.3
+       ],
+       "upper": [
+        0.38,
+        -0.3,
+        0.76
+       ]
+      },
+      "slot": "dark",
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.27,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.21600000000000003,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.16200000000000003,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.10800000000000001,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.05400000000000002,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.0,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.05399999999999999,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.10799999999999998,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.16199999999999998,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.21599999999999997,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.27,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.2,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.27,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.21600000000000003,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.16200000000000003,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.10800000000000001,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        -0.05400000000000002,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.0,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.05399999999999999,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.10799999999999998,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.16199999999999998,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.21599999999999997,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "torus": {
+       "centre": [
+        0.27,
+        -0.34,
+        0.72
+       ],
+       "radius": 0.25,
+       "thickness": 0.026,
+       "axis": "x"
+      },
+      "slot": "rubber",
+      "segments": 13,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         0.27,
+         -0.6,
+         0.72
+        ],
+        [
+         0.28,
+         -0.63,
+         0.45
+        ],
+        [
+         0.3,
+         -0.68,
+         0.14
+        ],
+        [
+         0.36,
+         -0.8,
+         0.03
+        ],
+        [
+         0.55,
+         -0.95,
+         0.028
+        ],
+        [
+         0.72,
+         -0.85,
+         0.028
+        ],
+        [
+         0.66,
+         -0.66,
+         0.028
+        ]
+       ],
+       "radius": 0.025
+      },
+      "slot": "rubber",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.66,
+        -0.68,
+        0.032
+       ],
+       "b": [
+        0.6,
+        -0.5,
+        0.034
+       ],
+       "radius": 0.032
+      },
+      "slot": "steel",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "tube": {
+       "path": [
+        [
+         -0.3,
+         0.46,
+         0.8
+        ],
+        [
+         -0.3,
+         0.72,
+         1.02
+        ],
+        [
+         0.3,
+         0.72,
+         1.02
+        ],
+        [
+         0.3,
+         0.46,
+         0.8
+        ]
+       ],
+       "radius": 0.017,
+       "smooth": false
+      },
+      "slot": "dark",
+      "segments": 6,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        -0.2,
+        0.2,
+        0.86
+       ],
+       "b": [
+        -0.2,
+        0.2,
+        0.89
+       ],
+       "radius": 0.06
+      },
+      "slot": "steel",
+      "segments": 8,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        -0.02,
+        0.2,
+        0.86
+       ],
+       "b": [
+        -0.02,
+        0.2,
+        0.89
+       ],
+       "radius": 0.06
+      },
+      "slot": "steel",
+      "segments": 8,
+      "bevel": false
+     },
+     {
+      "cylinder": {
+       "a": [
+        0.22,
+        0.25,
+        0.86
+       ],
+       "b": [
+        0.22,
+        0.25,
+        0.98
+       ],
+       "radius": 0.035
+      },
+      "slot": "red",
+      "segments": 6,
+      "bevel": false
+     }
+    ],
+    "bevel": 0
+   },
+   "textures": {
+    "texels_per_metre": 120,
+    "max_size": 512
+   }
+  }
+ ],
+ "qa": {
+  "max_triangles": 30000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 2
+ }
+}

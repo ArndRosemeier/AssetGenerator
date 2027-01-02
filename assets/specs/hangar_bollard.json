@@ -1,0 +1,316 @@
+{
+ "spec_version": 1,
+ "id": "hangar_bollard",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.19,
+       0
+      ],
+      [
+       0.19,
+       0.02
+      ],
+      [
+       0.17,
+       0.035
+      ],
+      [
+       0.1,
+       0.04
+      ]
+     ]
+    },
+    "slot": "dark",
+    "segments": 24
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.085,
+       0.03
+      ],
+      [
+       0.085,
+       0.98
+      ],
+      [
+       0.075,
+       1.02
+      ],
+      [
+       0.04,
+       1.045
+      ]
+     ]
+    },
+    "slot": "yellow",
+    "segments": 24
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0862,
+       0.55
+      ],
+      [
+       0.0872,
+       0.554
+      ],
+      [
+       0.0872,
+       0.666
+      ],
+      [
+       0.0862,
+       0.67
+      ]
+     ]
+    },
+    "slot": "white",
+    "segments": 24
+   },
+   {
+    "lathe": {
+     "profile": [
+      [
+       0.0862,
+       0.8
+      ],
+      [
+       0.0872,
+       0.804
+      ],
+      [
+       0.0872,
+       0.916
+      ],
+      [
+       0.0862,
+       0.92
+      ]
+     ]
+    },
+    "slot": "white",
+    "segments": 24
+   }
+  ],
+  "bevel": 0.003
+ },
+ "materials": {
+  "dark": {
+   "base_color": [
+    0.045,
+    0.047,
+    0.048,
+    1
+   ],
+   "roughness": 0.6,
+   "metallic": 0.3,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.085,
+        0.085,
+        0.08
+       ],
+       "scale": 9,
+       "coverage": 0.4,
+       "amount": 0.6
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.24,
+        0.23,
+        0.21
+       ],
+       "radius": 0.006,
+       "amount": 0.6,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "white": {
+   "base_color": [
+    0.58,
+    0.56,
+    0.5,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.46399999999999997,
+        0.44800000000000006,
+        0.4
+       ],
+       "scale": 1.7,
+       "coverage": 0.45,
+       "amount": 0.55
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.6646000000000001,
+        0.6422000000000001,
+        0.5750000000000001
+       ],
+       "scale": 6.0,
+       "coverage": 0.3,
+       "amount": 0.35,
+       "seed": 3
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.339,
+        0.32800000000000007,
+        0.29500000000000004
+       ],
+       "spacing": 0.11,
+       "axis": "z",
+       "warp": 0.9,
+       "sharpness": 6,
+       "amount": 0.28
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.15,
+        0.065,
+        0.028
+       ],
+       "scale": 21.0,
+       "coverage": 0.0144,
+       "amount": 0.85,
+       "seed": 4,
+       "roughness": 0.92
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.3,
+        0.26,
+        0.22
+       ],
+       "radius": 0.007,
+       "amount": 0.6,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "yellow": {
+   "base_color": [
+    0.62,
+    0.36,
+    0.025,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.496,
+        0.288,
+        0.020000000000000004
+       ],
+       "scale": 1.7,
+       "coverage": 0.45,
+       "amount": 0.55
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.7094,
+        0.4182,
+        0.043000000000000003
+       ],
+       "scale": 6.0,
+       "coverage": 0.3,
+       "amount": 0.35,
+       "seed": 3
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.36100000000000004,
+        0.218,
+        0.03375
+       ],
+       "spacing": 0.11,
+       "axis": "z",
+       "warp": 0.9,
+       "sharpness": 6,
+       "amount": 0.28
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.15,
+        0.065,
+        0.028
+       ],
+       "scale": 21.0,
+       "coverage": 0.0144,
+       "amount": 0.85,
+       "seed": 4,
+       "roughness": 0.92
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.3,
+        0.26,
+        0.22
+       ],
+       "radius": 0.007,
+       "amount": 0.7,
+       "breakup": 0.6
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 400,
+  "max_size": 512
+ },
+ "lods": [],
+ "qa": {
+  "max_triangles": 1500,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.2
+ }
+}
