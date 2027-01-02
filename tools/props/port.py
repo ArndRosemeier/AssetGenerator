@@ -55,7 +55,7 @@ def parcel(x, y, z, w, d, h, seed, turn=0.0, slot="card"):
 def counter():
     """Seven metres of desk: panels in a frame, a wooden top with a light under its lip, two places to be served."""
     rng = random.Random(3)
-    p = [box([-3.4, -0.36, 0.1], [3.4, 0.4, 0.875], "cream", False), box([-3.36, -0.3, 0.0], [3.36, 0.36, 0.1], "dark", False),
+    p = [box([-3.39, -0.36, 0.09], [3.39, 0.4, 0.875], "cream", False), box([-3.36, -0.3, 0.0], [3.36, 0.36, 0.1], "dark", False),
          box([-3.55, -0.5, 0.885], [3.55, 0.5, 0.94], "top"), box([-3.42, -0.42, 0.862], [3.42, 0.42, 0.886], "dark", False), box([-3.35, -0.415, 0.845], [3.35, -0.395, 0.863], "glow", False)]
     for k in range(6):  # panels of slats
         a = -3.4 + k * 6.8 / 6
@@ -85,7 +85,7 @@ def counter():
     for k, x in enumerate((0.3, 0.38, 0.46)):
         p += [rod([x, 0.14, z], [x, 0.14, z + 0.022], 0.024, "dark", 12), {"lathe": {"profile": [[0.011, 0.02], [0.013, 0.05], [0.02, 0.066], [0.016, 0.082], [0.006, 0.088]]}, "at": [x, 0.14, z], "slot": ["orange", "top", "green"][k], "segments": 14}]
     p += [{"lathe": {"profile": [[0.05, 0], [0.05, 0.006], [0.042, 0.02], [0.03, 0.034], [0.012, 0.042], [0.006, 0.052]]}, "at": [0.02, -0.28, z], "slot": "steel", "segments": 20},
-          box([-0.5, -0.36, z], [-0.2, -0.14, z + 0.004], "green", False), {"box": {"size": [0.21, 0.28, 0.003]}, "rotate": [0, 0, 78], "at": [-0.35, -0.25, z + 0.006], "slot": "label", "bevel": False}, rod([-0.38, -0.3, z + 0.012], [-0.25, -0.24, z + 0.012], 0.0045, "blue", 8)]
+          box([-0.5, -0.36, z], [-0.2, -0.14, z + 0.004], "green", False), {"box": {"size": [0.21, 0.28, 0.003]}, "rotate": [0, 0, 78], "at": [-0.35, -0.25, z + 0.005], "slot": "label", "bevel": False}, rod([-0.38, -0.3, z + 0.0105], [-0.25, -0.24, z + 0.0105], 0.0045, "blue", 8)]
     p += [{"lathe": {"profile": [[0.09, 0], [0.09, 0.012], [0.02, 0.02]]}, "at": [0.75, 0.25, z], "slot": "dark", "segments": 20},
           {"tube": {"path": [[0.75, 0.25, z + 0.01], [0.75, 0.25, z + 0.34], [0.74, 0.18, z + 0.42], [0.72, 0.05, z + 0.43]], "radius": 0.008}, "slot": "steel", "segments": 8},
           {"lathe": {"profile": [[0.03, 0.05], [0.04, 0.045], [0.085, 0.0], [0.078, 0.0], [0.03, 0.035]]}, "at": [0.72, 0.03, z + 0.39], "slot": "green", "segments": 22}]
@@ -112,7 +112,7 @@ def seats():
         p.append(box([x - 0.06, -0.06, 0.365], [x + 0.06, 0.12, 0.43], "dark", False))
         for s in (-1, 1):
             p.append({"tube": {"path": [[x + s * 0.27, 0.03, 0.36], [x + s * 0.27, 0.1, 0.62], [x + s * 0.27, -0.16, 0.64]], "radius": 0.012}, "slot": "steel", "segments": 8})
-    p += [box([1.1, -0.2, 0.43], [1.5, 0.2, 0.455], "top"), box([1.24, 0.0, 0.33], [1.32, 0.07, 0.43], "dark", False)]
+    p += [box([1.1, -0.2, 0.43], [1.5, 0.2, 0.455], "top"), box([1.24, 0.006, 0.33], [1.32, 0.064, 0.432], "dark", False)]
     return made("seats", p, 3, 9000, 300, (big(p, 0.03), 2500))
 
 
@@ -159,7 +159,7 @@ def shelf(name, seed, kinds):
             p.append(box([x, y, 0], [x + 0.03, y + 0.03, 2.1], "post"))
     for lv in range(5):
         z = 0.14 + lv * 0.45
-        p.append(box([-0.49, -0.2, z - 0.025], [0.49, 0.2, z], "wood"))
+        p.append(box([-0.48, -0.2, z - 0.025], [0.48, 0.2, z], "wood"))
         if lv == 4:
             break
         x = -0.43
@@ -173,21 +173,21 @@ def shelf(name, seed, kinds):
                 slot = rng.choice(["red", "green", "yellow", "blue", "white"])
                 for row in (0.06, -0.06):
                     for up in range(rng.randint(1, 3)):
-                        p += [rod([m, row, z + up * 0.115], [m, row, z + up * 0.115 + 0.11], 0.044, slot, 16), rod([m, row, z + up * 0.115 + 0.102], [m, row, z + up * 0.115 + 0.114], 0.0455, "steel", 16)]
+                        p += [rod([m, row, z + up * 0.115], [m, row, z + up * 0.115 + 0.11], 0.044, slot, 16) | {"bevel": False}, rod([m, row, z + up * 0.115 + 0.102], [m, row, z + up * 0.115 + 0.114], 0.0455, "steel", 16) | {"bevel": False}]
             elif kind == "jar":
-                p += [{"lathe": {"profile": [[0.045, 0], [0.05, 0.01], [0.05, 0.13], [0.036, 0.155], [0.036, 0.16]]}, "at": [m, -0.05, z], "slot": "jar", "segments": 18}, {"lathe": {"profile": [[0.04, 0.155], [0.041, 0.16], [0.041, 0.178], [0.02, 0.182]]}, "at": [m, -0.05, z], "slot": "steel", "segments": 18},
-                      {"lathe": {"profile": [[0.045, 0], [0.05, 0.01], [0.05, 0.13], [0.036, 0.155], [0.036, 0.16]]}, "at": [m, 0.08, z], "slot": "jar", "segments": 14}, {"lathe": {"profile": [[0.04, 0.155], [0.041, 0.178], [0.02, 0.182]]}, "at": [m, 0.08, z], "slot": "steel", "segments": 14}]
+                p += [{"lathe": {"profile": [[0.045, 0], [0.05, 0.01], [0.05, 0.13], [0.036, 0.155], [0.036, 0.16]]}, "at": [m, -0.05, z], "slot": "jar", "segments": 18, "bevel": False}, {"lathe": {"profile": [[0.04, 0.155], [0.041, 0.16], [0.041, 0.178], [0.02, 0.182]]}, "at": [m, -0.05, z], "slot": "steel", "segments": 18, "bevel": False},
+                      {"lathe": {"profile": [[0.045, 0], [0.05, 0.01], [0.05, 0.13], [0.036, 0.155], [0.036, 0.16]]}, "at": [m, 0.08, z], "slot": "jar", "segments": 14, "bevel": False}, {"lathe": {"profile": [[0.04, 0.155], [0.041, 0.178], [0.02, 0.182]]}, "at": [m, 0.08, z], "slot": "steel", "segments": 14, "bevel": False}]
             elif kind == "bottle":
                 for row in (0.08, -0.06):
-                    p.append({"lathe": {"profile": [[0.032, 0], [0.037, 0.008], [0.037, 0.16], [0.03, 0.19], [0.014, 0.225], [0.014, 0.265], [0.005, 0.268]]}, "at": [m, row, z], "slot": "jar", "segments": 16})
-                p.append({"lathe": {"profile": [[0.0375, 0.05], [0.0385, 0.052], [0.0385, 0.13], [0.0375, 0.132]]}, "at": [m, -0.06, z], "slot": "label", "segments": 16})
+                    p.append({"lathe": {"profile": [[0.032, 0], [0.037, 0.008], [0.037, 0.16], [0.03, 0.19], [0.014, 0.225], [0.014, 0.265], [0.005, 0.268]]}, "at": [m, row, z], "slot": "jar", "segments": 16, "bevel": False})
+                p.append({"lathe": {"profile": [[0.0375, 0.05], [0.0385, 0.052], [0.0385, 0.13], [0.0375, 0.132]]}, "at": [m, -0.06, z], "slot": "label", "segments": 16, "bevel": False})
             elif kind == "box":
                 h = rng.uniform(0.12, 0.3)
                 p.append(parcel(m, 0.0, z, w * 0.94, 0.3, h, rng.randrange(99), rng.uniform(-3, 3), rng.choice(["card", "card", "white", "blue"])))
             elif kind == "cloth":
                 for up in range(rng.randint(3, 6)):
                     s = rng.choice(["cloth", "linen", "green", "linen"])
-                    p.append(box([m - 0.125 + rng.uniform(0, 0.01), -0.16, z + up * 0.047], [m + 0.125 - rng.uniform(0, 0.01), 0.14, z + up * 0.047 + 0.045], s, True))
+                    p.append(box([m - 0.125 + rng.uniform(0, 0.01), -0.16, z + up * 0.047], [m + 0.125 - rng.uniform(0, 0.01), 0.14, z + up * 0.047 + 0.0475], s, True))
             elif kind == "sack":
                 p.append({"loft": {"sections": [[0, 0.1, 0.09], [0.03, 0.12, 0.11], [0.15, 0.115, 0.105], [0.24, 0.07, 0.07], [0.27, 0.03, 0.035], [0.31, 0.05, 0.055]], "power": 2.6}, "at": [m, 0, z], "slot": "linen", "segments": 20, "bevel": False})
             elif kind == "tool":
