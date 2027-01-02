@@ -193,7 +193,7 @@ def shelf(name, seed, kinds):
             elif kind == "tool":
                 p += [box([m - 0.14, -0.15, z], [m + 0.14, 0.1, z + 0.15], rng.choice(["red", "orange", "green"])), box([m - 0.145, -0.155, z + 0.1], [m + 0.145, 0.105, z + 0.107], "dark", False), {"tube": {"path": [[m - 0.07, -0.02, z + 0.15], [m - 0.06, -0.02, z + 0.19], [m + 0.06, -0.02, z + 0.19], [m + 0.07, -0.02, z + 0.15]], "radius": 0.007}, "slot": "steel", "segments": 7}]
             x += w + rng.uniform(0.01, 0.04)
-    return made(name, p, 2.3, 16000, 300, (big(p, 0.045), 5000))
+    return made(name, p, 2.3, 16000, 300, (big(p, 0.045), 6000))
 
 
 def desk():
@@ -209,7 +209,9 @@ def desk():
 
 ALL = {"counter": counter, "seats": seats, "parcels": parcels, "bench": bench, "pot_large": lambda: pot(0.52, 0.52, "pot_large"), "pot_small": lambda: pot(0.36, 0.4, "pot_small"),
        "shelf_food": lambda: shelf("shelf_food", 2, ["tin", "jar", "box", "bottle", "sack", "tin"]), "shelf_cloth": lambda: shelf("shelf_cloth", 5, ["cloth", "cloth", "box", "sack"]),
-       "shelf_tools": lambda: shelf("shelf_tools", 9, ["tool", "box", "tin", "tool", "bottle"]), "desk": desk}  # fmt: skip
+       "shelf_tools": lambda: shelf("shelf_tools", 9, ["tool", "box", "tin", "tool", "bottle"]), "desk": desk,
+       "shelf_food_b": lambda: shelf("shelf_food_b", 14, ["jar", "sack", "tin", "jar", "box", "bottle"]), "shelf_cloth_b": lambda: shelf("shelf_cloth_b", 23, ["cloth", "box", "cloth", "cloth", "sack"]),
+       "shelf_tools_b": lambda: shelf("shelf_tools_b", 31, ["box", "tool", "tin", "bottle", "tool", "jar"])}  # fmt: skip
 
 if __name__ == "__main__":
     run(ALL, "port")
