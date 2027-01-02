@@ -43,6 +43,7 @@ GENERATORS: Final[dict[str, str]] = {
     "prop.boat": "blender.generators.prop_boat",
     "prop.homeware": "blender.generators.prop_homeware",
     "prop.furnishing": "blender.generators.prop_furnishing",
+    "prop.goods": "blender.generators.prop_goods",
     "mesh.source": "blender.generators.mesh_source",
 }
 
@@ -60,6 +61,7 @@ KIT_GENERATORS: Final[frozenset[str]] = frozenset(
         "prop.boat",
         "prop.homeware",
         "prop.furnishing",
+        "prop.goods",
         "mesh.source",
     }
 )

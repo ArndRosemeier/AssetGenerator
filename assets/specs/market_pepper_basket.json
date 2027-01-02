@@ -1,0 +1,150 @@
+{
+ "spec_version": 1,
+ "id": "market_pepper_basket",
+ "generator": "prop.goods",
+ "params": {
+  "kind": "pepper",
+  "holder": "basket",
+  "size": [
+   0.16,
+   0.085
+  ],
+  "count": 34,
+  "seed": 1381,
+  "lining": false
+ },
+ "materials": {
+  "pepper": {
+   "base_color": [
+    0.035,
+    0.16,
+    0.016,
+    1
+   ],
+   "roughness": 0.2,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.07,
+        0.25,
+        0.025
+       ],
+       "scale": 16,
+       "coverage": 0.4,
+       "amount": 0.8
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.35,
+        0.1,
+        0.015
+       ],
+       "scale": 9,
+       "coverage": 0.12,
+       "amount": 0.75,
+       "seed": 9
+      }
+     }
+    ]
+   }
+  },
+  "pepper_stalk": {
+   "base_color": [
+    0.13,
+    0.25,
+    0.06,
+    1
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0
+  },
+  "wicker": {
+   "base_color": [
+    0.36,
+    0.22,
+    0.1,
+    1
+   ],
+   "roughness": 0.78,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.22,
+        0.12,
+        0.05
+       ],
+       "scale": 30,
+       "coverage": 0.45,
+       "amount": 0.7
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.5,
+        0.34,
+        0.17
+       ],
+       "scale": 22,
+       "coverage": 0.3,
+       "amount": 0.6,
+       "seed": 3
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.05,
+        0.028,
+        0.012
+       ],
+       "radius": 0.006,
+       "amount": 0.8
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 900,
+  "max_size": 1024
+ },
+ "lods": [
+  {
+   "max_triangles": 14000,
+   "params": {
+    "detail": 0.5
+   },
+   "textures": {
+    "texels_per_metre": 450,
+    "max_size": 512
+   }
+  },
+  {
+   "max_triangles": 9000,
+   "params": {
+    "detail": 0.25
+   },
+   "textures": {
+    "texels_per_metre": 220,
+    "max_size": 256
+   }
+  }
+ ],
+ "qa": {
+  "max_triangles": 60000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.0
+ }
+}

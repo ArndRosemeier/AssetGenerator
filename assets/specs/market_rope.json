@@ -1,0 +1,324 @@
+{
+ "spec_version": 1,
+ "id": "market_rope",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "torus": {
+     "centre": [
+      0.0,
+      0.0,
+      0.0095
+     ],
+     "radius": 0.15,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.0,
+      0.003,
+      0.0095
+     ],
+     "radius": 0.131,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.0,
+      0.006,
+      0.0095
+     ],
+     "radius": 0.11199999999999999,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.004,
+      0.0,
+      0.026500000000000003
+     ],
+     "radius": 0.153,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.004,
+      0.003,
+      0.026500000000000003
+     ],
+     "radius": 0.134,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.004,
+      0.006,
+      0.026500000000000003
+     ],
+     "radius": 0.11499999999999999,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.008,
+      0.0,
+      0.043500000000000004
+     ],
+     "radius": 0.156,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.008,
+      0.003,
+      0.043500000000000004
+     ],
+     "radius": 0.137,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.012,
+      0.0,
+      0.060500000000000005
+     ],
+     "radius": 0.159,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   },
+   {
+    "torus": {
+     "centre": [
+      0.012,
+      0.003,
+      0.060500000000000005
+     ],
+     "radius": 0.14,
+     "thickness": 0.0095
+    },
+    "slot": "rope",
+    "segments": 32
+   }
+  ]
+ },
+ "materials": {
+  "rope": {
+   "base_color": [
+    0.36,
+    0.27,
+    0.16,
+    1
+   ],
+   "roughness": 0.92,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.17,
+        0.12,
+        0.065
+       ],
+       "spacing": 0.008,
+       "axis": "x",
+       "warp": 0.5,
+       "amount": 0.7,
+       "relief": -0.0006
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 900,
+  "max_size": 1024
+ },
+ "lods": [
+  {
+   "max_triangles": 6000,
+   "params": {
+    "detail": 0.5,
+    "pieces": [
+     {
+      "torus": {
+       "centre": [
+        0.0,
+        0.0,
+        0.0095
+       ],
+       "radius": 0.15,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.0,
+        0.003,
+        0.0095
+       ],
+       "radius": 0.131,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.0,
+        0.006,
+        0.0095
+       ],
+       "radius": 0.11199999999999999,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.004,
+        0.0,
+        0.026500000000000003
+       ],
+       "radius": 0.153,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.004,
+        0.003,
+        0.026500000000000003
+       ],
+       "radius": 0.134,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.004,
+        0.006,
+        0.026500000000000003
+       ],
+       "radius": 0.11499999999999999,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.008,
+        0.0,
+        0.043500000000000004
+       ],
+       "radius": 0.156,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.008,
+        0.003,
+        0.043500000000000004
+       ],
+       "radius": 0.137,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.012,
+        0.0,
+        0.060500000000000005
+       ],
+       "radius": 0.159,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     },
+     {
+      "torus": {
+       "centre": [
+        0.012,
+        0.003,
+        0.060500000000000005
+       ],
+       "radius": 0.14,
+       "thickness": 0.0095
+      },
+      "slot": "rope",
+      "segments": 16
+     }
+    ]
+   },
+   "textures": {
+    "texels_per_metre": 200,
+    "max_size": 256
+   }
+  }
+ ],
+ "qa": {
+  "max_triangles": 9000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.0
+ }
+}

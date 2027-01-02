@@ -1,0 +1,181 @@
+{
+ "spec_version": 1,
+ "id": "market_tuber_basket",
+ "generator": "prop.goods",
+ "params": {
+  "kind": "tuber",
+  "holder": "basket",
+  "size": [
+   0.18,
+   0.08
+  ],
+  "count": 22,
+  "seed": 1275,
+  "lining": false
+ },
+ "materials": {
+  "stalk": {
+   "base_color": [
+    0.17,
+    0.15,
+    0.05,
+    1
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.08,
+        0.055,
+        0.025
+       ],
+       "scale": 60,
+       "coverage": 0.5,
+       "amount": 0.8
+      }
+     }
+    ]
+   }
+  },
+  "tuber": {
+   "base_color": [
+    0.17,
+    0.092,
+    0.05,
+    1
+   ],
+   "roughness": 0.94,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.09,
+        0.045,
+        0.025
+       ],
+       "scale": 30,
+       "coverage": 0.5,
+       "amount": 0.8
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.06,
+        0.03,
+        0.016
+       ],
+       "spacing": 0.009,
+       "axis": "x",
+       "warp": 1.2,
+       "sharpness": 3,
+       "amount": 0.55,
+       "relief": -0.0007
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.33,
+        0.24,
+        0.17
+       ],
+       "scale": 22,
+       "coverage": 0.25,
+       "amount": 0.7,
+       "seed": 5
+      }
+     }
+    ]
+   }
+  },
+  "wicker": {
+   "base_color": [
+    0.36,
+    0.22,
+    0.1,
+    1
+   ],
+   "roughness": 0.78,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.22,
+        0.12,
+        0.05
+       ],
+       "scale": 30,
+       "coverage": 0.45,
+       "amount": 0.7
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.5,
+        0.34,
+        0.17
+       ],
+       "scale": 22,
+       "coverage": 0.3,
+       "amount": 0.6,
+       "seed": 3
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.05,
+        0.028,
+        0.012
+       ],
+       "radius": 0.006,
+       "amount": 0.8
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 900,
+  "max_size": 1024
+ },
+ "lods": [
+  {
+   "max_triangles": 14000,
+   "params": {
+    "detail": 0.5
+   },
+   "textures": {
+    "texels_per_metre": 450,
+    "max_size": 512
+   }
+  },
+  {
+   "max_triangles": 9000,
+   "params": {
+    "detail": 0.25
+   },
+   "textures": {
+    "texels_per_metre": 220,
+    "max_size": 256
+   }
+  }
+ ],
+ "qa": {
+  "max_triangles": 60000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.0
+ }
+}

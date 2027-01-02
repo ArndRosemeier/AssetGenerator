@@ -1,0 +1,149 @@
+{
+ "spec_version": 1,
+ "id": "market_sack",
+ "generator": "prop.goods",
+ "params": {
+  "kind": "sack",
+  "holder": "none",
+  "size": [
+   1
+  ],
+  "count": 1,
+  "seed": 5
+ },
+ "materials": {
+  "burlap": {
+   "base_color": [
+    0.36,
+    0.265,
+    0.155,
+    1
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.27,
+        0.19875,
+        0.11624999999999999
+       ],
+       "scale": 6,
+       "coverage": 0.45,
+       "amount": 0.5
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.17,
+        0.115,
+        0.06
+       ],
+       "spacing": 0.008,
+       "axis": "x",
+       "warp": 0.25,
+       "amount": 0.45,
+       "relief": -0.0004
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.17,
+        0.115,
+        0.06
+       ],
+       "spacing": 0.008,
+       "axis": "z",
+       "warp": 0.25,
+       "amount": 0.45,
+       "relief": -0.0004
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.24,
+        0.16,
+        0.09
+       ],
+       "scale": 5,
+       "coverage": 0.45,
+       "amount": 0.6,
+       "seed": 6,
+       "relief": -0.004
+      }
+     },
+     {
+      "gradient": {
+       "color": [
+        0.16,
+        0.1,
+        0.06
+       ],
+       "axis": "z",
+       "from": 0.0,
+       "to": 0.14,
+       "breakup": 0.6,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "twine": {
+   "base_color": [
+    0.36,
+    0.27,
+    0.16,
+    1
+   ],
+   "roughness": 0.92,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "grain": {
+       "color": [
+        0.17,
+        0.12,
+        0.065
+       ],
+       "spacing": 0.008,
+       "axis": "x",
+       "warp": 0.5,
+       "amount": 0.7,
+       "relief": -0.0006
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 600,
+  "max_size": 1024
+ },
+ "lods": [
+  {
+   "max_triangles": 1500,
+   "params": {
+    "detail": 0.4
+   },
+   "textures": {
+    "texels_per_metre": 200,
+    "max_size": 256
+   }
+  }
+ ],
+ "qa": {
+  "max_triangles": 6000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.2
+ }
+}
