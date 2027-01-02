@@ -1,0 +1,225 @@
+{
+ "spec_version": 1,
+ "id": "market_slate",
+ "generator": "prop.assembly",
+ "params": {
+  "pieces": [
+   {
+    "box": {
+     "size": [
+      0.014,
+      0.008,
+      0.2
+     ]
+    },
+    "at": [
+     0,
+     0.006,
+     0.1
+    ],
+    "slot": "wood",
+    "bevel": true
+   },
+   {
+    "box": {
+     "size": [
+      0.17,
+      0.006,
+      0.115
+     ]
+    },
+    "at": [
+     0,
+     -0.0015,
+     0.205
+    ],
+    "rotate": [
+     0,
+     1.5,
+     0
+    ],
+    "slot": "slate",
+    "bevel": true
+   },
+   {
+    "box": {
+     "size": [
+      0.18,
+      0.011,
+      0.01
+     ]
+    },
+    "at": [
+     0,
+     -0.0015,
+     0.264
+    ],
+    "rotate": [
+     0,
+     1.5,
+     0
+    ],
+    "slot": "wood",
+    "bevel": false
+   },
+   {
+    "box": {
+     "size": [
+      0.18,
+      0.011,
+      0.01
+     ]
+    },
+    "at": [
+     0,
+     -0.0015,
+     0.146
+    ],
+    "rotate": [
+     0,
+     1.5,
+     0
+    ],
+    "slot": "wood",
+    "bevel": false
+   }
+  ],
+  "bevel": 0.001,
+  "settle": false
+ },
+ "materials": {
+  "wood": {
+   "base_color": [
+    0.3,
+    0.215,
+    0.13,
+    1
+   ],
+   "roughness": 0.86,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.13,
+        0.075
+       ],
+       "scale": 9,
+       "coverage": 0.5,
+       "amount": 0.7,
+       "stretch": [
+        0.4,
+        0.4,
+        4
+       ]
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.13,
+        0.085,
+        0.05
+       ],
+       "spacing": 0.011,
+       "axis": "x",
+       "warp": 1.6,
+       "sharpness": 3,
+       "amount": 0.5,
+       "relief": -0.0006
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.42,
+        0.37,
+        0.3
+       ],
+       "scale": 5,
+       "coverage": 0.35,
+       "amount": 0.55,
+       "seed": 4
+      }
+     },
+     {
+      "edges": {
+       "color": [
+        0.5,
+        0.42,
+        0.31
+       ],
+       "radius": 0.006,
+       "amount": 0.5,
+       "breakup": 0.6
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.06,
+        0.04,
+        0.025
+       ],
+       "radius": 0.01,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "slate": {
+   "base_color": [
+    0.035,
+    0.038,
+    0.04,
+    1
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.1,
+        0.105,
+        0.105
+       ],
+       "scale": 11,
+       "coverage": 0.4,
+       "amount": 0.6
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.2,
+        0.2,
+        0.19
+       ],
+       "scale": 30,
+       "coverage": 0.12,
+       "amount": 0.5,
+       "seed": 3
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 900,
+  "max_size": 1024
+ },
+ "lods": [],
+ "qa": {
+  "max_triangles": 1500,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.0
+ }
+}

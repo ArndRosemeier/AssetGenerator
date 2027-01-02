@@ -1,0 +1,220 @@
+{
+ "spec_version": 1,
+ "id": "market_mushroom_basket",
+ "generator": "prop.goods",
+ "params": {
+  "kind": "mushroom",
+  "holder": "basket",
+  "size": [
+   0.17,
+   0.07
+  ],
+  "count": 75,
+  "seed": 1619,
+  "lining": true
+ },
+ "materials": {
+  "gill": {
+   "base_color": [
+    0.58,
+    0.5,
+    0.39,
+    1
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.38,
+        0.3,
+        0.21
+       ],
+       "scale": 60,
+       "coverage": 0.45,
+       "amount": 0.6
+      }
+     }
+    ]
+   }
+  },
+  "leaf": {
+   "base_color": [
+    0.06,
+    0.17,
+    0.03,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.11,
+        0.24,
+        0.04
+       ],
+       "scale": 12,
+       "coverage": 0.45,
+       "amount": 0.8
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.33,
+        0.31,
+        0.07
+       ],
+       "scale": 7,
+       "coverage": 0.16,
+       "amount": 0.7,
+       "seed": 8
+      }
+     },
+     {
+      "grain": {
+       "color": [
+        0.13,
+        0.26,
+        0.07
+       ],
+       "spacing": 0.012,
+       "axis": "z",
+       "warp": 0.6,
+       "sharpness": 4,
+       "amount": 0.4,
+       "relief": 0.0004
+      }
+     }
+    ]
+   }
+  },
+  "mushroom": {
+   "base_color": [
+    0.44,
+    0.31,
+    0.19,
+    1
+   ],
+   "roughness": 0.72,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.27,
+        0.16,
+        0.085
+       ],
+       "scale": 24,
+       "coverage": 0.45,
+       "amount": 0.75
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.62,
+        0.52,
+        0.4
+       ],
+       "scale": 30,
+       "coverage": 0.3,
+       "amount": 0.6,
+       "seed": 4
+      }
+     }
+    ]
+   }
+  },
+  "wicker": {
+   "base_color": [
+    0.36,
+    0.22,
+    0.1,
+    1
+   ],
+   "roughness": 0.78,
+   "metallic": 0.0,
+   "pattern": {
+    "layers": [
+     {
+      "mottle": {
+       "color": [
+        0.22,
+        0.12,
+        0.05
+       ],
+       "scale": 30,
+       "coverage": 0.45,
+       "amount": 0.7
+      }
+     },
+     {
+      "mottle": {
+       "color": [
+        0.5,
+        0.34,
+        0.17
+       ],
+       "scale": 22,
+       "coverage": 0.3,
+       "amount": 0.6,
+       "seed": 3
+      }
+     },
+     {
+      "cavities": {
+       "color": [
+        0.05,
+        0.028,
+        0.012
+       ],
+       "radius": 0.006,
+       "amount": 0.8
+      }
+     }
+    ]
+   }
+  }
+ },
+ "textures": {
+  "texels_per_metre": 900,
+  "max_size": 1024
+ },
+ "lods": [
+  {
+   "max_triangles": 14000,
+   "params": {
+    "detail": 0.5
+   },
+   "textures": {
+    "texels_per_metre": 450,
+    "max_size": 512
+   }
+  },
+  {
+   "max_triangles": 9000,
+   "params": {
+    "detail": 0.25
+   },
+   "textures": {
+    "texels_per_metre": 220,
+    "max_size": 256
+   }
+  }
+ ],
+ "qa": {
+  "max_triangles": 60000,
+  "require_uvs": true,
+  "require_manifold": true,
+  "require_origin_at_base": false,
+  "max_dimension_m": 1.0
+ }
+}

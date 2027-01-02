@@ -377,6 +377,16 @@ bolts are ordinary assembly `pieces` on top, as in `prop.assembly`.
 Examples: `prop_boat_cutter`, `prop_boat_jolly`, `prop_boat_gig`. The reference is at the top
 of `blender/generators/prop_boat.py`; the shells come from `assetkit/boat.py`.
 
+### Goods in crates, baskets and bowls: `prop.goods`
+
+Fruit, vegetables, roots and sacks, heaped as they fell. `assetkit/heap.py` drops them (each a few
+balls that keep their places) into the holder until they rest, so nothing stands in anything else and
+nothing floats; `assetkit/goods.py` draws them: `kind` (`breadfruit`, `plum`, `pod`, `banana`, `gourd`,
+`pepper`, `tuber`, `mushroom`, `greens`, `sack`), `holder` (`crate`, `basket`, `bowl`, `none`), its
+`size`, `count`, `seed`, `lining` (leaves between them) and `detail` (1 near, less for the levels further
+away; the heap stays the same). A new kind is a function there. Needs numpy.
+`python tools/props/market.py` writes a whole market: these, the stall, its cloth, jars, scales, slates.
+
 ### Household things in many styles: `prop.homeware`
 
 For a game whose peoples each have a style of their own. A thing (`cup`, `bowl`, `jug`, `dish`,
