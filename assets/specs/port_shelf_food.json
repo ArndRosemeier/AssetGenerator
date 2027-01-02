@@ -3877,7 +3877,7 @@
  },
  "lods": [
   {
-   "max_triangles": 5000,
+   "max_triangles": 6000,
    "params": {
     "pieces": [
      {
